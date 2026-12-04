@@ -1,9 +1,9 @@
 # Build progress
 
 ## Current handoff
-- Last passing slice and evidence: BOOT.DISCOVER r2. See the client, file and live-session observations under Check results.
-- Next slice and first executable action: The coordinator asks restaurant_builder to propose M1a.1 r1.
-- Required input or event, its owner and when to retry: The developer reviews the builder's proposal before generator execution.
+- Last passing step: M1a.1 r2. See Check results.
+- Next action: Ask restaurant_tests to propose M1a.2 r1 in chat.
+- Required event: Developer approval of that proposal.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -18,6 +18,326 @@
 | BOOT / BOOT / r1 | Main-session coordinator / 2026-12-04T14:24:19.0877300Z / APPROVE BOOT r1 | passed | Baseline below | BOOT r1 below | Added `AGENTS.md`, the three agent TOMLs and two skill files named below, and `docs/build-progress.md`. Appended 21 rules to `.gitignore`. Verification completed 2026-12-04T14:26:34.6451946Z. |
 | BOOT / BOOT.DISCOVER / r1 | Main-session coordinator / 2026-12-04T14:41:49.4591404Z / APPROVE BOOT.DISCOVER r1 | failed | BOOT r1 and proposal baseline | BOOT.DISCOVER r1 above | Edited docs/build-progress.md only. Stopped at `codex --version`. Recorded 2026-12-04T14:42:38.5967581Z. |
 | BOOT / BOOT.DISCOVER / r2 | Main-session coordinator / 2026-12-04T14:48:46.2743292Z / APPROVE BOOT.DISCOVER r2 | passed | BOOT r1 passed. Post-r1 baseline matched. | BOOT.DISCOVER r2 below | Edited docs/build-progress.md only. Completed 2026-12-04T14:49:16.2000072Z. |
+| M1a / M1a.1 / r1 | restaurant_builder / 2026-12-04T15:07:49.1119257Z / APPROVE M1a.1 r1 | failed | BOOT.DISCOVER r2 passed. Opening baseline matched. | Approved M1a.1 r1 above the BOOT proposals | Edited `docs/build-progress.md` only. Zero generated files. The Node version check exited 1. Stopped by 2026-12-04T15:09:56.8244550Z. |
+| M1a / M1a.1 / r2 | restaurant_builder / 2026-12-04T15:30:02.5019427Z / APPROVE M1a.1 r2 | passed | BOOT.DISCOVER r2 passed. Post-r1 baseline matched. | Approved M1a.1 r2 below | Edited `docs/build-progress.md` and generated `web/`. See the full path inventory under Check results. Closed 2026-12-04T15:36:03.1789447Z. |
+
+### Approved M1a.1 r2
+
+The developer approved `APPROVE M1a.1 r2` in chat. The coordinator recorded the approval at the opening of this attempt. BOOT.DISCOVER r2 passed. M1a.1 r1 stopped before creating `web/`. The inspected JetBrains runtime was v24.22.1 and nvm4w pointed to v24.19.0. The builder will select the official portable Windows x64 Node v24.16.0 and its bundled npm in this process.
+
+#### Opening baseline
+
+Run from `C:\Users\Admin\IdeaProjects\green-and-tasty`. Compare HEAD, status, the absence of `web/` and the six input hashes before the coordinator opens this entry. Expect `2d0df24af2779911cbdfc58a948cdf745712a4d8`, `## main...origin/main`, one unstaged edit to `docs/build-progress.md`, zero staged or untracked paths, and `False` for `web`.
+
+| Input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` | `CF0DEBE4313C819E43096F465386F59A3F8C7923AD400E285B51DAD6F85C3BF0` |
+
+```powershell
+$ErrorActionPreference = 'Stop'
+function RepoGit {
+    & git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks @args
+    if ($LASTEXITCODE -ne 0) { throw "Git exited $LASTEXITCODE" }
+}
+RepoGit rev-parse --verify HEAD
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+Test-Path -LiteralPath 'web'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'AGENTS.md','.codex/agents/restaurant-builder.toml','.agents/skills/propose-diff/SKILL.md','.gitignore','docs/build-plan/scaffold.md','docs/build-progress.md' | Format-List Path,Hash
+[DateTime]::UtcNow.ToString('o')
+```
+
+#### Node selection and generator
+
+The builder runs setup, generation and checks in one PowerShell invocation with `RepoGit` defined above. Download the Node ZIP and published checksum manifest from `nodejs.org`. npm may download the versioned CLI, registry metadata, dependency tarballs and platform-specific packages. The unique temporary directory retains the manifest, ZIP, extracted toolchain, two Bash files and npm cache/logs for diagnosis.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$bash = 'C:\Program Files\Git\bin\bash.exe'
+$run = Join-Path ([IO.Path]::GetTempPath()) ('m1a1-r2-' + [guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($run)
+$base = 'https://nodejs.org/dist/v24.16.0'
+$name = 'node-v24.16.0-win-x64.zip'
+$zip = Join-Path $run $name
+$manifest = Join-Path $run 'SHASUMS256.txt'
+Invoke-WebRequest -UseBasicParsing -Uri "$base/SHASUMS256.txt" -OutFile $manifest
+$sums = [IO.File]::ReadAllText($manifest, [Text.Encoding]::ASCII)
+$match = [regex]::Matches([string]$sums, '(?m)^([a-fA-F0-9]{64})[ \t]+\*?node-v24\.16\.0-win-x64\.zip\r?$')
+if ($match.Count -ne 1) { throw 'Expected one checksum for the Windows x64 ZIP' }
+Invoke-WebRequest -UseBasicParsing -Uri "$base/$name" -OutFile $zip
+$zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+if ($zipHash -ine $match[0].Groups[1].Value) { throw 'Node archive checksum mismatch' }
+"Node ZIP SHA-256 $zipHash"
+Expand-Archive -LiteralPath $zip -DestinationPath $run
+$env:M1_NODE_DIR = Join-Path $run 'node-v24.16.0-win-x64'
+$env:Path = "$env:M1_NODE_DIR;$env:Path"
+$env:npm_config_cache = Join-Path $run 'npm-cache'
+$env:NG_CLI_ANALYTICS = 'false'
+
+$guide = 'docs/build-plan/scaffold.md'
+if ((Get-FileHash $guide).Hash -ne 'DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF') {
+    throw 'Scaffold guide changed'
+}
+$lines = Get-Content -Encoding UTF8 -LiteralPath $guide
+$body = ($lines[167..198] -join "`n") + "`n"
+$utf8 = [Text.UTF8Encoding]::new($false)
+$block = Join-Path $run 'scaffold.bash'
+[IO.File]::WriteAllText($block, $body, $utf8)
+if ((Get-Item $block).Length -ne 1365 -or
+    (Get-FileHash $block).Hash -ne '5FD474191215D8DC9AE95E2BF9013E4D3F2392D00487BCC168696D83B7533CBB') {
+    throw 'Scaffold Bash payload differs from the approved LF bytes'
+}
+
+$driver = Join-Path $run 'select-and-run.bash'
+$driverText = @'
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+selected=$(cygpath -u "$M1_NODE_DIR")
+export PATH="/usr/bin:$selected:$PATH"
+test "$(command -v npm)" = "$selected/npm"
+node -e 'const p=require("node:path"); if (process.execPath.toLowerCase() !== p.join(process.env.M1_NODE_DIR,"node.exe").toLowerCase()) process.exit(1)'
+node -p 'process.execPath'
+command -v npm
+node --version
+npm --version
+test "$(node --version)" = v24.16.0
+[[ "$(npm --version)" == 11.* ]]
+set -x
+source "$1"
+'@
+[IO.File]::WriteAllText($driver, $driverText.Replace("`r`n","`n") + "`n", $utf8)
+& $bash --noprofile --norc ($driver.Replace('\','/')) ($block.Replace('\','/'))
+if ($LASTEXITCODE -ne 0) { throw "M1a.1 generator exited $LASTEXITCODE" }
+```
+
+Git Bash sources the verified guide block, lines 168–199 inclusive, with LF endings and a terminal LF. The block contains this generator command.
+
+```bash
+npm exec --yes --package=@angular/cli@22.1.3 -- ng new web --directory=web \
+  --standalone --routing --style=scss --strict --ssr=false --zoneless=false \
+  --test-runner=karma --package-manager=npm --skip-install --skip-git \
+  --defaults --interactive=false --ai-config=none
+```
+
+| Change | Expected paths and effects |
+|---|---|
+| Add workspace configuration | Under `web/`, generate `angular.json`, `package.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`, `README.md`, `.editorconfig` and `.gitignore`. Inventory ignored `.vscode/` editor templates on disk, including expected files such as `extensions.json`, `launch.json` and `tasks.json`. |
+| Add generated application | Under `web/`, generate `public/favicon.ico`, `src/{index.html,main.ts,styles.scss}` and `src/app/{app.ts,app.html,app.scss,app.config.ts,app.routes.ts,app.spec.ts}`. The spec is the CLI template. |
+| Apply manual setup | Add `web/.nvmrc`, set `engines.node`, the actual `npm@11.x` declaration and the guide's dependency pins in `web/package.json`, and create empty `web/scripts/`, `web/src/environments/` and `web/src/app/core/`. |
+| Add lockfile and install | `npm install --package-lock-only` creates `web/package-lock.json`. `npm ci` populates ignored `web/node_modules/`. |
+| Edit progress | The coordinator records approval before setup and closes this entry with actual evidence. |
+
+#### Post-generation checks
+
+Reuse the hash-verified body of the original r1 post-generation check. It checks the Angular application and unit-test builders, Karma, zone.js, Jasmine types and spec include, setup directories, Node/npm declarations, package pins, every direct dependency against the lock and installed version, the lock SHA-256, ignore rules and Git state. Compare the physical inventory against the CLI CREATE lines plus `.nvmrc` and `package-lock.json`. Expect one tracked progress edit, scaffold files under `web/`, ignored install/editor outputs and zero staged paths.
+
+```powershell
+$record = [IO.File]::ReadAllText((Resolve-Path 'docs/build-progress.md')).Replace("`r`n","`n")
+$r1 = $record.Substring($record.IndexOf("`n### Approved M1a.1 r1`n"))
+$check = [regex]::Match($r1, '(?ms)^#### Checks after generation\n.*?^```powershell\n(.*?)^```$')
+if (!$check.Success) { throw 'Missing r1 check block' }
+$checkText = $check.Groups[1].Value
+$sha = [Security.Cryptography.SHA256]::Create()
+$digest = [BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($checkText))).Replace('-','')
+if ($digest -ne '3CB6D45AE4D1F168451150B1DFE10F3F30CE46522C26816625A4B2244CFBDA8E') {
+    throw 'Post-generation check body changed'
+}
+& ([scriptblock]::Create($checkText))
+
+function ShowWebFiles($dir) {
+    foreach ($entry in Get-ChildItem -LiteralPath $dir -Force) {
+        if (!$entry.PSIsContainer) { (Resolve-Path -LiteralPath $entry.FullName -Relative) }
+        elseif ($entry.FullName -ne (Join-Path $PWD 'web\node_modules')) { ShowWebFiles $entry.FullName }
+    }
+}
+ShowWebFiles 'web'
+foreach ($dir in 'web/scripts','web/src/environments','web/src/app/core') {
+    if (@(Get-ChildItem -Force -LiteralPath $dir).Count) { throw "Expected empty directory $dir" }
+}
+RepoGit ls-files --others --ignored --exclude-standard --directory -- web/
+```
+
+#### Approved progress hunks and stop conditions
+
+| Progress section | Opening edit | Closing edit |
+|---|---|---|
+| Current handoff | Replace the retry-proposal and approval lines with the active r2 execution and its result-recording action. | On success, mark M1a.1 r2 as the last pass and name the M1a.2 r1 proposal from restaurant_tests as the next step, subject to separate approval. On a stop keep BOOT.DISCOVER r2 as the last pass and name the blocker. |
+| Session attempts | Add the r2 row with the exact approval and start UTC, status `in progress` and result `Pending.` Insert the approved proposal before the r1 proposal. | Update only the r2 row with the observed status, end UTC, actual changed paths and check-result reference. |
+| Check results | Preserve earlier evidence. | Append r2 results with UTC, resolved versions and paths, observed hashes, generator/install exit status, warnings, checked targets, direct dependency count, actual Git and physical inventory, and empty directories as available. |
+| Open work | Preserve the r1 blocker during execution. | On success replace the M1a.1 row with the M1a.2 spec proposal. On a stop name the observed M1a.1 blocker and the need for a fresh proposal. |
+
+Stop at the first changed input, extra path, failed command, unexpected result or interruption. A baseline change before the opening edit returns to the coordinator. A stop after opening closes r2 as failed or interrupted and records the first affected command, diagnostic, exit code if available, partial inventory and pending checks. After either closing edit, read back this file and run `RepoGit status --porcelain=v1 --branch --untracked-files=all`.
+
+
+### Approved M1a.1 r1
+
+The developer approved `APPROVE M1a.1 r1`. The coordinator records the approval before generation and closes the attempt with the observed results. The builder executes the first Bash block in section 1 of `docs/build-plan/scaffold.md` from the repository root.
+
+#### Opening baseline and check
+
+Expected clean `main` at `2d0df24af2779911cbdfc58a948cdf745712a4d8`, status `## main...origin/main`, and `False` for `web/`. The builder compared all six SHA-256 values before the opening edit.
+
+| Input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` | `199FD779E66936E7B77813E67441D0C8D3CCF4899A81D55B73E682C4A1E1162E` |
+
+```powershell
+function RepoGit {
+    & git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks @args
+    if ($LASTEXITCODE -ne 0) { throw "Git exited $LASTEXITCODE" }
+}
+RepoGit rev-parse --verify HEAD
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+Test-Path -LiteralPath 'web'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'AGENTS.md','.codex/agents/restaurant-builder.toml','.agents/skills/propose-diff/SKILL.md','.gitignore','docs/build-plan/scaffold.md','docs/build-progress.md' | Format-List Path,Hash
+[DateTime]::UtcNow.ToString('o')
+```
+
+#### Generator and setup
+
+Run this PowerShell invocation from `C:\Users\Admin\IdeaProjects\green-and-tasty`. It passes the approved guide block to Git Bash.
+
+```powershell
+& 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'export PATH=/usr/bin:$PATH && set -o pipefail && sed -n 168,199p docs/build-plan/scaffold.md | tr -d \\015 | /usr/bin/bash --noprofile --norc -x -s'
+if ($LASTEXITCODE -ne 0) { throw "M1a.1 generator block exited $LASTEXITCODE" }
+```
+
+```bash
+set -euo pipefail
+test ! -e web
+test "$(node --version)" = v24.16.0
+[[ "$(npm --version)" == 11.* ]]
+npm exec --yes --package=@angular/cli@22.1.3 -- ng new web --directory=web \
+  --standalone --routing --style=scss --strict --ssr=false --zoneless=false \
+  --test-runner=karma --package-manager=npm --skip-install --skip-git \
+  --defaults --interactive=false --ai-config=none
+(
+  cd web
+  printf '%s\n' 24.16.0 > .nvmrc
+  npm pkg set engines.node=24.16.0 "packageManager=npm@$(npm --version)"
+  node --input-type=module <<'JS'
+import { readFileSync, writeFileSync } from 'node:fs';
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+for (const name of Object.keys(pkg.dependencies)) {
+  if (name.startsWith('@angular/')) pkg.dependencies[name] = '22.1.0';
+}
+Object.assign(pkg.dependencies, { rxjs: '7.8.2', 'zone.js': '0.15.1' });
+Object.assign(pkg.devDependencies, {
+  '@angular/cli': '22.1.3', '@angular/build': '22.1.3',
+  '@angular/compiler-cli': '22.1.0', typescript: '6.0.3',
+  karma: '6.4.4', 'karma-chrome-launcher': '3.2.0', 'karma-coverage': '2.2.1',
+  'karma-jasmine': '5.1.0', 'karma-jasmine-html-reporter': '2.1.0',
+  'jasmine-core': '5.6.0', '@types/jasmine': '5.1.8',
+});
+writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+JS
+  npm install --package-lock-only
+  npm ci
+  mkdir -p scripts src/environments src/app/core
+)
+```
+
+| Change | Expected paths and effects |
+|---|---|
+| Add workspace configuration | Under `web/`, `angular.json`, `package.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`, `README.md`, `.editorconfig`, `.gitignore`, and CLI editor files such as `.vscode/extensions.json`, `.vscode/launch.json`, and `.vscode/tasks.json`. |
+| Add generated application | `web/src/index.html`, `web/src/main.ts`, `web/src/styles.scss`, `web/public/favicon.ico`, and `web/src/app/{app.ts,app.html,app.scss,app.config.ts,app.routes.ts,app.spec.ts}`. The spec is the CLI template. |
+| Apply manual setup | Add `web/.nvmrc`, set the toolchain and dependency pins in the new `web/package.json`, and create the empty directories `web/scripts/`, `web/src/environments/`, and `web/src/app/core/`. |
+| Add lockfile and install dependencies | Add `web/package-lock.json`. `npm ci` populates the ignored `web/node_modules/` tree. npm may download the CLI, registry metadata, dependency tarballs, and platform-specific packages, and write its cache and logs. |
+| Edit the progress record | The coordinator records the approval, then the observed results in `docs/build-progress.md`. |
+
+#### Checks after generation
+
+Expect the Angular application and Karma unit-test targets, zone.js build polyfill, Jasmine spec configuration, toolchain declarations, dependency pins, installed versions matching the lock, and three setup directories. Compare the CLI's CREATE output with Git's untracked inventory and list every actual deliverable. Expect one tracked edit to this progress file, new deliverables under `web/`, an ignored install tree, and zero staged paths.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$targets = (Get-Content -Raw -LiteralPath 'web/angular.json' | ConvertFrom-Json).projects.web.architect
+if ($targets.build.builder -cne '@angular/build:application' -or
+    $targets.test.builder -cne '@angular/build:unit-test' -or
+    $targets.test.options.runner -cne 'karma' -or
+    'zone.js' -cnotin @($targets.build.options.polyfills)) { throw 'Unexpected Angular targets or polyfills' }
+foreach ($text in '"jasmine"','"src/**/*.spec.ts"') {
+    if (!(Select-String -LiteralPath 'web/tsconfig.spec.json' -SimpleMatch -Pattern $text -Quiet)) {
+        throw "Expected $text in tsconfig.spec.json"
+    }
+}
+foreach ($dir in 'web/scripts','web/src/environments','web/src/app/core','web/node_modules') {
+    if (!(Test-Path -LiteralPath $dir -PathType Container)) { throw "Missing $dir" }
+}
+
+@'
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const read = (path) => readFileSync(`web/${path}`, 'utf8');
+const pkg = JSON.parse(read('package.json'));
+const lock = JSON.parse(read('package-lock.json'));
+const root = lock.packages[''];
+
+assert.equal(read('.nvmrc').trim(), '24.16.0');
+assert.equal(pkg.engines.node, '24.16.0');
+assert.match(pkg.packageManager, /^npm@11\./);
+
+for (const [name, version] of Object.entries(pkg.dependencies)) {
+  if (name.startsWith('@angular/')) assert.equal(version, '22.1.0', name);
+}
+assert.equal(pkg.dependencies.rxjs, '7.8.2');
+assert.equal(pkg.dependencies['zone.js'], '0.15.1');
+
+const devPins = {
+  '@angular/cli': '22.1.3', '@angular/build': '22.1.3',
+  '@angular/compiler-cli': '22.1.0', typescript: '6.0.3',
+  karma: '6.4.4', 'karma-chrome-launcher': '3.2.0', 'karma-coverage': '2.2.1',
+  'karma-jasmine': '5.1.0', 'karma-jasmine-html-reporter': '2.1.0',
+  'jasmine-core': '5.6.0', '@types/jasmine': '5.1.8',
+};
+for (const [name, version] of Object.entries(devPins)) {
+  assert.equal(pkg.devDependencies[name], version, name);
+}
+
+let count = 0;
+for (const group of ['dependencies', 'devDependencies']) {
+  assert.deepEqual(root[group], pkg[group], `Lock root ${group}`);
+  for (const [name, spec] of Object.entries(pkg[group])) {
+    const path = `node_modules/${name}`;
+    const locked = lock.packages[path].version;
+    const installed = JSON.parse(read(`${path}/package.json`)).version;
+    assert.equal(installed, locked, `Installed ${name}`);
+    if (/^\d+\.\d+\.\d+$/.test(spec)) assert.equal(locked, spec, `Locked ${name}`);
+    count++;
+  }
+}
+console.log(`${count} direct dependencies match the lock and installed packages`);
+'@ | & 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'export PATH=/usr/bin:$PATH && exec node --input-type=module -'
+if ($LASTEXITCODE -ne 0) { throw "Dependency verification exited $LASTEXITCODE" }
+
+Get-FileHash -LiteralPath 'web/package-lock.json' -Algorithm SHA256 | Format-List Path,Hash
+RepoGit check-ignore -- web/node_modules/
+RepoGit diff --check
+RepoGit diff --name-only
+RepoGit diff --cached --exit-code
+RepoGit ls-files --others --exclude-standard
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+[DateTime]::UtcNow.ToString('o')
+```
+
+On success, record the end UTC, generator and install results, warnings, configuration, direct dependency check, lock hash, complete changed and untracked paths, empty directories, ignored install tree and staged count. Hand off to the coordinator to request the M1a.2 r1 proposal. A changed input, unexpected path or result, failed command, or interruption stops the attempt. If the attempt stops after opening, record the first affected command, available output and exit status, files present, and pending checks. Keep BOOT.DISCOVER r2 as the last pass and record the blocker under M1a.1.
+
+After the closing edit, read back the record and final inventory.
+
+```powershell
+Get-Content -Raw -Encoding UTF8 -LiteralPath 'docs/build-progress.md'
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+```
 
 ### Approved BOOT.DISCOVER r2
 Retry the discovery checks recorded under Approved BOOT.DISCOVER r1 using `codex.cmd --version`. Use that command name in the exit-code diagnostic as well.
@@ -461,7 +781,39 @@ codex : Невозможно загрузить файл C:\Users\Admin\AppData\
 | BOOT.DISCOVER r2 | Active session | Instructions, agents and skills | By 2026-12-04T14:49:16.2000072Z | One root instruction source, three agents, two skills | 1/1 instruction source. The session's AGENTS.md instruction block for `C:\Users\Admin\IdeaProjects\green-and-tasty` matched the verified root file. 3/3 names and descriptions in the agent-type selector matched the definitions for `restaurant_builder`, `restaurant_tests`, and `restaurant_reviewer`. 2/2 skill names, descriptions and resolved project paths matched. The catalog mapped `propose-diff` to `.agents/skills/propose-diff/SKILL.md` and `scaffold-proof` to `.agents/skills/scaffold-proof/SKILL.md` under that root. | passed |
 | BOOT.DISCOVER r2 | Local Windows workspace | Final Git inventory | 2026-12-04T14:49:16.2000072Z | Approved path inventory | All Git commands exited 0. Three unstaged tracked edits, zero staged paths and seven untracked files matched the baseline. This step edited only `docs/build-progress.md`. | passed |
 
+### M1a.1 r1
+
+- The opening baseline check exited 0 at `2026-12-04T15:07:49.1119257Z`. HEAD, clean Git status, all six input hashes, and the absence of `web/` matched the proposal.
+- The generator block exited 1 at the Node prerequisite. Git Bash resolved `node --version` to `v24.22.1`. The guide requires `v24.16.0`. The approved pipeline containing `tr -d \\015` altered the comparison literal to `v24.6.` before Bash evaluated it. The recorded trace and PowerShell diagnostic follow.
+
+```text
++ set -euo pipefail
++ test '!' -e web
+++ node --version
++ test v24.22.1 = v24.6.
+M1a.1 generator block exited 1
+```
+
+- Stop inventory at `2026-12-04T15:09:56.8244550Z`: `web/` was absent. Git showed one unstaged edit to `docs/build-progress.md`, zero staged paths, and zero untracked paths. Zero files or directories were generated under `web/`.
+- The npm version check, Angular CLI, package setup, lockfile creation, install, and directory creation were not reached. All post-generation checks remain pending.
+
+### M1a.1 r2
+
+- The opening baseline exited 0 at `2026-12-04T15:30:02.5019427Z`. HEAD, branch, all six hashes and the absence of `web/` matched the proposal. Git reported one existing unstaged edit to `docs/build-progress.md`, zero staged paths and zero untracked paths.
+- The portable Node ZIP matched the published SHA-256, `EDACA9BD58EC8E92037DAC4E877D52F6B8F430B81C18B57E264B4E2FB111CD56`. Git Bash selected Node `v24.16.0` at `C:\Users\Admin\AppData\Local\Temp\m1a1-r2-b35b7618703a4cf59180eadf86551826\node-v24.16.0-win-x64\node.exe` and npm `11.19.1` at `/tmp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/npm`.
+- The 1,365-byte guide block matched SHA-256 `5FD474191215D8DC9AE95E2BF9013E4D3F2392D00487BCC168696D83B7533CBB`. Bash traced `test v24.16.0 = v24.16.0`. Angular CLI 22.1.3 reported 22 template files. The CREATE lines plus `.nvmrc` and `package-lock.json` matched the 24 files on disk outside `node_modules/`. The template's workspace configuration included `web/.prettierrc` (173 bytes).
+- The approved generator, `npm install --package-lock-only`, `npm ci` and verification exited 0. The clean install added 497 packages and audited 498. Checks passed for the Angular application and unit-test builders, Karma, zone.js, Jasmine spec configuration, toolchain declarations and dependency pins. All 22 direct dependencies matched the lock and installed versions. The SHA-256 of `web/package-lock.json` was `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D`.
+- Both npm commands reported 11 vulnerabilities (4 moderate, 5 high and 2 critical). npm flagged install scripts outside `allowScripts` for `esbuild@0.28.1`, `lmdb@3.5.6`, `msgpackr-extract@3.0.7` and `@parcel/watcher@2.6.0`. The install printed deprecation warnings for `rimraf@3.0.2`, `inflight@1.0.6` and `glob@7.2.3`. npm advertised an update from 11.19.1 to 12.2.3.
+- The builder's Git inventory at `2026-12-04T15:35:17.4474218Z` showed one unstaged tracked edit to `docs/build-progress.md`, 21 untracked scaffold files and zero staged paths. `git diff --check` exited 0 and printed the LF-to-CRLF notice for the progress file. The physical and empty-directory checks passed.
+
+| Inventory | Actual paths |
+|---|---|
+| Untracked workspace configuration and metadata | `web/.editorconfig`, `web/.gitignore`, `web/.nvmrc`, `web/.prettierrc`, `web/README.md`, `web/angular.json`, `web/package-lock.json`, `web/package.json`, `web/tsconfig.app.json`, `web/tsconfig.json`, `web/tsconfig.spec.json` |
+| Untracked application and template spec | `web/public/favicon.ico`, `web/src/app/app.config.ts`, `web/src/app/app.html`, `web/src/app/app.routes.ts`, `web/src/app/app.scss`, `web/src/app/app.spec.ts`, `web/src/app/app.ts`, `web/src/index.html`, `web/src/main.ts`, `web/src/styles.scss` |
+| Ignored outputs | `web/.vscode/extensions.json`, `web/.vscode/launch.json`, `web/.vscode/tasks.json` and the installed `web/node_modules/` tree |
+| Empty directories | `web/scripts/`, `web/src/environments/`, `web/src/app/core/` |
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1a.1 | Builder proposal and separate approval | Browser generation pending | Coordinator requests M1a.1 r1 from restaurant_builder. |
+| M1a.2 | Browser specs await an approved proposal. | Browser test step pending | restaurant_tests proposes M1a.2 r1 in chat. |
