@@ -14,12 +14,20 @@ Use Bash, Node **24.16.0** with npm **11**, Chrome or Chromium, the **10.0.404**
 
 ## Start in an empty repository
 
-Open a local Codex CLI session at the destination root. Paste this prompt with the guide. The main session coordinates the work.
+Open a local Codex session at the destination root. Paste this prompt with the guide. The main session coordinates the work.
 
 ```text
 Build M1 of Green & Tasty Restaurants from the supplied scaffold guide. Use the custom agents and project skills defined here.
 First propose BOOT r1 in chat. You may inspect the destination filenames to prepare the proposal.
 Show the files to create or edit, their intended contents, the commands, expected effects and checks.
+
+For native Windows sessions, use the following Git Bash settings.
+  Include this Bash version check in the BOOT proposal. Run it from PowerShell at the destination root after approval.
+  & 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'export PATH=/usr/bin:$PATH && (( BASH_VERSINFO[0] >= 4 )) && echo $BASH_VERSION'
+  Use the same executable and PATH for every Bash block. A bare bash command can select the WSL launcher.
+  If Git is installed elsewhere, use the absolute path to its bin\bash.exe.
+  If Git Bash is unavailable, report the missing prerequisite and stop.
+
 If I pasted the guide, include saving it verbatim to docs/build-plan/scaffold.md in BOOT.
 Wait for my explicit approval before writing anything or running setup. End your turn at the proposal.
 After BOOT, request proposals from one named agent at a time. Each agent must supply its own proposed diff.

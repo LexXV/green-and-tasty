@@ -63,17 +63,25 @@ global.json                .NET SDK pin
 1. Open a shell at the root of the new Git repository. Keep any supplied AI instructions, agent definitions and skills in place.
 2. Keep the six guides together in `docs/build-plan/`. If you receive the guides separately, place them there before starting the full roadmap.
 3. Locate `ui-assets.zip`, `main-page-cover.jpg` and the 15 PNGs in `design-frames/`. The examples use paths relative to `docs/build-plan/`. If the artwork is elsewhere in the repository, record those paths and use them for the asset steps.
-4. Check that the relative links between the six guides resolve. Run `codex` from the repository root and use the [bootstrap prompt](#bootstrap-prompt).
+4. Check that the relative links between the six guides resolve. Open a local Codex session at the repository root. Use the [bootstrap prompt](#bootstrap-prompt).
 
 At U0, record the design crops in the manifest. At M3g, install the browser artwork. At M9e, compare the rendered screens with the recorded references. [Artwork and comparison states](experience.md#6-install-the-artwork-and-check-the-screens)
 
-During the approved prerequisite check, compare each tool and package version with its pin before running the generator. Keep exact resolved versions and lockfiles. An unavailable version requires a proposed pin change with compatibility checks. Do not silently substitute a newer version. Run the supplied blocks in Bash 4 or later, including on Windows through an appropriate Bash environment.
+During the approved prerequisite check, compare each tool and package version with its pin before running the generator. Keep exact resolved versions and lockfiles. An unavailable version requires a proposed pin change with compatibility checks. Do not silently substitute a newer version. Run the supplied blocks in Bash 4 or later.
 
 ### Bootstrap prompt
 
 ```text
 Read docs/build-plan/README.md and docs/build-plan/scaffold.md. Follow "Start in an empty repository" in scaffold.md.
 Propose BOOT r1 in chat. Show each intended file change, command and check. Wait for my approval.
+
+For native Windows sessions, use the following Git Bash settings.
+  Include this Bash version check in the BOOT proposal. Run it from PowerShell at the destination root after approval.
+  & 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'export PATH=/usr/bin:$PATH && (( BASH_VERSINFO[0] >= 4 )) && echo $BASH_VERSION'
+  Use the same executable and PATH for every Bash block. A bare bash command can select the WSL launcher.
+  If Git is installed elsewhere, use the absolute path to its bin\bash.exe.
+  If Git Bash is unavailable, report the missing prerequisite and stop.
+
 Use the progress schema in README.md. Record the guide paths, artwork paths and supplied AI files in the approved BOOT entry.
 Use the custom agents and local skills for M1. Bring me each agent's own diff proposal before it executes.
 Each approval covers one named step and revision. End this first turn after the BOOT proposal.

@@ -1,0 +1,7 @@
+name = "restaurant_builder"
+description = "Generates the workspaces and implements approved browser, Lambda and Terraform changes."
+developer_instructions = """
+Use the propose-diff skill. Begin with a proposal only and wait for the coordinator.
+Generate template files only in the approved scaffold step. Leave authored tests to restaurant_tests.
+After approval, apply the named production changes and checks. Return the actual diff and results.
+"""
