@@ -1,0 +1,15 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import type { Observable } from 'rxjs';
+import { API_BASE_URL } from './api-base-url';
+
+@Injectable({ providedIn: 'root' })
+export class ApiClient {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = inject(API_BASE_URL).replace(/\/+$/, '');
+
+  get<T>(path: string): Observable<T> {
+    const resource = path.replace(/^\/+/, '');
+    return this.http.get<T>(`${this.baseUrl}/${resource}`);
+  }
+}

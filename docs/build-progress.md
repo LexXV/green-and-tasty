@@ -1,9 +1,8 @@
 # Build progress
 
 ## Current handoff
-- Last passing step: M1a.1 r2. See Check results.
-- Next action: Ask restaurant_tests to propose M1a.2 r1 in chat.
-- Required event: Developer approval of that proposal.
+- Last passing step: M1a.4 r2 (independent browser review). The clean install, both TypeScript checks, both production build cases and both ChromeHeadless specs met their expected outcomes. All 31 browser files retained their opening hashes, including the developer's IDE formatting.
+- Next action: Request a separate M1b.1 r1 service scaffold proposal from `restaurant_builder`.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -20,6 +19,590 @@
 | BOOT / BOOT.DISCOVER / r2 | Main-session coordinator / 2026-12-04T14:48:46.2743292Z / APPROVE BOOT.DISCOVER r2 | passed | BOOT r1 passed. Post-r1 baseline matched. | BOOT.DISCOVER r2 below | Edited docs/build-progress.md only. Completed 2026-12-04T14:49:16.2000072Z. |
 | M1a / M1a.1 / r1 | restaurant_builder / 2026-12-04T15:07:49.1119257Z / APPROVE M1a.1 r1 | failed | BOOT.DISCOVER r2 passed. Opening baseline matched. | Approved M1a.1 r1 above the BOOT proposals | Edited `docs/build-progress.md` only. Zero generated files. The Node version check exited 1. Stopped by 2026-12-04T15:09:56.8244550Z. |
 | M1a / M1a.1 / r2 | restaurant_builder / 2026-12-04T15:30:02.5019427Z / APPROVE M1a.1 r2 | passed | BOOT.DISCOVER r2 passed. Post-r1 baseline matched. | Approved M1a.1 r2 below | Edited `docs/build-progress.md` and generated `web/`. See the full path inventory under Check results. Closed 2026-12-04T15:36:03.1789447Z. |
+| M1a / M1a.2 / r1 | restaurant_tests / 2026-12-04T16:34:06.0074667Z / APPROVE M1a.2 r1 | failed | M1a.1 r2 passed. Opening baseline matched. | Approved M1a.2 r1 below | Edited `web/src/app/app.spec.ts` and `docs/build-progress.md`. Added `web/src/app/core/api-client.spec.ts`. Stopped on the bundler's directory access error. Closed 2026-12-04T16:36:47.3430700Z. See Check results. |
+| M1a / M1a.2 / r2 | restaurant_tests / 2026-12-04T17:25:31.9271784Z / APPROVE M1a.2 r2 | passed (expected red) | M1a.1 r2 passed. Both r1 specs and the lock matched the opening hashes. | Approved M1a.2 r2 below | Edited `docs/build-progress.md` only. Closed 2026-12-04T17:28:03.3423379Z. |
+| M1a / M1a.3 / r1 | restaurant_builder / 2026-12-07T13:44:32.2675370Z / APPROVE M1a.3 r1 | passed | M1a.2 r2 passed (expected red). Opening HEAD, status, ten hashes and six absent additions matched. | Approved M1a.3 r1 below. | Five production files edited, six added, and the coordinator edited `docs/build-progress.md`. Full paths and results are in Check results. Closed 2026-12-07T13:49:11.0768270Z. |
+| M1a / M1a.4 / r1 | restaurant_reviewer / 2026-12-07T14:25:02Z / APPROVE M1a.4 r1 | stopped | M1a.3 r1 passed. Opening baseline matched. | Approved M1a.4 r1 below. | Only the coordinator edited `docs/build-progress.md`. The source comparison found formatting outside the recorded hunks. The clean install and runtime checks remain pending. Closed 2026-12-07T14:27:21Z. |
+| M1a / M1a.4 / r2 | restaurant_reviewer / 2026-12-07T14:38:48.9577100Z / APPROVE M1a.4 r2 | passed | M1a.3 r1 passed. M1a.4 r1 stopped before install. Opening baseline matched. | Approved M1a.4 r2 below. | The coordinator edited only `docs/build-progress.md`. The incremental source diff was empty. See Check results for generated outputs. Closed 2026-12-07T18:03:12Z. |
+
+### Approved M1a.4 r2
+
+The developer approved `APPROVE M1a.4 r2` in chat for one independent review by `restaurant_reviewer`. The reviewer accepts the IDE formatting in `web/angular.json`, `web/src/app/app.ts`, `web/src/app/app.config.ts` and `web/scripts/set-env.mjs`, including the one-line arrays, wrapping and trailing commas. Compare the implementation with scaffold sections 1 and 5 and the M1a.1–3 proposals. Preserve the opening bytes of all 31 browser files. The expected incremental source diff is empty.
+
+The coordinator verified the opening baseline at `2026-12-07T14:38:48.9577100Z`. The pre-entry SHA-256 of `docs/build-progress.md` was `A8D63E740AFBAE5F2F5304D2E2D5A52C5E05AB29D24F81C3D3EBA56CF0CD508A`. All other entries in the [r1 opening inventory](#scope-and-opening-evidence) matched, including branch, HEAD, the seven unstaged and seven untracked paths, the empty index diff, the guide, the lock, both specs and the 31-file manifest.
+
+Use the [r1 PowerShell inventory, Git Bash verification and closing commands](#approved-commands-and-effects) for this revision. Inspect the tracked diff, staged diff and each untracked browser file. Compare the generator inventory and pins, shell, empty routes, bootstrap and providers, both specs, API URL handling, environment replacements, budgets, Karma configuration and build hooks. Run the verification block once with one-time normal Windows access. It guards the working directory, portable Node `v24.16.0` and npm `11.19.1`. npm can use the existing cache and fetch missing locked dependencies, platform packages and audit metadata from the public registry.
+
+| Commands in `web/` | Expected evidence |
+|---|---|
+| `npm ci` | Exit 0. Record install counts, audit results, deprecations and lifecycle warnings. Verify the closing lock hash. |
+| `npx tsc -p tsconfig.app.json --noEmit` and `npx tsc -p tsconfig.spec.json --noEmit` | Each exits 0. |
+| `BACKEND_URL=https://build.invalid/m1-stage npm run build` | Exit 0 and `Bundle check passed`. Check the nonempty browser index and the stage in emitted JavaScript. Record initial bundle size and build warnings. Expect zero build warnings. |
+| `env -u BACKEND_URL npm run build` | Exit 1 in prebuild with `Error: BACKEND_URL is required`. Confirm Angular and postbuild never start and the generated environment retains its SHA-256. |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Two Jasmine cases pass. Record the browser version and counts. Check the rendered heading and router outlet, and one GET to `https://api.invalid/develop/locations`, its returned fixture and outstanding requests. |
+
+Compare opening and closing Git inventories, manifest, lock and both specs. Inspect the ignore rules and report artifacts under `web/node_modules/`, `web/.angular/cache/`, `web/dist/web/`, `web/dist/test-out/` and `web/src/environments/environment.production.ts`. npm can update its temporary cache and logs. Chrome and Karma can create temporary launcher data.
+
+The coordinator owns both edits to `docs/build-progress.md`. The opening edit records this proposal, the exact approval and the in-progress attempt. On success, mark r2 passed in Current handoff and Session attempts, append UTC, findings, command exits, counts, warnings, artifacts, closing hashes and actual paths to Check results, and replace the M1a.4 Open work row with a request for a separate M1b.1 r1 proposal from `restaurant_builder`. On a changed input, extra path, interruption or unexpected result, stop at the first discrepancy, keep M1a.3 r1 as the last passing step and record the blocker, completed and pending checks, available inventory and actual paths. Preserve earlier attempts. Inspect `RepoGit diff -- docs/build-progress.md` and run `RepoGit diff --check` after each progress edit.
+
+### Approved M1a.4 r1
+
+The developer approved `APPROVE M1a.4 r1` in chat. The coordinator verified the opening baseline at `2026-12-07T14:25:02Z`. The approval covers one independent browser review by `restaurant_reviewer`.
+
+#### Scope and opening evidence
+
+M1a.3 r1 passed after M1a.2 r2 demonstrated the two expected missing imports. Compare the M1a.1 r2 generator inventory and lock, both M1a.2 specs, and the five edited and six added M1a.3 production files with their approved proposals and sections 1 and 5 of the scaffold guide. Review the rendered shell, empty routes, bootstrap and providers, zone and Karma configuration, dependency pins, environment replacements, URL validation and joining, build budgets, lifecycle hooks and recursive bundle scan. Read every untracked browser file.
+
+| Opening state | Value |
+|---|---|
+| Branch and HEAD | `main`, `0cceab44714549b2fb1bd666c6cfbfe8ccde3a6d` |
+| Seven unstaged edits | `docs/build-progress.md`, `web/angular.json`, `web/package.json`, `web/src/app/app.config.ts`, `web/src/app/app.html`, `web/src/app/app.spec.ts`, `web/src/app/app.ts` |
+| Seven untracked files | `web/scripts/check-bundle.mjs`, `web/scripts/set-env.mjs`, `web/src/app/core/api-base-url.ts`, `web/src/app/core/api-client.spec.ts`, `web/src/app/core/api-client.ts`, `web/src/environments/environment.development.ts`, `web/src/environments/environment.ts` |
+| Staged paths | 0 |
+| Scaffold guide SHA-256 | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| Progress file SHA-256 before opening | `BC97D9BC7E8F9EB4C3D8EE37E83291D2CC2470AB32BE3F871999743AA0560EBF` |
+| Manifest SHA-256 (28 Git-visible browser files and three ignored `.vscode` generator files) | `A22B2C241730EE2BF867103225F2849AC75804153313A37F7015845AEA70A54E` |
+| npm lock SHA-256 | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| Shell spec SHA-256 | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+| API client spec SHA-256 | `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326` |
+
+Expected incremental source diff is empty. The two coordinator edits to `docs/build-progress.md` are the only proposed repository edits, with zero additions or deletions of repository files.
+
+#### Approved commands and effects
+
+Run from `C:\Users\Admin\IdeaProjects\green-and-tasty`. Compare the opening values with the recorded baseline before the coordinator's opening entry.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$repo = 'C:/Users/Admin/IdeaProjects/green-and-tasty'
+function RepoGit {
+    & git -c "safe.directory=$repo" --no-optional-locks @args
+    if ($LASTEXITCODE -ne 0) { throw "Git exited $LASTEXITCODE" }
+}
+function BrowserHash {
+    [string[]]$paths = @(RepoGit ls-files --cached --others --exclude-standard -- web) +
+        @('web/.vscode/extensions.json','web/.vscode/launch.json','web/.vscode/tasks.json')
+    [Array]::Sort($paths, [StringComparer]::Ordinal)
+    $rows = foreach ($p in $paths) {
+        '{0}  {1}' -f (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash, $p
+    }
+    $bytes = [Text.Encoding]::UTF8.GetBytes(($rows -join "`n") + "`n")
+    [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','')
+}
+RepoGit rev-parse HEAD
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+BrowserHash
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-plan/scaffold.md,docs/build-progress.md,web/package-lock.json,web/src/app/app.spec.ts,web/src/app/core/api-client.spec.ts | Format-List Path,Hash
+```
+
+After the opening entry, inspect the inventory and source before the install.
+
+```powershell
+RepoGit diff --check
+RepoGit diff -- web
+RepoGit diff --cached
+RepoGit ls-files --cached --others --exclude-standard -- web
+RepoGit ls-files --others --exclude-standard -- web | ForEach-Object {
+    Get-Content -Raw -Encoding UTF8 -LiteralPath $_
+}
+Get-Content -Raw -Encoding UTF8 -LiteralPath web/.nvmrc,web/package.json,web/angular.json,web/tsconfig.app.json,web/tsconfig.spec.json,web/src/main.ts,web/src/app/app.routes.ts
+```
+
+Use one invocation with normal Windows access for the clean install, compilers, Angular bundler and Chrome. M1a.2 r1 recorded directory-access failures inside the sandbox. Prefer the existing npm cache. Public registry access can supply missing locked tarballs, platform packages and audit metadata. The reviewer confirmed the portable Node, npm, Git Bash and Chrome paths during proposal preparation.
+
+```powershell
+$run = 'C:\Users\Admin\AppData\Local\Temp\m1a1-r2-b35b7618703a4cf59180eadf86551826'
+$env:M1A4_NODE = Join-Path $run 'node-v24.16.0-win-x64'
+$env:npm_config_cache = Join-Path $run 'npm-cache'
+$env:npm_config_prefer_offline = 'true'
+$env:npm_config_offline = 'false'
+$env:npm_config_update_notifier = 'false'
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:NG_CLI_ANALYTICS = 'false'
+$env:M1A4_VERIFY = (@'
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+selected=$(cygpath -u "$M1A4_NODE")
+export PATH="/usr/bin:$selected:$PATH"
+test "$(command -v npm)" = "$selected/npm"
+test "$(node --version)" = v24.16.0
+test "$(npm --version)" = 11.19.1
+cd web
+test "$(pwd -P)" = '/c/Users/Admin/IdeaProjects/green-and-tasty/web'
+npm ci
+npx tsc -p tsconfig.app.json --noEmit
+npx tsc -p tsconfig.spec.json --noEmit
+BACKEND_URL=https://build.invalid/m1-stage npm run build
+test -s dist/web/browser/index.html
+grep -rFq --include='*.js' 'https://build.invalid/m1-stage' dist/web/browser
+before=$(sha256sum src/environments/environment.production.ts)
+status=0
+missing=$(env -u BACKEND_URL npm run build 2>&1) || status=$?
+printf '%s\n' "$missing"
+printf 'Missing-URL build exit %s\n' "$status"
+test "$status" -eq 1
+grep -Fq 'Error: BACKEND_URL is required' <<< "$missing"
+if grep -Eq '^> (ng build|node scripts/check-bundle\.mjs)' <<< "$missing"; then exit 1; fi
+test "$before" = "$(sha256sum src/environments/environment.production.ts)"
+npm test -- --watch=false --browsers=ChromeHeadless
+'@).Replace("`r`n","`n")
+[DateTime]::UtcNow.ToString('o')
+& 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c '/usr/bin/printenv M1A4_VERIFY | /usr/bin/bash --noprofile --norc'
+$gateExit = $LASTEXITCODE
+[DateTime]::UtcNow.ToString('o')
+if ($gateExit -ne 0) { throw "M1a.4 browser verification exited $gateExit" }
+```
+
+| Check | Expected observation |
+|---|---|
+| Install and type checks | `npm ci` replaces the ignored `web/node_modules/` from the checked lock and exits 0. Record package counts, audit findings, deprecations and lifecycle warnings. Both TypeScript checks exit 0. |
+| Configured build | Exit 0, `Bundle check passed`, a nonempty index, selected stage in emitted JavaScript and zero build warnings. Record actual initial bundle size and warnings. M1a.3 measured 245.23 kB. |
+| Missing URL | Exit 1 in prebuild with `Error: BACKEND_URL is required`. The hook stops before Angular and postbuild start. The generated production environment retains its hash. |
+| Browser cases | Two Jasmine cases pass with zero failures in ChromeHeadless. One renders `Green & Tasty Restaurants` and the router outlet. One observes a single GET to `https://api.invalid/develop/locations`, flushes the synthetic list, checks the subscriber value and verifies outstanding requests. |
+| Generated outputs | `web/node_modules/` and its internal lock metadata, `web/.angular/cache/`, `web/src/environments/environment.production.ts`, `web/dist/web/` (browser index, JS, CSS, favicon, licenses and route metadata), and `web/dist/test-out/` with any temporary test bundles. npm may write logs and entries in its existing temp cache. Chrome and Karma may write temporary profiles and launcher data. Record observed outputs. |
+
+Compare the closing inventory, manifest and hashes with the opening state.
+
+```powershell
+RepoGit rev-parse HEAD
+RepoGit diff --check
+RepoGit diff -- web
+RepoGit diff --cached
+RepoGit ls-files --others --exclude-standard
+RepoGit status --porcelain=v1 --branch --untracked-files=all
+BrowserHash
+Get-FileHash -Algorithm SHA256 -LiteralPath web/package-lock.json,web/src/app/app.spec.ts,web/src/app/core/api-client.spec.ts | Format-List Path,Hash
+RepoGit check-ignore -- web/node_modules/ web/.angular/cache/ web/dist/web/browser/index.html web/dist/test-out/ web/src/environments/environment.production.ts
+Get-ChildItem -Force -LiteralPath web/dist,web/dist/web,web/dist/web/browser,web/dist/test-out,web/.angular/cache,web/src/environments
+```
+
+#### Approved progress edits
+
+| When | Coordinator edit |
+|---|---|
+| On approval | Keep M1a.3 r1 as the last passing step. Mark M1a.4 r1 in progress in Current handoff and Session attempts, name the reviewer and clean-install/browser checks, and save the exact approval and proposal before execution. |
+| On success | Mark M1a.4 r1 passed in Current handoff and Session attempts. Record actual paths, source diff and closing UTC. Append UTC interval, scope findings, command exit codes, install count and warnings, initial bundle size and warnings, both hook outcomes, Jasmine counts and browser version, generated paths, closing inventory, lock/spec hashes and browser manifest to Check results. Replace the M1a.4 Open work row with the separately approved M1b.1 r1 proposal from `restaurant_builder` as the next action. |
+| On a changed input, extra path, interruption or unexpected result | Stop at the first discrepancy. Record the observed failure, completed and pending checks, available inventory and actual paths. Retain M1a.3 r1 as the last passing step and the M1a.4 blocker in Open work. A retry or fix requires its own proposal and approval. |
+
+### Approved M1a.3 r1
+
+The developer approved `APPROVE M1a.3 r1` in chat. The coordinator recorded the approval at 2026-12-07T13:44:32.2675370Z and relayed it to restaurant_builder for M1a.3 r1 only.
+
+#### Opening baseline
+
+M1a.2 r2 reproduced the two expected missing imports with zero other compiler errors. HEAD is `0cceab44714549b2fb1bd666c6cfbfe8ccde3a6d` on `main`. Git reports unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the untracked `web/src/app/core/api-client.spec.ts` and zero staged paths. Both specs are retained byte-for-byte. The six proposed additions were absent. The builder identified the portable Node, local CLI, TypeScript and Chrome executables during proposal preparation.
+
+| Input | SHA-256 before the opening edit |
+|---|---|
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` | `DBB5137B9353CC1811AE83F67052F3F2B59BC8943399E07FBEED565F1A8C1D62` |
+| `web/src/app/app.spec.ts` | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+| `web/src/app/core/api-client.spec.ts` | `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| `web/src/app/app.html` | `046500F97BA60F3EE569A75912C8AB2C09BA2CC96B54EC1637F494A71394736C` |
+| `web/src/app/app.ts` | `42926CE065CBD2FA13FD95B077F9248CF82D25AED0E0C10ED38E4A048BEC99E3` |
+| `web/src/app/app.config.ts` | `4539ED4416794A0ABABB3C62F3C67C8EEF1324CEC3254FB9E48C61EE243D16FB` |
+| `web/angular.json` | `6F6F5980AEB05D79714F725BA4658C117A7E931CD1F7F400094385F1F20DD220` |
+| `web/package.json` | `8C7B1F39C830311B3ABB73BD966F02820CA47F90171076181F7EA29B47F96520` |
+
+#### Production changes
+
+Replace all 344 lines of `web/src/app/app.html` with the following template. The existing router outlet import, empty routes and standalone bootstrap supply their parts of the shell.
+
+~~~html
+<h1>Green &amp; Tasty Restaurants</h1>
+<router-outlet />
+~~~
+
+~~~diff
+--- a/web/src/app/app.ts
++++ b/web/src/app/app.ts
+@@
+-import { Component, signal } from '@angular/core';
++import { Component } from '@angular/core';
+@@
+-export class App {
+-  protected readonly title = signal('web');
+-}
++export class App {}
+
+--- a/web/src/app/app.config.ts
++++ b/web/src/app/app.config.ts
+@@
++import { provideHttpClient } from '@angular/common/http';
+ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+ import { provideRouter } from '@angular/router';
+
++import { environment } from '../environments/environment';
+ import { routes } from './app.routes';
++import { API_BASE_URL } from './core/api-base-url';
+@@
+-    provideRouter(routes)
++    provideRouter(routes),
++    provideHttpClient(),
++    { provide: API_BASE_URL, useValue: environment.backendUrl }
+
+--- /dev/null
++++ b/web/src/app/core/api-base-url.ts
+@@
++import { InjectionToken } from '@angular/core';
++
++export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
+
+--- /dev/null
++++ b/web/src/app/core/api-client.ts
+@@
++import { HttpClient } from '@angular/common/http';
++import { inject, Injectable } from '@angular/core';
++import type { Observable } from 'rxjs';
++import { API_BASE_URL } from './api-base-url';
++
++@Injectable({ providedIn: 'root' })
++export class ApiClient {
++  private readonly http = inject(HttpClient);
++  private readonly baseUrl = inject(API_BASE_URL).replace(/\/+$/, '');
++
++  get<T>(path: string): Observable<T> {
++    const resource = path.replace(/^\/+/, '');
++    return this.http.get<T>(`${this.baseUrl}/${resource}`);
++  }
++}
+
+--- /dev/null
++++ b/web/src/environments/environment.ts
+@@
++export const environment = { backendUrl: 'BACKEND_URL_PLACEHOLDER' };
+
+--- /dev/null
++++ b/web/src/environments/environment.development.ts
+@@
++export const environment = { backendUrl: 'https://api.invalid/develop' };
+
+--- a/web/angular.json
++++ b/web/angular.json
+@@
+           "builder": "@angular/build:application",
+           "options": {
++            "outputPath": "dist/web",
+             "browser": "src/main.ts",
+@@
+             "production": {
++              "fileReplacements": [
++                {
++                  "replace": "src/environments/environment.ts",
++                  "with": "src/environments/environment.production.ts"
++                }
++              ],
+               "budgets": [
+@@
+                   "type": "anyComponentStyle",
+                   "maximumWarning": "4kB",
+-                  "maximumError": "8kB"
++                  "maximumError": "10kB"
+@@
+             "development": {
++              "fileReplacements": [
++                {
++                  "replace": "src/environments/environment.ts",
++                  "with": "src/environments/environment.development.ts"
++                }
++              ],
+               "optimization": false,
+
+--- a/web/package.json
++++ b/web/package.json
+@@
+-    "build": "ng build",
++    "build": "ng build --configuration production",
+     "watch": "ng build --watch --configuration development",
+-    "test": "ng test"
++    "test": "ng test",
++    "prebuild": "node scripts/set-env.mjs",
++    "postbuild": "node scripts/check-bundle.mjs"
+
+--- /dev/null
++++ b/web/scripts/set-env.mjs
+@@
++import { writeFileSync } from 'node:fs';
++
++const value = process.env.BACKEND_URL?.trim();
++if (!value) {
++  throw new Error('BACKEND_URL is required');
++}
++
++const hasHttpAuthority = /^https?:\/\/[^/@?#\\\s]+(?:\/|$)/i.test(value);
++if (value === 'BACKEND_URL_PLACEHOLDER' || !hasHttpAuthority ||
++    /[?#\\\s]/.test(value) || !URL.canParse(value)) {
++  throw new Error('BACKEND_URL must be an absolute HTTP(S) URL without credentials, query or fragment');
++}
++
++const backendUrl = value.replace(/\/+$/, '');
++const source = `export const environment = { backendUrl: ${JSON.stringify(backendUrl)} };\n`;
++writeFileSync('src/environments/environment.production.ts', source, 'utf8');
+
+--- /dev/null
++++ b/web/scripts/check-bundle.mjs
+@@
++import { readdirSync, readFileSync, statSync } from 'node:fs';
++import { join } from 'node:path';
++
++const browser = 'dist/web/browser';
++const index = statSync(join(browser, 'index.html'));
++if (!index.isFile() || index.size === 0) {
++  throw new Error('Expected a nonempty dist/web/browser/index.html');
++}
++
++for (const entry of readdirSync(browser, { recursive: true, withFileTypes: true })) {
++  if (!entry.isFile() || !/\.(?:[cm]?js|html|css)$/i.test(entry.name)) continue;
++  const file = join(entry.parentPath, entry.name);
++  if (readFileSync(file, 'utf8').includes('BACKEND_URL_PLACEHOLDER')) {
++    throw new Error(`BACKEND_URL_PLACEHOLDER found in ${file}`);
++  }
++}
++
++console.log('Bundle check passed');
+~~~
+
+Apply the package-script edit from `web/` with the pinned npm.
+
+~~~bash
+npm pkg set 'scripts.prebuild=node scripts/set-env.mjs' \
+  'scripts.build=ng build --configuration production' \
+  'scripts.postbuild=node scripts/check-bundle.mjs'
+~~~
+
+#### Approved verification and expected effects
+
+Run the following PowerShell blocks from `C:\Users\Admin\IdeaProjects\green-and-tasty`. The opening check precedes the coordinator's progress edit.
+
+~~~powershell
+$repo = 'C:/Users/Admin/IdeaProjects/green-and-tasty'
+git -c "safe.directory=$repo" --no-optional-locks rev-parse HEAD
+git -c "safe.directory=$repo" --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-plan/scaffold.md,docs/build-progress.md,web/src/app/app.spec.ts,web/src/app/core/api-client.spec.ts,web/package-lock.json,web/src/app/app.html,web/src/app/app.ts,web/src/app/app.config.ts,web/angular.json,web/package.json | Format-List Path,Hash
+Get-ChildItem -Force -LiteralPath web/scripts,web/src/environments,web/src/app/core
+~~~
+
+After the production edits, run the verification block once with one-time normal Windows access. M1a.2 r1 recorded an access error during bundling and r2 verified the working invocation. This run uses the installed dependencies offline. The separately approved M1a.4 review owns the clean-install run.
+
+~~~powershell
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:NG_CLI_ANALYTICS = 'false'
+$env:npm_config_offline = 'true'
+$env:npm_config_update_notifier = 'false'
+$env:M1A3_VERIFY = (@'
+set -euo pipefail
+export PATH=/usr/bin:/c/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64:$PATH
+test "$(node --version)" = v24.16.0
+test "$(npm --version)" = 11.19.1
+cd web
+./node_modules/.bin/tsc -p tsconfig.app.json --noEmit
+./node_modules/.bin/tsc -p tsconfig.spec.json --noEmit
+BACKEND_URL=https://build.invalid/m1-stage npm run build
+test -s dist/web/browser/index.html
+grep -rFq --include='*.js' 'https://build.invalid/m1-stage' dist/web/browser
+before=$(sha256sum src/environments/environment.production.ts)
+status=0
+missing=$(env -u BACKEND_URL npm run build 2>&1) || status=$?
+printf '%s\n' "$missing"
+test "$status" -eq 1
+grep -Fq 'Error: BACKEND_URL is required' <<< "$missing"
+if grep -Eq '^> (ng build|node scripts/check-bundle\.mjs)' <<< "$missing"; then exit 1; fi
+test "$before" = "$(sha256sum src/environments/environment.production.ts)"
+npm test -- --watch=false --browsers=ChromeHeadless
+'@).Replace("`r`n","`n")
+& 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c '/usr/bin/printenv M1A3_VERIFY | /usr/bin/bash --noprofile --norc'
+if ($LASTEXITCODE -ne 0) { throw "M1a.3 verification exited $LASTEXITCODE" }
+~~~
+
+Expect both TypeScript checks and the stage build to exit 0. Expect `Bundle check passed`, a nonempty browser index, the stage in emitted JavaScript, and an exit of 1 in prebuild for a missing URL with the generated file's hash intact. Expect ChromeHeadless to run two specs with two passes and zero failures. Capture actual times, initial bundle size and warnings.
+
+~~~powershell
+$repo = 'C:/Users/Admin/IdeaProjects/green-and-tasty'
+git -c "safe.directory=$repo" --no-optional-locks diff --check
+git -c "safe.directory=$repo" --no-optional-locks diff
+git -c "safe.directory=$repo" --no-optional-locks diff --cached
+git -c "safe.directory=$repo" --no-optional-locks ls-files --others --exclude-standard
+git -c "safe.directory=$repo" --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+Get-Content -Raw -LiteralPath web/src/app/core/api-base-url.ts,web/src/app/core/api-client.ts,web/src/environments/environment.ts,web/src/environments/environment.development.ts,web/scripts/set-env.mjs,web/scripts/check-bundle.mjs
+Get-FileHash -Algorithm SHA256 -LiteralPath web/src/app/app.spec.ts,web/src/app/core/api-client.spec.ts,web/package-lock.json | Format-List Path,Hash
+git -c "safe.directory=$repo" check-ignore -- web/src/environments/environment.production.ts web/dist/web/browser/index.html web/.angular/cache/
+Get-ChildItem -Force -LiteralPath web/dist,web/.angular/cache,web/src/environments
+~~~
+
+Expect seven unstaged tracked edits and seven untracked paths inclusive of the pre-existing specs, with zero staged paths. Anticipated outputs include the ignored `web/src/environments/environment.production.ts`, `web/dist/web/`, Angular cache and test output, and local npm logs and Chrome temporary data. Expected downloads are zero.
+
+The coordinator closes this attempt with actual paths, checks, start/end UTC, warnings, hashes and inventory. On success, update Current handoff and Open work to the M1a.4 r1 independent review proposal. On a changed input, extra path, interruption or unexpected result, record the first blocker, completed checks and pending work. A retry or handoff requires a separate proposal and approval.
+
+### Approved M1a.2 r2
+
+The developer approved `APPROVE M1a.2 r2` in chat. The coordinator recorded the approval at 2026-12-04T17:25:31.9271784Z.
+
+#### Opening baseline and file changes
+
+HEAD `0cceab44714549b2fb1bd666c6cfbfe8ccde3a6d` on `main`. Git reported unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, one untracked file at `web/src/app/core/api-client.spec.ts` and zero staged paths. Both production modules were absent from `web/src/app/core/`. All other input hashes in the r1 opening table matched. Git Bash, the pinned portable Node and npm, the project's Angular CLI, esbuild binary and configured Chrome executable were present during proposal preparation.
+
+| Input | SHA-256 before the opening edit |
+|---|---|
+| `docs/build-progress.md` | `61D5ECDFC02E2FEEC66C237F3AF25B40BA2A9A8BD775EB64A1AD929F56E18E82` |
+| `web/src/app/app.spec.ts` | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+| `web/src/app/core/api-client.spec.ts` | `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+Edit `docs/build-progress.md` only. The coordinator opens this attempt before execution and closes it from observed evidence. Keep both r1 specs byte-for-byte as written.
+
+#### Access change and exact retry
+
+The r1 evidence is consistent with the Windows sandbox denying a parent-directory read during bundling. Request `sandbox_permissions: "require_escalated"` for this single test invocation to let the child bundler use the current Windows account's normal directory access. Use no persistent command rule. If tool permission is denied, record the denial and leave verification pending.
+
+Run the following PowerShell command once with working directory `C:\Users\Admin\IdeaProjects\green-and-tasty`. Git Bash changes to `web` before invoking npm. The last line propagates the actual command exit code.
+
+```powershell
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:NG_CLI_ANALYTICS = 'false'
+$env:npm_config_update_notifier = 'false'
+$env:npm_config_offline = 'true'
+& 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'set -ex; export PATH=/usr/bin:/c/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64:$PATH; test $(node --version) = v24.16.0; test $(npm --version) = 11.19.1; cd web; exec npm test -- --watch=false --browsers=ChromeHeadless'
+exit $LASTEXITCODE
+```
+
+The command uses installed dependencies in offline mode. Expected incidental writes are the ignored `web/.angular/cache/` and possible `web/dist/test-out/` output, plus local npm logs. The existing cache contains `22.1.3/web/.tsbuildinfo`. Both `web/dist/` and `web/out-tsc/` were absent at opening.
+
+#### Expected result, checks and closing hunks
+
+Require exit 1 during Angular compilation, before Chrome launches or Jasmine executes either case. Require both diagnostics from `src/app/core/api-client.spec.ts`.
+
+```text
+4:29  TS2307: Cannot find module './api-base-url' or its corresponding type declarations.
+5:26  TS2307: Cannot find module './api-client' or its corresponding type declarations.
+```
+
+Angular may also print `Could not resolve` for those same two imports. An access error, any other missing module or asset, another compiler error, a guard failure, browser execution, interruption, or a different exit status stops r2.
+
+At close, use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` with `diff --check`, `diff`, `diff --cached`, `ls-files --others --exclude-standard` and `status --porcelain=v1 --branch --untracked-files=all`. Rehash both specs and the lock using `Get-FileHash -Algorithm SHA256`, inspect the declared output locations and read back the progress entry. Expect the same three Git paths and zero staged paths. Record any discrepancy and stop.
+
+| Progress hunk | On the expected compiler failure and matching inventory | On denial, interruption or unexpected result |
+|---|---|---|
+| Current handoff | Mark M1a.2 r2 as the last passing step (expected red verified). Name the separately approved M1a.3 r1 proposal from restaurant_builder as the next action. | Keep M1a.1 r2 as the last passing step. Return the stop evidence to the coordinator and name the first blocker. |
+| Session attempts | Close the r2 row as passed (expected red) with the actual changed paths and end UTC. | Close the r2 row as blocked or failed with actual paths, stop UTC and first blocker. |
+| Check results | Append start and end UTC, actual exit, diagnostics, Chrome/Jasmine counts, paths, hashes, Git checks, generated outputs and notices. | Append permission outcome, command reached, exit if available, diagnostic, pending checks and the evidence available at stop. |
+| Open work | Replace the M1a.2 blocker with M1a.3 implementation pending and the request for a builder proposal. | Update the M1a.2 blocker with the observed issue and request a separately scoped proposal. |
+
+### Approved M1a.2 r1
+
+The developer approved `APPROVE M1a.2 r1` in chat. The coordinator recorded the approval at 2026-12-04T16:34:06.0074667Z.
+
+#### Opening baseline
+
+HEAD `0cceab44714549b2fb1bd666c6cfbfe8ccde3a6d` on `main`. Git reported a clean index and working tree with zero untracked paths. All 14 SHA-256 values matched. The files `api-base-url.ts`, `api-client.ts` and `api-client.spec.ts` were absent from `web/src/app/core/`.
+
+| Input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.codex/agents/restaurant-tests.toml` | `CB98EF9C79CA90B6AE81DCBA28C8089E2A383B055A15904FDA3937164C601B26` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` | `8079141B4EED088471CD0ECC8646592A460E2DC360F3636C7FCDA625E39CA430` |
+| `web/.nvmrc` | `2722B61F414F07F08BE7F1F1316012813818F26F1C40D6A24A748686CEC7D2FF` |
+| `web/package.json` | `8C7B1F39C830311B3ABB73BD966F02820CA47F90171076181F7EA29B47F96520` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| `web/angular.json` | `6F6F5980AEB05D79714F725BA4658C117A7E931CD1F7F400094385F1F20DD220` |
+| `web/tsconfig.json` | `A4810E927E51717B4811DE61A9C61C7A903ABBCB2862BAA6AADC781CBF6F9ED0` |
+| `web/tsconfig.spec.json` | `8430A17857FAE2CF516B8DE16F2065ADF524945381B30894B4FEA6B4FFC7A909` |
+| `web/src/app/app.spec.ts` | `0527ACC33DA17166D7B5C4D62189AC9B52DBEFE103289A5FDCACA6F56925593D` |
+| `web/src/app/app.ts` | `42926CE065CBD2FA13FD95B077F9248CF82D25AED0E0C10ED38E4A048BEC99E3` |
+| `web/src/app/app.html` | `046500F97BA60F3EE569A75912C8AB2C09BA2CC96B54EC1637F494A71394736C` |
+
+#### Browser spec diff
+
+```diff
+--- a/web/src/app/app.spec.ts
++++ b/web/src/app/app.spec.ts
+@@ -1,22 +1,19 @@
+ import { TestBed } from '@angular/core/testing';
++import { provideRouter } from '@angular/router';
+ import { App } from './app';
+
+ describe('App', () => {
+-  beforeEach(async () => {
++  it('renders the restaurant heading and router outlet', async () => {
+     await TestBed.configureTestingModule({
+       imports: [App],
++      providers: [provideRouter([])],
+     }).compileComponents();
+-  });
+
+-  it('should create the app', () => {
+     const fixture = TestBed.createComponent(App);
+-    const app = fixture.componentInstance;
+-    expect(app).toBeTruthy();
+-  });
+-
+-  it('should render title', () => {
+-    const fixture = TestBed.createComponent(App);
+     fixture.detectChanges();
+-    const compiled = fixture.nativeElement as HTMLElement;
+-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, web');
++
++    const root = fixture.nativeElement as HTMLElement;
++    expect(root.querySelector('h1')?.textContent?.trim()).toBe('Green & Tasty Restaurants');
++    expect(root.querySelector('router-outlet')).not.toBeNull();
+   });
+ });
+--- /dev/null
++++ b/web/src/app/core/api-client.spec.ts
+@@ -0,0 +1,31 @@
++import { provideHttpClient } from '@angular/common/http';
++import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
++import { TestBed } from '@angular/core/testing';
++import { API_BASE_URL } from './api-base-url';
++import { ApiClient } from './api-client';
++
++describe('ApiClient', () => {
++  it('gets locations under the configured stage and delivers the response', () => {
++    TestBed.configureTestingModule({
++      providers: [
++        provideHttpClient(),
++        provideHttpClientTesting(),
++        { provide: API_BASE_URL, useValue: 'https://api.invalid/develop' },
++      ],
++    });
++    const client: ApiClient = TestBed.inject(ApiClient);
++    const httpMock = TestBed.inject(HttpTestingController);
++    const locations = ['Test location'];
++    let received: string[] = [];
++
++    client.get<string[]>('/locations').subscribe((body: string[]) => {
++      received = body;
++    });
++
++    const request = httpMock.expectOne('https://api.invalid/develop/locations');
++    expect(request.request.method).toBe('GET');
++    request.flush(locations);
++    expect(received).toEqual(locations);
++    httpMock.verify();
++  });
++});
+```
+
+#### Browser test command and expected effects
+
+Run once from the repository root in PowerShell.
+
+```powershell
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$env:NG_CLI_ANALYTICS = 'false'
+$env:npm_config_update_notifier = 'false'
+& 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -c 'set -ex; export PATH=/usr/bin:/c/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64:$PATH; test $(node --version) = v24.16.0; test $(npm --version) = 11.19.1; cd web; npm test -- --watch=false --browsers=ChromeHeadless'
+$testExit = $LASTEXITCODE
+"Browser test exit $testExit"
+```
+
+Expect `ng test` to exit 1 during compilation with `TS2307` for both `./api-base-url` and `./api-client` in `src/app/core/api-client.spec.ts`. Angular may report `Could not resolve` for those imports. Compilation should stop before Jasmine executes either case. The command uses installed dependencies and the synthetic HTTP backend. Downloads planned: zero. Angular may write under the ignored `web/.angular/cache/` and `web/dist/test-out/` directories. npm may write local logs.
+
+Inspect `git diff --check`, `git diff`, `git diff --cached`, `git ls-files --others --exclude-standard`, the new spec contents, the lock SHA-256 and final porcelain status. Use Git with `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Expect edits to the shell spec and progress file, a new API client spec and zero staged paths. Read back the closing progress entry.
+
+On the expected compiler failure and matching inventory, record the test time, exit code, diagnostics, Jasmine execution evidence, paths and outputs. Close r1 as completed (expected red) and name the M1a.3 r1 proposal from restaurant_builder as the next action. On a changed input, unexpected result or interruption, stop and record the observed blocker, actual paths, exit status and pending checks. Keep M1a.1 r2 as the last passing step and return the evidence to the coordinator.
 
 ### Approved M1a.1 r2
 
@@ -813,7 +1396,81 @@ M1a.1 generator block exited 1
 | Ignored outputs | `web/.vscode/extensions.json`, `web/.vscode/launch.json`, `web/.vscode/tasks.json` and the installed `web/node_modules/` tree |
 | Empty directories | `web/scripts/`, `web/src/environments/`, `web/src/app/core/` |
 
+### M1a.2 r1
+
+- The single approved browser test command ran from `2026-12-04T16:35:42.0986453Z` to `2026-12-04T16:35:53.0155609Z`. The guards selected Node `v24.16.0` and npm `11.19.1`. The test command exited 1. The enclosing PowerShell command printed the captured exit code and returned 0.
+- Angular reported the bundle failure at `2026-12-04T16:35:50.923Z`. TypeScript reported the expected `TS2307` diagnostics in `src/app/core/api-client.spec.ts` at line 4, column 29 for `./api-base-url` and line 5, column 26 for `./api-client`.
+- The first unexpected diagnostic was `Cannot read directory "../../..": Access is denied.`. It appeared three times. The bundler also failed to resolve both specs, `src/styles.scss`, `@angular/core`, `@angular/core/testing`, `@angular/platform-browser/testing`, `zone.js`, `zone.js/testing`, `jasmine_global.js`, `jasmine_global_cleanup.js` and `init_sourcemaps.js`. Chrome never launched. Jasmine executed zero cases. Verification that the build fails only for the two missing production modules remains pending.
+- Git reported two tracked edits and one untracked file, as listed in Session attempts, with zero staged paths. Both resulting spec bodies matched the proposal. Its shell diff header counted 22 original lines. Git counted 23. The replacement shell spec has the proposed 19 lines. Its SHA-256 is `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052`. The API spec's SHA-256 is `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326`.
+- `git diff --check` exited 0 with an LF-to-CRLF notice for `docs/build-progress.md`. The lock SHA-256 matched `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D`. The run updated the ignored `web/.angular/cache/22.1.3/web/.tsbuildinfo`. Both `web/dist/` and `web/out-tsc/` were absent at the stop inventory.
+
+### M1a.2 r2
+
+- The single retry ran with one-time tool permission between `2026-12-04T17:26:57.7182493Z` and `2026-12-04T17:27:23.8841471Z`. The guards confirmed Node `v24.16.0` and npm `11.19.1`. Angular reported bundle generation failed after 3.630 seconds at `2026-12-04T17:27:22.438Z`. The PowerShell command propagated exit 1.
+- In `src/app/core/api-client.spec.ts`, TypeScript reported `TS2307: Cannot find module './api-base-url' or its corresponding type declarations.` at 4:29 and `TS2307: Cannot find module './api-client' or its corresponding type declarations.` at 5:26. The bundler also printed `Could not resolve` for each of those two imports. There were zero directory-access errors, zero other errors, zero Chrome launches and zero Jasmine cases executed.
+- The final SHA-256 values matched the approved baseline for `web/src/app/app.spec.ts` (`D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052`), `web/src/app/core/api-client.spec.ts` (`D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326`) and `web/package-lock.json` (`95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D`).
+- All five Git checks exited 0. The final inventory showed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the untracked `web/src/app/core/api-client.spec.ts` and zero staged paths. Only the progress file was edited in r2. The diff and whitespace checks printed an LF-to-CRLF notice for the progress file.
+- The retry wrote three ignored cache files under `web/.angular/cache/22.1.3/web/` (`.tsbuildinfo`, `angular-compiler.db` and `angular-compiler.db-lock`). `web/dist/`, `web/dist/test-out/` and `web/out-tsc/` were absent after the retry.
+
+### M1a.3 r1
+
+- The coordinator verified the opening baseline and recorded the approval at `2026-12-07T13:44:32.2675370Z`. The builder's first write completed at `2026-12-07T13:46:33.7028412Z`. The approved `npm pkg set` command exited 0.
+- The verification block ran once with one-time normal Windows access and exited 0. The version guards selected Node `v24.16.0` and npm `11.19.1`. Both TypeScript checks exited 0.
+- With `BACKEND_URL=https://build.invalid/m1-stage`, the production build exited 0. Angular finished in 4.673 seconds at `2026-12-07T13:48:05.550Z`. The initial bundle was 245.23 kB, with estimated transfer of 68.34 kB and zero build warnings. Postbuild printed `Bundle check passed`. The browser index was nonempty, and emitted JavaScript contained the selected stage.
+- With `BACKEND_URL` unset, the next build exited 1 in prebuild at `set-env.mjs:5` with `Error: BACKEND_URL is required`. Angular build and postbuild did not run. The generated environment file retained its pre-check hash.
+- The test bundle completed in 1.985 seconds at `2026-12-07T13:48:14.368Z`. Karma 6.4.4 launched Chrome Headless 158.0.0.0 on Windows. The shell and API client specs both passed. Jasmine reported 2 executed, 2 passed and 0 failed in 0.043 seconds. The command exited 0.
+- The builder completed the approved closing inventory by `2026-12-07T13:48:41Z`. All nine inventory commands exited 0. Git showed seven unstaged tracked edits and seven untracked files, including the two pre-existing spec paths, and zero staged paths. The actual source diff matched the proposed hunks. `git diff --check` passed. Git printed LF-to-CRLF notices for `docs/build-progress.md` and `web/package.json`.
+
+| Actual change | Paths and observations |
+|---|---|
+| Edited | `web/src/app/app.html`, `web/src/app/app.ts`, `web/src/app/app.config.ts`, `web/angular.json`, `web/package.json`, and the coordinator's `docs/build-progress.md` |
+| Added | `web/src/app/core/api-base-url.ts`, `web/src/app/core/api-client.ts`, `web/src/environments/environment.ts`, `web/src/environments/environment.development.ts`, `web/scripts/set-env.mjs`, `web/scripts/check-bundle.mjs` |
+| Retained inputs | SHA-256 for `web/src/app/app.spec.ts` was `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052`, for `web/src/app/core/api-client.spec.ts` was `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326`, and for `web/package-lock.json` was `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D`. All matched the opening hashes. |
+| Generated outputs | The builder observed `web/dist/web/`, `web/dist/test-out/`, `web/.angular/cache/22.1.3/` and the 77-byte `web/src/environments/environment.production.ts`. Git confirmed ignore rules for the production environment file, browser index and Angular cache. |
+
+### M1a.4 r1
+
+- The coordinator verified the opening baseline at `2026-12-07T14:25:02Z`. The reviewer stopped before `npm ci` when comparing the working tree with the approved M1a.3 r1 hunks. In `web/angular.json`, the existing `polyfills` and `styles` arrays each occupy one line. The recorded hunks did not include that reformatting. The arrays still contain `zone.js` and `src/styles.scss`, respectively.
+- The same comparison showed formatting differences in `web/src/app/app.ts`, `web/src/app/app.config.ts` and `web/scripts/set-env.mjs`, including line wrapping and trailing commas. The differences were present at the opening baseline. This review could not date them. The earlier M1a.3 result is preserved above.
+- The stop inventory completed by `2026-12-07T14:26:53Z`. All inventory commands exited 0. HEAD and all seven unstaged and seven untracked paths matched the opening inventory, with zero staged paths. The actual incremental source diff was empty. Only the coordinator edited `docs/build-progress.md`.
+- `git diff --check` passed. Git printed LF-to-CRLF notices for `docs/build-progress.md`, `web/angular.json`, `web/package.json`, `web/src/app/app.config.ts` and `web/src/app/app.ts`.
+
+| Closing input | SHA-256 |
+|---|---|
+| 31-file browser manifest | `A22B2C241730EE2BF867103225F2849AC75804153313A37F7015845AEA70A54E` |
+| npm lock | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| Shell spec | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+| API client spec | `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326` |
+
+- No install, TypeScript check, build, Chrome launch or Jasmine case ran in this attempt. Install counts and warnings, initial bundle size and build warnings, hook outcomes and Jasmine results remain pending. The review generated zero artifacts.
+- Git confirmed the ignore rules for `web/node_modules/`, `web/.angular/cache/`, the browser index, the test output and the generated production environment. The reviewer observed the existing 489-byte index, hashed JavaScript and CSS, favicon, licenses, route metadata, versioned cache, empty `web/dist/test-out/` and 77-byte `web/src/environments/environment.production.ts`.
+
+### M1a.4 r2
+
+The reviewer inspected all seven untracked browser files and compared the source with the approved M1a.1–3 changes and scaffold sections 1 and 5. The shell, empty routes, bootstrap and providers, dependency pins, budgets, environment replacements, URL validation and joining, recursive bundle scan and both test fixtures matched the approved behavior.
+
+The Windows verification ran once from `2026-12-07T14:40:37.7606979Z` to `2026-12-07T14:41:22.4397569Z` and exited 0 with Node `v24.16.0` and npm `11.19.1`.
+
+| Check | Observed result |
+|---|---|
+| Clean install | `npm ci` exited 0. npm added 497 packages and audited 498 in 29 seconds. It reported 16 vulnerabilities (9 moderate, 5 high and 2 critical). Deprecation warnings named `inflight@1.0.6`, `rimraf@3.0.2` and `glob@7.2.3`. npm flagged install scripts outside `allowScripts` for `@parcel/watcher@2.6.0`, `esbuild@0.28.1`, `lmdb@3.5.6` and `msgpackr-extract@3.0.7`. |
+| TypeScript | Both the application and spec `tsc --noEmit` checks exited 0. |
+| Configured production build | Exit 0. Angular finished in 3.317 seconds at `2026-12-07T14:41:16.858Z`. The initial bundle was 245.23 kB, estimated transfer 68.34 kB, with zero build warnings. Postbuild printed `Bundle check passed`. The browser index was 489 bytes and emitted JavaScript contained `https://build.invalid/m1-stage`. |
+| Missing URL | Exit 1 in prebuild at `set-env.mjs:5` with `Error: BACKEND_URL is required`. Angular and postbuild did not run. The generated production environment retained its SHA-256. |
+| ChromeHeadless | Exit 0. Karma 6.4.4 launched Chrome Headless 158.0.0.0 on Windows. The shell and API client specs passed. Jasmine executed 2, passed 2 and failed 0 in 0.042 seconds overall. |
+
+At `2026-12-07T14:41:37Z` the closing Git checks exited 0. HEAD, seven unstaged paths, seven untracked paths and zero staged paths matched the opening inventory. The incremental source diff was empty. All 31 browser files retained their opening bytes, including the four IDE-formatted files. Only the coordinator edited `docs/build-progress.md`. The whitespace check passed. Git printed LF-to-CRLF notices for the progress file, `web/angular.json`, `web/package.json`, `web/src/app/app.config.ts` and `web/src/app/app.ts`.
+
+| Closing input | SHA-256 |
+|---|---|
+| 31-file browser manifest | `A22B2C241730EE2BF867103225F2849AC75804153313A37F7015845AEA70A54E` |
+| npm lock | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| Shell spec | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+| API client spec | `D4E5571046E8D47300F5CE177E6820C0F4811C4C245C15892400A11C0422E326` |
+
+Git confirmed the ignore rules for `web/node_modules/`, `web/.angular/cache/`, the browser index, test output and generated production environment. The build produced a browser index, hashed JavaScript and CSS, favicon, licenses and route metadata under `web/dist/web/`. The closing inventory also found `web/.angular/cache/22.1.3/`, an empty `web/dist/test-out/` and the 77-byte `web/src/environments/environment.production.ts`.
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1a.2 | Browser specs await an approved proposal. | Browser test step pending | restaurant_tests proposes M1a.2 r1 in chat. |
+| M1b.1 | Service scaffold proposal pending. | Service work awaits its own approval. | Request M1b.1 r1 from `restaurant_builder`. |

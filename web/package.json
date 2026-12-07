@@ -4,9 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "prebuild": "node scripts/set-env.mjs",
+    "postbuild": "node scripts/check-bundle.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
