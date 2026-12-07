@@ -1,8 +1,8 @@
 # Build progress
 
 ## Current handoff
-- Last passing step: M1a.4 r2 (independent browser review). The clean install, both TypeScript checks, both production build cases and both ChromeHeadless specs met their expected outcomes. All 31 browser files retained their opening hashes, including the developer's IDE formatting.
-- Next action: Request a separate M1b.1 r1 service scaffold proposal from `restaurant_builder`.
+- Last passing step: M1b.1 r1. The service scaffold restored with four project locks.
+- Next action: Request the M1b.2 r1 handler-test proposal from `restaurant_tests`.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -24,6 +24,86 @@
 | M1a / M1a.3 / r1 | restaurant_builder / 2026-12-07T13:44:32.2675370Z / APPROVE M1a.3 r1 | passed | M1a.2 r2 passed (expected red). Opening HEAD, status, ten hashes and six absent additions matched. | Approved M1a.3 r1 below. | Five production files edited, six added, and the coordinator edited `docs/build-progress.md`. Full paths and results are in Check results. Closed 2026-12-07T13:49:11.0768270Z. |
 | M1a / M1a.4 / r1 | restaurant_reviewer / 2026-12-07T14:25:02Z / APPROVE M1a.4 r1 | stopped | M1a.3 r1 passed. Opening baseline matched. | Approved M1a.4 r1 below. | Only the coordinator edited `docs/build-progress.md`. The source comparison found formatting outside the recorded hunks. The clean install and runtime checks remain pending. Closed 2026-12-07T14:27:21Z. |
 | M1a / M1a.4 / r2 | restaurant_reviewer / 2026-12-07T14:38:48.9577100Z / APPROVE M1a.4 r2 | passed | M1a.3 r1 passed. M1a.4 r1 stopped before install. Opening baseline matched. | Approved M1a.4 r2 below. | The coordinator edited only `docs/build-progress.md`. The incremental source diff was empty. See Check results for generated outputs. Closed 2026-12-07T18:03:12Z. |
+| M1b / M1b.1 / r1 | restaurant_builder / 2026-12-07T18:31:15.7540496Z / APPROVE M1b.1 r1 | passed | M1a.4 r2 passed. Opening baseline matched. | Approved M1b.1 r1 below. | Added 15 scaffold files and edited `docs/build-progress.md`. The generator and restore exited 0. See Check results for the actual paths and four lock hashes. Closed 2026-12-07T18:34:00.9415662Z. |
+
+### Approved M1b.1 r1
+
+The developer approved `APPROVE M1b.1 r1` in chat. The coordinator verified the opening baseline at `2026-12-07T18:31:15.7540496Z`. The independent browser review M1a.4 r2 passed. Branch `main` was clean at `f545dd05e27b7e93ae34c7cc5bedfacae049fb2b` with zero staged, unstaged or untracked paths. Both `global.json` and `service/` were absent. The builder found Git Bash, the installed 10.0.404 SDK directory and the C# class library and xUnit templates during proposal preparation.
+
+| Opening input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` before the opening entry | `D9379464DD6FAA29FE660F51328E76E7DC60AD01D81A37BFE3AA8884C7E02AB2` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+
+The coordinator checks `git rev-parse HEAD`, `git status --porcelain=v1 --branch --untracked-files=all`, the six SHA-256 values and both absent destinations before recording approval. Git commands use the prefix `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. At handoff the sole expected tracked edit is this progress entry.
+
+| Change | Directory | Files and intended contents |
+|---|---|---|
+| Add by explicit write | Repository root | `global.json` pins SDK `10.0.404` with `rollForward` set to `disable`. |
+| Add by explicit write | `service/` | `Directory.Build.props` sets `RestorePackagesWithLockFile` and `GenerateRuntimeConfigurationFiles` to `true`. |
+| Add by generation and project registration | `service/` | `Restaurant.slnx` contains four projects. |
+| Add by generation and restore | `service/dnapp/lambdas/api-handler/` | `APIHandler.csproj`, `Class1.cs`, `packages.lock.json` |
+| Add by generation and restore | `service/dnapp/lambdas/reports-handler/` | `ReportsHandler.csproj`, `Class1.cs`, `packages.lock.json` |
+| Add by generation and restore | `service/dnapp/lambdas/report-sender/` | `ReportSender.csproj`, `Class1.cs`, `packages.lock.json` |
+| Add by generation and restore | `service/tests/Restaurant.Tests/` | `Restaurant.Tests.csproj` references the three libraries. `UnitTest1.cs` comes from the template. Restore writes `packages.lock.json`. |
+| Edit | `docs/` | The coordinator records approval and closes the attempt in `build-progress.md`. |
+
+The builder runs the following PowerShell once from the repository root. Lines 248–295 of the approved guide are the full section 2 generator commands, explicit writes and package arguments. The LF block is 1,963 bytes with SHA-256 `A219958CCC1C2B7520AF4F00FFEBC073FC4FC30DFBA94A789EB3AD661C9D0C2A`. The invocation trims a possible carriage return in the SDK version output. It requests normal Windows user/cache and public NuGet access if sandbox permission is required.
+
+```powershell
+$guide = 'docs/build-plan/scaffold.md'
+if ((Get-FileHash -LiteralPath $guide).Hash -ne 'DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF') {
+    throw 'Scaffold guide changed'
+}
+$lines = Get-Content -Encoding UTF8 -LiteralPath $guide
+$body = ($lines[247..294] -join "`n") + "`n"
+$body = $body.Replace('$(dotnet --version)', '$(dotnet --version | tr -d ''\r'')')
+$start = New-Object System.Diagnostics.ProcessStartInfo
+$start.FileName = 'C:\Program Files\Git\bin\bash.exe'
+$start.Arguments = '--noprofile --norc -s'
+$start.WorkingDirectory = (Get-Location).Path
+$start.UseShellExecute = $false
+$start.RedirectStandardInput = $true
+$start.EnvironmentVariables['DOTNET_CLI_TELEMETRY_OPTOUT'] = '1'
+$start.EnvironmentVariables['DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE'] = 'true'
+$process = [Diagnostics.Process]::Start($start)
+$process.StandardInput.Write("export PATH=/usr/bin:`$PATH`nset -x`n" + $body)
+$process.StandardInput.Close()
+$process.WaitForExit()
+if ($process.ExitCode -ne 0) { throw "M1b.1 generator exited $($process.ExitCode)" }
+```
+
+The guide commands create the solution with `--format slnx` and the four projects with `-f net10.0 --no-restore`. They add the projects to the solution, add the three test-project references and apply the following package versions with `dotnet add ... package ... --version ... --no-restore` before a single `dotnet restore Restaurant.slnx` from `service/`.
+
+| Projects | Package pins |
+|---|---|
+| All three libraries | Amazon.Lambda.Core 2.2.0 and Amazon.Lambda.Serialization.SystemTextJson 2.2.0 |
+| APIHandler | Amazon.Lambda.APIGatewayEvents 2.4.0 |
+| ReportsHandler | Amazon.Lambda.SQSEvents 2.2.0 |
+| Restaurant.Tests | xunit 2.5.3, xunit.runner.visualstudio 2.5.3, Microsoft.NET.Test.Sdk 17.8.0, Moq 4.20.72, AutoFixture.Xunit2 4.18.1 and coverlet.collector 6.0.0 |
+
+NuGet can read or download direct and transitive packages, metadata and audit data from public sources and populate the user package and HTTP caches. The CLI may write per-user first-use or template caches. Each project is expected to contain an ignored `obj/` tree with restore assets, cache, specifications and generated imports.
+
+```powershell
+git status --porcelain=v1 --untracked-files=all
+git diff --name-status
+git diff --cached --name-status
+git ls-files --others --exclude-standard
+git diff --check
+Get-Content -Raw -LiteralPath global.json,service/Directory.Build.props,service/Restaurant.slnx
+Get-ChildItem -LiteralPath service -Recurse -Filter *.csproj | Get-Content -Raw
+Get-ChildItem -LiteralPath service -Recurse -Filter packages.lock.json | Get-Content -Raw
+Get-ChildItem -LiteralPath service -Recurse -Filter packages.lock.json | Get-FileHash -Algorithm SHA256
+Get-ChildItem -LiteralPath service -Recurse -Force -File | Select-Object -ExpandProperty FullName
+```
+
+Check each project's `obj/project.assets.json` with `git check-ignore -v -- <project-dir>/obj/project.assets.json`. Compare the inventory with the 15 additions and single progress edit. Verify the SDK pin, shared properties, four net10.0 projects, solution membership, three test-project references, package pins and lock resolutions. Record four lock hashes, generator and restore exits, warnings, ignored outputs, staged count and whitespace result. Locked restore, build and the authored handler tests are later steps.
+
+The approved opening progress hunks replace the next action with execution of M1b.1 r1, add its in-progress session row and proposal, and mark generator and restore pending in Open work. After success, set M1b.1 r1 as the last passing step, close the row with actual paths, results and UTC, append its Check results, and replace the Open work row with the M1b.2 r1 handler-test proposal from `restaurant_tests`. A changed input, extra repository path, interruption, command failure or unexpected result stops execution. On a stop keep M1a.4 r2 as the last passing step, close M1b.1 r1 as stopped, and record the failing command or discrepancy, partial paths, pending checks and next decision. Preserve earlier attempts. Inspect `git diff -- docs/build-progress.md` and `git diff --check` after both progress edits.
 
 ### Approved M1a.4 r2
 
@@ -1470,7 +1550,34 @@ At `2026-12-07T14:41:37Z` the closing Git checks exited 0. HEAD, seven unstaged 
 
 Git confirmed the ignore rules for `web/node_modules/`, `web/.angular/cache/`, the browser index, test output and generated production environment. The build produced a browser index, hashed JavaScript and CSS, favicon, licenses and route metadata under `web/dist/web/`. The closing inventory also found `web/.angular/cache/22.1.3/`, an empty `web/dist/test-out/` and the 77-byte `web/src/environments/environment.production.ts`.
 
+### M1b.1 r1
+
+The coordinator verified the clean opening baseline at `2026-12-07T18:31:15.7540496Z`. The builder verified the handoff at `2026-12-07T18:32:40.1910461Z` and ran the approved section 2 block once. Git Bash selected .NET SDK `10.0.404`. The generator and `dotnet restore Restaurant.slnx` exited 0.
+
+| Actual change | Directory | Files |
+|---|---|---|
+| Added | Repository root | `global.json` |
+| Added | `service/` | `Directory.Build.props`, `Restaurant.slnx` |
+| Added | `service/dnapp/lambdas/api-handler/` | `APIHandler.csproj`, `Class1.cs`, `packages.lock.json` |
+| Added | `service/dnapp/lambdas/reports-handler/` | `ReportsHandler.csproj`, `Class1.cs`, `packages.lock.json` |
+| Added | `service/dnapp/lambdas/report-sender/` | `ReportSender.csproj`, `Class1.cs`, `packages.lock.json` |
+| Added | `service/tests/Restaurant.Tests/` | `Restaurant.Tests.csproj`, `UnitTest1.cs`, `packages.lock.json` |
+| Edited | `docs/` | The coordinator recorded the approval and result in `build-progress.md`. |
+
+The root SDK pin disables roll-forward. Both requested properties in `service/Directory.Build.props` are true. The solution contains all four `net10.0` projects, and the test project references all three libraries. The 14 direct package references across the projects resolved to the approved versions.
+
+| Lock path | SHA-256 |
+|---|---|
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| `service/dnapp/lambdas/report-sender/packages.lock.json` | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+
+Each package-add command printed the standard `--no-restore` warning that compatibility checks were deferred. The subsequent restore emitted zero warnings and reported 517 ms per library and 565 ms for the test project. The four ignored `obj/` trees contained five restore artifacts each, 20 in total. Git confirmed that line 35 of `.gitignore` covers each project's assets file.
+
+The builder's closing inventory at `2026-12-07T18:33:38.9509619Z` matched the proposal. Git reported the 15 additions above, one unstaged edit to the progress file and zero staged paths. All closing checks exited 0. The whitespace check passed with an LF-to-CRLF notice for the progress file. Locked restore, build and the three handler cases belong to later service steps.
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1b.1 | Service scaffold proposal pending. | Service work awaits its own approval. | Request M1b.1 r1 from `restaurant_builder`. |
+| M1b.2 | Handler-test proposal pending. | The three handler cases await their own approval. | Request M1b.2 r1 from `restaurant_tests`. |

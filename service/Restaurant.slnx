@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/dnapp/" />
+  <Folder Name="/dnapp/lambdas/" />
+  <Folder Name="/dnapp/lambdas/api-handler/">
+    <Project Path="dnapp/lambdas/api-handler/APIHandler.csproj" />
+  </Folder>
+  <Folder Name="/dnapp/lambdas/report-sender/">
+    <Project Path="dnapp/lambdas/report-sender/ReportSender.csproj" />
+  </Folder>
+  <Folder Name="/dnapp/lambdas/reports-handler/">
+    <Project Path="dnapp/lambdas/reports-handler/ReportsHandler.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Restaurant.Tests/Restaurant.Tests.csproj" />
+  </Folder>
+</Solution>
