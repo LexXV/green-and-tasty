@@ -6,6 +6,12 @@
 - M1c.1 r2 stopped at the lock-file comparison. Git Bash ran Terraform 1.14.7 and the module validated. The lock selects AWS 5.100.0 and records the initial exact constraint. The final configuration declares `~> 5.0`.
 - M1c.1 r3 passed. The AWS lock selects `5.100.0`, records `~> 5.0` and retains all 16 checksums.
 - M1c.2 r1 passed. The independent reviewer verified all four foundation files, formatting, backend-disabled initialization and validation. The next step is a separate M1d.1 r1 proposal from `restaurant_reviewer` for the root ignore review.
+- M1d.1 r1 passed. The root ignore rules and six dependency locks met section 4. Request a separate M1d.2 r1 proposal from `restaurant_reviewer`.
+- M1d.2 r1 stopped. The browser invocation exited 1 and printed only its wrapper timestamps. The failing command is unknown. The service and Terraform checks are pending. M1d.1 r1 is the last passing step.
+- M1d.2 r2 stopped before `npm ci`. The selected portable Node installation reported npm `11.13.0`. The approved preflight requires `11.19.1`. M1d.1 r1 is the last passing step.
+- M1 passed with M1d.2 r3. The independent clean-build review passed the browser, service and foundation gates and verified the closing inventory. The next step is a separate SERVICE-BOOT r1 proposal.
+- SERVICE-BOOT r1 installed. Fresh-session discovery pending.
+- SERVICE-BOOT.DISCOVER r1 passed. The session loaded the approved repository instructions, four project agents and four project skills. Next proposal: M2a.PLAN r1 from restaurant_planner.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -36,6 +42,241 @@
 | M1c / M1c.1 / r2 | restaurant_builder / 2026-12-08T10:03:52.0315231Z / APPROVE M1c.1 r2 | stopped | M1b.4 r1 passed. Git Bash lookup failed and the opening inventory matched. | Approved M1c.1 r2 below. | Installed Terraform 1.14.7 for the Windows user, added four foundation files and edited this log. The generated lock retained the initial constraint. Closed 2026-12-08T10:07:06.5044121Z. |
 | M1c / M1c.1 / r3 | restaurant_builder / 2026-12-08T10:20:12.0398038Z / APPROVE M1c.1 r3 | passed | M1c.1 r2 stopped at the lock comparison. The opening inventory matched. | Approved M1c.1 r3 below. | Edited `foundation/.terraform.lock.hcl` and `docs/build-progress.md`. Closed 2026-12-08T10:21:55.8818141Z. |
 | M1c / M1c.2 / r1 | restaurant_reviewer / 2026-12-08T12:02:53Z / APPROVE M1c.2 r1 | passed | M1c.1 r3 passed, opening inventory matched. | Approved M1c.2 r1 below. | Only the coordinator edited `docs/build-progress.md`. Source diff empty. Review closed 2026-12-08T12:05:14Z. |
+| M1d / M1d.1 / r1 | restaurant_reviewer / 2026-12-08T12:24:52.5718963Z / APPROVE M1d.1 r1 | passed | M1c.2 r1 passed. Opening baseline matched. | Approved M1d.1 r1 below. | Coordinator edited `docs/build-progress.md` only. Source diff empty. Review closed 2026-12-08T12:26:27.1464675Z. |
+| M1d / M1d.2 / r1 | restaurant_reviewer / 2026-12-08T12:37:11.0448958Z / APPROVE M1d.2 r1 | stopped | M1a.4 r2, M1b.4 r1, M1c.2 r1 and M1d.1 r1 passed. Opening inventory and hashes matched. | Approved M1d.2 r1 below. | Coordinator edited only `docs/build-progress.md`. Browser invocation exited 1. See Check results. Closing inventory completed at 2026-12-08T12:39:04.1622809Z. |
+| M1d / M1d.2 / r2 | restaurant_reviewer / 2026-12-08T12:52:24.8703072Z / APPROVE M1d.2 r2 | stopped | M1d.1 r1 passed. M1d.2 r1 stopped in the browser gate. The opening inventory and hashes matched. | Approved M1d.2 r2 below. | The coordinator edited only `docs/build-progress.md`. The npm version comparison exited 1 before the clean install. Closing inventory matched at `2026-12-08T12:54:54.4570514Z`. |
+| M1d / M1d.2 / r3 | restaurant_reviewer / 2026-12-08T17:41:20.7680236Z / APPROVE M1d.2 r3 | passed | M1d.1 r1 passed. R2 stopped before the clean install. The opening inventory and hashes matched. | Approved M1d.2 r3 below. | Only the coordinator edited `docs/build-progress.md`. All three gates passed. The closing inventory matched at `2026-12-08T17:46:13.1017900Z`. |
+| SERVICE-BOOT / SERVICE-BOOT / r1 | Main-session coordinator / 2026-12-08T18:11:03.3587021Z / APPROVE SERVICE-BOOT r1 | installed | M1d.2 r3 passed. All six guides are present. The opening inventory and hashes matched. | Approved SERVICE-BOOT r1 below. | Added three definitions, appended the instructions to `AGENTS.md` and updated this progress log. Byte comparison passed at `2026-12-08T18:12:27.8098884Z`. |
+| SERVICE-BOOT / SERVICE-BOOT.DISCOVER / r1 | Main-session coordinator / 2026-12-08T18:22:31.4561584Z / APPROVE SERVICE-BOOT.DISCOVER r1 | passed | M1d.2 r3 passed. SERVICE-BOOT r1 installed. Fresh-session opening baseline matched. | Approved SERVICE-BOOT.DISCOVER r1 below. | Edited only `docs/build-progress.md`. The client exposed all four project agents and four project skills. Closing inventory verified at `2026-12-08T18:23:30.1963182Z`. |
+
+### Approved SERVICE-BOOT.DISCOVER r1
+
+The developer approved `APPROVE SERVICE-BOOT.DISCOVER r1` in chat. At the opening check, the repository root was `C:/Users/Admin/IdeaProjects/green-and-tasty` and HEAD was `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. The two unstaged paths were `AGENTS.md` and `docs/build-progress.md`. The three untracked paths were `.agents/skills/restaurant-contract/SKILL.md`, `.agents/skills/restaurant-platform-proof/SKILL.md` and `.codex/agents/restaurant-planner.toml`. The index was clean. The opening SHA-256 for this log was `7A3D8E08BC09E09F63D008AC6D3581A53C28D376409CD126E175F8272A4EBB9E`.
+
+1. Recheck the root, HEAD, dirty paths and input SHA-256 values with `git rev-parse --show-toplevel`, `git rev-parse --verify HEAD`, `git status --porcelain=v1 --untracked-files=all` and `Get-FileHash -Algorithm SHA256`. Use the per-command Git options `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Compare the six guides and nine definitions to the BOOT discovery and SERVICE-BOOT records. Record approval and UTC time in this log after the baseline matches.
+2. Record the output and exit code of `codex.cmd --version`, the OS from `[Environment]::OSVersion.VersionString`, the PowerShell executable from `(Get-Process -Id $PID).Path` and the version from `$PSVersionTable.PSVersion`.
+3. Use `Get-Item -LiteralPath` and `Get-FileHash -Algorithm SHA256` to verify nine regular files against their approved contents. Compare the active repository instruction block to the complete root `AGENTS.md`.
+4. Compare the active agent selector's names and descriptions to the four TOML files for `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer` and `restaurant_planner`. Match the names, descriptions and resolved project paths of `propose-diff`, `scaffold-proof`, `restaurant-contract` and `restaurant-platform-proof` in the active skills catalog. Expect four project agents and four project skills.
+5. Check the closing inventory with `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`. Recheck the definition hashes and read back the progress entry. Stop at the first discrepancy or interruption and record the first pending check.
+
+The coordinator edits only `docs/build-progress.md` with `apply_patch` at approval and close. Preserve prior attempts. Record the environment, loaded instruction source, names and counts, command results, actual paths and UTC time. Discovery uses zero downloads, generated files or agent dispatches. A pass records the next proposal as M2a.PLAN r1 from `restaurant_planner`.
+
+### Approved SERVICE-BOOT r1
+
+The developer approved `APPROVE SERVICE-BOOT r1` in chat. At the opening check, HEAD was `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. The only dirty path was the existing unstaged edit to `docs/build-progress.md`. The staged and untracked counts were zero. All three add destinations and both new skill directories were absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `docs/build-progress.md` | `83E9265ECBCDE013D491DC3A6C99E3DAC6ADC3A06D6041D8914C42F73A76B1F4` |
+| `docs/build-plan/README.md` | `5CA66B64DCA590D9E68A446402F91560BD4D83BDA219CD32F0AFAF903850AE43` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-plan/acceptance.md` | `14490A7EF9F818EC906C5098871CE6170C9EC96F157860D04E3DB9D61ADD05E9` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/build-plan/platform.md` | `C9816605CE918C96E3D38030EFCDE2EB20C0CEB3206E986F6F7341E2555D7A5A` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+| Action | Approved path and content |
+|---|---|
+| Add | `.codex/agents/restaurant-planner.toml` from the first fenced block in scaffold section 6. |
+| Add | `.agents/skills/restaurant-contract/SKILL.md` from the second block, including all eleven instructions. |
+| Add | `.agents/skills/restaurant-platform-proof/SKILL.md` from the third block, including all ten instructions. |
+| Edit | Append one blank line and the eight lines of the fourth block to the existing bytes of `AGENTS.md`. |
+| Edit | Preserve prior attempts in `docs/build-progress.md`. Record the approval and proposal before installation. Record the observed paths, results and next action afterward. |
+
+1. Recheck the baseline with `git rev-parse --verify HEAD`, `git status --porcelain=v1 --untracked-files=all`, `Get-FileHash -Algorithm SHA256` and `Test-Path -LiteralPath`. Use the per-command Git option `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`.
+2. Record this approval. Create the two skill directories and the three regular files. Copy the exact section 6 block bodies as UTF-8 without BOM, using LF and omitting fences. Append the fourth block to `AGENTS.md`. Request scoped tool permission for the protected paths. On a blocked write, record the actual inventory and stop for a separate handoff.
+3. Read back the three files and compare their full contents to the source. Compare the complete `AGENTS.md` to its starting bytes plus the approved append. Run `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`.
+4. Record the outcome and recheck the closing inventory. Expect three added files, two edited files, zero staged paths and zero downloads. The successful handoff is `SERVICE-BOOT r1 installed. Fresh-session discovery pending.` The next trusted session proposes `SERVICE-BOOT.DISCOVER r1` to record the client version and check four project agents and four project skills.
+
+### Approved M1d.2 r3
+
+The developer approved `APPROVE M1d.2 r3` in chat. At `2026-12-08T17:41:20.7680236Z` the coordinator verified branch `main` at `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Git listed 80 tracked files, including 28 browser, 16 service and four foundation files. The progress log was the sole unstaged edit. Staged, untracked and tracked-but-ignored counts were zero.
+
+| Opening input | SHA-256 |
+|---|---|
+| Progress log before recording approval | `6A1EA689B31575A1D1AA462878088D19549C2D4DF5DA3E22EEECA324176BA2BC` |
+| Scaffold guide | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| 82-file manifest defined in M1d.2 r1 | `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42` |
+| Portable `node.exe` | `B3094D0B49F9AD602262A9921551737BB97637C05DD357A06AE98188D7290AA3` |
+| Bundled `node_modules/npm/bin/npm-cli.js` | `3CE7CBA6F5128DD5F54C98B6A5036B0F850496878CC2E21044B675FE3C594E3E` |
+
+The six lock hashes match the M1d.1 r1 closing table. At handoff and close, repeat the Git inventory and whitespace check specified in M1d.2 r1. Compare the manifest, individual locks and updated progress hash. Review the deliverables, five test bodies and generated and private exclusions against the recorded inventories and scaffold section 5.
+
+Run the browser checks once under native Git Bash using LF-normalized input, the recorded Chrome executable, disabled Angular analytics and the existing npm cache. Set `npm_config_prefer_offline=true`, `npm_config_offline=false` and `npm_config_update_notifier=false`. Report the command, working directory, versions, UTC times and exit status. Verify bootstrap hashes, Node `v24.16.0` and bundled CLI `11.13.0` before installing the temporary toolchain.
+
+```bash
+run=/c/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826
+nodebin="$run/node-v24.16.0-win-x64"
+export PATH="$nodebin:/usr/bin:$PATH"
+export npm_config_cache="$(cygpath -am "$run/npm-cache")"
+export CHROME_BIN='C:\Program Files\Google\Chrome\Application\chrome.exe'
+toolprefix=$(mktemp -d -t m1d2-r3-npm.XXXXXXXX)
+"$nodebin/node.exe" "$nodebin/node_modules/npm/bin/npm-cli.js" install \
+  --global --prefix "$(cygpath -am "$toolprefix")" \
+  --registry=https://registry.npmjs.org/ --ignore-scripts --no-audit --no-fund npm@11.19.1
+export PATH="$toolprefix:$nodebin:/usr/bin:$PATH"
+hash -r
+```
+
+Verify `command -v` for node, npm and npx, `node -p 'process.execPath'`, and filesystem identity against the portable executable and temporary launchers. Check the installed npm package version and both launcher versions. From `web/`, use Node's `execFileSync(process.env.ComSpec, ["/d", "/c", command])` for `node --version`, `npm --version` and `npx --version`. Require `v24.16.0`, `11.19.1` and `11.19.1` in both environments. Verify Chrome and `pwd -P` before printing `BEGIN npm ci`.
+
+Run the browser, service and foundation commands in the M1d.2 r2 proposal in that order. In the browser gate check the bundle hook, emitted URL and nonempty index. Require the missing-URL build to exit 1 during prebuild with the specified error, identical generated-environment hashes and zero later hooks. Expect two Jasmine passes. Require SDK 10.0.404, four built projects and three xUnit passes. Require Terraform 1.14.7 on Windows AMD64, the locked AWS provider 5.100.0, clean formatting, successful backend-disabled initialization in a fresh data directory, and validation.
+
+The temporary prefix contains npm and its launchers. The browser install replaces `web/node_modules/`. Expected outputs include Angular caches and bundles, the production environment file, Chrome/Karma temporary data, four projects' `bin/` and `obj/` directories and the provider executable and license under the fresh Terraform directory. npm, NuGet and Terraform may fetch the specified packages, provider or metadata and write caches and logs.
+
+The coordinator edits only `docs/build-progress.md` at approval and close. The expected source diff is empty. Preserve r1 and r2. Record actual changed paths, command exits, install totals, build warnings, bundle size, hooks, test counts, artifacts, six lock comparisons, closing manifest, UTC and first remaining action. Stop at the first changed input, extra repository path, unexpected result or interruption and capture the closing inventory. Mark M1 passed only after all three gates and closing comparisons pass. On success, the next proposal is SERVICE-BOOT r1.
+
+### Approved M1d.2 r2
+
+The developer approved `APPROVE M1d.2 r2` in chat. At `2026-12-08T12:52:24.8703072Z` the coordinator verified branch `main` at `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. The tree contains 80 tracked files, including 28 in `web/`, 16 in `service/` and four in `foundation/`. The sole unstaged edit is this progress log. Staged, untracked and tracked-but-ignored counts are zero.
+
+| Opening input | SHA-256 |
+|---|---|
+| Progress log before recording approval | `93431F91EF34522C18AD6D7AD0EA2105B69A0110D84CE5EB3E449CFAE2F4FD57` |
+| Scaffold guide | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| 82-file manifest defined in M1d.2 r1 | `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42` |
+
+The six lock hashes match their individual M1d.1 r1 closing values. At handoff and close the reviewer will repeat the M1d.2 r1 Git inventory and whitespace check, recompute the manifest and lock hashes, and compare the log against its new handoff hash. Inspect the deliverables, five test bodies and generated and private exclusions against the recorded slice reviews and section 5.
+
+1. From the repository root, report UTC, working directory, the Git Bash executable path and its `Test-Path -PathType Leaf` result. Pass LF-normalized script text through standard input to `C:\Program Files\Git\bin\bash.exe --noprofile --norc -s`. Print the startup marker and Bash version. Use `/usr/bin` and the portable Node directory `C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64` on PATH, the sibling npm cache with the M1a.4 settings, disabled Angular analytics and `CHROME_BIN=C:\Program Files\Google\Chrome\Application\chrome.exe`. Label each check before it runs and record the actual value, expected value and exit. Check `pwd -P`, `command -v node`, `node -p 'process.execPath'`, `node --version`, `command -v npm`, `npm --version`, `command -v npx`, `test -f` on the converted Chrome path, `cd web` and `pwd -P`. Compare paths by filesystem identity. Require the selected installation, Node `v24.16.0`, npm `11.19.1` and the repository's `web/` directory. Print `BEGIN npm ci` only after all preflights pass. PowerShell reports the Bash exit even if its startup marker is absent.
+2. Run `npm ci`, both `npx tsc -p <config> --noEmit` checks for `tsconfig.app.json` and `tsconfig.spec.json`, then `BACKEND_URL=https://build.invalid/m1-stage npm run build`. Require the bundle hook, `test -s dist/web/browser/index.html` and `grep -rFq --include='*.js' 'https://build.invalid/m1-stage' dist/web/browser` to pass. Compare `sha256sum src/environments/environment.production.ts` before and after `env -u BACKEND_URL npm run build`. Require exit 1 during prebuild with `Error: BACKEND_URL is required`, zero bundler or postbuild invocations and equal hashes. Run `npm test -- --watch=false --browsers=ChromeHeadless`. Expect two Jasmine passes for the shell and the API client.
+3. From the root, require `dotnet --version` to return `10.0.404`. Run `dotnet restore service/Restaurant.slnx --locked-mode`, `dotnet build service/Restaurant.slnx --no-restore --no-incremental` and `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build`. Expect four projects built and three xUnit passes for the JSON 404, empty SQS batch and single awaited delivery.
+4. Select the installed Terraform 1.14.7 directory. Run `terraform -chdir=foundation version -json` and check for `windows_amd64` and AWS 5.100.0. Use `tmp_dir=$(mktemp -d)` and `export TF_DATA_DIR="$(cygpath -am "$tmp_dir")"`. Print the path, then run `terraform -chdir=foundation fmt -check -recursive`, `terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly`, `terraform -chdir=foundation validate` and `find "$tmp_dir" -type f`. Expect clean formatting, successful initialization and validation, and the provider executable and license in the fresh directory.
+
+`npm ci` replaces `web/node_modules/`. Expected outputs include Angular caches and bundles, the generated production environment, the four .NET projects' `bin/` and `obj/` directories, and the temporary Terraform provider tree. The tools may write normal Windows caches, logs and temporary files. npm and NuGet may fetch locked packages or metadata. Terraform may fetch the signed provider, checksums and metadata from HashiCorp.
+
+The expected source diff is empty. The coordinator edits only `docs/build-progress.md` at approval and close, checking `git diff -- docs/build-progress.md` and `git diff --check` after each edit. Preserve r1 and update Current handoff, Session attempts and Open work. Record actual paths, preflight values, exits, install totals, warnings, hooks, bundle size, test counts, artifacts, six lock comparisons, closing manifest and UTC under Check results. Stop on the first changed input, extra path, interruption or unexpected result. Take a read-only closing inventory and record the first pending check. Mark M1 passed only after all gates and the closing inventory pass. The next proposal on success is SERVICE-BOOT r1.
+
+### Approved M1d.2 r1
+
+The developer approved `APPROVE M1d.2 r1` in chat. At `2026-12-08T12:37:11.0448958Z` the coordinator verified branch `main` at `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Of 80 tracked files, 28 are in `web/`, 16 in `service/` and four in `foundation/`. The sole unstaged path is this progress log. Staged, untracked and tracked-but-ignored counts are zero.
+
+| Opening input | SHA-256 |
+|---|---|
+| Progress log before recording approval | `C722698B20FD1F8505408BA8C0F2CDF66AE7D90ECC5EDDB6C1CE359B2F19B896` |
+| Scaffold guide | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| 82-file manifest | `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42` |
+
+The manifest covers the other 79 tracked files and the three generated IDE files `web/.vscode/{extensions,launch,tasks}.json`. Sort the repository-relative paths in ordinal order. Hash the UTF-8 rows, each consisting of the uppercase file SHA-256, two spaces, the path and an LF. Compare the six dependency locks separately with M1d.1 r1. The coordinator verified these inputs before the opening entry. The reviewer repeats the inventory at handoff and close using the coordinator's updated progress hash.
+
+Run Git with `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Use `rev-parse HEAD`, `status --porcelain=v1 --branch --untracked-files=all`, `diff --name-status`, `diff --cached`, `ls-files --cached`, `ls-files --others --exclude-standard`, `ls-files --cached --ignored --exclude-standard`, `ls-files --others --ignored --exclude-standard --directory` and `diff --check`. Compare the inventory with the approved deliverables, the five test bodies and the six locks. Check generated and private exclusions by filename.
+
+The reviewer runs section 5 once under native Git Bash. Use the Windows tool paths and browser checks recorded in M1a.4 r1, the SDK guard in M1b.4 r1, and the fresh Windows-form Terraform data directory in M1c.2 r1.
+
+| Gate | Approved commands and expected evidence |
+|---|---|
+| Browser | With Node 24.16.0 and npm 11.19.1 in `web/`, run `npm ci`, then `npx tsc -p tsconfig.app.json --noEmit` and `npx tsc -p tsconfig.spec.json --noEmit`. Run `BACKEND_URL=https://build.invalid/m1-stage npm run build`, check the index is nonempty and grep emitted JavaScript for that URL. Run `env -u BACKEND_URL npm run build` and require exit 1 in prebuild with `Error: BACKEND_URL is required` and the same environment file hash. Run `npm test -- --watch=false --browsers=ChromeHeadless`. Record install totals, warnings, hook outcomes, initial bundle size and the two Jasmine cases. |
+| Service | With SDK 10.0.404 from the root, run `dotnet restore service/Restaurant.slnx --locked-mode`, `dotnet build service/Restaurant.slnx --no-restore --no-incremental` and `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build`. Record exits, warnings, the four project builds and the three xUnit cases for the JSON 404, empty SQS batch and single awaited delivery. |
+| Foundation | Run `terraform -chdir=foundation version -json`. Use `tmp_dir=$(mktemp -d)` and `export TF_DATA_DIR="$(cygpath -am "$tmp_dir")"`. Run `terraform -chdir=foundation fmt -check -recursive`, `terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly`, `terraform -chdir=foundation validate` and `find "$tmp_dir" -type f`. Expect Terraform 1.14.7 on Windows AMD64, AWS 5.100.0, clean formatting and successful validation. Record the temporary path and files. |
+
+`npm ci` replaces `web/node_modules/`. Expected outputs include the Angular cache, distribution and generated production environment, the four projects' `bin/` and `obj/` directories, and the provider executable and license under the temporary Terraform data directory. npm, Chrome/Karma, NuGet and the SDK can write caches, logs and temporary files. npm and NuGet may fetch locked packages or metadata. Terraform may fetch the locked provider, checksums and metadata from HashiCorp.
+
+The expected source diff is empty. The coordinator edits only `docs/build-progress.md` at approval and close, inspecting `git diff -- docs/build-progress.md` and `git diff --check` after each edit. The closing entry records actual paths, exits, warnings, test counts, bundle size, hooks, artifacts, six lock comparisons, closing manifest and UTC. Stop on the first changed input, extra path, interruption or unexpected result and record pending checks. Mark M1 passed only after all gates and the closing inventory pass. The subsequent action is a separate SERVICE-BOOT r1 proposal.
+
+### Approved M1d.1 r1
+
+The coordinator recorded `APPROVE M1d.1 r1` and verified the opening inventory at `2026-12-08T12:24:52.5718963Z`. M1c.2 r1 passed. `restaurant_reviewer` will compare the root `.gitignore` with section 4 and return findings in chat. HEAD is `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Git found zero staged, unstaged or untracked paths.
+
+| Opening input | SHA-256 |
+|---|---|
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `web/.gitignore` | `AE6D22F040C44292C421A5C0715E28B9330B8C26D9F2BF08C7935374C6147967` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-progress.md` | `C6C1D26EDC303BBB12717F32C00BFE340A921035B3DBE02103E05ACA9E0B2DC4` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| `service/dnapp/lambdas/report-sender/packages.lock.json` | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+
+Run from the repository root in PowerShell. Compare the inventory and hashes before the coordinator records approval, at reviewer handoff and at review close. At the latter two checkpoints, compare the progress file with the coordinator's handoff hash. Stop at the first discrepancy.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$gitOptions = @('--no-optional-locks', '-c', 'safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+$locks = @(
+  'web/package-lock.json'
+  'service/dnapp/lambdas/api-handler/packages.lock.json'
+  'service/dnapp/lambdas/reports-handler/packages.lock.json'
+  'service/dnapp/lambdas/report-sender/packages.lock.json'
+  'service/tests/Restaurant.Tests/packages.lock.json'
+  'foundation/.terraform.lock.hcl'
+)
+$inputs = @('.gitignore','web/.gitignore','docs/build-plan/scaffold.md','docs/build-progress.md') + $locks
+function Show-Inventory {
+  git @gitOptions rev-parse HEAD
+  if ($LASTEXITCODE) { throw 'HEAD check failed' }
+  git @gitOptions status --porcelain=v1 --untracked-files=all
+  if ($LASTEXITCODE) { throw 'Status check failed' }
+  git @gitOptions diff --name-status
+  if ($LASTEXITCODE) { throw 'Working tree inventory failed' }
+  git @gitOptions diff --cached --name-status
+  if ($LASTEXITCODE) { throw 'Index inventory failed' }
+  git @gitOptions ls-files --others --exclude-standard
+  if ($LASTEXITCODE) { throw 'Untracked inventory failed' }
+  Get-FileHash -LiteralPath $inputs -Algorithm SHA256 |
+    ForEach-Object { '{0}  {1}' -f $_.Hash,(Resolve-Path -Relative $_.Path) }
+}
+Show-Inventory
+```
+
+Expect each of the 27 section 4 patterns exactly once in the root file. Check eight generated or private path strings. Expect exit 0 and a root ignore rule for seven. The browser distribution may resolve to the root or web ignore file. Check each of the six locks separately and expect exit 1 with empty output. These probes require zero downloads, generated files or build outputs.
+
+```powershell
+$guide = Get-Content -Raw -Encoding UTF8 docs/build-plan/scaffold.md
+$block = [regex]::Match($guide, "(?ms)^cat >> \.gitignore <<'IGNORE'\r?\n(.*?)^IGNORE\r?$")
+$rules = @($block.Groups[1].Value -split '\r?\n' | Where-Object { $_ })
+if ($rules.Count -ne 27) { throw 'Expected 27 section 4 rules' }
+
+$rootRules = Get-Content -Encoding UTF8 .gitignore
+foreach ($rule in $rules) {
+  $count = @($rootRules | Where-Object { $_ -ceq $rule }).Count
+  if ($count -ne 1) { throw "$rule occurs $count times in root .gitignore" }
+}
+
+$ignored = @(
+  'web/src/environments/environment.production.ts'
+  'web/dist/m1d-probe.js'
+  'service/dnapp/lambdas/api-handler/obj/project.assets.json'
+  'foundation/.terraform/providers/m1d-probe'
+  'foundation/m1d-probe.tfstate'
+  'service/.syndicate-config-m1d/probe'
+  '.env.m1d-probe'
+  '.aws/m1d-probe'
+)
+foreach ($path in $ignored) {
+  $match = @(git @gitOptions check-ignore -v --no-index -- $path)
+  $code = $LASTEXITCODE
+  "$path | exit $code | $match"
+  $source = if ($path -eq 'web/dist/m1d-probe.js') {
+    '^(web/)?\.gitignore:\d+:'
+  } else {
+    '^\.gitignore:\d+:'
+  }
+  if ($code -ne 0 -or $match.Count -ne 1 -or $match[0] -cnotmatch $source) {
+    throw "Unexpected ignore result for $path"
+  }
+}
+foreach ($path in $locks) {
+  $match = @(git @gitOptions check-ignore -v --no-index -- $path)
+  $code = $LASTEXITCODE
+  "$path | exit $code | $match"
+  if ($code -ne 1 -or $match.Count -ne 0) { throw "Unexpected lock result for $path" }
+}
+Show-Inventory
+```
+
+**Expected incremental source diff is empty.** The coordinator edits `docs/build-progress.md` twice. Before the review, append the in-progress handoff, approval row and proposal, and replace the pending Open work row. After the report, update the handoff and attempt, append the actual paths, UTCs, rule counts, path decisions, lock exits, closing hashes and inventory under Check results, and update Open work. On pass, record M1d.2 r1 as the next proposal. On a discrepancy or interruption, record the stopped status, observed evidence and first pending check.
+
+After each progress edit, inspect the diff and expect the whitespace check to exit 0.
+
+```powershell
+git @gitOptions diff -- docs/build-progress.md
+git @gitOptions diff --check
+```
 
 ### Approved M1c.2 r1
 
@@ -2480,7 +2721,129 @@ At `2026-12-08T12:05:14Z`, all 11 closing input hashes matched the handoff. The 
 
 The incremental source diff was empty. HEAD remained `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git reported the coordinator's unstaged edit to `docs/build-progress.md`, the four pre-existing untracked foundation files and zero staged paths. All reviewer Git checks exited 0. Git printed an LF-to-CRLF notice for the progress file.
 
+### M1d.1 r1
+
+The reviewer verified the handoff at `2026-12-08T12:26:11.5142312Z`. The section 4 checks ran from `2026-12-08T12:26:26.1582568Z` to `2026-12-08T12:26:27.1464675Z` and exited 0. Each of the 27 patterns appeared exactly once in the root `.gitignore`.
+
+| Probed path | Git exit | Matching file and line | Matching rule |
+|---|---:|---|---|
+| `web/src/environments/environment.production.ts` | 0 | `.gitignore:33` | `/web/src/environments/environment.production.ts` |
+| `web/dist/m1d-probe.js` | 0 | `web/.gitignore:4` | `/dist` |
+| `service/dnapp/lambdas/api-handler/obj/project.assets.json` | 0 | `.gitignore:35` | `**/obj/` |
+| `foundation/.terraform/providers/m1d-probe` | 0 | `.gitignore:20` | `**/.terraform/` |
+| `foundation/m1d-probe.tfstate` | 0 | `.gitignore:21` | `*.tfstate` |
+| `service/.syndicate-config-m1d/probe` | 0 | `.gitignore:40` | `**/.syndicate-config*/` |
+| `.env.m1d-probe` | 0 | `.gitignore:47` | `.env.*` |
+| `.aws/m1d-probe` | 0 | `.gitignore:48` | `.aws/` |
+
+Each individual lockfile probe exited 1 with empty output, confirming Git can track all six locks.
+
+| Lockfile | Git exit | Closing SHA-256 |
+|---|---:|---|
+| `web/package-lock.json` | 1 | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | 1 | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | 1 | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| `service/dnapp/lambdas/report-sender/packages.lock.json` | 1 | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | 1 | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `foundation/.terraform.lock.hcl` | 1 | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+
+All ten closing hashes matched the handoff, including the progress SHA-256 `7E8D9269EF42C53B04E3076944C1C65D608E59EB909B38B79DE1EE537B87BC5F`. All five Git inventory commands exited 0 at handoff and close. HEAD was `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Git found one unstaged edit to `docs/build-progress.md`, zero staged paths and zero untracked paths. Git printed an LF-to-CRLF notice for the progress file. The coordinator's two progress edits were the only changes. The source diff was empty. The review downloaded nothing and generated zero files.
+
+### M1d.2 r1
+
+The reviewer verified the handoff at `2026-12-08T12:38:20.4885107Z`. The tracked deliverables and all five test bodies matched the approved slice inventories and section 5 cases.
+
+| Gate | Exit | Observed result |
+|---|---:|---|
+| Browser | 1 | The Git Bash invocation ran from `2026-12-08T12:38:44.3796586Z` to `2026-12-08T12:38:46.8842840Z`. Only the wrapper timestamps appeared. The failing command and whether `npm ci` started are unknown. Install totals, compiler results, bundle size, build warnings, hook outcomes and Jasmine counts are unavailable. |
+| Service | — | The review stopped before restore, build or test. Zero xUnit cases ran during this attempt. |
+| Foundation | — | Formatting, initialization and validation are pending. This attempt created zero fresh Terraform data directories. |
+
+At `2026-12-08T12:39:04.1622809Z`, the closing inventory matched the handoff. HEAD was `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Of 80 tracked files, Git showed the coordinator's sole unstaged edit to `docs/build-progress.md`, zero staged or untracked paths and zero tracked paths matching ignore rules. All inventory commands exited 0. Git printed an LF-to-CRLF notice for the progress log.
+
+The 82-file manifest was `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42`. The progress SHA-256 through the review was `6778BC87D0049A1EBEA9C9A087FEA05CCE404A15FB24E09B3C58B4021542AFF4`. All six lock hashes individually matched the M1d.1 r1 closing values. The ignored path list matched the handoff. The browser distribution and generated production environment predated this invocation. The existing .NET build outputs and Terraform provider and license were present. The source diff was empty.
+
+### M1d.2 r2
+
+The reviewer verified the handoff at `2026-12-08T12:53:51.7005094Z`. The browser preflight ran once, from `2026-12-08T12:54:38.3278966Z` to `2026-12-08T12:54:39.9755866Z`.
+
+| Preflight | Observed value | Result |
+|---|---|---|
+| PowerShell working directory and Bash executable | `C:\Users\Admin\IdeaProjects\green-and-tasty`. `Test-Path -PathType Leaf` returned `True` for `C:\Program Files\Git\bin\bash.exe`. | Passed. |
+| Bash startup and `pwd -P` | Bash `5.2.26(1)-release` in `/c/Users/Admin/IdeaProjects/green-and-tasty`. | Working directory command and comparison exited 0. |
+| `command -v node` and `node -p 'process.execPath'` | Bash resolved `node` and Windows resolved `node.exe` under the selected `node-v24.16.0-win-x64` directory. | Both commands and both path comparisons exited 0. |
+| `node --version` | `v24.16.0` | Command and comparison exited 0. |
+| `command -v npm` | The `npm` launcher under the selected portable Node directory. | Command and path comparison exited 0. |
+| `npm --version` | `11.13.0`. The approved version is `11.19.1`. | Command exited 0. Version comparison and Bash exited 1. |
+
+The review stopped before the `npx`, Chrome and `web/` directory checks. The `BEGIN npm ci` marker never appeared. The clean install, both TypeScript checks, both builds and the browser tests remain pending. There are no install totals, build warnings, bundle size or hook results from this attempt. Zero Jasmine and zero xUnit cases ran. The service and Terraform commands were unreached. Existing browser and service outputs predate this run. The existing Terraform provider and license were present. This attempt created zero fresh Terraform directories.
+
+At `2026-12-08T12:54:54.4570514Z` the closing inventory matched the handoff. HEAD remained `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. Of 80 tracked files, Git showed the coordinator's sole unstaged edit to `docs/build-progress.md`. Staged, untracked and tracked-but-ignored counts were zero. The ignored path list matched. All reviewer inventory commands exited 0. The whitespace check passed with an LF-to-CRLF notice for the progress log.
+
+The 82-file manifest was `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42`. The progress SHA-256 through the review was `1B784DA76055A543845EA6D4FACF42DE69681A454EB3254245EFBECF2A87A1A6`. The npm lock, all four NuGet locks and the Terraform lock each matched their M1d.1 r1 closing hashes. The source diff was empty.
+
+### M1d.2 r3
+
+The independent reviewer verified the handoff at `2026-12-08T17:42:46.7573053Z`. The tracked deliverables, five test bodies and private and generated file exclusions matched the approved scope. The browser gate ran from `2026-12-08T17:43:27.2177965Z` to `2026-12-08T17:45:00.9887747Z` and exited 0.
+
+| Browser check | Observed result |
+|---|---|
+| Toolchain | Git Bash `5.2.26(1)-release` started at the repository root. Portable Node `v24.16.0` and bundled npm `11.13.0` passed the bootstrap checks. The temporary install added one package in 20 seconds. Bash and Windows command-shell children both resolved Node `v24.16.0` and npm/npx `11.19.1`. The Chrome and working directory checks passed. |
+| Clean install | `npm ci` exited 0. It added 497 packages and audited 498 in 33 seconds. npm reported 16 vulnerabilities (9 moderate, 5 high and 2 critical). It reported deprecations for `inflight@1.0.6`, `rimraf@3.0.2` and `glob@7.2.3`, and install-script notices for `@parcel/watcher@2.6.0`, `esbuild@0.28.1`, `lmdb@3.5.6` and `msgpackr-extract@3.0.7`. |
+| Compile and build | Both TypeScript checks exited 0. The configured production build exited 0 with zero build warnings. The initial bundle measured 245.23 kB with an estimated transfer size of 68.34 kB. Postbuild printed `Bundle check passed`. The index was 489 bytes and emitted JavaScript contained `https://build.invalid/m1-stage`. |
+| Missing URL | The expected failure exited 1 in prebuild at `set-env.mjs:5` with `Error: BACKEND_URL is required`. Angular and postbuild had zero invocations. The generated environment SHA-256 before and after was `74DE5A46C27F44E7C4F74B243623DA315856E9F92B553A50DB1A37B1ECEA043D`. |
+| Browser tests | Karma `6.4.4` launched Chrome Headless `158.0.0.0`. Both Jasmine cases passed. The rendered shell contained the heading and router outlet. The API client issued one GET and delivered the flushed synthetic response to the subscriber. |
+
+The service and foundation checks ran from `2026-12-08T17:45:27.2469129Z` to `2026-12-08T17:45:54.2993365Z`.
+
+| Check | Exit | Observed result |
+|---|---:|---|
+| Locked restore | 0 | SDK `10.0.404` found all four projects up to date. |
+| Nonincremental build | 0 | Four projects built in 6.37 seconds with zero warnings and zero errors. |
+| Tests without rebuilding | 0 | Three xUnit cases passed in 80 ms, with zero failed or skipped. The cases verified the JSON 404, empty SQS batch and single awaited delivery for the fixed UTC date. |
+| Terraform version and recursive format check | 0 | Terraform `1.14.7` on `windows_amd64`, AWS provider `5.100.0`. The format check produced zero output. |
+| Backend-disabled initialization with read-only lock | 0 | Terraform installed the HashiCorp-signed provider in the fresh data directory. |
+| Terraform validation | 0 | `Success! The configuration is valid.` Terraform emitted zero warnings. |
+
+Observed outputs included the following files and directories.
+
+- `C:\Users\Admin\AppData\Local\Temp\m1d2-r3-npm.RGr2qdnm` contained `node_modules/` and the shell, `.cmd` and `.ps1` launchers for npm and npx.
+- The browser workspace contained `web/node_modules/.package-lock.json`, `web/.angular/cache/22.1.3/web/` and the 77-byte `web/src/environments/environment.production.ts`. Under `web/dist/web/`, the review found `3rdpartylicenses.txt`, `prerendered-routes.json` and the browser outputs `favicon.ico`, `index.html`, `main-WOLNAQ2T.js`, `polyfills-5CFQRCPP.js` and `styles-5INURTSO.css`. The closing `web/dist/test-out/` contained zero files.
+- Each of the three Lambda projects contained four files in `bin/` and 21 in `obj/`. The test project contained 107 in `bin/` and 22 in `obj/`.
+- The fresh Terraform directory `C:\Users\Admin\AppData\Local\Temp\tmp.LxelM0vCNz` contained `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe` under `providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`. The existing ignored `foundation/.terraform/` tree also contained these two provider files.
+
+At `2026-12-08T17:46:13.1017900Z` the closing inventory matched the handoff. HEAD was `8ced89c59e8d8e5aa6d243322c74dd2fd916ead3`. All nine inventory commands exited 0 at handoff and close. Git reported 80 tracked files, the coordinator's sole unstaged edit to `docs/build-progress.md` and zero staged, untracked or tracked-but-ignored paths. The ignored path list matched. The whitespace check passed with an LF-to-CRLF notice for the progress log.
+
+The 82-file manifest was `F3E4E5EC41E9B6343A25FBEE2BB0604E85C7A52ADD449234787A1707DD559C42`. Each of the six locks matched its M1d.1 r1 closing hash, and both bootstrap files matched the opening hashes. The progress SHA-256 through the review was `B54949999C3175468C79F5EC4D9AD70B91CAAD72C7B507422DA5300EB7BCCAF6`. The incremental source diff was empty. M1a through M1d have passing independent review evidence.
+
+### SERVICE-BOOT r1
+
+The coordinator installed the following three regular files. Each file matched its complete scaffold section 6 block byte for byte in UTF-8 with LF endings.
+
+| Added path | Bytes | SHA-256 |
+|---|---:|---|
+| `.codex/agents/restaurant-planner.toml` | 846 | `FC8887EE65BD2C5A9851951DD37A121DF40DF7E3A40AD0EF0987E8F31A7E993D` |
+| `.agents/skills/restaurant-contract/SKILL.md` | 1343 | `6F6FF399A1090FA3823A2C2D4EC46CB032C45F351A58A0845F8941630445CD0A` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | 1303 | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+The two edited paths were `AGENTS.md` and `docs/build-progress.md`. The original instruction bytes matched the opening SHA-256. The suffix matched one blank line and all eight lines of the fourth block. The resulting file measured 1603 bytes, with SHA-256 `B691E6A295A158B1FEEB513DBF3061301CCDCC87B521A536091E8CAD6A0831A1`. The progress edits recorded approval before installation and results afterward.
+
+The file comparison and all four Git checks exited 0. Git showed the two unstaged edits and the three untracked files listed above. The staged inventory was empty. Git issued LF-to-CRLF notices for the two edited paths. The installation downloaded zero files. The observed paths and contents matched the approved revision.
+
+### SERVICE-BOOT.DISCOVER r1
+
+| Check | Observation |
+|---|---|
+| Opening baseline | At `2026-12-08T18:22:31.4561584Z`, the root, HEAD, five dirty paths and 16 input hashes matched. The coordinator recorded approval before running discovery. |
+| Client and shell | `codex.cmd --version` printed `codex-cli 0.172.0` and exited 0. It also reported `WARNING: proceeding, even though we could not create PATH aliases: Could not find home directory`. The OS was `Microsoft Windows NT 10.0.26200.0`. The shell was `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`, version `5.1.26100.9818`. |
+| Installed definitions and loaded instructions | All nine regular files matched their approved SHA-256 values. The active instruction block for `C:\Users\Admin\IdeaProjects\green-and-tasty\AGENTS.md` matched the full root file, including the eight SERVICE-BOOT lines. |
+| Agent selector | All four project names and descriptions matched their installed TOML files. The selector listed `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer` and `restaurant_planner`. |
+| Skill catalog | All four names, descriptions and repository paths matched. The catalog mapped `propose-diff`, `scaffold-proof`, `restaurant-contract` and `restaurant-platform-proof` to their respective `.agents/skills/<name>/SKILL.md` files under the repository root. |
+| Closing inventory | At `2026-12-08T18:23:30.1963182Z`, all four Git checks exited 0 and all nine definition hashes still matched. Git listed the same two unstaged and three untracked paths, with zero staged paths. It emitted LF-to-CRLF notices for the two tracked edits. Only the coordinator's progress log changed during discovery. |
+
+GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files and dispatched zero agents.
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1d.1 | Root ignore review is pending. | Independent foundation review passed. | Request M1d.1 r1 from `restaurant_reviewer` to check the root ignore rules against scaffold section 4. |
+| M2a.PLAN | SERVICE-BOOT discovery passed. The slice plan awaits its own proposal and developer approval. | The planner can prepare the M2a proposal. | `restaurant_planner` proposes M2a.PLAN r1 in chat through the coordinator. |
