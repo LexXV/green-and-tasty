@@ -1,8 +1,8 @@
 # Build progress
 
 ## Current handoff
-- Last passing step: M1b.1 r1. The service scaffold restored with four project locks.
-- Next action: Request the M1b.2 r1 handler-test proposal from `restaurant_tests`.
+- M1b.4 r1 passed. The independent service review verified the service inventory, locked restore, nonincremental build and three handler cases.
+- Next step is a separate M1c.1 r1 proposal from `restaurant_builder` for the foundation module.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -25,6 +25,422 @@
 | M1a / M1a.4 / r1 | restaurant_reviewer / 2026-12-07T14:25:02Z / APPROVE M1a.4 r1 | stopped | M1a.3 r1 passed. Opening baseline matched. | Approved M1a.4 r1 below. | Only the coordinator edited `docs/build-progress.md`. The source comparison found formatting outside the recorded hunks. The clean install and runtime checks remain pending. Closed 2026-12-07T14:27:21Z. |
 | M1a / M1a.4 / r2 | restaurant_reviewer / 2026-12-07T14:38:48.9577100Z / APPROVE M1a.4 r2 | passed | M1a.3 r1 passed. M1a.4 r1 stopped before install. Opening baseline matched. | Approved M1a.4 r2 below. | The coordinator edited only `docs/build-progress.md`. The incremental source diff was empty. See Check results for generated outputs. Closed 2026-12-07T18:03:12Z. |
 | M1b / M1b.1 / r1 | restaurant_builder / 2026-12-07T18:31:15.7540496Z / APPROVE M1b.1 r1 | passed | M1a.4 r2 passed. Opening baseline matched. | Approved M1b.1 r1 below. | Added 15 scaffold files and edited `docs/build-progress.md`. The generator and restore exited 0. See Check results for the actual paths and four lock hashes. Closed 2026-12-07T18:34:00.9415662Z. |
+| M1b / M1b.2 / r1 | restaurant_tests / 2026-12-07T18:59:02.3909996Z / APPROVE M1b.2 r1 | passed (expected red) | M1b.1 r1 passed. The clean opening baseline matched. | Approved M1b.2 r1 below. | Added three handler tests, deleted the template and edited `docs/build-progress.md`. The test command exited 1 with the three expected compiler errors. Closed 2026-12-07T19:01:32.0346020Z. |
+| M1b / M1b.3 / r1 | restaurant_builder / approval recorded 2026-12-07T19:14:04.5110514Z / APPROVE M1b.3 r1 | stopped before handoff | M1b.2 r1 passed with the expected compiler errors. The coordinator's opening manifest check was incomplete. | Approved M1b.3 r1 below. | Coordinator edited only `docs/build-progress.md`. See Check results for the inventory error. |
+| M1b / M1b.3 / r2 | restaurant_builder / 2026-12-07T19:22:21.4076376Z / APPROVE M1b.3 r2 | passed | M1b.2 r1 produced the expected compiler errors. The revised opening inventory passed. | Approved M1b.3 r2 below. | Replaced three Lambda templates with three handlers and edited `docs/build-progress.md`. Three tests passed. Closed 2026-12-07T19:24:25.0589854Z. |
+| M1b / M1b.4 / r1 | restaurant_reviewer / 2026-12-08T09:18:22.9617026Z / APPROVE M1b.4 r1 | passed | M1b.3 r2 passed. The coordinator verified the opening inventory and hashes. | Approved M1b.4 r1 below. | Coordinator edited only `docs/build-progress.md`. The service review produced an empty incremental source diff. All three gates passed. Closed 2026-12-08T09:21:20.2173077Z. |
+
+### Approved M1b.4 r1
+
+The developer approved `APPROVE M1b.4 r1` in chat for the independent service review by `restaurant_reviewer`. M1b.2 r1 recorded the expected three compiler errors for missing handlers. M1b.3 r1 stopped during inventory. M1b.3 r2 implemented the handlers and recorded three passing tests.
+
+At `2026-12-08T09:18:22.9617026Z`, the coordinator verified branch `main` at `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. The existing changes were the progress edit, deletion of `Class1.cs` in each Lambda project and `UnitTest1.cs` in the test project, plus six untracked files. These were `Function.cs` in each Lambda directory and `ApiHandlerTests.cs`, `ReportSenderTests.cs` and `ReportsHandlerTests.cs` under `service/tests/Restaurant.Tests/`. All six opening Git commands exited 0. There were zero staged paths. Git printed its usual LF-to-CRLF notice for the progress log.
+
+| Opening input | SHA-256 |
+|---|---|
+| Progress before approval | `52FD420C5C510285F552CB96DC4DDF5DA2EFB2C38A2A86B3C2D8A7DA2AEC3D4D` |
+| 23 review inputs | `1F16392BB1FF6AFA2CDF74C1A8B6D174956F61AB63C4C298E7E1C4CB98DBF71A` |
+| API lock | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| Reports worker lock | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| Report sender lock | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| Test project lock | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+
+#### Review procedure
+
+1. Verify the opening, handoff and closing state. Use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` for `rev-parse HEAD`, `status --porcelain=v1 --branch --untracked-files=all`, `diff --name-status`, `diff --cached --name-status`, `ls-files --others --exclude-standard` and `diff --check`. Reuse the PowerShell service inventory and `ManifestHash` from Approved M1b.3 r2. Include all 16 service files outside `bin/` and `obj/` and the seven explicit inputs below. Before the opening edit check both digests. At reviewer handoff and close check progress against the coordinator's post-edit hash.
+
+   ```powershell
+   [string[]]$paths = @('AGENTS.md', '.codex/agents/restaurant-reviewer.toml',
+       '.agents/skills/propose-diff/SKILL.md', '.agents/skills/scaffold-proof/SKILL.md',
+       '.gitignore', 'docs/build-plan/scaffold.md', 'global.json') + $servicePaths
+   [Array]::Sort($paths, [StringComparer]::Ordinal)
+   $rows = @(foreach ($path in $paths) {
+       (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash + '  ' + $path
+   })
+   $rows
+   ManifestHash $rows
+   (Get-FileHash -LiteralPath 'docs/build-progress.md' -Algorithm SHA256).Hash
+   ```
+
+2. With the same Git prefix, run `diff f545dd05e27b7e93ae34c7cc5bedfacae049fb2b HEAD -- global.json service`, `diff -- service global.json` and `diff --cached -- service global.json`. Read `global.json` and every service input, including all six untracked files, with `Get-Content -Raw -Encoding UTF8 -LiteralPath`. Compare generator output, deletions, handler implementations and test bodies with the approved M1b.1–3 proposals and scaffold sections 2 and 5. Check the SDK pin, shared properties, four net10.0 projects, references, package pins, locks, public Lambda bindings, constructors, serializers and local collaborators. Check the API returns 404 with `{"error":"Not Found"}`, the SQS worker processes records and returns failed IDs and the empty fixture yields zero calls and failures, and the sender awaits one delivery for the fixed UTC date. Check for zero product routes and local execution without AWS credentials.
+
+3. Run this block once from the repository root. Restore may consult package metadata or fetch missing locked packages. Expect zero downloads with a populated Windows NuGet cache. Request one-time Windows user/cache and public NuGet access for this invocation if required.
+
+   ```powershell
+   $ErrorActionPreference = 'Stop'
+   $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+   $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+   $dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+   $sdk = & $dotnet --version
+   if ($LASTEXITCODE -ne 0 -or $sdk -ne '10.0.404') { throw "SDK check failed: $sdk" }
+
+   & $dotnet restore service/Restaurant.slnx --locked-mode
+   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+   & $dotnet build service/Restaurant.slnx --no-restore --no-incremental
+   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+   & $dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build
+   exit $LASTEXITCODE
+   ```
+
+   Expect three command exits of 0, four projects built and three tests passed with zero failed or skipped. Capture warnings, timings and actual counts. Expected artifacts include restore assets, generated props/targets, assemblies, symbols, generated C#, references and testhost files in the four ignored project `obj/` and `bin/` trees, plus ordinary Windows SDK, NuGet and testhost cache or temporary files.
+
+4. Report findings in chat. Inventory generated files with `Get-ChildItem -LiteralPath service -Recurse -Force -File | Where-Object { $_.FullName -match '[\\/](bin|obj)[\\/]' }`. Record the closing manifest, four locks, Git inventory, artifacts and discrepancies. Stop on the first changed input, extra path, unexpected result or interruption and mark unreached checks pending.
+
+#### Approved progress changes
+
+The expected incremental source diff is empty. The coordinator edits `docs/build-progress.md` before handoff and again after the reviewer returns. The opening edit records this approval, UTC session row, scope, commands and pending checks. Its handoff line is “M1b.4 r1 is in progress. `restaurant_reviewer` will inspect the service changes and run the locked restore, build and test gates.”
+
+The closing edit records actual paths, times, findings, exits, warnings, test counts, output inventory and hash comparisons. On success, record that the independent service review verified the service inventory, locked restore, nonincremental build and three handler cases. Set the next action to a separate M1c.1 r1 proposal from `restaurant_builder` for the foundation module. On a stop, retain M1b.3 r2 as the last pass and record the blocker and pending checks. Preserve earlier attempts. Inspect `git diff -- docs/build-progress.md` and run `git diff --check` after each progress edit.
+
+### Approved M1b.3 r2
+
+The developer approved `APPROVE M1b.3 r2` in chat. At `2026-12-07T19:22:21.4076376Z`, the coordinator verified branch `main` at `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. Git showed the progress edit, the deleted `service/tests/Restaurant.Tests/UnitTest1.cs` and the three untracked handler tests, with zero staged paths. All six opening Git commands exited 0. Git printed an LF-to-CRLF notice for the progress file.
+
+| Opening or comparison input | SHA-256 |
+|---|---|
+| Progress before approval | `15457E7529F5631B154DDD46E937C188DFE81F9E39F72D6B39B0BCDC1B299FB2` |
+| 23 opening inputs, including 16 service files | `EED76E159DE6310F2A1C7B6CF09DA4068C4AD8C70662274A808025295BDE18DA` |
+| 22 inputs for handoff, with progress checked separately | `74F4AE5C88E0959C0D6C4D32017DE9807ED01AD33AB13C76A2AA5140720E4C52` |
+| 19 retained inputs for close, including three tests and four locks | `4007705D41F834A514E2036709F3CA1D33C34C503F209A60D761E8DF190DBD91` |
+
+The builder proposed the exact three [source additions recorded for r1](#proposed-source-additions). Under each of `service/dnapp/lambdas/api-handler/`, `service/dnapp/lambdas/reports-handler/` and `service/dnapp/lambdas/report-sender/`, use `apply_patch` to delete `Class1.cs` and add `Function.cs`. The API returns JSON with status 404 for an unknown route. The reports worker returns the failed message IDs. The sender awaits delivery for the clock's UTC date. Each library registers the JSON serializer and each handler exposes public default and dependency-injection constructors.
+
+Run the following PowerShell inventory at opening, handoff and close. Verify the 23-input hash at opening. Verify the 22-input hash and the coordinator's updated progress hash at handoff. Verify the 19-input hash and inspect the six changed paths at close.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$base = (Get-Location).ProviderPath.TrimEnd('\') + '\'
+$servicePaths = @(Get-ChildItem -LiteralPath 'service' -Recurse -File -Force |
+    Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' } |
+    ForEach-Object {
+        if (-not $_.FullName.StartsWith($base, [StringComparison]::OrdinalIgnoreCase)) {
+            throw $_.FullName
+        }
+        $_.FullName.Substring($base.Length).Replace('\', '/')
+    })
+if ($servicePaths.Count -ne 16) { throw "Expected 16 service files, found $($servicePaths.Count)" }
+[string[]]$paths = @('AGENTS.md', '.codex/agents/restaurant-builder.toml',
+    '.agents/skills/propose-diff/SKILL.md', '.gitignore', 'docs/build-plan/scaffold.md',
+    'docs/build-progress.md', 'global.json') + $servicePaths
+[Array]::Sort($paths, [StringComparer]::Ordinal)
+$rows = @(foreach ($path in $paths) {
+    (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash + '  ' + $path
+})
+function ManifestHash([string[]]$lines) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $bytes = [Text.Encoding]::UTF8.GetBytes(($lines -join "`n") + "`n")
+        return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '')
+    } finally { $sha.Dispose() }
+}
+$rows
+ManifestHash $rows
+ManifestHash @($rows | Where-Object { -not $_.EndsWith('  docs/build-progress.md') })
+ManifestHash @($rows | Where-Object {
+    -not $_.EndsWith('  docs/build-progress.md') -and $_ -notmatch '/Class1\.cs$|/Function\.cs$'
+})
+```
+
+The builder will run the [SDK check and test block from r1](#proposed-commands-and-effects) once, using SDK `10.0.404` and `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore`. Expect exit 0 with three tests passed, zero failed and zero skipped. The test uses the existing package cache with zero expected downloads. It can update the four projects' ignored `bin/` and `obj/` outputs and temporary SDK and testhost files.
+
+Use the same Git inventory commands as r1 and check each exit code. At close, inspect the template deletions with `git diff`, read the new handlers and enumerate ignored build outputs with `Get-ChildItem`. Expect five unstaged tracked paths, six untracked files and zero staged paths. After each of the two coordinator progress edits, inspect `git diff -- docs/build-progress.md` and run `git diff --check`. The closing entry records actual paths, exit codes, test counts, warnings, artifacts, hash comparisons, UTC time and discrepancies. A pass leads to a separate M1b.4 r1 review proposal. A changed input, extra path, interruption or unexpected result stops r2.
+
+### Approved M1b.3 r1
+
+The developer approved `APPROVE M1b.3 r1` in chat. The builder proposed six source changes under `service/dnapp/lambdas/`. In each of `api-handler/`, `reports-handler/` and `report-sender/`, use `apply_patch` to delete the generated `Class1.cs` and add `Function.cs` in the same directory.
+
+The builder's proposal used branch `main` at `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. Its 23-file opening manifest had SHA-256 `AEA23D15BC823006601246993AB974409E03E34DDEBF18A947476507069BF7D1`. Its inputs were `AGENTS.md`, `.codex/agents/restaurant-builder.toml`, `.agents/skills/propose-diff/SKILL.md`, `.gitignore`, `docs/build-plan/scaffold.md`, `docs/build-progress.md`, `global.json`, and the 16 service source, project and lock files. The manifest uses ordinal-sorted repository-relative paths with forward slashes, each preceded by the uppercase SHA-256 and two spaces. UTF-8 lines end in LF, including the last line.
+
+| Proposed input | SHA-256 |
+|---|---|
+| Scaffold guide | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| Progress before approval | `D3BF37305E3725EDD397F8CCC1725D190E9540E015891F9446A802CA6A367351` |
+| API template | `507D6AD5E8BB0CB19E026F2546C0687D0DD0B86A7724ACB4CFA4822E8F16D455` |
+| Worker template | `6A91A56014361F1ABB0FC3E25B2EC172E45FF0FCB55F259EA62BD3B1C8347702` |
+| Sender template | `9D2891DD52B1EAAAF27E6D673B5FD25350FB2E36CF45B629D47DD0DFDA0A1166` |
+
+The three test and four lock hashes in the proposal match the hashes recorded under M1b.2 r1 results.
+
+#### Proposed source additions
+
+`api-handler/Function.cs`
+
+```csharp
+using Amazon.Lambda.APIGatewayEvents;
+using Amazon.Lambda.Core;
+using Amazon.Lambda.Serialization.SystemTextJson;
+
+[assembly: LambdaSerializer(typeof(DefaultLambdaJsonSerializer))]
+
+namespace APIHandler;
+
+public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatewayProxyResponse>> dispatch)
+{
+    public Function() : this(DispatchEmpty)
+    {
+    }
+
+    public Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
+    {
+        return dispatch(request, context);
+    }
+
+    private static Task<APIGatewayProxyResponse> DispatchEmpty(APIGatewayProxyRequest request, ILambdaContext context)
+    {
+        return Task.FromResult(new APIGatewayProxyResponse
+        {
+            StatusCode = 404,
+            Headers = new Dictionary<string, string> { ["Content-Type"] = "application/json" },
+            Body = """{"error":"Not Found"}"""
+        });
+    }
+}
+```
+
+`reports-handler/Function.cs`
+
+```csharp
+using Amazon.Lambda.Core;
+using Amazon.Lambda.Serialization.SystemTextJson;
+using Amazon.Lambda.SQSEvents;
+
+[assembly: LambdaSerializer(typeof(DefaultLambdaJsonSerializer))]
+
+namespace ReportsHandler;
+
+public class Function(Func<SQSEvent.SQSMessage, Task> processRecord)
+{
+    public Function() : this(static _ => Task.CompletedTask)
+    {
+    }
+
+    public async Task<SQSBatchResponse> FunctionHandler(SQSEvent batch, ILambdaContext context)
+    {
+        var failures = new List<SQSBatchResponse.BatchItemFailure>();
+        foreach (var record in batch.Records)
+        {
+            try
+            {
+                await processRecord(record);
+            }
+            catch (Exception)
+            {
+                failures.Add(new SQSBatchResponse.BatchItemFailure { ItemIdentifier = record.MessageId });
+            }
+        }
+
+        return new SQSBatchResponse(failures);
+    }
+}
+```
+
+`report-sender/Function.cs`
+
+```csharp
+using Amazon.Lambda.Core;
+using Amazon.Lambda.Serialization.SystemTextJson;
+
+[assembly: LambdaSerializer(typeof(DefaultLambdaJsonSerializer))]
+
+namespace ReportSender;
+
+public class Function(TimeProvider clock, Func<DateOnly, Task> deliver)
+{
+    public Function() : this(TimeProvider.System, static _ => Task.CompletedTask)
+    {
+    }
+
+    public async Task FunctionHandler(ILambdaContext context)
+    {
+        var date = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
+        await deliver(date);
+    }
+}
+```
+
+#### Proposed commands and effects
+
+After confirming the baseline, the coordinator would record approval and relay it to the builder. The builder would verify the remaining inputs, apply the six source changes, and run this block once from the repository root with access to the existing SDK and NuGet cache.
+
+```powershell
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$sdk = & $dotnet --version
+if ($LASTEXITCODE -ne 0 -or $sdk -ne '10.0.404') {
+    throw "Expected .NET SDK 10.0.404, got $sdk"
+}
+& $dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore
+exit $LASTEXITCODE
+```
+
+Expected exit 0 with three tests passed, zero failed and zero skipped. Expected downloads were zero. Generated files could include assemblies, symbols, generated sources, references, testhost files and MSBuild caches under each project's ignored `bin/` and `obj/` trees, and temporary SDK and testhost files.
+
+The inventory commands use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` with `rev-parse HEAD`, `status --porcelain=v1 --branch --untracked-files=all`, `diff --name-status`, `diff --cached --name-status`, `ls-files --others --exclude-standard` and `diff --check`. The builder would inspect the three template deletions with `git diff`, read the three additions, compare the other source and configuration hashes using `Get-FileHash -Algorithm SHA256`, and inventory ignored outputs with `Get-ChildItem`. Expected closing status on success was five unstaged tracked paths, six untracked files and zero staged paths.
+
+The coordinator's two proposed progress edits would record approval and the pending check before implementation, then actual paths, exit, test counts, warnings, artifacts, input hashes, UTC time and the next step. Each progress edit included `git diff -- docs/build-progress.md` and `git diff --check`. Passing would lead to the M1b.4 r1 independent review proposal. A changed input, extra path, interruption or unexpected result would stop r1 and preserve M1b.2 r1 as the last pass.
+
+### Approved M1b.2 r1
+
+The developer approved `APPROVE M1b.2 r1` in chat. At `2026-12-07T18:59:02.3909996Z` the coordinator verified branch `main` at `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`, with zero staged, unstaged or untracked paths. All three proposed test destinations were absent. Each library contained its generated `Class1.cs`. The tester found restored assets for all four projects and the package cache at `C:\Users\Admin\.nuget\packages\`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 21-file manifest | `BEF5652DFF4CF7CFD5EE58FFD03C8D4375E8A2918931D82EBBE6C433695C346A` |
+| `docs/build-progress.md` before approval | `435587823BF13FB14D011C8028656EB4190BA5411E187D02ACD0A1360C631F32` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `service/tests/Restaurant.Tests/UnitTest1.cs` | `0DDB814E5070556E09FB56A7424F3C15B0F362DF152C9486362BCE86606FA931` |
+| `service/tests/Restaurant.Tests/Restaurant.Tests.csproj` | `01D14ED8592DD2460095525E5EC56E089215735AFA2B644F9066102D2D819723` |
+| API lock | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| Reports worker lock | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| Sender lock | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| Test project lock | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+
+The manifest includes `AGENTS.md`, `.codex/agents/restaurant-tests.toml`, `.agents/skills/propose-diff/SKILL.md`, `.gitignore`, both documents above, `global.json`, and the 14 service files outside build outputs. Sort the repository-relative paths with forward slashes in ordinal order. Each UTF-8 line contains the uppercase file SHA-256, two spaces, the path and LF, including the final LF.
+
+#### Approved test-file changes
+
+Add `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. The parameterless constructor supplies the empty M1 route registry.
+
+```csharp
+using System.Text.Json;
+using Amazon.Lambda.APIGatewayEvents;
+using Amazon.Lambda.Core;
+using Moq;
+
+namespace Restaurant.Tests;
+
+public class ApiHandlerTests
+{
+    [Fact]
+    public async Task UnknownRouteReturnsNotFound()
+    {
+        var request = new APIGatewayProxyRequest
+        {
+            HttpMethod = "GET",
+            Path = "/missing-fixture"
+        };
+        var handler = new APIHandler.Function();
+
+        var response = await handler.FunctionHandler(request, Mock.Of<ILambdaContext>());
+
+        Assert.Equal(404, response.StatusCode);
+        using var body = JsonDocument.Parse(response.Body);
+        Assert.Equal("Not Found", body.RootElement.GetProperty("error").GetString());
+    }
+}
+```
+
+Add `service/tests/Restaurant.Tests/ReportsHandlerTests.cs`. The worker constructor accepts a `Func<SQSEvent.SQSMessage, Task>` processor.
+
+```csharp
+using Amazon.Lambda.Core;
+using Amazon.Lambda.SQSEvents;
+using Moq;
+
+namespace Restaurant.Tests;
+
+public class ReportsHandlerTests
+{
+    [Fact]
+    public async Task EmptyBatchReturnsNoFailuresAndProcessesNoRecords()
+    {
+        var processed = new List<SQSEvent.SQSMessage>();
+        var handler = new ReportsHandler.Function(record =>
+        {
+            processed.Add(record);
+            return Task.CompletedTask;
+        });
+        var batch = new SQSEvent { Records = [] };
+
+        var response = await handler.FunctionHandler(batch, Mock.Of<ILambdaContext>());
+
+        Assert.Empty(response.BatchItemFailures);
+        Assert.Empty(processed);
+    }
+}
+```
+
+Add `service/tests/Restaurant.Tests/ReportSenderTests.cs`. The sender constructor accepts `TimeProvider` and `Func<DateOnly, Task>`.
+
+```csharp
+using Amazon.Lambda.Core;
+using Moq;
+
+namespace Restaurant.Tests;
+
+public class ReportSenderTests
+{
+    [Fact]
+    public async Task AwaitsOneDeliveryForTheUtcDate()
+    {
+        var instant = new DateTimeOffset(2031, 2, 3, 0, 15, 0, TimeSpan.Zero);
+        var clock = new Mock<TimeProvider>();
+        clock.Setup(provider => provider.GetUtcNow()).Returns(instant);
+
+        var dates = new List<DateOnly>();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var timeout = TimeSpan.FromSeconds(10);
+        var handler = new ReportSender.Function(clock.Object, date =>
+        {
+            dates.Add(date);
+            started.TrySetResult();
+            return release.Task;
+        });
+
+        var invocation = handler.FunctionHandler(Mock.Of<ILambdaContext>());
+        try
+        {
+            await started.Task.WaitAsync(timeout);
+            Assert.False(invocation.IsCompleted);
+        }
+        finally
+        {
+            release.TrySetResult();
+        }
+
+        await invocation.WaitAsync(timeout);
+        Assert.Equal(new DateOnly(2031, 2, 3), Assert.Single(dates));
+    }
+}
+```
+
+Delete the template `service/tests/Restaurant.Tests/UnitTest1.cs` after adding the three named tests.
+
+```diff
+-namespace Restaurant.Tests;
+-
+-public class UnitTest1
+-{
+-    [Fact]
+-    public void Test1()
+-    {
+-
+-    }
+-}
+```
+
+#### Approved commands and effects
+
+The tester rechecks the handoff against the opening baseline, allowing the coordinator's progress edit, then applies the four test-file changes with `apply_patch`. Run the following PowerShell once from the repository root using the existing SDK and restored package cache. Request one-time Windows user/cache access for this invocation if required. The run needs zero downloads.
+
+```powershell
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+$sdk = & 'C:\Program Files\dotnet\dotnet.exe' --version
+if ($LASTEXITCODE -ne 0 -or $sdk.Trim() -ne '10.0.404') {
+    throw "Expected .NET SDK 10.0.404, got $sdk"
+}
+& 'C:\Program Files\dotnet\dotnet.exe' test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore
+exit $LASTEXITCODE
+```
+
+Expect exit 1 during test-project compilation, with `CS0234` for missing `Function` in each of `APIHandler`, `ReportsHandler` and `ReportSender`. xUnit executes zero cases. Build outputs can include Debug `net10.0` assemblies, symbols, generated C#, references and MSBuild caches under each project's ignored `bin/` and `obj/` trees, plus ordinary SDK temporary files. Stop on an environment error, unrelated diagnostic, unexpected success, changed input, extra source path or interruption.
+
+Use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` for `rev-parse HEAD`, `status --porcelain=v1 --branch --untracked-files=all`, `diff --name-status`, `diff --cached --name-status`, `ls-files --others --exclude-standard` and `diff --check`. Inspect the template deletion and the three added files directly, rehash the four locks with `Get-FileHash -Algorithm SHA256`, and inventory `bin/` and `obj/` with `Get-ChildItem`. Expect three added tests, one deleted template and the progress edit, with zero staged paths.
+
+The coordinator records the opening approval and pending red check. At close, record the actual paths, exit, diagnostics, test count, artifacts, lock hashes and UTC time. Inspect `git diff -- docs/build-progress.md` and `git diff --check` after each progress edit. A matching red check completes M1b.2 and makes a separate M1b.3 r1 builder proposal the next action. On a stop, keep M1b.1 r1 as the last pass and record the discrepancy and pending checks.
 
 ### Approved M1b.1 r1
 
@@ -1577,7 +1993,75 @@ Each package-add command printed the standard `--no-restore` warning that compat
 
 The builder's closing inventory at `2026-12-07T18:33:38.9509619Z` matched the proposal. Git reported the 15 additions above, one unstaged edit to the progress file and zero staged paths. All closing checks exited 0. The whitespace check passed with an LF-to-CRLF notice for the progress file. Locked restore, build and the three handler cases belong to later service steps.
 
+### M1b.2 r1
+
+The tester verified the handoff and 21-file opening manifest at `2026-12-07T19:00:24.8756961Z`. The single approved `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore` run used SDK `10.0.404` and built all three Lambda libraries. Test-project compilation exited 1 with exactly three `CS0234` errors. It produced zero warnings and zero unrelated diagnostics. xUnit executed zero cases.
+
+| Actual addition | Missing type | Line, column | File SHA-256 |
+|---|---|---|---|
+| `service/tests/Restaurant.Tests/ApiHandlerTests.cs` | `APIHandler.Function` | 18, 38 | `CD1B76902560C6C4DB8A9EDAFEFB889B650DF44045B97583E1EF23BCB7A3E277` |
+| `service/tests/Restaurant.Tests/ReportsHandlerTests.cs` | `ReportsHandler.Function` | 13, 42 | `0B2D2486922A197EB8D9DF5D836A65A1A96AAFA98495BBD92C6A3D3EE71B0CE1` |
+| `service/tests/Restaurant.Tests/ReportSenderTests.cs` | `ReportSender.Function` | 19, 40 | `32ED4FA7F33E149D1E0DF03FDDEAA8A34544F87CB9D6958195AF3C60EC4C4FE8` |
+
+The tester deleted `service/tests/Restaurant.Tests/UnitTest1.cs`. All three added bodies and the template deletion matched the proposal. The coordinator edited `docs/build-progress.md`. Each library had four ignored files under `bin/` and 20 under `obj/`. The test project had one Coverlet source-roots mapping under `bin/` and 15 files under `obj/`.
+
+| Project lock | Closing SHA-256 |
+|---|---|
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | `5F3BA4C778E1ED8AEA935C37767F4984F7D670D5CC6CA6E461134D0DBD165C25` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| `service/dnapp/lambdas/report-sender/packages.lock.json` | `F97C0F2BA8CD0C13143DA5438A3FF7C41AE03A5709F6A6BB242C561889FDEAF8` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+
+The closing inventory completed at `2026-12-07T19:01:14.3430143Z`. The four lock hashes matched the opening baseline. HEAD remained `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. All seven Git checks exited 0. Git showed the three added test paths as untracked, the template deletion and the progress edit as unstaged, and zero staged paths. The whitespace check passed with an LF-to-CRLF notice for the progress file.
+
+### M1b.3 r1
+
+The coordinator stopped during the opening inventory, before relaying the developer's approval. The service file listing called `[IO.Path]::GetRelativePath((Get-Location).Path, $_.FullName)`. Windows PowerShell reported `MethodNotFound` for each of the 16 files. The shell returned exit 0 because the errors were nonterminating. The listing produced no relative paths, and the coordinator did not verify the aggregate manifest.
+
+At `2026-12-07T19:14:04.5110514Z`, the stop inventory confirmed the proposed HEAD, the pre-edit progress hash and the expected dirty paths. Git reported the existing progress edit, the deleted `service/tests/Restaurant.Tests/UnitTest1.cs`, the three untracked handler tests and zero staged paths. The actual change for this attempt was the coordinator's edit to `docs/build-progress.md`. The builder made zero handler changes. The SDK check and test command did not run. This attempt produced zero build artifacts.
+
+### M1b.3 r2
+
+The builder verified the handoff at `2026-12-07T19:23:18.9245955Z`. The 22-input digest matched the approved value. The updated progress log matched the coordinator's SHA-256 of `056B36A42C1B9B5AF9949818E5CE0ECD0801EED32FB334C8F19FEF5C265B5327`.
+
+| Directory under `service/dnapp/lambdas/` | Deleted | Added | SHA-256 of addition |
+|---|---|---|---|
+| `api-handler/` | `Class1.cs` | `Function.cs` | `2EDC8FB2054735C7D80B081A9835825DF21A3E5DB607FE1665153E454DBFB57E` |
+| `reports-handler/` | `Class1.cs` | `Function.cs` | `43AEFC5A3F192F0327EDC9682768A1307B681325CF018F9A958CB442E5A38D52` |
+| `report-sender/` | `Class1.cs` | `Function.cs` | `CDCF0B6F4D97E96AC7EEDB182F1E6626EF1144464FC771AF196C52C3106623E1` |
+
+The builder inspected each addition and deletion against the approved hunks. The coordinator edited `docs/build-progress.md`. The single `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore` run used SDK `10.0.404`, built all four projects and exited 0 with zero warnings. xUnit reported three passed, zero failed and zero skipped in 85 ms.
+
+At `2026-12-07T19:24:05.4710536Z`, the builder verified the closing 19-input digest of `4007705D41F834A514E2036709F3CA1D33C34C503F209A60D761E8DF190DBD91`, including all three tests and four project locks. The progress hash matched the handoff. HEAD remained `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. All seven closing Git commands exited 0. Git showed the expected five unstaged tracked paths, six untracked files and zero staged paths. The whitespace check passed with an LF-to-CRLF notice for the progress file.
+
+Each Lambda project contained four ignored files under `bin/` and 20 under `obj/`. The test project contained 107 under `bin/` and 21 under `obj/`, including the test assembly, symbols, dependencies, testhost and intermediate build outputs. The builder reported no discrepancies.
+
+### M1b.4 r1
+
+The reviewer verified the handoff at `2026-12-08T09:19:53.8592521Z`. The 15-file scaffold, four deleted templates and six untracked files matched the approved M1b.1–3 proposals. Inspection covered the SDK pin, shared properties, all four projects and locks, 14 direct package references, three Lambda bindings and their constructors, serializers and local collaborators. The API has zero product routes.
+
+The single verification run used .NET SDK `10.0.404` and one-time Windows cache access. It started at `2026-12-08T09:20:26.6581917Z` and finished at `2026-12-08T09:20:45.6634342Z`.
+
+| Service check | Exit | Observed result |
+|---|---:|---|
+| Locked restore | 0 | All four projects restored. NuGet reported 540 ms per library and 544 ms for the test project. The output showed zero warnings and did not report package-download counts. |
+| Nonincremental build | 0 | All four projects built in 13.12 seconds, with zero warnings and zero errors. |
+| Test without rebuilding | 0 | Three passed, zero failed and zero skipped in 134 ms. The API returned a JSON 404 for the missing route, the empty SQS batch produced zero processor calls and batch failures, and the sender awaited one delivery for the fixed UTC date. |
+
+At `2026-12-08T09:21:02.3947556Z`, the closing digest of the 23 review inputs was `1F16392BB1FF6AFA2CDF74C1A8B6D174956F61AB63C4C298E7E1C4CB98DBF71A`. All four locks matched their opening hashes. The progress log matched the coordinator's handoff hash of `CBEE66C82E1D23AE737BC78873B673DF62E63E08292B09D3FD0D85CDC83B68DF`. The reviewer found no discrepancies.
+
+All reviewer Git commands exited 0. HEAD remained `bd8f08ba87bee045fe42262117340c0ee6ffe8e3`. The five unstaged tracked paths, six untracked files and zero staged paths matched the opening inventory. The whitespace check passed with an LF-to-CRLF notice for the progress file. The coordinator edited `docs/build-progress.md` for this review. The incremental source diff was empty.
+
+| Ignored output directory | Files under `bin/` | Files under `obj/` |
+|---|---:|---:|
+| `service/dnapp/lambdas/api-handler/` | 4 | 21 |
+| `service/dnapp/lambdas/report-sender/` | 4 | 21 |
+| `service/dnapp/lambdas/reports-handler/` | 4 | 21 |
+| `service/tests/Restaurant.Tests/` | 107 | 22 |
+
+The closing inventory included the four assets files and built assemblies, test dependencies and `testhost.dll`.
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1b.2 | Handler-test proposal pending. | The three handler cases await their own approval. | Request M1b.2 r1 from `restaurant_tests`. |
+| M1c.1 | Foundation module and provider lock pending. | The foundation slice awaits its implementation proposal. | Request a separate M1c.1 r1 proposal from `restaurant_builder`. |
