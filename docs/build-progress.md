@@ -2,7 +2,10 @@
 
 ## Current handoff
 - M1b.4 r1 passed. The independent service review verified the service inventory, locked restore, nonincremental build and three handler cases.
-- Next step is a separate M1c.1 r1 proposal from `restaurant_builder` for the foundation module.
+- M1c.1 r1 stopped before creating `foundation/`. Git Bash could not find `terraform` on its PATH.
+- M1c.1 r2 stopped at the lock-file comparison. Git Bash ran Terraform 1.14.7 and the module validated. The lock selects AWS 5.100.0 and records the initial exact constraint. The final configuration declares `~> 5.0`.
+- M1c.1 r3 passed. The AWS lock selects `5.100.0`, records `~> 5.0` and retains all 16 checksums.
+- M1c.2 r1 passed. The independent reviewer verified all four foundation files, formatting, backend-disabled initialization and validation. The next step is a separate M1d.1 r1 proposal from `restaurant_reviewer` for the root ignore review.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -29,6 +32,367 @@
 | M1b / M1b.3 / r1 | restaurant_builder / approval recorded 2026-12-07T19:14:04.5110514Z / APPROVE M1b.3 r1 | stopped before handoff | M1b.2 r1 passed with the expected compiler errors. The coordinator's opening manifest check was incomplete. | Approved M1b.3 r1 below. | Coordinator edited only `docs/build-progress.md`. See Check results for the inventory error. |
 | M1b / M1b.3 / r2 | restaurant_builder / 2026-12-07T19:22:21.4076376Z / APPROVE M1b.3 r2 | passed | M1b.2 r1 produced the expected compiler errors. The revised opening inventory passed. | Approved M1b.3 r2 below. | Replaced three Lambda templates with three handlers and edited `docs/build-progress.md`. Three tests passed. Closed 2026-12-07T19:24:25.0589854Z. |
 | M1b / M1b.4 / r1 | restaurant_reviewer / 2026-12-08T09:18:22.9617026Z / APPROVE M1b.4 r1 | passed | M1b.3 r2 passed. The coordinator verified the opening inventory and hashes. | Approved M1b.4 r1 below. | Coordinator edited only `docs/build-progress.md`. The service review produced an empty incremental source diff. All three gates passed. Closed 2026-12-08T09:21:20.2173077Z. |
+| M1c / M1c.1 / r1 | restaurant_builder / 2026-12-08T09:46:12.3136482Z / APPROVE M1c.1 r1 | stopped | M1b.4 r1 passed. Opening baseline matched. | Approved M1c.1 r1 below. | Coordinator edited only `docs/build-progress.md`. The Terraform lookup exited 1. The builder created zero files. Stop inventory at 2026-12-08T09:47:54.4855765Z. |
+| M1c / M1c.1 / r2 | restaurant_builder / 2026-12-08T10:03:52.0315231Z / APPROVE M1c.1 r2 | stopped | M1b.4 r1 passed. Git Bash lookup failed and the opening inventory matched. | Approved M1c.1 r2 below. | Installed Terraform 1.14.7 for the Windows user, added four foundation files and edited this log. The generated lock retained the initial constraint. Closed 2026-12-08T10:07:06.5044121Z. |
+| M1c / M1c.1 / r3 | restaurant_builder / 2026-12-08T10:20:12.0398038Z / APPROVE M1c.1 r3 | passed | M1c.1 r2 stopped at the lock comparison. The opening inventory matched. | Approved M1c.1 r3 below. | Edited `foundation/.terraform.lock.hcl` and `docs/build-progress.md`. Closed 2026-12-08T10:21:55.8818141Z. |
+| M1c / M1c.2 / r1 | restaurant_reviewer / 2026-12-08T12:02:53Z / APPROVE M1c.2 r1 | passed | M1c.1 r3 passed, opening inventory matched. | Approved M1c.2 r1 below. | Only the coordinator edited `docs/build-progress.md`. Source diff empty. Review closed 2026-12-08T12:05:14Z. |
+
+### Approved M1c.2 r1
+
+The coordinator recorded `APPROVE M1c.2 r1` and verified the opening inventory at 2026-12-08T12:02:53Z. M1c.1 r3 passed. `restaurant_reviewer` owns the independent comparison with the approved r2 and r3 changes and the section 5 foundation checks. The reviewer returns findings in chat. The coordinator owns both progress edits.
+
+HEAD is `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git reports one unstaged edit to this log, the four untracked foundation files below and zero staged paths. The ignored Windows AMD64 provider tree contains `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe`.
+
+| Opening input | SHA-256 |
+|---|---|
+| `foundation/backend.tf` | `393BCEE6BD8990F5DE130098B376E4C80C0C04698AB418E8EF7A3DD08594D6A6` |
+| `foundation/providers.tf` | `35C580E393F3A043F6E4817D2D1B13BB8E04D26CEBCB42685209CCF6F5129501` |
+| `foundation/variables.tf` | `D531B3430C905DF6F09CF4E00CEF00BAA9D5A8B8B61446F80CC9EE0CDEE15387` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `docs/build-progress.md` | `AB6E62C5A37F385A922CA01CDE57C827F8F95BC5CC2B4BC2FF495ABB499D5F91` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.agents/skills/scaffold-proof/SKILL.md` | `EBBE9ECB96DCF9724B8B3890B71D6BB1AAAF18BD490FDCAE4055B1E5F5856F8C` |
+
+Use `C:\Program Files\Git\bin\bash.exe --noprofile --norc` from the repository root. Compare the inventory before the first log edit, at reviewer handoff and after validation. The coordinator supplies the updated progress hash at handoff.
+
+```bash
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+g=(git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty)
+date -u '+%Y-%m-%dT%H:%M:%SZ'
+"${g[@]}" rev-parse HEAD
+"${g[@]}" status --porcelain=v1 -uall
+"${g[@]}" diff --name-status
+"${g[@]}" diff --cached
+"${g[@]}" ls-files --others --exclude-standard
+"${g[@]}" diff --check
+sha256sum AGENTS.md .gitignore .codex/agents/restaurant-reviewer.toml \
+  .agents/skills/{propose-diff,scaffold-proof}/SKILL.md \
+  docs/{build-plan/scaffold,build-progress}.md \
+  foundation/{backend,providers,variables}.tf foundation/.terraform.lock.hcl
+find foundation -type f | sort
+```
+
+Read the untracked files directly and compare them with scaffold section 3 and the approved builder proposals.
+
+```bash
+cat foundation/{backend,providers,variables}.tf foundation/.terraform.lock.hcl
+```
+
+Verify S3 backend encryption and lockfile use, the required string inputs `aws_region` and `account_id`, Terraform `>= 1.10.0, < 2.0.0`, `hashicorp/aws` with `~> 5.0`, the region binding `var.aws_region` and zero cloud resources. Verify AWS `5.100.0`, constraint `~> 5.0`, one `h1`, 15 `zh` checksums and the r3 byte hash in the lock.
+
+Run the foundation checks once. Check the version output before continuing to formatting.
+
+```bash
+set -euo pipefail
+export PATH=/usr/bin:/c/Users/Admin/AppData/Local/Programs/Terraform/1.14.7:$PATH
+export CHECKPOINT_DISABLE=1
+terraform -chdir=foundation version -json
+tmp_dir=$(mktemp -d)
+export TF_DATA_DIR="$(cygpath -am "$tmp_dir")"
+echo "$TF_DATA_DIR"
+terraform -chdir=foundation fmt -check -recursive
+terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform -chdir=foundation validate
+find "$tmp_dir" -type f | sort
+```
+
+Expect Terraform `1.14.7` on `windows_amd64`, formatting exit 0 with empty output, initialization exit 0 using the locked provider and validation exit 0 with `Success! The configuration is valid.` Initialization may contact HashiCorp's registry and release service for metadata, checksums and the Windows package. Expect the provider executable and license under the fresh temporary provider tree. Record the actual temp path and files, exits, warnings and diagnostics. Compare the closing hashes and existing ignored provider inventory. Stop on a changed input, extra path, failed command, unexpected result or interruption and record the first pending check.
+
+**Expected incremental source diff is empty.** Edit `docs/build-progress.md` twice. After approval, update Current handoff and Open work to show the review in progress, append the approval to Session attempts and record this proposal. After the report, update the handoff and attempt with the observed status, actual changed paths and UTC, then append the evidence under Check results. On pass, record the M1d.1 r1 root ignore review proposal as Open work. On stop, record the discrepancy, first pending check and owner. Preserve earlier attempts.
+
+```diff
+@@ Current handoff / Open work
+-Request M1c.2 r1 from restaurant_reviewer.
++M1c.2 r1 independent foundation review is in progress.
+@@ Session attempts / Approved M1c.2 r1
++M1c.2 r1 | restaurant_reviewer | <UTC> | APPROVE M1c.2 r1 | in progress | <approved proposal and baseline>
+@@ Closing progress edit
+-M1c.2 r1 independent foundation review is in progress.
++M1c.2 r1 <passed or stopped> | <observations, actual paths, closing UTC and next action>
++Check results | <review UTCs, hashes, HCL findings, lock, command results, artifacts and source diff>
+```
+
+Inspect the progress diff and check whitespace after each coordinator edit.
+
+```bash
+"${g[@]}" diff -- docs/build-progress.md
+"${g[@]}" diff --check
+```
+
+
+### Approved M1c.1 r3
+
+The coordinator recorded `APPROVE M1c.1 r3` at 2026-12-08T10:20:12.0398038Z. The builder owns the one-line lock edit. The coordinator owns both progress edits.
+
+M1c.1 r2 initialized the module with backend access disabled and passed validation. Its lock retained the initial exact constraint. At r3 opening, HEAD was `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git showed one unstaged edit to `docs/build-progress.md`, four untracked foundation files listed below, and zero staged paths. The two ignored provider files were the license and Windows AMD64 provider executable from r2.
+
+| Opening input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `docs/build-progress.md` before approval | `29FCD6959285ADD4724E3EA56E621A79F223F2293558E790016BDC12C8F94045` |
+| `foundation/backend.tf` | `393BCEE6BD8990F5DE130098B376E4C80C0C04698AB418E8EF7A3DD08594D6A6` |
+| `foundation/providers.tf` | `35C580E393F3A043F6E4817D2D1B13BB8E04D26CEBCB42685209CCF6F5129501` |
+| `foundation/variables.tf` | `D531B3430C905DF6F09CF4E00CEF00BAA9D5A8B8B61446F80CC9EE0CDEE15387` |
+| `foundation/.terraform.lock.hcl` | `625BD2CDAD3E1BD2C337217630E4C2DDCD3FBA8C5AB918DBEB331444820EFA26` |
+
+```diff
+--- foundation/.terraform.lock.hcl
++++ foundation/.terraform.lock.hcl
+@@ provider "registry.terraform.io/hashicorp/aws" {
+   version     = "5.100.0"
+-  constraints = "5.100.0"
++  constraints = "~> 5.0"
+   hashes = [
+```
+
+Run the following inventory from the repository root in Windows PowerShell. The coordinator compares the opening values before editing the log. The builder repeats the comparison with the coordinator's updated progress hash at handoff and repeats the inventory after validation with the new lock hash.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$repoGit = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+$inputs = 'AGENTS.md','.agents/skills/propose-diff/SKILL.md','.codex/agents/restaurant-builder.toml',
+          'docs/build-plan/scaffold.md','.gitignore','docs/build-progress.md','foundation/backend.tf',
+          'foundation/providers.tf','foundation/variables.tf','foundation/.terraform.lock.hcl'
+git @repoGit rev-parse HEAD
+git @repoGit status --porcelain=v1 -uall
+git @repoGit diff --cached --name-status
+Get-FileHash -Algorithm SHA256 -LiteralPath $inputs | Format-List Path,Hash
+Get-ChildItem -LiteralPath foundation -Force -Recurse -File | Select-Object -ExpandProperty FullName
+```
+
+Use the r2 installation. Verify the predicted SHA-256 before and after writing the lock. The expected one-line change preserves the selected version, one h1 checksum and 15 zh checksums.
+
+```powershell
+$tf = 'C:\Users\Admin\AppData\Local\Programs\Terraform\1.14.7\terraform.exe'
+$env:CHECKPOINT_DISABLE = '1'
+$versionJson = & $tf -chdir=foundation version -json
+if ($LASTEXITCODE -ne 0) { throw "terraform version exited $LASTEXITCODE" }
+$version = $versionJson | Out-String | ConvertFrom-Json
+if ($version.terraform_version -ne '1.14.7' -or $version.platform -ne 'windows_amd64' -or
+    $version.provider_selections.'registry.terraform.io/hashicorp/aws' -ne '5.100.0') {
+    throw 'Unexpected Terraform version, platform or provider selection'
+}
+
+$lock = (Resolve-Path -LiteralPath 'foundation/.terraform.lock.hcl').Path
+$before = '625BD2CDAD3E1BD2C337217630E4C2DDCD3FBA8C5AB918DBEB331444820EFA26'
+$after  = '6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792'
+if ((Get-FileHash -LiteralPath $lock).Hash -ne $before) { throw 'Opening lock mismatch' }
+$ascii = [Text.Encoding]::ASCII
+$oldText = $ascii.GetString([IO.File]::ReadAllBytes($lock))
+$newText = $oldText.Replace('  constraints = "5.100.0"', '  constraints = "~> 5.0"')
+$newBytes = $ascii.GetBytes($newText)
+$digest = [Security.Cryptography.SHA256]::Create().ComputeHash($newBytes)
+if ([BitConverter]::ToString($digest).Replace('-','') -ne $after) { throw 'Proposed bytes mismatch' }
+[IO.File]::WriteAllBytes($lock, $newBytes)
+if ((Get-FileHash -LiteralPath $lock).Hash -ne $after) { throw 'Written lock mismatch' }
+
+& $tf -chdir=foundation fmt -check -diff
+if ($LASTEXITCODE -ne 0) { throw "terraform fmt exited $LASTEXITCODE" }
+& $tf -chdir=foundation validate -no-color
+if ($LASTEXITCODE -ne 0) { throw "terraform validate exited $LASTEXITCODE" }
+```
+
+Expect zero downloads and new files, format exit 0 with empty output, and validation exit 0 with `Success! The configuration is valid.` Check the closing inventory, including the two existing ignored package files. The coordinator inspects the progress diff and runs the whitespace check after each progress edit.
+
+```powershell
+git @repoGit diff -- docs/build-progress.md
+git @repoGit diff --check
+```
+
+On success, record the handoff UTC and progress hash, CLI version and platform, provider version, constraint and lock hash, format and validation results, diagnostics, actual changed paths, ignored outputs, staged count, Git checks and UTC. Close the r3 row and set the next step to a separate M1c.2 r1 proposal from `restaurant_reviewer`. On a changed input, extra path, failed command, unexpected result or interruption, stop and record the command or comparison, diagnostic, partial changes, UTC and first pending check. Preserve earlier attempts.
+
+### Approved M1c.1 r2
+
+The coordinator recorded `APPROVE M1c.1 r2` and verified the opening inventory at `2026-12-08T10:03:52.0315231Z`. M1b.4 r1 passed. M1c.1 r1 stopped at CLI lookup. The branch was `main` at `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git showed one unstaged edit to `docs/build-progress.md`, zero staged paths and zero untracked paths. Both `foundation/` and the proposed CLI version directory were absent.
+
+The builder reported that native Git Bash 5.2.26 with `/usr/bin` prepended to PATH returned exit 1 for `type -a terraform`. PowerShell's `Get-Command terraform,terraform.exe -All` found no executable. Searches of the usual package-manager, tool, version-manager, IDE, Downloads and cache locations found no candidate. Windows denied enumeration of the protected `Temp\msdtadmin` directory.
+
+| Opening input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `docs/build-progress.md` before approval | `995E80866BBDB36B3A1DCC23BDF124F4C67278AE4A928C1260A675A059D40C9D` |
+
+| Change | Path | Intended content |
+|---|---|---|
+| Add | `foundation/backend.tf` | Partial S3 backend with encryption and lockfile support. |
+| Add | `foundation/variables.tf` | Required string inputs `aws_region` and `account_id`. |
+| Add | `foundation/providers.tf` | Terraform `>= 1.10.0, < 2.0.0` and `hashicorp/aws` in `var.aws_region`. Initialize with `= 5.100.0`, then `~> 5.0`. |
+| Generate | `foundation/.terraform.lock.hcl` | Provider selection `5.100.0`, final constraint and package checksums. |
+| Edit | `docs/build-progress.md` | Coordinator records approval before handoff and results after the builder returns. |
+
+The approved commands run from the repository root. The builder repeats the inventory with the progress hash from the coordinator's handoff.
+
+```powershell
+$repoGit = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+$inputs = 'AGENTS.md','.agents/skills/propose-diff/SKILL.md','.codex/agents/restaurant-builder.toml','docs/build-plan/scaffold.md','.gitignore','docs/build-progress.md'
+$cliDir = 'C:\Users\Admin\AppData\Local\Programs\Terraform\1.14.7'
+git @repoGit rev-parse HEAD
+git @repoGit status --porcelain=v1 --branch -uall
+git @repoGit diff --cached --name-status
+Get-FileHash -Algorithm SHA256 -LiteralPath $inputs
+Test-Path -LiteralPath foundation
+Test-Path -LiteralPath $cliDir
+```
+
+Install the per-user Windows AMD64 CLI at the versioned path. Verify the archive against the published SHA-256 before extraction. Retain the executable and packaged license. Remove the verified temporary ZIP after extraction.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+if (Test-Path -LiteralPath $cliDir) { throw 'CLI destination already exists' }
+New-Item -ItemType Directory -Path $cliDir | Out-Null
+$zip = Join-Path $cliDir 'terraform_1.14.7_windows_amd64.zip'
+$uri = 'https://releases.hashicorp.com/terraform/1.14.7/terraform_1.14.7_windows_amd64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $zip
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+if ($actual -ne 'e81958c47acde7bb64e0126c5c45c3919da1ecd51042d84e79030835cbbfdd0c') {
+    throw "Terraform ZIP checksum mismatch: $actual"
+}
+Expand-Archive -LiteralPath $zip -DestinationPath $cliDir
+Remove-Item -LiteralPath $zip
+Get-ChildItem -LiteralPath $cliDir -File | Select-Object Name,Length
+```
+
+Select the installed CLI for this Git Bash process and check its version and platform. Lines 315 through 358 of the hash-checked guide contain the approved Bash body. It guards the destination, creates the three configuration files, runs `terraform init -backend=false -input=false` twice, then runs `terraform fmt` and `terraform validate`. Expect all four commands to exit zero. The module declares zero resources. Initialization may download AWS registry metadata and the provider, with the provider executable and packaged license under ignored `foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`.
+
+```powershell
+$guide = Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/scaffold.md
+$preflight = @'
+set -euo pipefail
+export PATH=/usr/bin:/c/Users/Admin/AppData/Local/Programs/Terraform/1.14.7:$PATH
+export CHECKPOINT_DISABLE=1
+command -v terraform
+version=$(terraform version | tr -d '\r')
+printf '%s\n' "$version"
+grep -Fxq 'Terraform v1.14.7' <<< "$version"
+grep -Fxq 'on windows_amd64' <<< "$version"
+'@
+$scriptBody = $preflight.Replace("`r","") + "`n" + ($guide[314..357] -join "`n") + "`nexit 0 # end"
+$scriptBody | & 'C:\Program Files\Git\bin\bash.exe' --noprofile --norc -s
+if ($LASTEXITCODE -ne 0) { throw "Git Bash exited $LASTEXITCODE" }
+```
+
+```powershell
+Get-Content -LiteralPath foundation/backend.tf,foundation/variables.tf,foundation/providers.tf,foundation/.terraform.lock.hcl
+Get-FileHash -Algorithm SHA256 -LiteralPath foundation/.terraform.lock.hcl
+Get-ChildItem -LiteralPath foundation -Recurse -Force -File | Select-Object -ExpandProperty FullName
+git @repoGit check-ignore -v -- foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/
+git @repoGit ls-files --others --exclude-standard
+git @repoGit status --porcelain=v1 --branch -uall
+git @repoGit diff --cached --name-status
+git @repoGit diff -- docs/build-progress.md
+git @repoGit diff --check
+```
+
+On success, record actual UTCs, CLI path/version/platform, verified archive hash, installed files, both initializations, provider version/constraint/checksums, lock SHA-256, formatting, validation, diagnostics, actual changed paths, ignored outputs and Git inventory. Expect four untracked foundation files, one unstaged progress edit and zero staged paths. Close the r2 row and hand off to a separate M1c.2 r1 proposal from `restaurant_reviewer`. On a changed input, interruption, extra path or unexpected result, stop and record the command, diagnostic, exit, UTC, actual partial installation and repository paths, and first pending check. Inspect the progress diff and run `git diff --check` after each progress edit.
+
+### Approved M1c.1 r1
+
+The coordinator recorded the developer's `APPROVE M1c.1 r1` at `2026-12-08T09:46:12.3136482Z`. The builder proposed this foundation step after M1b.4 r1 passed. Opening inventory confirmed HEAD `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`, a clean working tree and index, and an absent `foundation/` directory. The builder observed branch `main` and Git Bash at `C:\Program Files\Git\bin\bash.exe`. PowerShell did not resolve Terraform during proposal preparation.
+
+| Opening input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `20E72C4DC2A60637FDD444002C018767B685B2969F8AC97999DCFCCA99AEDB5C` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `.gitignore` | `9446DC4DF4557B6078C11C742ABD6184999150D84713B8C87881099E00467E62` |
+| `docs/build-progress.md` | `9CA7947C24207548FA3D467AD00E50B581E5F4A0B880AAEF3E1512575FC055E2` |
+
+Opening inventory in PowerShell at the repository root:
+
+```powershell
+$repoGit = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @repoGit rev-parse HEAD
+git @repoGit status --porcelain=v1 -uall
+git @repoGit diff --cached --name-status
+Get-FileHash -Algorithm SHA256 -LiteralPath AGENTS.md,.agents/skills/propose-diff/SKILL.md,.codex/agents/restaurant-builder.toml,docs/build-plan/scaffold.md,.gitignore,docs/build-progress.md
+Test-Path -LiteralPath foundation
+```
+
+After verifying the coordinator's handoff and updated progress-file hash, the builder runs this block once at the repository root through `"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -s`.
+
+```bash
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+test ! -e foundation
+command -v terraform
+version_output=$(terraform version)
+printf '%s\n' "$version_output"
+[[ ${version_output%%$'\n'*} =~ ^Terraform\ v1\.([0-9]+)\.[0-9]+ ]]
+(( 10#${BASH_REMATCH[1]} >= 10 ))
+
+mkdir -p foundation
+(
+  cd foundation
+  cat > backend.tf <<'HCL'
+terraform {
+  backend "s3" {
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+HCL
+  cat > variables.tf <<'HCL'
+variable "aws_region" {
+  type = string
+}
+variable "account_id" {
+  type = string
+}
+HCL
+  write_providers() {
+    cat > providers.tf <<HCL
+terraform {
+  required_version = ">= 1.10.0, < 2.0.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "$1"
+    }
+  }
+}
+provider "aws" {
+  region = var.aws_region
+}
+HCL
+  }
+  write_providers '= 5.100.0'
+  terraform init -backend=false -input=false
+  write_providers '~> 5.0'
+  terraform init -backend=false -input=false
+  terraform fmt
+  terraform validate
+)
+```
+
+The builder adds `foundation/backend.tf`, `foundation/variables.tf` and `foundation/providers.tf` with the HCL shown above. The module declares zero resources. Initialization retrieves the AWS provider from the registry and HashiCorp distribution endpoints or a configured mirror/cache. The second initialization should retain version `5.100.0` and record `~> 5.0` and the package checksums in `foundation/.terraform.lock.hcl`. The ignored directory `foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/<platform>/` should contain the executable and packaged license. The expected Windows AMD64 executable is `terraform-provider-aws_v5.100.0_x5.exe`. Both initializations, formatting and validation should exit zero, with `Success! The configuration is valid.` from validation.
+
+```powershell
+Get-Content -LiteralPath foundation/backend.tf,foundation/providers.tf,foundation/variables.tf,foundation/.terraform.lock.hcl
+Get-FileHash -Algorithm SHA256 -LiteralPath foundation/.terraform.lock.hcl
+Get-ChildItem -LiteralPath foundation -Recurse -Force -File | Select-Object -ExpandProperty FullName
+git @repoGit check-ignore -v -- foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/
+git @repoGit ls-files --others --exclude-standard -- foundation/
+git @repoGit status --porcelain=v1 -uall
+git @repoGit diff --cached --name-status
+git @repoGit diff -- docs/build-progress.md
+git @repoGit diff --check
+```
+
+Expect four untracked foundation files, one unstaged progress edit and zero staged paths. For this step the coordinator edits this progress file to record approval and results. On success, record the CLI version and platform, both initialization results, format and validation results, warnings, provider checksums, lock SHA-256, actual paths and Git inventory. Update the handoff and open work to request an M1c.2 r1 proposal from `restaurant_reviewer`. On a changed input, failed prerequisite, interrupted command, extra path or unexpected result, stop and record the last command, diagnostic, actual paths, pending checks and next action.
 
 ### Approved M1b.4 r1
 
@@ -2061,7 +2425,62 @@ All reviewer Git commands exited 0. HEAD remained `bd8f08ba87bee045fe42262117340
 
 The closing inventory included the four assets files and built assemblies, test dependencies and `testhost.dll`.
 
+### M1c.1 r1
+
+The builder ran the approved Git Bash block once with normal Windows access. The directory guard passed. The next command, `command -v terraform`, exited 1 with empty stdout and stderr. Git Bash could not resolve the CLI on its PATH. Execution stopped before the version check and directory creation. Both provider initializations, formatting and validation remain pending.
+
+At `2026-12-08T09:47:54.4855765Z`, the builder confirmed that `foundation/` was absent. The attempt produced zero module files, provider files or locks. HEAD was `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. The only changed path was the coordinator's unstaged edit to `docs/build-progress.md`, with SHA-256 `AF95CC6FAE3333530F456E2BEC40180C16F0A45036F55EBB9A87C4587196420C` before this closing entry. The staged inventory was empty.
+
+### M1c.1 r2
+
+The builder verified the handoff at `2026-12-08T10:05:10.3498745Z`, including progress SHA-256 `DE6FD44DBD85CE0C8E323B0349F5C4A64ACC028D7645508A3794F048A0D2FD14`. Installation ran from `10:05:27.0414172Z` to `10:05:54.6289410Z` and exited 0. The Windows AMD64 archive matched SHA-256 `e81958c47acde7bb64e0126c5c45c3919da1ecd51042d84e79030835cbbfdd0c`. The installation left `terraform.exe` (102,927,496 bytes) and `LICENSE.txt` (4,922 bytes) in `C:\Users\Admin\AppData\Local\Programs\Terraform\1.14.7`.
+
+Native Git Bash ran the approved block from `10:06:13.0374446Z` to `10:06:25.3527029Z`. The version checks selected the installed Terraform v1.14.7 on `windows_amd64`.
+
+| Command or check | Result |
+|---|---|
+| First `terraform init -backend=false -input=false` | Exit 0. Installed HashiCorp-signed `hashicorp/aws` 5.100.0. |
+| Second `terraform init -backend=false -input=false` | Exit 0. Reused the selected provider after the configuration changed to `~> 5.0`. |
+| `terraform fmt` | Exit 0 with empty output. |
+| `terraform validate` | Exit 0 with `Success! The configuration is valid.` Terraform emitted zero warnings. |
+| Closing file inspection with `Get-Content` | The read succeeded. The manual comparison failed. The lock contains `version = "5.100.0"` and `constraints = "5.100.0"`. The expected constraint from the final `providers.tf` is `~> 5.0`. Execution stopped at this discrepancy. |
+
+The builder added `foundation/backend.tf`, `foundation/variables.tf`, `foundation/providers.tf` and `foundation/.terraform.lock.hcl`. The lock contains one `h1` checksum (`h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`) and 15 `zh` entries. The SHA-256 of the entire lock, including all 16 entries, is `625BD2CDAD3E1BD2C337217630E4C2DDCD3FBA8C5AB918DBEB331444820EFA26`.
+
+The closing inventory showed the four foundation files as untracked, the coordinator's unstaged edit to `docs/build-progress.md`, and zero staged paths. Line 20 of `.gitignore` covers the two generated provider files, `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe`, under `foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`. All builder Git checks exited 0. Git printed an LF-to-CRLF notice for the progress file. The first pending check is the lock constraint comparison.
+
+### M1c.1 r3
+
+The builder verified the handoff inventory at `2026-12-08T10:21:25.4104809Z`, including the progress SHA-256 of `990B020BF2E35A44C2738D7B437C2FC0DBFB041C3FA12C91DE96505AF4E21AEC`. From `2026-12-08T10:21:41.5170685Z` to `2026-12-08T10:21:43.7771620Z`, the builder ran the approved lock edit and Terraform checks.
+
+| Command | Exit | Observed result |
+|---|---:|---|
+| `terraform -chdir=foundation version -json` | 0 | Terraform 1.14.7 on `windows_amd64` selected `registry.terraform.io/hashicorp/aws` 5.100.0. |
+| `terraform -chdir=foundation fmt -check -diff` | 0 | Empty output. |
+| `terraform -chdir=foundation validate -no-color` | 0 | `Success! The configuration is valid.` Zero warnings. |
+
+The builder edited one line in `foundation/.terraform.lock.hcl`, changing the constraint from `5.100.0` to `~> 5.0`. At `2026-12-08T10:21:55.8818141Z` the closing SHA-256 matched the predicted `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792`. The lock retained the provider version and all 16 original checksum entries byte for byte. The other nine input hashes matched the handoff.
+
+All six builder Git commands exited 0. HEAD remained `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git showed the coordinator's unstaged edit to `docs/build-progress.md`, the four untracked foundation files from r2 and zero staged paths. The ignored Windows AMD64 provider directory contained its existing `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe`. This run added zero files.
+
+### M1c.2 r1
+
+The independent reviewer checked the handoff at `2026-12-08T12:04:21Z`. The four untracked foundation files matched the approved M1c.1 r2 and r3 changes. The S3 backend enables encryption and lockfile use. The module requires string inputs `aws_region` and `account_id`, requires Terraform `>= 1.10.0, < 2.0.0`, binds the AWS provider region to `var.aws_region` and declares zero cloud resources.
+
+| Foundation check | Exit | Observed result |
+|---|---:|---|
+| `terraform -chdir=foundation version -json` | 0 | Terraform 1.14.7 on `windows_amd64`, AWS 5.100.0. |
+| `terraform -chdir=foundation fmt -check -recursive` | 0 | Empty output. |
+| `terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly` | 0 | Installed HashiCorp-signed AWS 5.100.0 in the fresh data directory. |
+| `terraform -chdir=foundation validate` | 0 | `Success! The configuration is valid.` |
+
+Terraform emitted zero warnings. The fresh data directory was `C:/Users/Admin/AppData/Local/Temp/tmp.oXX3psEzAI`. Its two files were `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe` under `providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`. The existing ignored provider directory under `foundation/.terraform/` retained its two files.
+
+At `2026-12-08T12:05:14Z`, all 11 closing input hashes matched the handoff. The lock retained AWS `5.100.0`, constraint `~> 5.0`, one `h1`, 15 `zh` checksums and SHA-256 `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792`. The progress hash through the review was `4967C21F147A4FA751543636F83ADE8BE696C107C85D140C84E1C95B683B6435`.
+
+The incremental source diff was empty. HEAD remained `41a70dabbaea0146c928eb9a4d11bbdcd4647e07`. Git reported the coordinator's unstaged edit to `docs/build-progress.md`, the four pre-existing untracked foundation files and zero staged paths. All reviewer Git checks exited 0. Git printed an LF-to-CRLF notice for the progress file.
+
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M1c.1 | Foundation module and provider lock pending. | The foundation slice awaits its implementation proposal. | Request a separate M1c.1 r1 proposal from `restaurant_builder`. |
+| M1d.1 | Root ignore review is pending. | Independent foundation review passed. | Request M1d.1 r1 from `restaurant_reviewer` to check the root ignore rules against scaffold section 4. |
