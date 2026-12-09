@@ -12,6 +12,12 @@
 - M1 passed with M1d.2 r3. The independent clean-build review passed the browser, service and foundation gates and verified the closing inventory. The next step is a separate SERVICE-BOOT r1 proposal.
 - SERVICE-BOOT r1 installed. Fresh-session discovery pending.
 - SERVICE-BOOT.DISCOVER r1 passed. The session loaded the approved repository instructions, four project agents and four project skills. Next proposal: M2a.PLAN r1 from restaurant_planner.
+- M2a.PLAN r1 stopped at planner handoff on a usage limit. Both planner documents are pending. The next proposal is M2a.PLAN r2 from `restaurant_planner`.
+- M2a.PLAN r2 passed. The dispatch plan and acceptance definitions are ready for M2a.PLAN-REVIEW r1 from `restaurant_reviewer`.
+- M2a.PLAN-REVIEW r1 stopped during declaration comparison. The reviewer's extraction included prose. The next proposal is M2a.PLAN-REVIEW r2 from `restaurant_reviewer`, with extraction restricted to operation table rows.
+- M2a.PLAN-REVIEW r2 matched all 69 operation declarations and found a gap in three report-download cases. Before M2a.TEST, `restaurant_planner` must propose exact filename assertions for CSV, PDF and XLS.
+- M2a.PLAN r3 corrected all three filename definitions and passed its checks. The next proposal is M2a.PLAN-REVIEW r3 from `restaurant_reviewer`.
+- M2a.PLAN-REVIEW r3 passed. The independent reviewer confirmed the exact CSV, PDF and XLS filename definitions. The next proposal is M2a.TEST r1 from `restaurant_tests`.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -48,6 +54,103 @@
 | M1d / M1d.2 / r3 | restaurant_reviewer / 2026-12-08T17:41:20.7680236Z / APPROVE M1d.2 r3 | passed | M1d.1 r1 passed. R2 stopped before the clean install. The opening inventory and hashes matched. | Approved M1d.2 r3 below. | Only the coordinator edited `docs/build-progress.md`. All three gates passed. The closing inventory matched at `2026-12-08T17:46:13.1017900Z`. |
 | SERVICE-BOOT / SERVICE-BOOT / r1 | Main-session coordinator / 2026-12-08T18:11:03.3587021Z / APPROVE SERVICE-BOOT r1 | installed | M1d.2 r3 passed. All six guides are present. The opening inventory and hashes matched. | Approved SERVICE-BOOT r1 below. | Added three definitions, appended the instructions to `AGENTS.md` and updated this progress log. Byte comparison passed at `2026-12-08T18:12:27.8098884Z`. |
 | SERVICE-BOOT / SERVICE-BOOT.DISCOVER / r1 | Main-session coordinator / 2026-12-08T18:22:31.4561584Z / APPROVE SERVICE-BOOT.DISCOVER r1 | passed | M1d.2 r3 passed. SERVICE-BOOT r1 installed. Fresh-session opening baseline matched. | Approved SERVICE-BOOT.DISCOVER r1 below. | Edited only `docs/build-progress.md`. The client exposed all four project agents and four project skills. Closing inventory verified at `2026-12-08T18:23:30.1963182Z`. |
+| M2a / M2a.PLAN / r1 | restaurant_planner / 2026-12-08T18:52:56.8531632Z / APPROVE M2a.PLAN r1 | stopped | M1d.2 r3 and SERVICE-BOOT.DISCOVER r1 passed. Opening baseline matched. | Approved M2a.PLAN r1 below. | Coordinator edited only `docs/build-progress.md`. A usage limit interrupted the planner. The stop inventory at 2026-12-09T09:33:48.1517010Z found zero planner additions. |
+| M2a / M2a.PLAN / r2 | restaurant_planner / 2026-12-09T10:57:38.6288610Z / APPROVE M2a.PLAN r2 | passed | M1d.2 r3 and SERVICE-BOOT.DISCOVER r1 passed. The post-r1 baseline matched. | Approved M2a.PLAN r2 below. | Planner added `docs/plans/M2a.md` and `docs/acceptance-ledger.md`. Coordinator edited this log. See Check results for the 69 declarations, 109 cases and closing inventory. |
+| M2a / M2a.PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-09T12:36:03.9952100Z / APPROVE M2a.PLAN-REVIEW r1 | stopped | M2a.PLAN r2 passed. Opening baseline matched. | Approved M2a.PLAN-REVIEW r1 below. | Coordinator edited only `docs/build-progress.md`. The comparison failed on a missing gateway field after extracting prose. Closing inventory matched at 2026-12-09T12:37:58Z. |
+| M2a / M2a.PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-09T12:50:47.6559745Z / APPROVE M2a.PLAN-REVIEW r2 | correction required | M2a.PLAN r2 passed. Post-r1 opening inventory and hashes matched. | Approved M2a.PLAN-REVIEW r2 below. | Coordinator edited only `docs/build-progress.md`. All 69 declarations matched. Three ledger cases check only the filename extension. Reviewer closed at 2026-12-09T12:53:44.6076453Z. |
+| M2a / M2a.PLAN / r3 | restaurant_planner / 2026-12-09T14:33:27.2372994Z / APPROVE M2a.PLAN r3 | passed | M2a.PLAN-REVIEW r2 identified three filename checks. Opening inventory and four hashes matched. | Approved M2a.PLAN r3 below. | Planner edited three rows in `docs/acceptance-ledger.md`. Coordinator edited `docs/build-progress.md`. All three definition checks and the ledger hash matched at close. |
+| M2a / M2a.PLAN-REVIEW / r3 | restaurant_reviewer / 2026-12-09T14:45:01Z / APPROVE M2a.PLAN-REVIEW r3 | passed | M2a.PLAN r3 corrected three definitions. Opening inventory and four hashes matched. | Approved M2a.PLAN-REVIEW r3 below. | Coordinator edited only `docs/build-progress.md`. The reviewer confirmed all three filenames. Closing inventory matched. |
+
+### Approved M2a.PLAN-REVIEW r3
+
+The developer approved `APPROVE M2a.PLAN-REVIEW r3` in chat. Opening HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2`. The index was clean. Git listed one unstaged edit to this log and two untracked files, the ledger and plan.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `E57384FA5D1F5A36275A91D747AF658D2B8B75E76BC6A9B980347E85CB1337CC` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/acceptance-ledger.md` | `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A` |
+| `docs/plans/M2a.md` | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+
+The reviewer checks the filename rule in the contract and plan, selects exactly one ledger row per case and derives the filename from that case's first fixture row. For `startDate=2030-12-01` and `endDate=2030-12-07`, the complete, case-sensitive `Content-Disposition` filename must equal `report_2030-12-01-2030-12-07.csv`, `report_2030-12-01-2030-12-07.pdf` and `report_2030-12-01-2030-12-07.xls` for the CSV, PDF and XLS cases respectively.
+
+```powershell
+rg -n 'report_<first-row-start>-<first-row-end>' docs/build-plan/api-contract.md docs/plans/M2a.md
+rg -n '^\|[^|]*\bAPI-WIRE-(CSV|PDF|XLS)\b' docs/acceptance-ledger.md
+```
+
+Recheck HEAD, porcelain status with all untracked files and the four SHA-256 hashes at handoff and close, using the coordinator's updated log hash. Stop on a changed input, extra path, discrepancy or interruption. The reviewer reports one finding per case in chat. The expected reviewer-authored diff is empty. The coordinator edits only this log to record approval, actual paths and results. The review requires zero downloads, generated files or test runs.
+
+### Approved M2a.PLAN r3
+
+The developer approved `APPROVE M2a.PLAN r3` in chat. HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2`. Git reported a clean index, an unstaged edit to this log and two untracked files, `docs/acceptance-ledger.md` and `docs/plans/M2a.md`.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/acceptance-ledger.md` | `6BC0591800E465C2EB14C60F50DE600DD117E5A6CD434E87655D090A7E5E2397` |
+| `docs/build-progress.md` | `AA3557F7073D653295BEA935912E1B7A53421B40C5056F3A1797A0139532EEDA` |
+| `docs/plans/M2a.md` | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+
+In `API-WIRE-CSV`, `API-WIRE-PDF` and `API-WIRE-XLS`, the planner will specify first fixture row dates `startDate=2030-12-01` and `endDate=2030-12-07`. The `Content-Disposition` filename parameter must equal `report_2030-12-01-2030-12-07.csv`, `report_2030-12-01-2030-12-07.pdf` and `report_2030-12-01-2030-12-07.xls`, respectively. The edits cover the fixture and filename expectations in those three rows. Evidence stays Pending.
+
+Recheck HEAD, Git status and input hashes with the coordinator's progress hash at handoff. Apply the edits with `apply_patch`, inspect the three rows with `rg`, verify the full ledger SHA-256 against `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A`, run `git diff --check` and repeat the inventory. The coordinator records actual paths, per-case results, hashes, any discrepancy and the pending independent review in this log. The proposal requires zero downloads or generated files.
+
+### Approved M2a.PLAN-REVIEW r2
+
+The developer approved `APPROVE M2a.PLAN-REVIEW r2` in chat. At opening, HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2` and the index was clean. The only tracked edit was this log, SHA-256 `5DE6C151687931E03A346F3887146563235AA6723CA6CA541BC36ED98DCD2895`. The untracked plan and ledger matched their r1 review hashes. The 16-file supporting manifest matched `F667CCB1E5D8650EED19461143888C6814DB742E484165AF817F50B18AEA3AE4`.
+
+The reviewer reads exactly one operation table per group in each of four documents. For each of the eight groups, validate the header and separator, consume only contiguous data rows and verify the width before reading a cell. In the six-column API contract and nine-column plan inventory, the complete first cell supplies the operation. In the eight-column ledger declaration tables, it must contain the declaration ID, middle dot and operation. In the two-column roadmap assignment tables, split the second cell on the spaced middle dot and take the owner from the first. Each operation is a whole backticked method and path. Compare paths case-sensitively and check query parameters as request data. Record the file and line for a malformed row, ambiguous table or unexpected count.
+
+1. Compare both planner documents independently to the source tables and assignments. Expect 69 unique method/path pairs across 51 templates, 41 Cognito and 28 NONE operations, and group totals of 9, 16, 6, 8, 9, 13, 3 and 5. Check ownership, credentials, wire requests, success and error responses, and effects. Verify both public `{id}` mappings preserve `locationId=L` at the handler and the DELETE preserves `dishId=salad`.
+2. Check 109 unique eight-column ledger cases, including 69 declarations and 40 other cases. Inspect sources, outcomes, evidence status, routing, errors, request isolation, credential forwarding, JSON typing and casing, null and omitted fields, CSV/PDF/XLS proxy responses, fixture reset, the UTC clock, recording handlers and zero local side effects.
+3. Check proposed production and test paths against the scaffold. Inspect the planned locked restore, nonincremental build and test commands as text. Check the expected first 404 for `GET /dishes/popular`, the existing 404 for `GET /missing-fixture` and the later owners of storage, gateway/preflight, feature, browser and deployed evidence.
+
+Use the six Git inventory commands and the UTF-8 reads and SHA-256 checks listed under the r1 review at opening, handoff and close. Supply the updated progress hash at handoff. The reviewer reports findings in chat by source row or case ID. The expected reviewer-authored source diff is empty. The coordinator edits only this log via `apply_patch` at opening and close and preserves prior attempts. Downloads, generated files, build outputs and remote effects are expected to be zero. A changed input, extra path, unexpected result or interruption stops the review. Record the disposition, actual paths and first pending check. A pass leads to a separate `M2a.TEST r1` proposal. A discrepancy returns to the planner for a separately proposed correction.
+
+### Approved M2a.PLAN-REVIEW r1
+
+The developer approved `APPROVE M2a.PLAN-REVIEW r1` in chat. At the opening check, HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2` and the index was clean. The only tracked edit was this log, SHA-256 `874D7626AFBF209F4676D139B21E23A617E962261D645FD5F8AFA10F0C94FBE0`. The two untracked files were `docs/plans/M2a.md` (`EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C`) and `docs/acceptance-ledger.md` (`6BC0591800E465C2EB14C60F50DE600DD117E5A6CD434E87655D090A7E5E2397`).
+
+The supporting manifest matched `F667CCB1E5D8650EED19461143888C6814DB742E484165AF817F50B18AEA3AE4`. Its 16 inputs are the root instructions, reviewer TOML, propose-diff and restaurant-contract skills, six build-plan guides, service build properties and solution, API handler and its project, and the M1 API handler test and its project. The manifest hashes UTF-8 lines in ordinal path order. Each line contains the uppercase file SHA-256, two spaces, the forward-slash relative path and LF.
+
+1. Compare both planner documents independently to the eight API tables and roadmap assignments. Check missing, extra and duplicate pairs, all 69 methods across 51 templates, the 41 Cognito and 28 NONE operations, and section counts of 9, 16, 6, 8, 9, 13, 3 and 5. Check each operation's owner, credential, wire shapes, responses, rejections and eventual effects. Verify both public `{id}` mappings preserve `locationId=L` at the handler and the DELETE preserves `dishId=salad`.
+2. Check 109 ledger definitions for unique stable IDs, eight columns, source references, observable assertions and evidence status. Check the 69 declaration cases and 40 other cases for routing, errors, request isolation, credential forwarding, JSON typing and casing, null and omission, CSV/PDF/XLS proxy responses, fixtures, clock, recording handlers and zero local side effects.
+3. Check proposed production and test paths, locked restore, build and test commands, the first expected 404 for `GET /dishes/popular` and preservation of the passing unknown-route case. Check ownership of later storage, gateway/preflight, feature, browser and deployed evidence. Runtime observations stay pending.
+
+At opening, handoff and close, use Git prefix `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` with `rev-parse --verify HEAD`, `status --porcelain=v1 --untracked-files=all`, `diff --check`, `diff --name-status`, `diff --cached --name-status` and `ls-files --others --exclude-standard`. Use `Get-FileHash -Algorithm SHA256 -LiteralPath` and `Get-Content -Encoding UTF8 -LiteralPath` on the named inputs. At handoff use the updated progress hash. The reviewer returns findings in chat with source rows or case IDs and an empty authored source diff. The only proposed edits are the coordinator's opening and closing entries in this log via `apply_patch`. Expected downloads, generated files, build outputs and remote effects are zero.
+
+Stop on a changed input, extra path, unexpected result or interruption. Record actual paths, checks, findings, disposition and the first pending check when applicable. A pass leads to a separate `M2a.TEST r1` proposal. A discrepancy goes back to the planner for a separately proposed correction.
+
+### Approved M2a.PLAN r2
+
+The developer approved `APPROVE M2a.PLAN r2` in chat. HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2`. The only dirty path was the unstaged edit to this log, SHA-256 `459A15E43E1BD0DFADCC0FF2B4B1CB764135C80DA35C4F1D9C13B1F31A46D7CD`. All 14 remaining input hashes matched the r1 manifest. The plan directory, both proposed documents and `service/openapi.json` were absent.
+
+The planner will add `docs/plans/M2a.md` and `docs/acceptance-ledger.md` with the operation inventory, future implementation and test paths, dispatch and wire cases, fixtures and expected first failure detailed in the r1 proposal below. The eight-column ledger assigns 69 permanent declaration IDs and separate cases for each distinct routing, mapping, credential and serialization outcome. Unrun observations are Pending. The coordinator edits `docs/build-progress.md` at opening and close, preserving r1.
+
+1. Recheck `git rev-parse --verify HEAD`, `git status --porcelain=v1 --untracked-files=all`, the destinations with `Test-Path -LiteralPath` and the input hashes with `Get-FileHash -Algorithm SHA256`. Use the per-command Git options `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Supply the new progress hash at handoff.
+2. Use `apply_patch` for the two additions. Read both directly with `Get-Content -LiteralPath`. Check their declarations independently against the eight source tables, unique ledger IDs, the two public location-parameter mappings, the 69 method/path pairs, 51 paths, 41 Cognito and 28 NONE operations and section totals 9, 16, 6, 8, 9, 13, 3 and 5. Document locked restore, nonincremental build and xUnit verification for a future step.
+3. Check `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`. Expect one tracked progress edit, two new Markdown files and a clean index. Record actual paths, counts, hashes, checks and discrepancies at close. The step has zero downloads, generated outputs and remote effects. Stop on a changed input, extra path, unexpected result or interruption. On success, the next proposal is M2a.PLAN-REVIEW r1 from `restaurant_reviewer`.
+
+### Approved M2a.PLAN r1
+
+The developer approved `APPROVE M2a.PLAN r1` in chat. At the opening check, HEAD was `e6cd6ff55b8bec24517d8bcba3e54dd1ef30dcf2`. The working tree and index were clean. All 15 SHA-256 values matched the planner's proposal, including `3B6496DF87317CF2289D492D49CC989C6FA5B060ACABCC73C2675A0EDA759B79` for this log. The inputs were the root instructions, two skills, the planner definition, this log, six packet guides, the API Function and its project, and the M1 API handler test and its project. The plan directory, both proposed additions and `service/openapi.json` were absent.
+
+| Action and owner | Path | Approved content |
+|---|---|---|
+| Add, planner | `docs/plans/M2a.md` | Map each operation to its source row, feature owner, registry and public templates, access, actor and credential, request casing, response, rejection and eventual effects. Specify dispatch, wire types, fixtures, target paths and future checks. |
+| Add, planner | `docs/acceptance-ledger.md` | Use the packet's eight columns. Define 69 permanent declaration cases and distinct cases for routing, credentials, mappings and serialization. Set unrun observations to Pending. |
+| Edit, coordinator | `docs/build-progress.md` | Record approval, UTC time, baseline and proposal before handoff. At close add actual paths, counts, checks, discrepancies and the next proposal. Preserve earlier attempts. |
+
+Compare the registry and public OpenAPI 3.0 document independently to the eight contract tables. Check exact method, template, casing, required parameters, schemas, media types and operation security. Detect missing, extra and duplicate declarations. Define `cognito_authorizer` as an API key in the Authorization header. Describe guest bearer validation in the operation. For DELETE location dish and GET all location tables, the public path parameter is required `id`. Verify concrete handlers receive `locationId=L` and the DELETE also receives `dishId=salad`.
+
+Cover literal precedence, named capture, method normalization, trailing slashes, case-sensitive paths, an empty internal parameter, an extra segment, unknown method and unknown path. Check 404 with `{"error":"Not Found"}`, request forwarding, isolation across reused dispatcher invocations, a documented domain error and a generic 500 from a throwing stub. Use fresh recording handlers, separate synthetic customer, guest and owner credentials, and `2030-01-07T10:00:00Z` where a timestamp is needed. Dispatch cases expect zero stored keys, queue messages or mail. Cover numeric states, session creation with status 200 and PascalCase keys, dish list/detail casing, omission and null, JSON strings, plain text, error bodies and CSV/PDF/XLS proxy representations.
+
+Document the future production targets `service/openapi.json` and the API Lambda's `Function.cs`, `RouteRegistry.cs`, `RouteDispatcher.cs` and `WireContracts.cs`. Future test targets are `ApiHandlerTests.cs`, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs` in `service/tests/Restaurant.Tests/`. The expected first behavioral failure is the scaffold 404 for `GET /dishes/popular`. The existing unknown-route case passes. Document the future commands `dotnet restore service/Restaurant.slnx --locked-mode`, `dotnet build service/Restaurant.slnx --no-restore --no-incremental` and `dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build`. M2c owns rendered gateway and 51 preflight checks. M7e requires successful feature invocations. Browser and deployed observations retain their assigned owners.
+
+1. Recheck HEAD, porcelain status, destination absence and input hashes with `git rev-parse --verify HEAD`, `git status --porcelain=v1 --untracked-files=all`, `Test-Path -LiteralPath` and `Get-FileHash -Algorithm SHA256`. Use the Git options `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. After recording approval, supply the updated progress hash to the planner.
+2. Use `apply_patch` for the two additions and the progress entries. Read the additions with `Get-Content -LiteralPath`. Compare the 69 declarations in memory against the source tables. Check unique ledger IDs, both parameter mappings, 51 templates, 41 Cognito and 28 NONE operations, and group totals of 9, 16, 6, 8, 9, 13, 3 and 5.
+3. Check `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`. Expect one tracked edit, two new Markdown files and a clean index. Record closing hashes and results. The step has zero downloads, generated outputs and remote effects. On success, the next proposal is M2a.PLAN-REVIEW r1 from `restaurant_reviewer`.
 
 ### Approved SERVICE-BOOT.DISCOVER r1
 
@@ -2430,6 +2533,67 @@ RepoGit status --porcelain=v1 --branch --untracked-files=all
 The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVER checks the client version, OS, shell, loaded instruction sources, three custom agent names and two project skills under its own approval. Each subsequent named agent prepares its own proposal. A change to baseline, scope or commands, and each retry, requires a new proposal and matching developer approval.
 
 ## Check results
+
+### M2a.PLAN-REVIEW r3
+
+The independent reviewer found exactly one definition for each case. Each first fixture row specifies `startDate=2030-12-01` and `endDate=2030-12-07`. Each expected response requires the complete `Content-Disposition` filename parameter derived from those dates and the format extension. The filename rule appears at line 332 of the [API contract](build-plan/api-contract.md#report-download-example) and line 19 of the [M2a plan](plans/M2a.md#dispatch-and-wire-contract).
+
+| Case | Ledger line | Exact filename confirmed |
+|---|---:|---|
+| `API-WIRE-CSV` | 207 | `report_2030-12-01-2030-12-07.csv` |
+| `API-WIRE-PDF` | 208 | `report_2030-12-01-2030-12-07.pdf` |
+| `API-WIRE-XLS` | 209 | `report_2030-12-01-2030-12-07.xls` |
+
+The coordinator relayed `APPROVE M2a.PLAN-REVIEW r3` and the handoff progress SHA-256 `AAA2F1947A4C711BBEFE750582C62E107E3572A15D5542A02DB45F134E297C9F`. At handoff and close, the reviewer confirmed HEAD, the clean index, the three dirty paths and all four handoff hashes. All eight reviewer commands exited 0. The coordinator confirmed the closing inventory at `2026-12-09T14:46:14Z` before recording the results. Only the coordinator edited `docs/build-progress.md`. The reviewer-authored diff was empty. Downloads, generated files and test runs were zero. Runtime and deployed observations remain pending.
+
+### M2a.PLAN r3
+
+The coordinator relayed `APPROVE M2a.PLAN r3` to `restaurant_planner` with handoff progress SHA-256 `5C0D78D4F1B5B57B0C084BFA799D0E645FE53DA8B31A4DA49FFB50C30B331611`. The planner edited `docs/acceptance-ledger.md`. The coordinator recorded the approval and result in `docs/build-progress.md`.
+
+Each of the three ledger fixtures specifies `startDate=2030-12-01` and `endDate=2030-12-07` on its first row. The planner and coordinator checked each exact filename in the resulting definitions.
+
+| Case | Expected `Content-Disposition` filename | Definition check |
+|---|---|---|
+| `API-WIRE-CSV` | `report_2030-12-01-2030-12-07.csv` | Passed |
+| `API-WIRE-PDF` | `report_2030-12-01-2030-12-07.pdf` | Passed |
+| `API-WIRE-XLS` | `report_2030-12-01-2030-12-07.xls` | Passed |
+
+At the closing check on `2026-12-09T14:34:59.4666381Z`, the ledger SHA-256 matched the approved `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A`. The plan and contract matched their opening hashes and this log matched its handoff hash. HEAD, the clean index and the dirty paths matched the opening inventory. All checks exited 0. `git diff --check` printed an LF-to-CRLF notice for this log. The planner reported zero downloads and generated files. All three runtime observations and independent review remain pending.
+
+### M2a.PLAN-REVIEW r2
+
+The independent reviewer selected contiguous operation table rows and found 69 unique method/path pairs in each of the contract, plan, acceptance ledger and roadmap. The eight group counts were 9, 16, 6, 8, 9, 13, 3 and 5. All 51 templates, 41 Cognito operations, 28 NONE operations and implementation owners matched. Both public `{id}` mappings preserve `locationId=L` at the handler. The location-dish DELETE also preserves `dishId=salad`. The plan's request, success and rejection cells matched all 69 contract rows.
+
+All 109 ledger definitions had unique IDs and eight populated columns. They include 69 declarations and 40 other cases. All local observations are pending. The ledger marks 107 deployed observations pending and two injected handler faults inapplicable. The scaffold's default 404 supports the planned first failure for `GET /dishes/popular`. The existing test covers `GET /missing-fixture`. The reviewer inspected the planned restore, build and test commands as text.
+
+**Correction required before M2a.TEST.** `API-WIRE-CSV`, `API-WIRE-PDF` and `API-WIRE-XLS` check only the filename extension in `Content-Disposition`. A filename such as `wrong.pdf` would satisfy the PDF filename criterion. The contract and plan require `report_<first-row-start>-<first-row-end>.<extension>`. The first pending check is an exact filename assertion for each format using known first-row dates. The next proposal belongs to `restaurant_planner`. [Ledger cases](acceptance-ledger.md#wire-representations) · [Download contract](build-plan/api-contract.md#report-download-example) · [Plan](plans/M2a.md#dispatch-and-wire-contract)
+
+The coordinator relayed `APPROVE M2a.PLAN-REVIEW r2` and the handoff progress SHA-256 `959603EFC5F8FD925F35E4F96B0E88FAA20CDE07C3E001C3561DB0E3A10BB843`. All six Git commands exited 0 at handoff and reviewer close. At `2026-12-09T12:53:44.6076453Z`, the progress hash, HEAD, clean index, both planner document hashes and the 16-input manifest matched the handoff. The coordinator confirmed the same inventory before recording this result. The only path edited in this attempt was `docs/build-progress.md`, by the coordinator. Git listed the two pre-existing untracked planner documents and emitted an LF-to-CRLF notice for the progress log. The reviewer-authored diff was empty. Downloads, generated files and build outputs were zero.
+
+### M2a.PLAN-REVIEW r1
+
+The coordinator relayed `APPROVE M2a.PLAN-REVIEW r1` and the handoff progress SHA-256 `431ED32BFF8DE8F656D214D47126A8C6123E866D3F0ABF27D9737EF94327BC6A` to the independent reviewer. At handoff and close, all six Git commands exited 0. HEAD, index, dirty paths, both planner document hashes, the progress hash and the 16-file supporting manifest matched the approved handoff. Git printed its LF-to-CRLF notice for the progress log.
+
+The in-memory comparison included prose containing an HTTP operation. It selected 70 candidates from the contract, 70 from the plan, 69 from the ledger and 69 roadmap assignments. It then failed while reading a missing gateway field. The reviewer stopped at `2026-12-09T12:37:58Z`. The candidate counts cannot establish a discrepancy in the plan or ledger.
+
+The reviewer authored zero changes and generated zero files. The coordinator edited only `docs/build-progress.md` to record approval and results. The first pending check is the independent comparison of all 69 API declarations across the eight source tables, plan, ledger and roadmap. The remaining coverage and scaffold checks are pending. A separate M2a.PLAN-REVIEW r2 proposal from `restaurant_reviewer` must specify how to select only operation table rows.
+
+### M2a.PLAN r2
+
+The planner received `APPROVE M2a.PLAN r2` and the handoff progress hash `D8D9C86C600C955F96521234D41AC3CE2378304399C0C32ECC62EB6244A5D2C7`. The two additions and the coordinator's progress edit were the only changed paths.
+
+| Planner addition | Read-back result | Closing SHA-256 |
+|---|---|---|
+| `docs/plans/M2a.md` | All 69 source operations mapped to handler and public templates, feature owners, wire contracts, rejections and eventual effects. | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+| `docs/acceptance-ledger.md` | 109 unique IDs in eight-column rows. These comprise 69 declaration cases and 40 other cases. All 109 local results are Pending. | `6BC0591800E465C2EB14C60F50DE600DD117E5A6CD434E87655D090A7E5E2397` |
+
+The planner and coordinator each compared the two documents with the eight operation tables. Each document matched all 69 method/path pairs, 51 path templates and their access settings (41 Cognito and 28 NONE). Section counts were 9, 16, 6, 8, 9, 13, 3 and 5. The location dish DELETE and all-tables GET use the required public `id` and pass `locationId` to the handler. All other template names matched exactly.
+
+At the inventory check on 2026-12-09T11:02:41.2041582Z, the progress file still matched its handoff hash. All four Git checks exited 0, with one tracked edit, the two untracked additions and a clean index. Git emitted its LF-to-CRLF notice for this log. The document comparisons found zero discrepancies. Runtime and deployed observations are pending. The next proposal is M2a.PLAN-REVIEW r1 from `restaurant_reviewer`.
+
+### M2a.PLAN r1
+
+The coordinator relayed `APPROVE M2a.PLAN r1` and the progress-file SHA-256 `BCD37AD6623EEF37E41EFDEBF33716DDE54EC335B396D018998E97016C29DB64` to the author. The planner's turn returned a usage-limit error. At the stop inventory, HEAD matched the proposal and this log still matched the handoff hash. Both `docs/plans/M2a.md` and `docs/acceptance-ledger.md` were absent. All four closing Git checks exited 0. Git listed one unstaged edit to this log, zero staged and zero untracked files, and emitted its LF-to-CRLF notice. The first pending action is authoring the plan and acceptance definitions. Verification against the operation tables is pending. The retry requires a scoped M2a.PLAN r2 proposal and approval.
 | Attempt | Local or deployed / environment label | Command or actor action | Fixture aliases and UTC times | Expected | Observed / counts / evidence reference | Result |
 |---|---|---|---|---|---|---|
 | BOOT r1 | Local Windows workspace | Baseline check | Repository / 2026-12-04T14:24:19.0877300Z | Approved HEAD, status, input hashes and absent targets | Exit 0. HEAD, two unstaged paths, packet hash and all three file hashes matched the baseline above. All seven target paths checked for absence were absent. | passed |
@@ -2846,4 +3010,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2a.PLAN | SERVICE-BOOT discovery passed. The slice plan awaits its own proposal and developer approval. | The planner can prepare the M2a proposal. | `restaurant_planner` proposes M2a.PLAN r1 in chat through the coordinator. |
+| M2a.TEST | M2a handler tests and runtime observations are pending. | The plan has passed independent review. | `restaurant_tests` proposes M2a.TEST r1. |
