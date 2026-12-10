@@ -18,6 +18,21 @@
 - M2a.PLAN-REVIEW r2 matched all 69 operation declarations and found a gap in three report-download cases. Before M2a.TEST, `restaurant_planner` must propose exact filename assertions for CSV, PDF and XLS.
 - M2a.PLAN r3 corrected all three filename definitions and passed its checks. The next proposal is M2a.PLAN-REVIEW r3 from `restaurant_reviewer`.
 - M2a.PLAN-REVIEW r3 passed. The independent reviewer confirmed the exact CSV, PDF and XLS filename definitions. The next proposal is M2a.TEST r1 from `restaurant_tests`.
+- M2a.TEST r1 passed its expected-failure check. The literal route returned 404 where its test expects 200. All three M1 tests passed. The next proposal is M2a.TEST-REVIEW r1 from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r1 stopped on a schema assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. It accepts an undeclared Boolean branch for a successful registration. The next proposal is M2a.TEST r2 from `restaurant_tests`. The remaining review and test replay are pending before BUILD.
+- M2a.TEST r2 passed its expected-failure check. Both regression rows rejected the extra Boolean and accepted the documented alternatives. The full suite matched the expected five passes and 179 failures. Next is a separate M2a.TEST-REVIEW r2 proposal from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r2 stopped during source inspection. The registration assertion rejects a Boolean alternative at the response root but accepts one inside the required `message` property. The next proposal is M2a.TEST r3 from `restaurant_tests`.
+- M2a.TEST r3 reproduced and corrected the nested registration assertion for both `oneOf` and `anyOf`. The full suite matched the expected 5 passes and 179 failures. Next is a separate M2a.TEST-REVIEW r3 proposal from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r3 confirmed the nested registration union correction by inspection. The shared matcher accepts contradictory `allOf` definitions for the required `message`. The next proposal is M2a.TEST r4 from `restaurant_tests`.
+- M2a.TEST r4 was interrupted by a workspace usage limit. The pre-fix run reproduced the defect in one of three rows. The regression and matcher edits are present. Post-fix verification is pending. The next proposal is M2a.TEST r5 from `restaurant_tests` for the remaining checks.
+- M2a.TEST r5 passed its post-fix verification. Both conflicting `allOf` orders were rejected and the compatible pair was accepted. All five focused rows passed, and the full suite matched the expected eight passes and 179 failures. The next step is a separate M2a.TEST-REVIEW r4 proposal from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r4 confirmed the type-conflict correction by inspection. The registration matcher still rejects a valid response schema when the last of two string definitions allows null. The next proposal is M2a.TEST r6 from `restaurant_tests`.
+- M2a.TEST r6 reproduced and corrected the registration matcher’s order-dependent nullability check. All eight focused tests passed. The full suite matched the expected 11 passes and 179 failures. The next step is a separate M2a.TEST-REVIEW r5 proposal from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r5 confirmed the r6 nullability correction by inspection. The registration assertion still accepts a Boolean `message` schema whose only `oneOf` or `anyOf` branch requires a string. The reviewer stopped before replay. The next proposal is M2a.TEST r7 from `restaurant_tests`.
+- M2a.TEST r7 reproduced all four incorrect verdicts and corrected the registration success matcher. All 16 focused rows passed. The full suite matched the expected 19 passes and 179 failures. The next proposal is M2a.TEST-REVIEW r6 from `restaurant_reviewer`.
+- M2a.TEST-REVIEW r6 confirmed the eight r7 rows by inspection. The registration matcher still accepts conflicting types for the same required property on the enclosing object and a referenced union branch. The next proposal is M2a.TEST r8 from `restaurant_tests`.
+- The developer declined `M2a.TEST r8` as written. It did not execute. `M2a.PLAN r4` amends the registration HTTP 200 declaration for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. The direct `Message` reference and target check supersedes the earlier requirement to accept compatible registration unions.
+- M2a.PLAN r4 passed its documentation checks. Two existing definitions now require the direct reference and its valid target. All 109 ledger cases are present. The next proposal is `M2a.PLAN-REVIEW r4` from `restaurant_reviewer`.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -60,6 +75,398 @@
 | M2a / M2a.PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-09T12:50:47.6559745Z / APPROVE M2a.PLAN-REVIEW r2 | correction required | M2a.PLAN r2 passed. Post-r1 opening inventory and hashes matched. | Approved M2a.PLAN-REVIEW r2 below. | Coordinator edited only `docs/build-progress.md`. All 69 declarations matched. Three ledger cases check only the filename extension. Reviewer closed at 2026-12-09T12:53:44.6076453Z. |
 | M2a / M2a.PLAN / r3 | restaurant_planner / 2026-12-09T14:33:27.2372994Z / APPROVE M2a.PLAN r3 | passed | M2a.PLAN-REVIEW r2 identified three filename checks. Opening inventory and four hashes matched. | Approved M2a.PLAN r3 below. | Planner edited three rows in `docs/acceptance-ledger.md`. Coordinator edited `docs/build-progress.md`. All three definition checks and the ledger hash matched at close. |
 | M2a / M2a.PLAN-REVIEW / r3 | restaurant_reviewer / 2026-12-09T14:45:01Z / APPROVE M2a.PLAN-REVIEW r3 | passed | M2a.PLAN r3 corrected three definitions. Opening inventory and four hashes matched. | Approved M2a.PLAN-REVIEW r3 below. | Coordinator edited only `docs/build-progress.md`. The reviewer confirmed all three filenames. Closing inventory matched. |
+| M2a / M2a.TEST / r1 | restaurant_tests / 2026-12-09T15:34:26Z / APPROVE M2a.TEST r1 | passed (expected red) | M2a.PLAN-REVIEW r3 passed. Opening HEAD, status and seven input hashes matched. | Approved M2a.TEST r1 below. | Added three test files, edited the existing API handler test and updated this log. Of 182 tests, 3 passed and 179 failed as expected. Actual paths and case results appear below. |
+| M2a / M2a.TEST-REVIEW / r1 | restaurant_reviewer / approval recorded 2026-12-09T16:18:24Z / APPROVE M2a.TEST-REVIEW r1 | correction required | M2a.PLAN-REVIEW r3 passed. M2a.TEST r1 produced its expected red result. Opening HEAD, status and eight hashes matched. | Approved M2a.TEST-REVIEW r1 below. | Coordinator edited only `docs/build-progress.md`. The reviewer found that two cases accept an undocumented registration response. Source review stopped before the .NET commands. Result recorded at 2026-12-09T16:20:14Z. |
+| M2a / M2a.TEST / r2 | restaurant_tests / 2026-12-09T17:59:51Z / APPROVE M2a.TEST r2 | passed (expected red) | M2a.TEST-REVIEW r1 identified an extra Boolean branch. Opening HEAD, status and ten hashes matched. | Approved M2a.TEST r2 below. | Test author edited `ApiContractTests.cs`. Coordinator edited this log. Both regression rows passed. Full suite matched the expected counts. Results recorded at 2026-12-09T18:03:09Z. |
+| M2a / M2a.TEST-REVIEW / r2 | restaurant_reviewer / approval recorded 2026-12-09T18:16:27Z / APPROVE M2a.TEST-REVIEW r2 | correction required | M2a.PLAN-REVIEW r3 passed. M2a.TEST r2 produced the expected pre-implementation results. | Approved M2a.TEST-REVIEW r2 below. | Coordinator edited only this log. The reviewer found a nested schema alternative accepted by two cases and stopped before the .NET commands. Closing inventory verified at 2026-12-09T18:18:07Z. |
+| M2a / M2a.TEST / r3 | restaurant_tests / approval recorded 2026-12-09T18:30Z / APPROVE M2a.TEST r3 | passed (expected red) | M2a.TEST-REVIEW r2 identified a Boolean alternative inside the required registration message. The opening inventory and ten input hashes matched. | Approved M2a.TEST r3 below. | Test author edited `ApiContractTests.cs`. Coordinator edited this log. Both focused rows failed before the correction and passed afterward. Full-suite counts and failure categories matched. Results recorded at 2026-12-09T18:33Z. |
+| M2a / M2a.TEST-REVIEW / r3 | restaurant_reviewer / approval recorded 2026-12-09T18:51Z / APPROVE M2a.TEST-REVIEW r3 | correction required | M2a.PLAN-REVIEW r3 passed. M2a.TEST r3 corrected the nested registration assertion. The opening inventory and hashes matched. | Approved M2a.TEST-REVIEW r3 below. | Coordinator edited only this log. The reviewer found that two cases accept conflicting property definitions in an `allOf` response schema. Closing inventory verified at 2026-12-09T18:52:43Z. |
+| M2a / M2a.TEST / r4 | restaurant_tests / approval recorded 2026-12-09T19:11Z / APPROVE M2a.TEST r4 | interrupted (verification pending) | M2a.TEST-REVIEW r3 found a property overwrite. Opening HEAD, status and hashes matched. | Approved M2a.TEST r4 below. | The author edited `ApiContractTests.cs` and reported the expected pre-fix results. The coordinator edited this log and verified the files on resumption. |
+| M2a / M2a.TEST / r5 | restaurant_tests / approval recorded 2026-12-10T08:29Z / APPROVE M2a.TEST r5 | passed (expected red) | r4 reproduced the defect and applied the matcher edit. The opening inventory and hashes matched. | Approved M2a.TEST r5 below. | The coordinator edited only this log. The author verified the build, five focused rows, literal probe and all 187 suite results. Closing inventory matched at 2026-12-10T08:31:16Z. |
+| M2a / M2a.TEST-REVIEW / r4 | restaurant_reviewer / approval recorded 2026-12-10T08:52Z / APPROVE M2a.TEST-REVIEW r4 | correction required | M2a.PLAN-REVIEW r3 passed. M2a.TEST r5 verified the matcher correction. The opening inventory and hashes matched. | Approved M2a.TEST-REVIEW r4 below. | Coordinator edited only this log. Source inspection found an order-dependent nullability check in two registration assertions. The reviewer stopped before replay. Closing inventory matched at 2026-12-10T08:54:06Z. |
+| M2a / M2a.TEST / r6 | restaurant_tests / approval recorded 2026-12-10T09:14Z / APPROVE M2a.TEST r6 | passed (expected red) | M2a.TEST-REVIEW r4 identified an order-dependent nullability check. Opening inventory and hashes matched. | Approved M2a.TEST r6 below. | Author edited `ApiContractTests.cs`. Coordinator edited this log. One of six rows reproduced the defect before the fix. All eight focused rows and the full-suite counts matched afterward. Author closed at 2026-12-10T09:17:30Z. |
+| M2a / M2a.TEST-REVIEW / r5 | restaurant_reviewer / approval recorded 2026-12-10T09:49Z / APPROVE M2a.TEST-REVIEW r5 | correction required | M2a.PLAN-REVIEW r3 and M2a.TEST r6 passed. Opening inventory and hashes matched. | Approved M2a.TEST-REVIEW r5 below. | Only the coordinator edited this log. Two registration cases accept a union branch that contradicts its enclosing type. The reviewer stopped during source inspection. Closing inventory matched at 2026-12-10T09:51:02Z. |
+| M2a / M2a.TEST / r7 | restaurant_tests / approval recorded 2026-12-10T10:03Z / APPROVE M2a.TEST r7 | passed (expected red) | M2a.TEST-REVIEW r5 identified a union branch that contradicts its enclosing type. The opening inventory and hashes matched. | Approved M2a.TEST r7 below. | Author edited `ApiContractTests.cs`. Coordinator edited this log. Four of eight new rows reproduced the defect. After the fix all 16 focused rows passed and suite totals matched. Author closed at 2026-12-10T10:06:00Z. |
+| M2a / M2a.TEST-REVIEW / r6 | restaurant_reviewer / approval recorded 2026-12-10T10:13Z / APPROVE M2a.TEST-REVIEW r6 | correction required | M2a.PLAN-REVIEW r3 passed. M2a.TEST r7 produced the expected pre-implementation results. Opening inventory and hashes matched. | Approved M2a.TEST-REVIEW r6 below. | Coordinator edited only this log. The reviewer found that two registration cases accept conflicting property definitions through a union and stopped before replay. Closing inventory matched at 2026-12-10T10:14:25Z. |
+| M2a / M2a.TEST / r8 | restaurant_tests / developer declined in chat | declined before execution | M2a.TEST-REVIEW r6 identified a registration union-property conflict. | Proposed four regression rows and an extension to the shared matcher. | No edits or test runs. |
+| M2a / M2a.PLAN / r4 | restaurant_planner / approval recorded 2026-12-10T12:21:46Z / APPROVE M2a.PLAN r4 | passed | The developer requested a registration-specific amendment. Opening inventory and four hashes matched. | Approved M2a.PLAN r4 below. | Planner edited `docs/plans/M2a.md` and two rows in `docs/acceptance-ledger.md`. Coordinator edited this log. Closing checks matched at 2026-12-10T12:24:04Z. |
+
+### Approved M2a.PLAN r4
+
+The developer approved `APPROVE M2a.PLAN r4` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to this log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. The three untracked files in that test directory were `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`.
+
+| Opening SHA-256 input | Value |
+|---|---|
+| `docs/plans/M2a.md` | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+| `docs/acceptance-ledger.md` | `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A` |
+| `docs/build-progress.md` | `B7B5BDD45EC51A62537387590835397C7C21194C8F097676DADD4107C9CD31E6` |
+| `service/tests/Restaurant.Tests/ApiContractTests.cs` | `4CC0FD9E06FF9BBE2BFA7295827BC88BB3817DD0E403986D60C93BA9FCBEA121` |
+
+The planner edits the registration inventory and acceptance guidance in `docs/plans/M2a.md` and the existing `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS` definitions in `docs/acceptance-ledger.md`. Both declarations check the exact direct HTTP 200 JSON schema reference to `#/components/schemas/Message` before resolving it. The target must be an object with a required, non-null string `message`. Reject wrong and broken references, inline schemas, response wrappers including compatible unions, and Boolean, optional or nullable message properties.
+
+The later TEST targets this operation, status and media type. Replace the registration-specific inline and nested assertions in `PublicSuccessSchemaAlternatives`, the six `RegistrationSuccessAllOf` rows and the eight `RegistrationSuccessUnionParentType` rows. Retain the valid reference and wrapper rejection, all profile-image and report alternatives, and existing registry, route, wire-format, error and other endpoint coverage. TEST-REVIEW completes every independent check that remains possible and reports findings together with actual command exits, warnings, test totals, reconciled failure reasons and blocked prerequisites. A passing TEST-REVIEW permits a separate BUILD proposal.
+
+The coordinator edits this log for the approval, handoff and results. Verify HEAD, porcelain status, staged paths, whitespace, the three-document diff, 109 ledger rows, the two amended definitions, the next plan-review pointer and the four SHA-256 inputs. Check the coordinator's updated progress hash at handoff. The next step after a matching result is a separate `M2a.PLAN-REVIEW r4` proposal. Each later step requires its own approval.
+
+### Approved M2a.TEST-REVIEW r6
+
+The developer approved `APPROVE M2a.TEST-REVIEW r6` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to this log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. Three files in that test directory were untracked, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`.
+
+| Opening SHA-256 input | Value |
+|---|---|
+| This log | `699C1F90B94574C45D841E0A90E319883F1FFEA1B9A75D19EED6A73E8AFE0473` |
+| Contract test | `4CC0FD9E06FF9BBE2BFA7295827BC88BB3817DD0E403986D60C93BA9FCBEA121` |
+| 31-file reviewer manifest defined in TEST-REVIEW r3, including all four service locks | `94A057DCEFEF15408B32D5240682D8A7358143B584ADA55CBA93C7BB57A4CC23` |
+
+Start with the registration HTTP 200 assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Inspect the eight r7 rows for `oneOf` and `anyOf`. For the required `message`, reject a Boolean parent with a string branch and accept a string parent with that branch. At the response root, reject a Boolean parent with a referenced `Message` object and accept an object parent with that branch. Check references, nested and untyped unions, `allOf`, nullability and earlier regression controls.
+
+Read the tracked test diff and three untracked test files with `git diff`, `Get-Content -Encoding UTF8` and `rg -n`. Trace all 109 ledger IDs to assertions. Compare registry and OpenAPI expectations independently with the eight contract tables. Check 69 operations, 51 public paths, 41 Cognito and 28 NONE operations, duplicates, omissions, extras, both location parameter mappings, request casing, schema shapes, status codes, media types and response alternatives. Trace both sides of `FunctionHandler`, including handler selection and call counts, literal precedence, captures, credential forwarding, fault responses, invocation isolation, fresh fixtures, the specified UTC clock and zero external effects. For CSV, PDF and XLS, check the exact filename against the first row's dates, MIME type, bytes and base64 flag.
+
+If inspection passes, run each command once, in order, at the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessUnionParentType|FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 0, 1 and 1. Four projects should build with zero warnings and errors. All 16 focused rows should pass. The literal probe should receive 404 where it expects 200 for `GET /dishes/popular`. The full suite should discover 198 tests with 19 passed, 179 failed and zero skipped. Reconcile each failure by case and cause against 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route.
+
+At approval, handoff and close, verify the input hashes, HEAD, porcelain status, staged paths and whitespace with repository-scoped Git and `--no-optional-locks`. Use the coordinator's updated progress hash at handoff and close. The expected reviewer-authored source diff is empty. Locked restore may download pinned NuGet packages. Generated outputs may include NuGet cache entries, service `bin/` and `obj/` files and temporary runner files.
+
+The coordinator edits only this log to record approval, handoff hash, actual paths, findings by case ID and source line, reached commands, exits, warnings, counts and the first pending check or next proposal. Stop on the first substantive finding, changed input, extra path, interruption or unexpected result. A test defect returns to `restaurant_tests` for a separate proposal. A passing review permits a separate M2a.BUILD r1 proposal.
+
+### Approved M2a.TEST r7
+
+The developer approved `APPROVE M2a.TEST r7` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to this log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. Three files in that test directory were untracked, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`.
+
+| Opening SHA-256 input | Value |
+|---|---|
+| This log | `B58106F0CE605548E1A2D577EA13B59E66A1B34308C900B3BB5B0F979C13E256` |
+| Contract test | `977CC2DC8DB0D31FD8224D7CCBC762E71490349B725ABF07F2280A837B396896` |
+| 30-file author manifest defined in M2a.TEST r4 | `9056D0390177BDCBF99080476E06B783CAB338CFB963C31E054F620F9387F27B` |
+
+`restaurant_tests` edits `service/tests/Restaurant.Tests/ApiContractTests.cs`. Add the eight-row theory `RegistrationSuccessUnionParentType`. Each row builds a fresh registration HTTP 200 JSON declaration in memory and calls the assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Exercise both `oneOf` and `anyOf`. For the required `message`, reject a Boolean parent with a string branch and accept a string parent with a string branch. At the response root, reject a Boolean parent with a referenced `Message` object and accept an object parent with the same branch. The fixtures need no credentials, clock, external clients or storage.
+
+Run the following commands at the repository root before editing the matcher. Expect exits 0, 0 and 1. The four compatible rows should pass. All four contradictory rows should fail with expected false and actual true.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessUnionParentType"
+```
+
+After reproduction, use the existing `Schema` intersection logic to apply an explicit enclosing type and its applicable nullable flag to each branch. Wrap the type constraint and cloned branch in `allOf`. Use the same operation at the response root and inside the exact-success matcher, including referenced and nested branches. An untyped union passes its original branches through. Run each command once, in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessUnionParentType|FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 1 and 1. Both builds should compile four projects with zero warnings and errors. All 16 focused rows should pass. The literal probe should receive 404 where it expects 200 for `GET /dishes/popular`. The full suite should discover 198 tests with 19 passed, 179 failed and zero skipped. Reconcile 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. Locked restore may download pinned NuGet packages. Generated outputs can include package-cache entries, service `bin/` and `obj/` files and temporary runner files.
+
+At approval, handoff and close, verify HEAD, working-tree and staged paths, whitespace and input hashes. Use the repository-scoped Git safe-directory setting and `--no-optional-locks`. At handoff the coordinator supplies the updated progress hash. At close record the new contract-test hash and verify the other 29 manifest inputs. The coordinator records actual paths, per-row verdicts, exits, counts, discrepancies and the next step in this log. Stop on a changed input, extra path, interruption or unexpected result. A matching run leads to a separate M2a.TEST-REVIEW r6 proposal from `restaurant_reviewer`.
+
+### Approved M2a.TEST-REVIEW r5
+
+The developer approved `APPROVE M2a.TEST-REVIEW r5` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to this log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. Three files in that test directory were untracked, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`.
+
+| Opening SHA-256 input | Value |
+|---|---|
+| This log | `EEB0ABFA329DB1CD29B5040A3331967B715489A32698020C7789243D8069138D` |
+| Contract test | `977CC2DC8DB0D31FD8224D7CCBC762E71490349B725ABF07F2280A837B396896` |
+| 31-file reviewer manifest defined in M2a.TEST-REVIEW r3, including all four service locks | `C523E9C286AF803F92190F7533D94D2ECCE829E79FA9BDA9DE022169AA1DF087` |
+
+The independent reviewer starts with the registration HTTP 200 assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Check referenced and inline definitions of the required string `message` through `allOf`. Accept both mixed orders of nullability and reject two nullable definitions. Inspect omitted flags, wrappers without a type, both orders of conflicting types, the compatible string pair and the existing root and nested `oneOf` and `anyOf` controls.
+
+Read the tracked test diff and three untracked tests using `git diff`, `Get-Content -Encoding UTF8` and `rg -n`. Trace all 109 ledger IDs to assertions. Compare both declaration targets with the eight contract tables, including the 69 operations, 51 public paths, 41 Cognito and 28 NONE operations, duplicates, omissions, extras, both location-parameter mappings, request casing, schemas, statuses, media types and response alternatives. Trace dispatch and serialization through the public `FunctionHandler`. Inspect the injection adapter, literal precedence, captures, call counts, credentials, invocation isolation, error handling, fresh fixtures, the specified UTC clock and external effects. For CSV, PDF and XLS, check the exact filename against the first row's dates, MIME type, bytes and base64 flag.
+
+If source inspection passes, run each command once, in order, at the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 0, 1 and 1. Four projects should build with zero warnings and errors. The eight focused rows should pass. The literal probe should receive 404 where it expects 200 for `GET /dishes/popular`. The full suite should discover 190 tests, with 11 passes (eight schema rows and three M1 tests), 179 failures and zero skipped. Reconcile all failures by case and cause against 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route.
+
+At opening, handoff and close, verify the input hashes and use repository-scoped Git commands for HEAD, porcelain status, staged paths and whitespace. The coordinator supplies the handoff progress hash after this entry. The expected reviewer-authored source diff is empty. Locked restore may download pinned NuGet packages. Generated outputs may include package-cache entries, service `bin/` and `obj/` files and temporary runner files.
+
+The coordinator edits only this log via `apply_patch` for approval and results. Preserve earlier attempts and record actual paths, findings by case ID and source line, reached commands, exits, warnings, counts and the first pending check or next proposal. Stop on the first substantive finding, changed input, extra path, interruption or unexpected result. A test defect returns to `restaurant_tests` for a separate correction proposal. A passing review permits a separate M2a.BUILD r1 proposal.
+
+### Approved M2a.TEST r6
+
+The developer approved `APPROVE M2a.TEST r6` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to `docs/build-progress.md` and `service/tests/Restaurant.Tests/ApiHandlerTests.cs` and three untracked files in the same test directory, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`. Opening SHA-256 values matched `821E05824232B161F6677EB59123A083EF5A98B6036512EF90DDB1C579DA67CA` for this log, `8004233CF99A89E3EB0C9ECB378186C417EDE566A9DE140F2E07EB59F3671C2A` for the contract test and `1728C0EE185CF05484B7EDBC927D90EEC949BE189B722FA0D8382CA3C5B47BF6` for the 30-file author manifest defined in M2a.TEST r4.
+
+`restaurant_tests` edits `service/tests/Restaurant.Tests/ApiContractTests.cs`. Extend `RegistrationSuccessAllOf` with nullable flags for the referenced and inline definitions of the required string `message`. Preserve the three existing type rows with omitted flags. Add three fresh in-memory registration HTTP 200 JSON fixtures. For the expected non-null message, accept both mixed orders and reject the pair where both definitions permit null. The fixtures exercise the assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.
+
+Run the following commands at the repository root before editing the matcher. Expect restore and build to exit 0. Expect the test to exit 1 with five passes and one failure for the non-nullable string followed by the nullable string.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf"
+```
+
+After reproduction, update `OpenApi.Schema` to intersect nullability across resolved parts that explicitly declare a type. An omitted flag on a typed part defaults to false. An `allOf` wrapper without a type contributes no type constraint. Run each command once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 1 and 1. Both builds should compile four projects with zero warnings and errors. All eight focused rows should pass. The literal probe should expect 200 and receive 404 for `GET /dishes/popular`. The full suite should discover 190 tests, with 11 passed, 179 failed and zero skipped. Reconcile 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. Locked restore may download pinned packages. Expected outputs include package caches, service `bin/` and `obj/` files and temporary runner files.
+
+At handoff and close, verify the progress hash, author inputs, HEAD, porcelain status, staged paths and whitespace. At close record the new contract-test hash and verify the other 29 inputs. The coordinator records the handoff hash, actual paths, per-row verdicts, exits, warnings, suite totals, discrepancies and the next independent review. Stop on a changed input, extra path, interruption or unexpected result. A matching run leads to a separate M2a.TEST-REVIEW r5 proposal from `restaurant_reviewer`.
+
+### Approved M2a.TEST-REVIEW r4
+
+The developer approved `APPROVE M2a.TEST-REVIEW r4` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to `docs/build-progress.md` and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. The same test directory contained three untracked files, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`. SHA-256 matched `37C2C2502120BCFFD1DD1C70028835F9E7FA5549D45E221F312F99F5D4FBFAE6` for this log and `8004233CF99A89E3EB0C9ECB378186C417EDE566A9DE140F2E07EB59F3671C2A` for the contract test. The 31-file review manifest defined in M2a.TEST-REVIEW r3 matched `4F5ACB1CEF14E34239FA70847607F9AEF3FC02484F87BD984AAC4B61DB57C0DF`.
+
+The independent reviewer starts with the shared registration success assertion for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Check that referenced and inline definitions under `allOf` reject both orders of conflicting Boolean and string types for the required `message` property and accept two string definitions. Trace required names, explicit types and nullability across references and compositions. Inspect root and nested union controls, arrays, maps and the documented profile-image and report alternatives.
+
+Read the tracked test diff and three untracked test files with `git diff`, `Get-Content -Encoding UTF8` and `rg -n`. Trace all 109 ledger IDs to assertions. Compare all eight operation tables with the 69 declarations and 51 public paths, including duplicates, omissions, extras, 41 Cognito and 28 NONE overrides, both location parameter mappings, parameter names, request and response schemas, statuses and media types. Trace dispatch and wire tests through `FunctionHandler`, covering the reflection adapter, selection, call counts, captures, credentials, invocation isolation, error handling, serialization, fixture reset, the UTC clock and external effects. For CSV, PDF and XLS, check the exact filename against the first row's dates, MIME type, bytes and base64 flag.
+
+If inspection passes, run each command once, in order, at the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect restore and build to exit 0 with four projects built and zero warnings or errors. Expect five passing focused rows. The literal-route probe should exit 1 with expected 200 and actual 404 for `GET /dishes/popular`. The full suite should exit 1 with 187 tests, eight passed, 179 failed and zero skipped. The passes cover five schema rows and three M1 cases, including `API-DISPATCH-UNKNOWN`. Reconcile failures by case and cause against 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route.
+
+At opening, handoff and close, verify SHA-256 hashes and run repository-scoped Git checks for HEAD, porcelain status, staged paths and whitespace. The coordinator supplies the progress hash after this entry. The expected reviewer-authored source diff is empty. Locked restore may download pinned NuGet packages. Generated outputs can include package cache entries, service `bin/` and `obj/` files and temporary runner files. The coordinator edits only this log via `apply_patch` for approval and results, including findings by case ID and source line, actual paths, reached commands, exits, counts, warnings, discrepancies and the first pending check or next proposal. Stop at the first substantive finding, changed input, extra path, interruption or unexpected result. A test defect returns to `restaurant_tests` for a separate correction proposal. A passing review permits a separate BUILD proposal.
+
+### Approved M2a.TEST r5
+
+The developer approved `APPROVE M2a.TEST r5` in chat. At opening, HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to `docs/build-progress.md` and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`, plus three untracked files in the test directory, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`. Opening SHA-256 values matched `131E0B695E035DC9EDEACC8405A7675988C7C2A7EA7C7C38556501CA88D68035` for this log, `8004233CF99A89E3EB0C9ECB378186C417EDE566A9DE140F2E07EB59F3671C2A` for the edited contract test and `1728C0EE185CF05484B7EDBC927D90EEC949BE189B722FA0D8382CA3C5B47BF6` for the 30-file manifest defined in r4.
+
+`restaurant_tests` verifies the existing tests. The expected author source diff is empty. Run these four commands once, in order, from the repository root.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect all four projects to build with zero warnings and errors. The five focused rows should pass. The registration matcher should reject both conflicting `allOf` orders, accept two string declarations and pass the existing `oneOf` and `anyOf` controls. The shared assertion covers `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. The literal-route probe should exit 1 with expected 200 and actual 404 for `GET /dishes/popular`. The full suite should exit 1 with 187 tests, eight passed, 179 failed and zero skipped. Reconcile 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route.
+
+At handoff and close, verify the hashes, HEAD, porcelain status, staged paths and whitespace with the repository-scoped Git safe-directory setting. Expected generated files are service `bin/` and `obj/` files and temporary runner outputs. Expected downloads are zero. The coordinator edits this log for approval, actual paths, exits, warnings, per-row observations, totals and discrepancies. Stop on a changed input, extra path, interruption or unexpected result. A matching run leads to a separate M2a.TEST-REVIEW r4 proposal from `restaurant_reviewer`.
+
+### Approved M2a.TEST r4
+
+The developer approved `APPROVE M2a.TEST r4` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to this log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs`. The same test directory contained three untracked files, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`.
+
+The opening SHA-256 values were `CCE4E62F275B0580C7CCFDE4A1223D37516F8BFA312949FC1830E2FF49B73B3D` for this log and `D901644825F5773743C802A9CA23F9D6E0D759B89C48E438DA81706D79CEDAF8` for `ApiContractTests.cs`. The 30-file manifest matched `B3F430039399FBEA57432699E15978266F75D1332375E2C7737613CC609175DD`. It covers the 19 files from `git ls-files --cached --others --exclude-standard -- service/`, plus `AGENTS.md`, `global.json`, the propose-diff and restaurant-contract skills, the test-agent TOML, the M2a plan, the acceptance ledger and the README, API contract, acceptance and platform guides. Each UTF-8 manifest line contains the uppercase file SHA-256, two spaces, the forward-slash path and LF, in ordinal path order.
+
+`restaurant_tests` edits `service/tests/Restaurant.Tests/ApiContractTests.cs`. Add a fresh in-memory registration HTTP 200 response per row, combining one referenced object and one inline object under `allOf`. Both require `message`. Exercise `MatchesSuccessContent`, shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`, with the existing registration expectation.
+
+```csharp
+[Theory]
+[InlineData("boolean", "string", false)]
+[InlineData("string", "boolean", false)]
+[InlineData("string", "string", true)]
+public void RegistrationSuccessAllOf(string firstType, string secondType, bool expected)
+```
+
+Run the first three commands after adding the theory. Expect restore and build to exit 0. Expect the test run to exit 1 with one failure and two passes. Boolean then string should be accepted incorrectly. The reverse order should be rejected and two strings accepted.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf"
+```
+
+After reproducing that failure, correct the property assignment in `OpenApi.Schema`. Collect repeated property definitions, resolve references and combine their constraints by property name. Reject incompatible explicit types, preserve the union of required names and accept compatible repeated declarations. Run the following commands at the repository root.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~RegistrationSuccessAllOf|FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 1 and 1. All three new rows and both existing union rows should pass. The literal probe should expect 200 and receive 404. The full suite should discover 187 cases, with eight passed, 179 failed and zero skipped. Expected failures comprise 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. Locked restore may download pinned NuGet packages. Expected outputs include package caches, service `bin/` and `obj/` files and temporary runner files.
+
+The coordinator edits this log to record approval, handoff hash, actual paths, three before-and-after observations, exits, totals, warnings, discrepancies and the first pending independent check. At handoff and close, verify hashes and run repository-scoped `git rev-parse HEAD`, `git status --porcelain=v1 -uall`, `git diff --cached --name-status` and `git diff --check`. Stop on a changed input, extra path, interruption or unexpected result. The next independent review requires its own M2a.TEST-REVIEW r4 proposal.
+
+### Approved M2a.TEST-REVIEW r3
+
+The developer approved `APPROVE M2a.TEST-REVIEW r3` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. The log and `service/tests/Restaurant.Tests/ApiHandlerTests.cs` had unstaged edits. The same test directory contained three untracked files, `ApiContractTests.cs`, `RouteDispatchTests.cs` and `WireContractTests.cs`. The opening SHA-256 was `86C1690899292DB269147E87503823A450D9BE478855326A9B88962BD9ED253D` for the log and `D901644825F5773743C802A9CA23F9D6E0D759B89C48E438DA81706D79CEDAF8` for the corrected `ApiContractTests.cs`.
+
+The 31-file manifest SHA-256 was `57F05F06EA62B6B1A13A10A1E39D88B44A43BAE34C1E49516943A0255603011D`. It covers the 19 files from `git ls-files --cached --others --exclude-standard -- service/`, plus `AGENTS.md`, `global.json`, the `propose-diff` and `restaurant-contract` skill files, the reviewer TOML, the M2a plan, the acceptance ledger, and the README, API contract, acceptance, platform and experience guides in `docs/build-plan/`. Each manifest line contains the uppercase file SHA-256, two spaces, the forward-slash path and LF. Hash the UTF-8 lines in ordinal path order. Hash this log separately.
+
+Start with `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Trace both assertions to the shared matcher. For each of `oneOf` and `anyOf`, check that the required `message` accepts a string and a single string branch, and rejects a mixed Boolean in either order, a nested Boolean and an empty union. Check recursion through properties, array items and map values, including references, `allOf`, required fields and nullability. Check the existing root controls, valid profile-image alternatives, both JSON report arrays and the separate plain-text response.
+
+Read the tracked test diff and all four authored test files. Trace all 109 ledger IDs to assertions. Compare the 69 declarations with the eight contract tables, including duplicates, omissions, extras, 51 public paths, 41 Cognito and 28 NONE operations, both location parameter mappings, request casing, statuses, schemas and media types. Trace dispatch, credentials, faults and serialization through `FunctionHandler`. Inspect the reflection adapter, selection, captures, recorder calls, invocation isolation, fixture reset, fixed clock and external effects. For CSV, PDF and XLS, check first-row dates, full filenames, MIME types, payload bytes and base64 flags.
+
+If source inspection passes, run each command once, in order, at the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 0, 1 and 1. Both schema rows should pass. The literal route should return 404 where its test expects 200. Reconcile 184 total, five passed (the three M1 tests and both schema rows), 179 failed and zero skipped. Account for each failure by case and cause across 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal-route observation.
+
+Use repository-scoped Git inventory and whitespace checks plus input hashes at handoff and close. Inspect source with `git diff`, `Get-Content` and `rg`. Expected reviewer-authored source diff is empty. Locked restore may download pinned NuGet packages. Generated outputs may include cache entries, service `bin/` and `obj/` files and temporary runner files. The coordinator edits only this log to record approval, actual paths, findings by case ID and source line, command exits, counts, warnings and the first pending check or next proposal. Stop at the first substantive finding, changed input, extra path, interruption or unexpected result. A test defect returns to `restaurant_tests` for a correction proposal. A pass permits a separate BUILD proposal.
+
+### Approved M2a.TEST r3
+
+The developer approved `APPROVE M2a.TEST r3` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The two unstaged edits and three untracked test files matched the preceding review. The index was clean. The opening SHA-256 values were `AC074D17BCFC7A354C13BF060E423EFC95DDD1F86A61109A53DDD6870ABFA2DE` for this log and `0C327127A437C123CAB29F52D816092D171D006D67950B9E66C657A5AFA77B39` for `ApiContractTests.cs`. The other eight inputs matched the proposal.
+
+The test author edits `service/tests/Restaurant.Tests/ApiContractTests.cs`. Extend both rows of `PublicSuccessSchemaAlternatives` using fresh in-memory copies of the registration response schema. For the required `message` property, accept a string and a single string branch. Reject string and Boolean in either order, a nested Boolean and an empty union. Exercise the shared success-content assertion used by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Keep the existing root, profile-image and report controls.
+
+Run the following checks after adding the regression assertions.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~PublicSuccessSchemaAlternatives"
+```
+
+Expect restore and build to pass and both theory rows to fail on the first mixed property union. Then require every nested alternative to match in successful responses, recursively through properties, array items and map values. Preserve reference, composition, required-property and nullability checks, and existing request and error matching.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect a successful build and both focused rows to pass. The literal probe should fail with expected 200 and actual 404. The full suite should run 184 tests, with 5 passed, 179 failed and zero skipped. Expected failures are 70 registry, 74 OpenAPI, 34 injection and one literal-route observation. Locked restore may download pinned NuGet packages. Generated outputs can include package cache entries, service `bin/` and `obj/` files and temporary runner files.
+
+The coordinator edits this progress log. At handoff and close, verify input hashes, HEAD, status, staged paths and whitespace. Record actual paths, failure and pass by keyword, command exits, counts, discrepancies and the first pending independent check. Stop on a changed input, extra path, interruption or unexpected result. Independent review requires its own proposal.
+
+### Approved M2a.TEST-REVIEW r2
+
+The developer approved `APPROVE M2a.TEST-REVIEW r2` in chat. At opening, HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed the two unstaged edits and three untracked test files listed under the r1 review. The log SHA-256 was `05E114D22D81263BBFBEACE9A71063DDF64A6E610C6363B783457C967C0AAA85`. The corrected `ApiContractTests.cs` matched `0C327127A437C123CAB29F52D816092D171D006D67950B9E66C657A5AFA77B39`.
+
+The input manifest matched the approved SHA-256, `EE1DB8A5BF8890DD4F02C7BEF2AA36B78A29F3DD086DB5DD927C99C9CE3A3544`. Its lines contain the uppercase file SHA-256, two spaces and the repository path with forward slashes, in ordinal path order, encoded as UTF-8 with LF endings. The proposal described 31 manifest files including 20 under `service/`. The digest reproduced with 19 service files and 11 other files. The progress log is a separately hashed input.
+
+Start with the r1 finding in `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Check the registration message and extra Boolean under both union keywords, both documented profile-image alternatives, and the two JSON report arrays with their separate plain-text response. Inspect media types, nested alternatives, references, `allOf`, nullability and empty alternatives.
+
+Trace all 109 ledger IDs to assertions in the four authored test files. Compare the 69 declarations with the eight contract tables, including missing, duplicate and extra operations, 51 public paths, the 41 Cognito and 28 NONE overrides and both location parameter mappings. Check request casing, required fields, response statuses, schemas and media types. Trace dispatch, credentials, faults and serialization through `FunctionHandler`. Inspect the reflection adapter, fixtures, clock, recorder calls, invocation isolation and external effects. For CSV, PDF and XLS, check the first row's dates, full filename, MIME type, bytes and base64 flag.
+
+If source inspection passes, run the five commands listed under Approved M2a.TEST r2 in order. Expect restore, build and both focused schema cases to pass. The literal probe should exit 1 with expected 200 and actual 404. The full suite should exit 1 with 184 tests, five passes, 179 failures and zero skipped. Reconcile 70 registry, 74 OpenAPI, 34 injection and one literal-route failure. The unknown-route case should pass.
+
+At handoff and close, check Git HEAD, status, staged paths, whitespace, the manifest and the handoff progress hash. Use the tracked test diff and read the complete test sources. Expected reviewer-authored source diff is empty. Locked restore may download pinned NuGet packages and produce cache entries, service `bin/` and `obj/` outputs and temporary test-runner files. The coordinator edits only this log. Stop on the first substantive finding, changed input, extra path, interruption or unexpected result. Record actual paths, command exits, counts, case IDs and the first pending check.
+
+### Approved M2a.TEST r2
+
+The developer approved `APPROVE M2a.TEST r2` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The five working-tree paths and clean index matched the r1 review baseline. The opening progress SHA-256 was `58FC3C514C9B65894EA1AA04970FE7930E7A539517C0ADC8A214B11745905652`. The other seven input hashes listed under Approved M2a.TEST-REVIEW r1 matched. Two additional inputs matched their proposal hashes.
+
+| Input | SHA-256 |
+|---|---|
+| `service/dnapp/lambdas/api-handler/Function.cs` | `2EDC8FB2054735C7D80B081A9835825DF21A3E5DB607FE1665153E454DBFB57E` |
+| `service/tests/Restaurant.Tests/Restaurant.Tests.csproj` | `01D14ED8592DD2460095525E5EC56E089215735AFA2B644F9066102D2D819723` |
+
+The test author will edit `service/tests/Restaurant.Tests/ApiContractTests.cs`. Group successful response shapes by media type in the assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Compare the exact media keys. Resolve references, normalize `allOf`, and match the leaves of direct schemas and nested `oneOf` or `anyOf` alternatives in both directions. Each leaf must match an expected shape and every expected shape must occur. Preserve nullability checks and reject empty alternative lists.
+
+Add one in-memory theory row per union keyword. Both rows check that registration accepts the documented message and rejects an additional Boolean. For profile images they check both orders of the two allowed JSON shapes and reject a missing shape or an extra Boolean. For report generation they check both JSON row arrays with a separate plain-text response and reject moving the text alternative into JSON.
+
+Run the following checks from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~PublicSuccessSchemaAlternatives"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect restore, build and the two focused rows to pass. Expect the literal probe to fail with expected 200, actual 404, and the full suite to report 184 tests, five passed, 179 failed and zero skipped. The r1 failure counts are 70 registry, 74 OpenAPI, 34 injection and one literal route. Locked restore may download pinned NuGet packages. Expected generated outputs are NuGet cache entries, service `bin/` and `obj/` outputs and temporary runner files.
+
+Use repository-scoped Git HEAD, porcelain status, cached name-status and diff whitespace checks. Recheck SHA-256 values at handoff and close, accounting for the coordinator's progress edit and the author's test edit. The coordinator records the actual paths, focused observations, checks, counts, warnings, discrepancies and first pending independent check in this log. Stop on changed inputs, extra paths, interruption or an unexpected result. Independent review needs a separate proposal.
+
+### Approved M2a.TEST-REVIEW r1
+
+The developer approved `APPROVE M2a.TEST-REVIEW r1` in chat. Opening HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`. The index was clean. Git showed unstaged edits to the progress log and `ApiHandlerTests.cs`, plus three untracked test files. All test filenames below are relative to `service/tests/Restaurant.Tests/`.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `44FEEF6A11A0E19FCF73D646F79138E53617E12C0FC4DDA21F80CDA73CF659CD` |
+| `ApiHandlerTests.cs` | `F5BD448FC14B522FA0D68913968472D9159FF04D9F873AA8A311CDD2922F4270` |
+| `ApiContractTests.cs` | `FFB85498E826091AC121B497F66E09BA98DB37C486060B91CC1632085268FFEB` |
+| `RouteDispatchTests.cs` | `CEC531AF1AE46D6BA3D6711DBED3B806BAB0AA0D5F8ED252FA726086E33241A3` |
+| `WireContractTests.cs` | `C6650243EBA5089928233BEE0B3B4ADE86DA1F971914571A131850F213FC3219` |
+| `docs/plans/M2a.md` | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+| `docs/acceptance-ledger.md` | `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+
+Read the four authored tests and trace the 109 ledger IDs to assertions. Compare 69 declaration fixtures with the eight contract tables and inspect both registry and OpenAPI assertions. Check operation identity, 51 public paths, the 41 Cognito and 28 NONE overrides, both location parameter mappings, parameters, schemas, statuses and media types.
+
+Trace dispatch and wire fixtures through `FunctionHandler`. Inspect the matcher, binder, serializer and reflection adapter for incorrect behavior the tests could accept and valid implementations they could reject. Check recorder calls, captures, isolation, credential forwarding, faults, wire shapes and zero external effects. For CSV, PDF and XLS, check sensitivity to first-row dates, bytes, MIME type, encoding flag and full filename.
+
+If source inspection passes, run the following commands from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect restore and build to exit 0. Expect the literal probe to exit 1 with expected 200 and actual 404 for `GET /dishes/popular`. The full suite should exit 1 with 182 discovered, three M1 tests passing, 179 failing and zero skipped. Reconcile 70 registry, 74 OpenAPI, 34 injection and one literal-route failure. `API-DISPATCH-UNKNOWN` should pass.
+
+Use repository-scoped Git HEAD, porcelain status, cached name-status, tracked test diff and whitespace checks, plus `Get-Content`, `rg` and SHA-256 hashes. Recheck the inventory and hashes at handoff and close using the coordinator's updated log hash. Locked restore may download pinned NuGet packages. Expected generated files are NuGet cache entries, service `bin/` and `obj/` outputs and temporary runner files.
+
+Stop on a substantive finding, changed input, extra path, interruption or unexpected result. Return the affected case ID, file, line and first pending check. The expected reviewer-authored source diff is empty. The coordinator edits only this log to record approval, actual paths, findings and results. A pass leads to a separate BUILD proposal. A test defect goes to `restaurant_tests` for a correction proposal.
+
+### Approved M2a.TEST r1
+
+The developer approved `APPROVE M2a.TEST r1` in chat. At the opening check HEAD was `fde12903d8f0c4152e02211ceda0e8ee9788019f`, the index and working tree were clean, and Git listed zero untracked files.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2a.md` | `EA1A6B7FD33ABBE1630FB7999D1113AC1A53E3928AF66ABA9BC8C7621A75684C` |
+| `docs/acceptance-ledger.md` | `A80131C756EAEDC359470461C4A41F4AAA7E22F40E6634813B91C6A5D9885D6A` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/build-progress.md` | `225DB9AA87C0EA6C24755B2CD70918538B4DF97EB6FE4AE7CB96C1BA0A3D8227` |
+| `service/dnapp/lambdas/api-handler/Function.cs` | `2EDC8FB2054735C7D80B081A9835825DF21A3E5DB607FE1665153E454DBFB57E` |
+| `service/tests/Restaurant.Tests/ApiHandlerTests.cs` | `CD1B76902560C6C4DB8A9EDAFEFB889B650DF44045B97583E1EF23BCB7A3E277` |
+| `service/tests/Restaurant.Tests/Restaurant.Tests.csproj` | `01D14ED8592DD2460095525E5EC56E089215735AFA2B644F9066102D2D819723` |
+
+The proposal covers 109 ledger cases. At handoff the test author verifies the baseline with the coordinator's updated progress hash, then uses `apply_patch` for the four files below in `service/tests/Restaurant.Tests/`.
+
+| Action and path | Proposed change |
+|---|---|
+| Add `ApiContractTests.cs` | Independently compare registry metadata and OpenAPI with 69 table-derived operation fixtures. Cover all four integrity cases and the OpenAPI half of both location mappings. Check duplicate and missing or extra entries, 51 public paths, section totals 9/16/6/8/9/13/3/5, explicit 41 Cognito and 28 NONE overrides, guest bearer descriptions, parameters, required and nullable fields, enums, resolved references, success and error schemas, alternate responses and media. |
+| Add `RouteDispatchTests.cs` | Exercise 11 dispatch cases, two faults, three credential cases and both location captures through the Lambda. Register the parameter candidate first. Verify selected handler counts, captures, matching boundaries, method and path normalization, query, raw body, invocation isolation, customer, guest and owner credentials, the 409 conflict and a generic 500 that omits the private fixture marker. |
+| Edit `ApiHandlerTests.cs` | Retain the default-constructor unknown-route check. Add `[Trait("CaseId", "API-DISPATCH-UNKNOWN")]` to the fact and `Assert.Equal("application/json", response.Headers["Content-Type"]);` alongside its 404 and JSON error assertions. |
+| Add `WireContractTests.cs` | Cover 17 wire cases through production binding and serialization. Check integer states, exact property casing, omitted defaults, explicit null, JSON scalars, plain text, four error shapes and CSV/PDF/XLS. Check the MIME type, encoding flag, content and full disposition filename derived from the first row's 2030-12-01 and 2030-12-07 dates. |
+
+Use fresh synthetic C, W and J fixtures, a fake context and the ledger clock at `2030-01-07T10:00:00Z` when needed. Reuse the Function only for invocation isolation. Expected storage changes, queue messages, email deliveries and external client calls are zero. A test-local adapter discovers the public production registry, operation-handler injection point and wire types at runtime. The literal probe can call the current default handler while that seam is absent. A pass requires one call to the popular recorder and zero to the detail recorder. Wire fixtures supply typed values or faults to the production serializer.
+
+Run each command from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-DISPATCH-LITERAL"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff --check
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks status --short --untracked-files=all
+```
+
+Expect restore and build to exit 0. Expect the literal probe to exit 1 with expected 200, actual 404 for `GET /dishes/popular`. Expect the full suite to exit 1 for the missing M2a behavior and declarations, with all three M1 tests passing. Locked restore may download pinned packages. Expected generated files are NuGet cache entries, service `bin/` and `obj/` outputs and temporary test-runner files. Stop on a changed input, extra path, interruption or unexpected result, including setup or test-discovery failures. The coordinator records the actual diff, per-case outcomes, command exits, totals, warnings and discrepancies here. After the expected red run the next proposal is M2a.TEST-REVIEW r1 from `restaurant_reviewer`.
 
 ### Approved M2a.PLAN-REVIEW r3
 
@@ -2534,6 +2941,250 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2a.PLAN r4
+
+The planner edited `docs/plans/M2a.md` and `docs/acceptance-ledger.md`. The coordinator edited `docs/build-progress.md` for approval, handoff and results. The ledger diff changed the definitions of `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. It retained all 109 case IDs and their evidence statuses. The plan records the required reference and target, superseded matcher assertions, preserved endpoint coverage and the subsequent TEST-REVIEW procedure.
+
+All eight planner checks exited 0. HEAD matched the opening baseline, the staged inventory was empty and `git diff --check` passed. Git issued LF-to-CRLF notices for the four modified tracked files. The two searches returned 109 ledger rows and the expected declaration and next-proposal text. The coordinator verified the two document diffs and all four hashes. The run generated zero files, downloaded zero packages and ran zero tests. The earlier test totals and review findings remain in their original entries.
+
+| SHA-256 at planner close | Value |
+|---|---|
+| `docs/plans/M2a.md` | `12FE08A245A8E88E9BF07185499097ADDA42F260DF2D98D9724D94741C5A29DC` |
+| `docs/acceptance-ledger.md` | `ADE7F177DD3D0F6811EF116CB0308FA9DF3C1D28A91E18E0A768F446E8CF8030` |
+| `docs/build-progress.md` at handoff and through planner close | `0CFA92679759F0247594D8F332CFBD7463712E87BB3E8399E4B08BDC85A6521C` |
+| `service/tests/Restaurant.Tests/ApiContractTests.cs` | `4CC0FD9E06FF9BBE2BFA7295827BC88BB3817DD0E403986D60C93BA9FCBEA121` |
+
+### M2a.TEST-REVIEW r6
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r6` to `restaurant_reviewer`. Source inspection confirmed the eight r7 cases. For both `oneOf` and `anyOf`, the shared matcher rejects conflicting enclosing and branch types and accepts compatible types at the response root and inside `message`. [Regression theory](../service/tests/Restaurant.Tests/ApiContractTests.cs#L235)
+
+**Correction required for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.** Both assertions accept the registration HTTP 200 schema below. Its enclosing object requires a Boolean `message`, while the referenced `Message` requires a string for the same property. No response satisfies both. When checking the branch, `ApplyUnionType` copies the enclosing `type` and its applicable `nullable` flag and drops `properties` and `required`. The branch therefore passes. Substituting `anyOf` gives the same verdict by inspection. [Registration assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L141) · [Aggregate case](../service/tests/Restaurant.Tests/ApiContractTests.cs#L402) · [Branch traversal](../service/tests/Restaurant.Tests/ApiContractTests.cs#L658) · [Constraint copy](../service/tests/Restaurant.Tests/ApiContractTests.cs#L664)
+
+```json
+{
+  "type": "object",
+  "required": ["message"],
+  "properties": {"message": {"type": "boolean"}},
+  "oneOf": [{"$ref": "#/components/schemas/Message"}]
+}
+```
+
+The reviewer stopped at this finding. The remaining coverage inspection, locked restore, nonincremental build and three test commands are pending. The review ran zero tests, downloaded nothing and generated zero files. The reviewer-authored diff was empty. Only the coordinator edited `docs/build-progress.md` for approval and results.
+
+At reviewer handoff (`2026-12-10T10:14:09.3872644Z`) and close (`2026-12-10T10:14:25.8571674Z`), HEAD, the clean index, all five working-tree paths, the 31-file manifest and the contract-test hash matched the approved baseline. The handoff progress SHA-256 was `1F26796521DB9F7828F8597E1F2837323631F89A6E15B40933BA611667227A82` at both checks. All Git inventory, hash and source-read commands exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits. The coordinator verified the same inventory and hashes before recording these results.
+
+The next step is a separate M2a.TEST r8 proposal from `restaurant_tests`. The first regression should reject the conflicting Boolean and string property definitions above and accept matching string definitions for both union keywords.
+
+### M2a.TEST r7
+
+The coordinator relayed `APPROVE M2a.TEST r7` to `restaurant_tests`. The author edited `service/tests/Restaurant.Tests/ApiContractTests.cs`. The coordinator edited `docs/build-progress.md` for approval and results.
+
+The assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS` now applies the enclosing type when it checks a union branch. Each row below produced the same result for `oneOf` and `anyOf`, for eight tests in total. [Regression theory](../service/tests/Restaurant.Tests/ApiContractTests.cs#L235) · [Enclosing type constraint](../service/tests/Restaurant.Tests/ApiContractTests.cs#L661)
+
+| Location | Enclosing type and single branch | Before fix | After fix |
+|---|---|---|---|
+| Required `message` | Boolean parent, string branch | Accepted | Rejected |
+| Required `message` | String parent, string branch | Accepted | Accepted |
+| Response root | Boolean parent, referenced `Message` object | Accepted | Rejected |
+| Response root | Object parent, referenced `Message` object | Accepted | Accepted |
+
+| Approved check | Exit | Observation |
+|---|---:|---|
+| Locked restore | 0 | All projects were up to date. |
+| Pre-fix nonincremental build | 0 | Four projects built with zero warnings and errors. |
+| Pre-fix regression | 1 | Four compatible rows passed. The four contradictory rows expected false and received true at line 258. Zero skipped. |
+| Post-fix nonincremental build | 0 | Four projects built with zero warnings and errors. |
+| Post-fix focused tests | 0 | All 16 rows passed. |
+| Literal-route probe | 1 | `GET /dishes/popular` expected HTTP 200 and received HTTP 404. |
+| Full suite | 1 | 198 tests, 19 passed, 179 failed and zero skipped. |
+
+The 179 expected failures comprised 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. VSTest reported using its user-private temporary directory. All observations matched the approved expectations.
+
+At handoff (`2026-12-10T10:04:15.4889883Z`) and author close (`2026-12-10T10:06:00.4838870Z`), HEAD, the clean index, the five working-tree paths and the handoff progress hash matched. The progress hash was `C980A9DF3753AD4B571289AAF00E5D7BC5E571422BDEBCBF7086961B004B6349`. The closing contract-test hash was `4CC0FD9E06FF9BBE2BFA7295827BC88BB3817DD0E403986D60C93BA9FCBEA121`. The 30-file author manifest was `4E88A3EADA42C766E9221D89B245E6A474619168FDCD9622F5053CD4963AA5C5`. The coordinator verified the same inventory and hashes before this entry, including a match on the other 29 manifest inputs. All closing checks exited 0. Git emitted LF-to-CRLF notices for the two tracked edits.
+
+Independent review of the correction, the remaining coverage inspection and replay are pending. The next step is a separate M2a.TEST-REVIEW r6 proposal from `restaurant_reviewer`.
+
+### M2a.TEST-REVIEW r5
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r5` to `restaurant_reviewer`. By inspection, the r6 matcher intersects the nullable flags on typed `allOf` parts. For a required string `message`, it accepts both mixed flag orders and rejects two nullable definitions. [Nullability calculation](../service/tests/Restaurant.Tests/ApiContractTests.cs#L569)
+
+**Correction required for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.** Both cases check the HTTP 200 registration schema through the same assertion. A required `message` property with the schema below cannot hold any value. The enclosing type requires a Boolean and the only branch requires a string. The matcher accepts the string branch and returns before checking the enclosing type. Substituting `anyOf` produces the same verdict. [Declaration assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L141) · [Aggregate case](../service/tests/Restaurant.Tests/ApiContractTests.cs#L362) · [Union return](../service/tests/Restaurant.Tests/ApiContractTests.cs#L644) · [Enclosing type check](../service/tests/Restaurant.Tests/ApiContractTests.cs#L650)
+
+```json
+{"type":"boolean","oneOf":[{"type":"string"}]}
+```
+
+The reviewer stopped at this finding. The remaining coverage inspection, locked restore, build and three test commands are pending. This review ran zero tests, downloaded nothing and generated zero files. The reviewer-authored diff was empty. Only the coordinator edited `docs/build-progress.md` for approval and results.
+
+At handoff (`2026-12-10T09:50:42.1691122Z`) and close (`2026-12-10T09:51:02.6476680Z`), HEAD, the clean index, all five working-tree paths, the 31-file manifest and the contract-test hash matched the approved baseline. The handoff progress SHA-256 was `9C9272EDF5F04FF532D69D79F7658D643F9F1ACAFFBBE90268BA0ABC9125C8DE` at both checks. The Git inventory, file hash checks and source reads with `rg -n` and `Get-Content` exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits.
+
+The next proposal is M2a.TEST r7 from `restaurant_tests`. The first pending regression checks the required `message` with both `oneOf` and `anyOf`. Reject the conflicting Boolean parent and string branch. Accept a string parent with a compatible string branch.
+
+### M2a.TEST r6
+
+The coordinator relayed `APPROVE M2a.TEST r6` to `restaurant_tests` with handoff progress SHA-256 `9E9A923970DD7C5A7AEB9BB4814B9FEEF509DE7C910F2985978399BC1A16A1D2`. The test author edited `service/tests/Restaurant.Tests/ApiContractTests.cs`. The coordinator edited `docs/build-progress.md` for approval and results.
+
+The cases `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS` share the HTTP 200 registration assertion. Both `allOf` branches require a string `message`. The fixed matcher accepts the non-null string contract in either mixed order and rejects the schema when both definitions allow null. [Regression rows](../service/tests/Restaurant.Tests/ApiContractTests.cs#L227)
+
+| First nullable flag | Second nullable flag | Expected verdict | Before fix | After fix |
+|---|---|---|---|---|
+| false | true | Accept | Rejected | Accepted |
+| true | false | Accept | Accepted | Accepted |
+| true | true | Reject | Rejected | Rejected |
+
+| Approved check | Exit | Observation |
+|---|---:|---|
+| Locked restore | 0 | All projects were up to date. |
+| Pre-fix nonincremental build | 0 | Four projects built with zero warnings and errors. |
+| Pre-fix registration regression | 1 | Five passed, one failed, zero skipped. The assertion at line 255 expected true and received false for the first mixed order. |
+| Post-fix nonincremental build | 0 | Four projects built with zero warnings and errors. |
+| Post-fix focused tests | 0 | All eight passed, including all six registration rows and the existing `oneOf` and `anyOf` controls. Zero skipped. |
+| `API-DISPATCH-LITERAL` | 1 | `GET /dishes/popular` returned 404 where the test expects 200. |
+| Full suite | 1 | 190 discovered, 11 passed, 179 failed and zero skipped. Failures comprised 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. |
+
+At handoff (`2026-12-10T09:15:47.4026155Z`) and close (`2026-12-10T09:17:30.2373639Z`), HEAD, the clean index, the five working-tree paths and the handoff progress hash matched. All author inventory commands exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits. The closing contract-test SHA-256 was `977CC2DC8DB0D31FD8224D7CCBC762E71490349B725ABF07F2280A837B396896`. The 30-file author manifest was `9056D0390177BDCBF99080476E06B783CAB338CFB963C31E054F620F9387F27B`. Substituting the opening test-file hash reproduced the opening manifest and verified the other 29 inputs.
+
+Each Lambda project contained four files in `bin/` and 22 in `obj/` at close. The test project contained 107 and 23 respectively. VSTest reported using its user-private temporary directory. All observations matched the proposal. Independent test review is pending.
+
+### M2a.TEST-REVIEW r4
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r4` with handoff progress SHA-256 `0735BD4F9BD66B11371A9CD0D290A5084EDC9718F9428E7BF8B9CFFD811F6B99`. The reviewer confirmed by source inspection that the corrected matcher rejects a Boolean and a string in either order and accepts two strings. [Three regression rows](../service/tests/Restaurant.Tests/ApiContractTests.cs#L227)
+
+**Correction required for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.** Both cases use the same matcher for the registration HTTP 200 response. Consider two `allOf` branches that each require a string `message`. One explicitly sets `nullable: false`, the other `nullable: true`. A value must satisfy both branches, so their intersection permits only non-null strings in either order. The matcher overwrites the first nullability flag with the second. It rejects the valid schema with `true` last and accepts it with `false` last. [Declaration assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L141) · [Aggregate assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L358) · [Flag overwrite](../service/tests/Restaurant.Tests/ApiContractTests.cs#L559) · [Nullability check](../service/tests/Restaurant.Tests/ApiContractTests.cs#L631)
+
+The reviewer stopped at the finding. The remaining case inspection and all five .NET commands are pending. This review ran zero tests, downloaded nothing and generated zero files. The reviewer-authored diff was empty. Only the coordinator edited `docs/build-progress.md`.
+
+At handoff (`2026-12-10T08:53:39.7846378Z`) and close (`2026-12-10T08:54:06.2419859Z`), HEAD, the clean index, all five working-tree paths, the 31-file manifest, the contract-test hash and the handoff progress hash matched. All reviewer inventory commands exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits.
+
+The next proposal is M2a.TEST r6 from `restaurant_tests`. The first pending check covers both orders of the mixed nullability flags and a control with two nullable strings. The matcher should accept both mixed orders for the required non-null registration message and reject the schema that permits null in both branches.
+
+### M2a.TEST r5
+
+The coordinator relayed `APPROVE M2a.TEST r5` with handoff progress SHA-256 `139DB1934CAEBE447CD497E59BA13B0E99F238E87809D6C415ADE5CBBCC8E88C`. The test author ran all four approved local commands. Results matched the proposal.
+
+| Check | Exit | Observation |
+|---|---:|---|
+| Nonincremental solution build | 0 | All four projects built in 12.61 seconds with zero warnings and zero errors. |
+| Focused schema tests | 0 | Five passed, zero failed, zero skipped. The shared success assertion used by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS` rejected Boolean then string and string then Boolean for the required registration `message`. It accepted two strings. The `oneOf` and `anyOf` regression rows both passed. |
+| `API-DISPATCH-LITERAL` | 1 | `GET /dishes/popular` returned 404. The test expects 200. |
+| Full suite | 1 | Of 187 tests, eight passed, 179 failed and zero were skipped. The three M1 tests and all five schema rows passed. The failures comprised 70 missing route registry, 74 missing `service/openapi.json`, 34 missing operation-handler injection and one literal route. |
+
+At close (`2026-12-10T08:31:16.9626781Z`), HEAD, the clean index and all five working-tree paths matched handoff. The handoff progress hash matched. The test-file hash remained `8004233CF99A89E3EB0C9ECB378186C417EDE566A9DE140F2E07EB59F3671C2A` and the 30-file manifest remained `1728C0EE185CF05484B7EDBC927D90EEC949BE189B722FA0D8382CA3C5B47BF6`. All author inventory commands exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits.
+
+The build emitted four DLLs. Each Lambda project contained four files in `bin/` and 22 in `obj/` at close. The test project contained 107 and 23 respectively. VSTest reported using its user-private temporary directory. The author source diff was empty. The coordinator edited `docs/build-progress.md` to record approval and results. Independent test review is pending. The production OpenAPI document and dispatch behavior await BUILD.
+
+### M2a.TEST r4
+
+The coordinator relayed `APPROVE M2a.TEST r4` with handoff progress SHA-256 `2EF8785DBAE22B0B15AB4F5E4C808BFA3E012745F44058A7E3C1A7F8D668E342`. The test author reported the following local results for the schema assertion shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.
+
+| Check | Exit | Observation |
+|---|---:|---|
+| Locked restore | 0 | Restore succeeded. |
+| Initial nonincremental build | 0 | All four projects built with zero warnings and zero errors. |
+| Three regression rows before the matcher edit | 1 | Boolean then string was accepted (expected rejection). String then Boolean was rejected. Two string declarations were accepted. One failed, two passed. |
+| Build and tests after the matcher edit | Pending | The author hit a workspace usage limit before returning a report for these commands. |
+
+On resumption at 2026-12-10T06:00Z the coordinator found both the three-row theory and the matcher edit in `service/tests/Restaurant.Tests/ApiContractTests.cs`, SHA-256 `8004233CF99A89E3EB0C9ECB378186C417EDE566A9DE140F2E07EB59F3671C2A`. Repeated property definitions are grouped under `allOf`. The matcher checks explicit types for compatibility. The 30-file manifest was `1728C0EE185CF05484B7EDBC927D90EEC949BE189B722FA0D8382CA3C5B47BF6`. Substituting the opening test-file hash reproduced the opening digest, confirming the other 29 inputs matched. HEAD, index, five dirty paths and the handoff log hash also matched. The Git whitespace check exited 0 with LF-to-CRLF notices for the two tracked edits.
+
+The two paths changed during r4 were the test file and this log. The post-fix build, focused rows, literal probe and full-suite counts still require evidence. Independent review remains pending.
+
+### M2a.TEST-REVIEW r3
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r3` with handoff progress SHA-256 `92BBDD03522B994E410ED57B96C9FF465E9D0D8EACBD5BA93392FB4D9DC7ADFF`. At handoff (`2026-12-09T18:52:07Z`) and close (`2026-12-09T18:52:43Z`), HEAD, the clean index, five dirty paths, 31-file manifest, corrected test hash and handoff log hash matched. All reviewer Git checks exited 0. The whitespace check emitted LF-to-CRLF notices for the two tracked edits.
+
+**Correction required for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.** Source inspection confirmed that the corrected matcher checks every nested `oneOf` and `anyOf` branch for the registration message. In `allOf`, however, the matcher overwrites an earlier definition of the same property. If two object schemas both require `message`, the first as a Boolean and the second as a string, their composition cannot admit any response. The matcher retains the string definition and accepts the composition for the registration HTTP 200 response. Both ledger cases reach this assertion. [Property overwrite](../service/tests/Restaurant.Tests/ApiContractTests.cs#L528) · [Declaration assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L141) · [Aggregate schema assertion](../service/tests/Restaurant.Tests/ApiContractTests.cs#L335) · [Registration contract](build-plan/api-contract.md#accounts-and-profiles)
+
+The reviewer stopped at this finding. The remaining case inspection and all five .NET commands are pending. This review ran zero tests, downloaded nothing, generated zero files and produced an empty reviewer-authored diff. The coordinator edited only `docs/build-progress.md`. The next proposal is M2a.TEST r4 from `restaurant_tests`. The first check is that both ledger cases reject incompatible declarations of `message` under `allOf` in either order and accept a compatible composition.
+
+### M2a.TEST r3
+
+The coordinator relayed `APPROVE M2a.TEST r3` with handoff progress SHA-256 `F51730C45C6E1C162BE52ABF352F479764548F1F0293DB4C283D8FDF6164C61C`. The author changed `service/tests/Restaurant.Tests/ApiContractTests.cs`. The coordinator changed `docs/build-progress.md`.
+
+| Check in execution order | Exit | Observation |
+|---|---:|---|
+| Locked restore | 0 | All projects were up to date. |
+| Initial nonincremental build | 0 | Four projects built with zero warnings and zero errors. |
+| Focused theory before matcher correction | 1 | Both `oneOf` and `anyOf` failed at line 206. The assertion expected false and received true for the required `message` property permitting a string or Boolean. |
+| Nonincremental build after matcher correction | 0 | Four projects built with zero warnings and zero errors. |
+| Focused theory after matcher correction | 0 | Both rows passed. Each accepted a string and a single string branch, and rejected a mixed union in either order, a nested Boolean and an empty union. The root, profile-image and report controls passed in both rows. |
+| `API-DISPATCH-LITERAL` | 1 | `GET /dishes/popular` returned 404 where its test expects 200. |
+| Full suite | 1 | 184 total, 5 passed, 179 failed, 0 skipped. The failures comprised 70 missing registry, 74 missing OpenAPI, 34 missing injection and one literal route. All three M1 tests passed. |
+
+Both focused rows exercised the success-content matcher shared by `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`. Their assertions against the production OpenAPI document await BUILD. VSTest reported use of its user-private temporary directory. The author's handoff and closing Git checks exited 0 with the same HEAD, clean index and five dirty paths. The whitespace check emitted LF-to-CRLF notices for the two tracked edits. Closing test SHA-256 was `D901644825F5773743C802A9CA23F9D6E0D759B89C48E438DA81706D79CEDAF8`. All nine other handoff hashes matched. The first pending independent check is the review of the corrected matcher and its two regression rows.
+
+### M2a.TEST-REVIEW r2
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r2` to `restaurant_reviewer` with handoff progress SHA-256 `CF5C28251C5F01D15BE0103BB4B9DF87AB36F439A792FF2BCCCD44E22C65BBA8`. The reviewer confirmed that the manifest count in the proposal was incorrect. Its digest covered all 30 manifest inputs, including 19 service files. The progress log was the 31st input and matched its separate hash.
+
+**Correction required for `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS`.** Source inspection confirmed that the corrected matcher checks each alternative at the response root. The theory covers the extra root Boolean and the documented profile-image and report alternatives. Object properties go through recursive `Matches` calls. For a required `message` with a `oneOf` or `anyOf` of string and Boolean, the string branch satisfies `union.Any(...)`. Both cases would accept a schema permitting `{"message":true}` for a successful registration. [Union matching](../service/tests/Restaurant.Tests/ApiContractTests.cs#L567) · [Object properties](../service/tests/Restaurant.Tests/ApiContractTests.cs#L597) · [Registration contract](build-plan/api-contract.md#accounts-and-profiles)
+
+The reviewer stopped at this finding. The remaining case review, restore, build, both focused test commands and full-suite replay are pending. The first pending check is that both union keywords reject a Boolean alternative inside `message` and accept the documented string while preserving valid profile-image and report alternatives.
+
+At `2026-12-09T18:18:07.6583016Z`, HEAD, the clean index, five dirty paths, manifest, corrected test hash and handoff log hash matched. All four reviewer Git checks exited 0 at handoff and close. The whitespace check emitted LF-to-CRLF notices for the two tracked edits. Only the coordinator edited `docs/build-progress.md` during this step. The reviewer authored zero changes, downloaded nothing and generated zero files.
+
+### M2a.TEST r2
+
+The coordinator relayed `APPROVE M2a.TEST r2` to `restaurant_tests` with handoff progress SHA-256 `FB48573D200BBC6A76A2ED30BCAA14A20B29A1EB6C3356AA72CD32EFDB3980FA`. The two changed paths for this revision were `service/tests/Restaurant.Tests/ApiContractTests.cs` and this progress log. The test file's closing SHA-256 was `0C327127A437C123CAB29F52D816092D171D006D67950B9E66C657A5AFA77B39`.
+
+| Check | Exit | Observed result |
+|---|---:|---|
+| Locked restore | 0 | All projects up to date. |
+| Nonincremental build | 0 | Four projects built, zero warnings and zero errors. |
+| Focused success-schema theory | 0 | Both rows passed, zero skipped. For both `oneOf` and `anyOf`, registration accepted `Message` and rejected the additional Boolean. Profile-image controls accepted either branch order and rejected missing or extra shapes. Report controls accepted both JSON row arrays with a separate plain-text response and rejected the text alternative under JSON. |
+| `API-DISPATCH-LITERAL` | 1 | `GET /dishes/popular` returned 404 where the test expects 200. |
+| Full xUnit suite | 1 | 184 tests, five passed, 179 failed and zero skipped. The three M1 tests and both focused rows passed. The failures comprised 70 missing registry observations, 74 missing OpenAPI observations, 34 missing injection observations and one literal route. |
+
+Each test invocation reported that VSTest selected its user-private temporary directory. The test author verified the closing inventory at the opening HEAD with a clean index and the same five working-tree paths. The nine other input hashes matched handoff. The Git whitespace check exited 0 with LF-to-CRLF notices for the progress log and `ApiHandlerTests.cs`. All results matched the proposal.
+
+The focused checks used synthetic schemas. The two ledger cases `API-DECL-POST-REGISTER` and `API-OPENAPI-SCHEMAS` still await the production OpenAPI document. The first pending independent check is for `restaurant_reviewer` to inspect the corrected assertion and its positive and negative controls, then resume the remaining M2a test review.
+
+### M2a.TEST-REVIEW r1
+
+The coordinator relayed `APPROVE M2a.TEST-REVIEW r1` to `restaurant_reviewer` with handoff progress SHA-256 `925B97BB317E3A4507FF13D73690652684923977B0F64D37DDBE5D554AC8F444`. The reviewer read the tracked test diff, all three untracked test files, the plan, the ledger and the API contract.
+
+| Case | Source observation | Consequence |
+|---|---|---|
+| `API-DECL-POST-REGISTER` | `docs/build-plan/api-contract.md:57` and `docs/acceptance-ledger.md:17` specify HTTP 200 with a `Message` object containing a string `message`. The fixture in `service/tests/Restaurant.Tests/ApiContractTests.cs:27` expects `Message`. The schema matcher at line 459 accepts `oneOf` or `anyOf` when any branch matches. | The assertion accepts a union of the specified object and an undeclared Boolean. |
+| `API-OPENAPI-SCHEMAS` | The aggregate check at `service/tests/Restaurant.Tests/ApiContractTests.cs:237` uses the same assertion. | The aggregate check also accepts the extra branch. |
+
+The reviewer stopped at this source finding. Opening and closing Git inventory and SHA-256 checks exited 0. HEAD, the clean index, the five working-tree paths and the 19 input hashes checked by the reviewer matched the handoff. `git diff --check` exited 0 with LF-to-CRLF notices for the two tracked edits. The reviewer changed zero paths and generated zero files. Only the coordinator edited `docs/build-progress.md` during this step.
+
+The .NET restore, build, literal probe and full-suite replay were not run. The first pending check is that the registration assertion rejects the extra Boolean branch and still accepts documented alternatives for operations that allow them. The rest of the 109-case review is open. The next step is a separate M2a.TEST r2 correction proposal from `restaurant_tests`.
+
+### M2a.TEST r1
+
+The coordinator relayed `APPROVE M2a.TEST r1` to `restaurant_tests` with handoff progress SHA-256 `24A5A9C64C89CAF2F39C3DCA033E4BAB40A59FA7DD93CF7FFBB58365886B7E29`. The test author reported these local results.
+
+| Approved command | Exit | Observation |
+|---|---:|---|
+| Locked solution restore | 0 | Restore succeeded. |
+| Nonincremental solution build | 0 | Four projects built, 0 warnings, 0 errors. |
+| Filtered test, `CaseId=API-DISPATCH-LITERAL` | 1 | The public Lambda received `GET /dishes/popular`. The status assertion reported expected 200, actual 404. |
+| Full xUnit project, detailed console logger | 1 | 182 total, 3 passed, 179 failed, 0 skipped. The three M1 handler tests passed. |
+| `git diff --check` | 0 | Git emitted LF-to-CRLF notices for the two modified tracked files. |
+| Git status with all untracked files | 0 | The index was clean. Git showed the five paths listed below. |
+
+Across the 109 case IDs in the [M2a ledger](acceptance-ledger.md), `API-DISPATCH-UNKNOWN` passed. Each of the other 108 case IDs had one or more failing tests. The full run includes separate registry and OpenAPI observations for each declaration and separate public and handler checks for both location mappings.
+
+| First failing observation | Failed xUnit tests |
+|---|---:|
+| Registry unavailable, including 69 declaration checks | 70 |
+| Public OpenAPI file absent, including 69 declaration checks and both location mappings | 74 |
+| Operation-handler injection unavailable for dispatch, credentials, faults, wire fixtures and both location captures | 34 |
+| Literal route returned 404 | 1 |
+
+The three download tests stopped at the missing operation-handler injection point. Their filename, MIME, encoding and content assertions await implementation. VSTest selected its user-private temporary directory on both invocations because `VSTEST_ARTIFACTS_DIRECTORY` was unset.
+
+| Actual path | Change | SHA-256 at author handoff or close |
+|---|---|---|
+| `service/tests/Restaurant.Tests/ApiContractTests.cs` | Added by test author | `FFB85498E826091AC121B497F66E09BA98DB37C486060B91CC1632085268FFEB` |
+| `service/tests/Restaurant.Tests/RouteDispatchTests.cs` | Added by test author | `CEC531AF1AE46D6BA3D6711DBED3B806BAB0AA0D5F8ED252FA726086E33241A3` |
+| `service/tests/Restaurant.Tests/WireContractTests.cs` | Added by test author | `C6650243EBA5089928233BEE0B3B4ADE86DA1F971914571A131850F213FC3219` |
+| `service/tests/Restaurant.Tests/ApiHandlerTests.cs` | Edited by test author | `F5BD448FC14B522FA0D68913968472D9159FF04D9F873AA8A311CDD2922F4270` |
+| `docs/build-progress.md` | Edited by coordinator for approval and results | Matched the handoff hash before this closing entry. |
+
+The coordinator confirmed the closing inventory at `2026-12-09T15:51:25Z`. The next proposed step is an independent test review before product implementation.
+
 ### M2a.PLAN-REVIEW r3
 
 The independent reviewer found exactly one definition for each case. Each first fixture row specifies `startDate=2030-12-01` and `endDate=2030-12-07`. Each expected response requires the complete `Content-Disposition` filename parameter derived from those dates and the format extension. The filename rule appears at line 332 of the [API contract](build-plan/api-contract.md#report-download-example) and line 19 of the [M2a plan](plans/M2a.md#dispatch-and-wire-contract).
@@ -3010,4 +3661,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2a.TEST | M2a handler tests and runtime observations are pending. | The plan has passed independent review. | `restaurant_tests` proposes M2a.TEST r1. |
+| M2a.PLAN-REVIEW | Independent review of the r4 registration declaration amendment is pending. | The two declaration tests and subsequent test review await their own approvals. | `restaurant_reviewer` proposes M2a.PLAN-REVIEW r4. After passing plan review, the sequence is TEST r9, TEST-REVIEW r7, then a separate BUILD r1 proposal after TEST-REVIEW passes. |

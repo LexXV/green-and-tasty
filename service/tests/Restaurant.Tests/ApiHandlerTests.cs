@@ -8,6 +8,7 @@ namespace Restaurant.Tests;
 public class ApiHandlerTests
 {
     [Fact]
+    [Trait("CaseId", "API-DISPATCH-UNKNOWN")]
     public async Task UnknownRouteReturnsNotFound()
     {
         var request = new APIGatewayProxyRequest
@@ -20,6 +21,7 @@ public class ApiHandlerTests
         var response = await handler.FunctionHandler(request, Mock.Of<ILambdaContext>());
 
         Assert.Equal(404, response.StatusCode);
+        Assert.Equal("application/json", response.Headers["Content-Type"]);
         using var body = JsonDocument.Parse(response.Body);
         Assert.Equal("Not Found", body.RootElement.GetProperty("error").GetString());
     }

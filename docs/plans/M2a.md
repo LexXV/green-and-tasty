@@ -18,6 +18,12 @@ Use request and response types that preserve the field spelling and JSON token k
 
 Use `application/json` for JSON objects, arrays and quoted string scalars. Use `text/plain` for bare text such as `Reports were not found`. Preserve `{error}`, `{message}`, coded guest errors and structured required-field errors as documented. For CSV return UTF-8 text with a false base64 flag. PDF and XLS return base64 of the original file bytes with a true flag. Preserve the format-specific MIME type and the `Content-Disposition` filename `report_<first-row-start>-<first-row-end>.<extension>`. The proxy encoding flag is part of the Lambda response. [Download formats](../build-plan/api-contract.md#report-download-example)
 
+For `API-DECL-POST-REGISTER` and the registration check in `API-OPENAPI-SCHEMAS`, inspect the HTTP 200 `application/json` schema before dereferencing it. Require a direct `$ref` with the exact value `#/components/schemas/Message`. Resolve that reference in the same document. The target must declare an object, include `message` in `required`, and define `properties.message` as a non-null string. In OpenAPI 3.0, `nullable` may be absent or `false` on that string.
+
+A correct direct reference and target pass. A wrong reference to a lookalike component, a missing target, an inline response schema, a Boolean, optional or nullable `message`, and a `oneOf` or `anyOf` response wrapper all fail. A single compatible branch still fails. An `allOf` wrapper also fails the direct-reference check.
+
+This rule supersedes the earlier instruction that compatible registration unions must pass. Apply it only to this operation, status and media type. Keep both profile-image operations' JSON string and `{presignedUrl}` alternatives, and report generation's `ServiceRow[]`, `SalesRow[]` and `text/plain` alternatives. Preserve report-download, registry, route, wire-format, error-response and other endpoint checks.
+
 ## Fixtures and ownership of evidence
 
 Use an independent synthetic gateway request, fake Lambda context and fresh recording handler for each case. Reuse the same dispatcher only for the invocation-isolation case and give each request distinct inputs. Use C for a customer or reservation owner, W for a waiter and J for an independent guest. The fixture clock is `2030-01-07T10:00:00Z` whenever an instant is required. The fixture handlers record arguments and return a selected response or raise a selected error. All M2a checks expect zero storage changes, queue messages, emails and external client calls. [Ledger cases](../acceptance-ledger.md) · [Acceptance fixtures](../build-plan/acceptance.md#run-the-cases)
@@ -34,7 +40,7 @@ Each operation below is the method and template from the source table and the re
 
 | Registry operation | Public path | Owner | Gateway | Actor / credential | Request | Success | Documented rejections | Feature reads, writes or emissions |
 |---|---|---|---|---|---|---|---|---|
-| `POST /register` | Same | M3a | NONE | Visitor creates own account in Customer group. Anonymous request. | B `{firstName,lastName,email,password,confirmPassword}` | 200 Message | 400 invalid fields or mismatch. 500 registration, confirmation or group failure, including duplicate signup. | Create the Cognito user by email, confirm it and add it to Customer. |
+| `POST /register` | Same | M3a | NONE | Visitor creates own account in Customer group. Anonymous request. | B `{firstName,lastName,email,password,confirmPassword}` | 200 `application/json`, direct `$ref` to `#/components/schemas/Message` | 400 invalid fields or mismatch. 500 registration, confirmation or group failure, including duplicate signup. | Create the Cognito user by email, confirm it and add it to Customer. |
 | `POST /signin` | Same | M3a | NONE | Account holder. Anonymous request. | B `{email,password}` | 200 `{message,idToken,accessToken}` | 400 invalid input. 401 invalid credentials. | Authenticate the supplied credentials with Cognito and issue the account tokens. |
 | `GET /me` | Same | M3a | Cognito | Own account by subject and username. Uses the account ID token. | — | 200 User | 401 missing identity claims. | Read the caller's Cognito attributes and select the role from the recognized groups. |
 | `PUT /me` | Same | M3b | Cognito | Own account by subject and email claim. Uses the account ID token. | B `{firstName,lastName}` | 200 Message | 400 invalid names. 401 missing claims. Identity service failure can propagate. | Update the caller's given and family names in Cognito. |
@@ -159,9 +165,17 @@ Each operation below is the method and template from the source table and the re
 |---|---|---|
 | PLAN-REVIEW | Plan and acceptance ledger | Independent comparison with all eight operation tables, assignments, wire shapes and fixture rules. |
 | TEST | `service/tests/Restaurant.Tests/ApiContractTests.cs`, `RouteDispatchTests.cs`, `WireContractTests.cs` and existing `ApiHandlerTests.cs` in the same directory | Test data independent of production declarations. The first behavioral failure is the scaffold's 404 for `GET /dishes/popular`, where the selected recorder should return 200. Preserve the already-passing `GET /missing-fixture` case. Missing OpenAPI content is expected on the scaffold. A failed restore or tool lookup is an environment issue. |
-| TEST-REVIEW | Authored tests and fixtures | Check independence, source coverage, failure causes and the real Lambda entry point before BUILD. |
+| TEST-REVIEW | Authored tests and fixtures | Complete every independent check that remains possible and report the findings together by case ID. Inspect all 109 ledger definitions, registry and OpenAPI parity against the eight source tables, route dispatch through `FunctionHandler`, credentials, wire formats, report downloads and scaffold coverage. Run the approved restore, build, focused cases, literal-route probe and full suite wherever prerequisites permit. Record actual exits, warnings, discovered/passed/failed/skipped counts and failure reasons by case or reconciled cause. Identify each blocked check and its prerequisite. A passing TEST-REVIEW leads to a separate M2a.BUILD proposal. |
 | BUILD | `service/openapi.json` and `service/dnapp/lambdas/api-handler/` files `Function.cs`, `RouteRegistry.cs`, `RouteDispatcher.cs` and `WireContracts.cs` | Wire the Lambda to the matcher and operation handlers. Provide all public declarations, HTTP wire types and proxy response serialization. The ledger defines the required outcomes. |
 | REVIEW | Service and test artifacts | Independent verification of declarations, source/lockfile inventory, routing, serialization and the original scaffold cases. |
+
+For the separately approved TEST, apply the declaration check to the registration operation, HTTP 200 and `application/json`. Other operations also use the success shape `Message`. The two registration case IDs reach the same operation check in `ApiContractTests.cs`.
+
+| Existing matcher test | Registration amendment |
+|---|---|
+| `PublicSuccessSchemaAlternatives` | Retain the valid direct `Message` reference and wrapper rejection. Replace the registration-only inline and nested-union assertions, including the two positives `MessageWith(text)` and `MessageWith(Union(text))`, with direct-reference and target checks. Retain all profile-image and report assertions in this mixed-purpose theory. |
+| `RegistrationSuccessAllOf` | Supersede all six registration-only rows that judge type order and nullability intersections inside an `allOf` wrapper. Cover nullable `message` on the actual referenced target and rejection of the response wrapper. |
+| `RegistrationSuccessUnionParentType` | Supersede all eight registration-only root and property compatibility rows. Check both union keywords, including a wrapper around a single valid `Message` reference. The developer declined the r8 property-intersection expansion. |
 
 For the separately approved service checks, run these commands from the repository root in order. Record exit codes, test totals, warnings and the applicable case IDs in the progress record.
 
@@ -171,4 +185,4 @@ dotnet build service/Restaurant.slnx --no-restore --no-incremental
 dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build
 ```
 
-The next proposal is `M2a.PLAN-REVIEW r1` from `restaurant_reviewer`. [Agent steps](../build-plan/README.md#agent-steps-after-the-scaffold)
+The next proposal is `M2a.PLAN-REVIEW r4` from `restaurant_reviewer`. [Agent steps](../build-plan/README.md#agent-steps-after-the-scaffold)
