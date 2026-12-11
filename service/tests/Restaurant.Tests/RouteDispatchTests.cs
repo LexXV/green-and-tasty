@@ -11,6 +11,36 @@ public class RouteDispatchTests
 {
     [Fact]
     [Trait("CaseId", "API-DISPATCH-LITERAL")]
+    public async Task DefaultConstructorRoutesKnownLiteral()
+    {
+        var response = await new APIHandler.Function().FunctionHandler(
+            RecordingRoutes.Request("GET", "/dishes/popular"), Mock.Of<ILambdaContext>());
+
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal("application/json", response.Headers["Content-Type"]);
+        Assert.False(response.IsBase64Encoded);
+        using var document = JsonDocument.Parse(response.Body);
+        Assert.Equal(JsonValueKind.Array, document.RootElement.ValueKind);
+        var dish = Assert.Single(document.RootElement.EnumerateArray());
+        AssertDishListItem(dish);
+        Assert.Equal("popular-route-probe", dish.GetProperty("id").GetString());
+    }
+
+    private static void AssertDishListItem(JsonElement dish)
+    {
+        string[] strings = ["id", "name", "description", "dishType", "weight", "calories", "proteins",
+            "Fats", "carbohydrates", "vitamins", "state"];
+        Assert.Equal(JsonValueKind.Object, dish.ValueKind);
+        Assert.Equal(strings.Append("price").Append("imageUrl").Order(), dish.EnumerateObject().Select(p => p.Name).Order());
+        foreach (var name in strings) Assert.Equal(JsonValueKind.String, dish.GetProperty(name).ValueKind);
+        Assert.Equal(JsonValueKind.Number, dish.GetProperty("price").ValueKind);
+        Assert.True(dish.GetProperty("imageUrl").ValueKind is JsonValueKind.Null or JsonValueKind.String);
+        Assert.Contains(dish.GetProperty("dishType").GetString(), new[] { "Appetizer", "Main course", "Dessert", "Unknown" });
+        Assert.Contains(dish.GetProperty("state").GetString(), new[] { "On stop", "Available", "Out of stock", "Unknown" });
+    }
+
+    [Fact]
+    [Trait("CaseId", "API-DISPATCH-LITERAL")]
     public async Task LiteralWinsEvenWhenParameterCandidateIsRegisteredFirst()
     {
         var fixture = new RecordingRoutes();
@@ -68,10 +98,7 @@ public class RouteDispatchTests
         fixture.Register("DELETE /locations/{locationId}/dishes/{dishId}");
         var response = await RecordingRoutes.Invoke(fixture.CreateFunction(), RecordingRoutes.Request(method, path, account));
         Assert.True(response.StatusCode == 404, caseId);
-        Assert.Equal("application/json", response.Headers["Content-Type"]);
-        using var json = JsonDocument.Parse(response.Body);
-        Assert.Equal("Not Found", Assert.Single(json.RootElement.EnumerateObject()).Value.GetString());
-        Assert.Equal("Not Found", json.RootElement.GetProperty("error").GetString());
+        ApiHandlerTests.AssertUnknownResponse(response);
         Assert.Empty(fixture.Calls);
     }
 

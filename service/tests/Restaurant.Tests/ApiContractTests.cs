@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -120,33 +121,363 @@ public class ApiContractTests
     public void PublicOperationHasItsSourceContract(string caseId)
     {
         var row = Operations.Single(r => r.CaseId == caseId);
-        var doc = OpenApi.Load();
-        var path = doc.Root["paths"]![row.PublicPath]!;
+        CheckPublicOperation(OpenApi.Load(), row);
+    }
+
+    private static void CheckPublicOperation(OpenApi doc, Operation row)
+    {
+        var path = doc.PathItem(row.PublicPath);
         var op = path[row.Method.ToLowerInvariant()]!;
         CheckSecurity(row, op);
         CheckParameters(row, doc, path, op);
+        CheckOperationSchemas(doc, row, op);
+    }
+
+    private static void CheckOperationSchemas(OpenApi doc, Operation row, JsonNode op)
+    {
         if (row.Body == "")
             Assert.Null(op["requestBody"]);
         else
         {
             var body = doc.Resolve(op["requestBody"]);
             Assert.True((bool?)body["required"] == true, row.Pair);
-            doc.RequireShape(body["content"]!["application/json"]!["schema"], row.Body);
+            CheckRequestContent(doc, row, body["content"]!);
         }
 
         var responses = op["responses"]!.AsObject();
         var statuses = row.Errors.Split(',').Append(row.Status.ToString()).Order();
         Assert.Equal(statuses, responses.Select(r => r.Key).Order());
         var success = doc.Resolve(responses[row.Status.ToString()])["content"]!;
-        Assert.True(MatchesSuccessContent(doc, row.Success, success), $"{row.Pair} HTTP {row.Status} expects {row.Success}.");
+        Assert.True(MatchesSuccessContent(doc, row, success), $"{row.Pair} HTTP {row.Status} expects {row.Success}.");
         foreach (var status in row.Errors.Split(','))
             CheckError(doc, row, status, doc.Resolve(responses[status])["content"]!);
     }
 
-    private static bool MatchesSuccessContent(OpenApi doc, string expected, JsonNode content)
+    private static void CheckRequestContent(OpenApi doc, Operation row, JsonNode content)
+    {
+        Assert.Equal("application/json", Assert.Single(content.AsObject()).Key);
+        doc.RequireShape(content["application/json"]!["schema"], row.Body);
+    }
+
+    private static JsonObject FixtureType(string type) => new() { ["type"] = type };
+
+    private static JsonObject FixtureUnion(string keyword, params JsonNode[] branches) =>
+        new() { [keyword] = new JsonArray(branches.Select(b => b.DeepClone()).ToArray()) };
+
+    private static JsonObject FixtureContent(string media, JsonNode schema) =>
+        new() { [media] = new JsonObject { ["schema"] = schema } };
+
+    private static JsonObject RequiredStrings(params string[] names)
+    {
+        var properties = new JsonObject();
+        foreach (var name in names) properties.Add(name, FixtureType("string"));
+        return new JsonObject
+        {
+            ["type"] = "object", ["properties"] = properties, ["required"] = JsonSerializer.SerializeToNode(names)
+        };
+    }
+
+    private static JsonObject DishWriteFixture()
+    {
+        JsonObject InputEnum(params string[] names) => FixtureUnion("oneOf",
+            new JsonObject { ["type"] = "integer", ["enum"] = new JsonArray(0, 1, 2) },
+            new JsonObject { ["type"] = "string", ["enum"] = JsonSerializer.SerializeToNode(names) });
+        var schema = RequiredStrings("name", "description", "weight", "calories", "proteins", "fats",
+            "carbohydrates", "vitamins", "locationIds");
+        var fields = schema["properties"]!;
+        fields["locationIds"] = new JsonObject { ["type"] = "array", ["items"] = FixtureType("string") };
+        fields["dishType"] = InputEnum("Appetizer", "MainCourse", "Dessert");
+        fields["state"] = InputEnum("OnStop", "Available", "OutOfStock");
+        fields["price"] = FixtureType("number");
+        fields["imageBase64"] = new JsonObject { ["type"] = "string", ["nullable"] = true };
+        return schema;
+    }
+
+    private static JsonElement[] DishEnumValues(string field)
+    {
+        var names = field == "dishType" ? Enums["DishNames"] : Enums["GuestDishState"];
+        return new[] { 0, 1, 2 }.Select(value => JsonSerializer.SerializeToElement(value))
+            .Concat(names.Select(name => JsonSerializer.SerializeToElement(name))).ToArray();
+    }
+
+    [Theory]
+    [InlineData("API-DECL-POST-DISHES", "dishType", false)]
+    [InlineData("API-DECL-POST-DISHES", "dishType", true)]
+    [InlineData("API-DECL-POST-DISHES", "state", false)]
+    [InlineData("API-DECL-POST-DISHES", "state", true)]
+    [InlineData("API-DECL-PUT-DISHES-BY-ID", "dishType", false)]
+    [InlineData("API-DECL-PUT-DISHES-BY-ID", "dishType", true)]
+    [InlineData("API-DECL-PUT-DISHES-BY-ID", "state", false)]
+    [InlineData("API-DECL-PUT-DISHES-BY-ID", "state", true)]
+    public void DishRequestOneOfCardinality(string caseId, string field, bool duplicateNames)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        var doc = new OpenApi(new JsonObject());
+        var dish = DishWriteFixture();
+        var content = FixtureContent("application/json", dish);
+        var fieldSchema = dish["properties"]![field]!;
+        var values = DishEnumValues(field);
+        CheckRequestContent(doc, row, content);
+        Assert.All(values, value => Assert.Null(doc.InstanceError(fieldSchema, value)));
+
+        var branches = fieldSchema["oneOf"]!.AsArray();
+        branches.Add(branches[duplicateNames ? 1 : 0]!.DeepClone());
+        var failure = Record.Exception(() => CheckRequestContent(doc, row, content));
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(failure);
+        foreach (var value in values)
+        {
+            var matchesDuplicate = (value.ValueKind == JsonValueKind.String) == duplicateNames;
+            Assert.Equal(matchesDuplicate ? "2 matching oneOf alternatives at $." : null,
+                doc.InstanceError(fieldSchema, value));
+        }
+    }
+
+    private static JsonElement ReportRows(bool service)
+    {
+        var row = JsonNode.Parse("""
+            {"startDate":"2030-01-01","endDate":"2030-01-07","userId":"A","locationId":"L",
+             "locationName":"Test Hall","totalOrders":1}
+            """)!.AsObject();
+        var fields = JsonNode.Parse(service ? """
+            {"reportType":0,"waiterId":"W","waiterName":"Alex","waiterEmail":"alex@example.test",
+             "workingHours":1.5,"avgServiceFeedback":4,"minServiceFeedback":4,
+             "deltaAvgServiceFeedback":0,"deltaTotalOrders":0}
+            """ : """
+            {"reportType":1,"avgCuisineFeedback":5,"minCuisineFeedback":5,"revenue":0,
+             "deltaAvgCuisineFeedback":0,"deltaRevenue":0}
+            """)!.AsObject();
+        foreach (var (key, value) in fields) row.Add(key, value!.DeepClone());
+        return JsonSerializer.SerializeToElement(new JsonArray(row));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    [Trait("CaseId", "API-DECL-GET-REPORTS-GENERATE")]
+    public void ReportRowsOneOfCardinality(bool duplicateService)
+    {
+        var row = Operations.Single(operation => operation.Pair == "GET /reports/generate");
+        var doc = new OpenApi(new JsonObject());
+        var union = FixtureUnion("oneOf", ReportArraySchema(true), ReportArraySchema(false));
+        var content = FixtureContent("application/json", union);
+        content.Add("text/plain", new JsonObject { ["schema"] = FixtureType("string") });
+        var validContent = content.DeepClone();
+        Assert.True(MatchesSuccessContent(doc, row, validContent));
+
+        var branches = union["oneOf"]!.AsArray();
+        branches.Add(branches[duplicateService ? 0 : 1]!.DeepClone());
+        Assert.False(MatchesSuccessContent(doc, row, content));
+        foreach (var service in new[] { true, false })
+        {
+            var instance = ReportRows(service);
+            Assert.Null(doc.InstanceError(validContent["application/json"]!["schema"], instance));
+            Assert.Equal(service == duplicateService ? "2 matching oneOf alternatives at $." : null,
+                doc.InstanceError(union, instance));
+        }
+    }
+
+    [Theory]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "Dish not found.", 15)]
+    [InlineData("API-DECL-GET-USERS-BY-ID-PROFILE-IMAGE", "Profile image is not uploaded so far.", 37)]
+    [InlineData("API-DECL-PUT-ME-PROFILE-IMAGE", "Photo was uploaded successfully!", 32)]
+    public void DocumentedStringMaxLength(string caseId, string message, int exactLength)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        var doc = new OpenApi(new JsonObject());
+        var text = FixtureType("string");
+        var dish = row.Pair == "GET /dishes/{id}";
+        var schema = dish ? RequiredStrings("error") : FixtureUnion("oneOf", RequiredStrings("presignedUrl"), text);
+        var limitedString = dish ? schema["properties"]!["error"]! : schema["oneOf"]![1]!;
+        var content = FixtureContent("application/json", schema);
+        var instance = dish ? JsonSerializer.SerializeToElement(new { error = message }) : JsonSerializer.SerializeToElement(message);
+        void Check()
+        {
+            if (dish) CheckError(doc, row, "404", content);
+            else Assert.True(MatchesSuccessContent(doc, row, content));
+        }
+        limitedString["maxLength"] = exactLength;
+        Check();
+        Assert.Null(doc.InstanceError(schema, instance));
+        limitedString["maxLength"] = exactLength - 1;
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(Check));
+        Assert.NotNull(doc.InstanceError(schema, instance));
+        if (!dish)
+            Assert.Null(doc.InstanceError(schema, JsonSerializer.SerializeToElement(new { presignedUrl = "https://example.test/image" })));
+    }
+
+    private static JsonElement RegistrationValidationBody() => JsonSerializer.SerializeToElement(new
+    {
+        title = "Required field", errors = new Dictionary<string, string[]> { ["email"] = ["Email is required."] }
+    });
+
+    [Fact]
+    [Trait("CaseId", "API-DECL-POST-REGISTER")]
+    [Trait("CaseId", "API-WIRE-ERROR-VALIDATION")]
+    public void Registration400AgreesWithWireBody()
+    {
+        var row = Operations.Single(operation => operation.Pair == "POST /register");
+        var doc = new OpenApi(JsonNode.Parse("""
+            {"paths":{"/register":{"post":{"responses":{"400":{"$ref":"#/components/responses/BadRegister"}}}}},
+             "components":{"responses":{"BadRegister":{"content":{"application/json":{
+                 "schema":{"$ref":"#/components/schemas/Validation"}}}}},"schemas":{}}}
+            """)!);
+        var schemas = doc.Root["components"]!["schemas"]!;
+        schemas["Validation"] = ValidationErrorSchema();
+        var content = ResponseContent(doc, "/register", "post", "400");
+        var body = RegistrationValidationBody();
+        CheckError(doc, row, "400", content);
+        Assert.Null(ResponseInstanceError(doc, "/register", "post", "400", body));
+        schemas["Validation"] = FixtureType("string");
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => CheckError(doc, row, "400", content)));
+        Assert.Equal("Expected string at $.", ResponseInstanceError(doc, "/register", "post", "400", body));
+    }
+
+    [Theory]
+    [InlineData("API-DECL-POST-REGISTER", "firstName")]
+    [InlineData("API-DECL-POST-DISHES", "dishType")]
+    [InlineData("API-DECL-PUT-DISHES-BY-ID", "state")]
+    [InlineData("API-DECL-POST-REGISTER", "error field")]
+    [InlineData("API-DECL-POST-REGISTER", "error body")]
+    [InlineData("API-DECL-GET-USERS-BY-ID-PROFILE-IMAGE", "duplicate string")]
+    [InlineData("API-DECL-PUT-ME-PROFILE-IMAGE", "duplicate string")]
+    [InlineData("API-DECL-GET-LOCATIONS", "header")]
+    [InlineData("API-DECL-GET-LOCATIONS", "cookie")]
+    [InlineData("API-DECL-POST-REGISTER", "request XML")]
+    [InlineData("API-DECL-POST-TABLES", "error JSON")]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "string")]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "message")]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "validation")]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "coded guest")]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "error or string")]
+    public void ReviewedDeclarationRejectsMutation(string caseId, string mutation)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        CheckReviewedFixture(row, mutation, mutate: false);
+        var failure = Record.Exception(() => CheckReviewedFixture(row, mutation, mutate: true));
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(failure);
+    }
+
+    private static void CheckReviewedFixture(Operation row, string mutation, bool mutate)
+    {
+        var doc = new OpenApi(new JsonObject());
+        var text = FixtureType("string");
+        var boolean = FixtureType("boolean");
+        switch (mutation)
+        {
+            case "firstName":
+            case "request XML":
+                var registration = RequiredStrings("firstName", "lastName", "email", "password", "confirmPassword");
+                var body = FixtureContent("application/json", registration);
+                if (mutate && mutation == "firstName")
+                    registration["properties"]!["firstName"] = FixtureUnion("anyOf", text, boolean);
+                if (mutate && mutation == "request XML")
+                    body["application/xml"] = body["application/json"]!.DeepClone();
+                CheckRequestContent(doc, row, body);
+                return;
+            case "dishType":
+            case "state":
+                var dish = DishWriteFixture();
+                if (mutate) dish["properties"]![mutation]!["oneOf"]!.AsArray().Add(boolean);
+                CheckRequestContent(doc, row, FixtureContent("application/json", dish));
+                return;
+            case "error field":
+            case "error body":
+                var error = RequiredStrings("error");
+                if (mutate && mutation == "error field")
+                    error["properties"]!["error"] = FixtureUnion("oneOf", text, boolean);
+                var errorBranch = mutate && mutation == "error body" ? FixtureUnion("anyOf", error, boolean) : error;
+                var registrationErrors = FixtureUnion("anyOf", errorBranch, ValidationErrorSchema());
+                CheckError(doc, row, "400", FixtureContent("application/json", registrationErrors));
+                return;
+            case "duplicate string":
+                var image = RequiredStrings("presignedUrl");
+                var inclusive = FixtureUnion("anyOf", image, text, text);
+                Assert.True(MatchesSuccessContent(doc, row, FixtureContent("application/json", inclusive)));
+                var exclusive = mutate ? FixtureUnion("oneOf", image, text, text) : FixtureUnion("oneOf", image, text);
+                Assert.True(MatchesSuccessContent(doc, row, FixtureContent("application/json", exclusive)));
+                return;
+            case "header":
+            case "cookie":
+                var path = new JsonObject();
+                var operation = new JsonObject();
+                if (mutate)
+                {
+                    var owner = mutation == "cookie" ? path : operation;
+                    owner["parameters"] = new JsonArray(ParameterFixture(mutation, "probe", true, "string"));
+                }
+                CheckParameters(row, doc, path, operation);
+                return;
+            case "error JSON":
+                var content = FixtureContent("text/plain", text);
+                if (mutate) content["application/json"] = new JsonObject { ["schema"] = RequiredStrings("error") };
+                CheckError(doc, row, "400", content);
+                return;
+            default:
+                var missingDish = mutate ? AlternateDishError(mutation) : RequiredStrings("error");
+                CheckError(doc, row, "404", FixtureContent("application/json", missingDish));
+                return;
+        }
+    }
+
+    private static JsonObject AlternateDishError(string mutation)
+    {
+        switch (mutation)
+        {
+            case "string": return FixtureType("string");
+            case "message": return RequiredStrings("message");
+            case "error or string": return FixtureUnion("oneOf", RequiredStrings("error"), FixtureType("string"));
+            case "validation": return ValidationErrorSchema();
+            case "coded guest":
+                var guest = RequiredStrings("message", "errorCode");
+                guest["properties"]!["errorCode"]!["enum"] = new JsonArray("GroupReservationExpired",
+                    "GroupReservationSubmitted", "GuestLimitExceeded", "GuestSessionExpired", "OwnerSessionNotDeletable", "Unknown");
+                return guest;
+            default: throw new ArgumentOutOfRangeException(nameof(mutation), mutation, "Unknown dish error fixture.");
+        }
+    }
+
+    private static JsonObject ValidationErrorSchema()
+    {
+        var validation = RequiredStrings("title", "errors");
+        validation["properties"]!["errors"] = new JsonObject
+        {
+            ["type"] = "object", ["additionalProperties"] = new JsonObject
+            {
+                ["type"] = "array", ["items"] = FixtureType("string")
+            }
+        };
+        return validation;
+    }
+
+    private static JsonObject ParameterFixture(string location, string name, bool required, string type) =>
+        new() { ["in"] = location, ["name"] = name, ["required"] = required, ["schema"] = FixtureType(type) };
+
+    [Theory]
+    [InlineData("GET /dishes/{id}", "path", "id", true, true, true)]
+    [InlineData("GET /dishes/{id}", "path", "id", true, false, false)]
+    [InlineData("GET /users", "query", "fullName", false, true, true)]
+    [InlineData("GET /users", "query", "fullName", true, false, false)]
+    [InlineData("DELETE /dishes/{id}", "query", "force", true, false, true)]
+    [InlineData("DELETE /dishes/{id}", "query", "force", false, true, false)]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void EffectiveParameterOverrideRequiredness(string pair, string location, string name,
+        bool inherited, bool overridden, bool valid)
+    {
+        var row = Operations.Single(operation => operation.Pair == pair);
+        var type = name == "force" ? "boolean" : "string";
+        var inheritedParameters = new JsonArray(ParameterFixture(location, name, inherited, type));
+        if (name == "force") inheritedParameters.Add(ParameterFixture("path", "id", true, "string"));
+        var path = new JsonObject { ["parameters"] = inheritedParameters };
+        var operation = new JsonObject { ["parameters"] = new JsonArray(ParameterFixture(location, name, overridden, type)) };
+        var failure = Record.Exception(() => CheckParameters(row, new OpenApi(new JsonObject()), path, operation));
+        if (valid) Assert.Null(failure);
+        else Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(failure);
+    }
+
+    private static bool MatchesSuccessContent(OpenApi doc, Operation row, JsonNode content)
     {
         var expectedShapes = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-        foreach (var alternative in expected.Split('|'))
+        foreach (var alternative in row.Success.Split('|'))
         {
             var isMedia = alternative.StartsWith("text/") || alternative.StartsWith("application/");
             var separator = isMedia ? alternative.IndexOf(':') : -1;
@@ -157,8 +488,38 @@ public class ApiContractTests
             shapes.Add(shape);
         }
 
-        return content is JsonObject mediaTypes && mediaTypes.Count == expectedShapes.Count &&
-            expectedShapes.All(group => doc.MatchesSuccessShapes(mediaTypes[group.Key]?["schema"], group.Value));
+        if (content is not JsonObject mediaTypes || mediaTypes.Count != expectedShapes.Count) return false;
+        if (row.Pair == "POST /register" && row.Status == 200 &&
+            !HasRegistrationMessageReference(doc, mediaTypes["application/json"]?["schema"])) return false;
+
+        if (row.Pair is "GET /users/{id}/profile-image" or "PUT /me/profile-image")
+        {
+            var schema = mediaTypes["application/json"]?["schema"];
+            var message = row.Method == "GET" ? "Profile image is not uploaded so far." : "Photo was uploaded successfully!";
+            var url = JsonSerializer.SerializeToElement(new { presignedUrl = "https://example.test/profile.jpg" });
+            if (doc.InstanceError(schema, JsonSerializer.SerializeToElement(message)) != null ||
+                doc.InstanceError(schema, url) != null) return false;
+        }
+        if (row.Pair == "GET /reports/generate")
+        {
+            var schema = mediaTypes["application/json"]?["schema"];
+            if (doc.InstanceError(schema, ReportRows(true)) != null ||
+                doc.InstanceError(schema, ReportRows(false)) != null) return false;
+        }
+        return expectedShapes.All(group => doc.MatchesAllowedShapes(mediaTypes[group.Key]?["schema"], group.Value, requireEveryShape: true));
+    }
+
+    private static bool HasRegistrationMessageReference(OpenApi doc, JsonNode? schema)
+    {
+        if (schema is not JsonObject { Count: 1 } reference ||
+            !JsonNode.DeepEquals(reference["$ref"], "#/components/schemas/Message")) return false;
+
+        var target = doc.Root["components"]?["schemas"]?["Message"];
+        return target is JsonObject && JsonNode.DeepEquals(target["type"], "object") &&
+            target["required"] is JsonArray required && required.Any(name => JsonNode.DeepEquals(name, "message")) &&
+            target["properties"] is JsonObject properties && properties["message"] is JsonObject message &&
+            JsonNode.DeepEquals(message["type"], "string") &&
+            (!message.TryGetPropertyValue("nullable", out var nullable) || nullable?.GetValueKind() == JsonValueKind.False);
     }
 
     [Theory]
@@ -181,32 +542,19 @@ public class ApiContractTests
         JsonObject Union(params JsonNode[] branches) =>
             new() { [keyword] = new JsonArray(branches.Select(b => b.DeepClone()).ToArray()) };
 
-        JsonNode MessageWith(JsonNode property)
-        {
-            var schema = doc.Resolve(message).DeepClone();
-            schema["properties"]!["message"] = property.DeepClone();
-            return schema;
-        }
-
         bool Accepts(string pair, JsonNode json, bool includePlainText = false)
         {
-            var expected = Operations.Single(row => row.Pair == pair).Success;
+            var row = Operations.Single(operation => operation.Pair == pair);
             var content = new JsonObject { ["application/json"] = new JsonObject { ["schema"] = json.DeepClone() } };
             if (includePlainText)
                 content["text/plain"] = new JsonObject { ["schema"] = text.DeepClone() };
-            return MatchesSuccessContent(doc, expected, content);
+            return MatchesSuccessContent(doc, row, content);
         }
 
         Assert.True(Accepts("POST /register", message));
+        Assert.False(Accepts("POST /register", Union(message)));
         Assert.False(Accepts("POST /register", Union(message, boolean)));
-        Assert.False(Accepts("POST /register", Union(message, Union(boolean))));
-        Assert.False(Accepts("POST /register", Union(message, Union())));
-        Assert.True(Accepts("POST /register", MessageWith(text)));
-        Assert.True(Accepts("POST /register", MessageWith(Union(text))));
-        Assert.False(Accepts("POST /register", MessageWith(Union(text, boolean))));
-        Assert.False(Accepts("POST /register", MessageWith(Union(boolean, text))));
-        Assert.False(Accepts("POST /register", MessageWith(Union(text, Union(boolean)))));
-        Assert.False(Accepts("POST /register", MessageWith(Union())));
+        Assert.True(Accepts("PUT /me", doc.Resolve(message)));
         foreach (var pair in new[] { "GET /users/{id}/profile-image", "PUT /me/profile-image" })
         {
             Assert.True(Accepts(pair, Union(image, text)));
@@ -224,70 +572,71 @@ public class ApiContractTests
     }
 
     [Theory]
-    [InlineData("oneOf", "message", "boolean", false)]
-    [InlineData("oneOf", "message", "string", true)]
-    [InlineData("anyOf", "message", "boolean", false)]
-    [InlineData("anyOf", "message", "string", true)]
-    [InlineData("oneOf", "root", "boolean", false)]
-    [InlineData("oneOf", "root", "object", true)]
-    [InlineData("anyOf", "root", "boolean", false)]
-    [InlineData("anyOf", "root", "object", true)]
-    public void RegistrationSuccessUnionParentType(string keyword, string location, string parentType, bool expected)
+    [InlineData("non-null string", true)]
+    [InlineData("lookalike reference", false)]
+    [InlineData("missing target", false)]
+    [InlineData("inline object", false)]
+    [InlineData("allOf wrapper", false)]
+    [InlineData("non-object target", false)]
+    [InlineData("optional message", false)]
+    [InlineData("missing message property", false)]
+    [InlineData("boolean message", false)]
+    [InlineData("nullable message", false)]
+    public void RegistrationSuccessDeclaration(string fixture, bool expected)
     {
-        var message = JsonNode.Parse("""
-            { "type": "object", "required": ["message"], "properties": { "message": { "type": "string" } } }
-            """)!;
-        var schemas = new JsonObject { ["Message"] = message };
-        var doc = new OpenApi(new JsonObject { ["components"] = new JsonObject { ["schemas"] = schemas } });
-        var union = new JsonObject { ["type"] = parentType };
-        JsonNode responseSchema;
-        if (location == "message")
+        var messageProperty = new JsonObject { ["type"] = "string" };
+        var properties = new JsonObject { ["message"] = messageProperty };
+        var target = new JsonObject
         {
-            union[keyword] = new JsonArray(new JsonObject { ["type"] = "string" });
-            responseSchema = message.DeepClone();
-            responseSchema["properties"]!["message"] = union;
-        }
-        else
+            ["type"] = "object",
+            ["required"] = new JsonArray("message"),
+            ["properties"] = properties
+        };
+        var schemas = new JsonObject { ["Message"] = target };
+        var reference = new JsonObject { ["$ref"] = "#/components/schemas/Message" };
+        JsonNode responseSchema = reference;
+
+        switch (fixture)
         {
-            union[keyword] = new JsonArray(new JsonObject { ["$ref"] = "#/components/schemas/Message" });
-            responseSchema = union;
+            case "non-null string":
+                messageProperty["nullable"] = false;
+                break;
+            case "lookalike reference":
+                schemas["Lookalike"] = target.DeepClone();
+                reference["$ref"] = "#/components/schemas/Lookalike";
+                break;
+            case "missing target":
+                schemas.Remove("Message");
+                break;
+            case "inline object":
+                responseSchema = target.DeepClone();
+                break;
+            case "allOf wrapper":
+                responseSchema = new JsonObject { ["allOf"] = new JsonArray(reference) };
+                break;
+            case "non-object target":
+                target["type"] = "string";
+                break;
+            case "optional message":
+                target.Remove("required");
+                break;
+            case "missing message property":
+                properties.Remove("message");
+                break;
+            case "boolean message":
+                messageProperty["type"] = "boolean";
+                break;
+            case "nullable message":
+                messageProperty["nullable"] = true;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(fixture), fixture, "Unknown registration fixture.");
         }
 
+        var doc = new OpenApi(new JsonObject { ["components"] = new JsonObject { ["schemas"] = schemas } });
         var content = new JsonObject { ["application/json"] = new JsonObject { ["schema"] = responseSchema } };
         var registration = Operations.Single(row => row.Pair == "POST /register");
-        Assert.Equal(expected, MatchesSuccessContent(doc, registration.Success, content));
-    }
-
-    [Theory]
-    [InlineData("boolean", "string", null, null, false)]
-    [InlineData("string", "boolean", null, null, false)]
-    [InlineData("string", "string", null, null, true)]
-    [InlineData("string", "string", false, true, true)]
-    [InlineData("string", "string", true, false, true)]
-    [InlineData("string", "string", true, true, false)]
-    public void RegistrationSuccessAllOf(
-        string firstType, string secondType, bool? firstNullable, bool? secondNullable, bool expected)
-    {
-        static JsonObject Message(string propertyType, bool? nullable)
-        {
-            var property = new JsonObject { ["type"] = propertyType };
-            if (nullable.HasValue) property["nullable"] = nullable.Value;
-            return new JsonObject
-            {
-                ["type"] = "object",
-                ["required"] = new JsonArray("message"),
-                ["properties"] = new JsonObject { ["message"] = property }
-            };
-        }
-
-        var schemas = new JsonObject { ["FirstMessage"] = Message(firstType, firstNullable) };
-        var doc = new OpenApi(new JsonObject { ["components"] = new JsonObject { ["schemas"] = schemas } });
-        var reference = new JsonObject { ["$ref"] = "#/components/schemas/FirstMessage" };
-        var schema = new JsonObject { ["allOf"] = new JsonArray(reference, Message(secondType, secondNullable)) };
-        var content = new JsonObject { ["application/json"] = new JsonObject { ["schema"] = schema } };
-        var registration = Operations.Single(row => row.Pair == "POST /register");
-
-        Assert.Equal(expected, MatchesSuccessContent(doc, registration.Success, content));
+        Assert.Equal(expected, MatchesSuccessContent(doc, registration, content));
     }
 
     private static JsonObject ReportArraySchema(bool service)
@@ -333,23 +682,29 @@ public class ApiContractTests
     {
         var doc = OpenApi.Load();
         Assert.StartsWith("3.0.", doc.Root["openapi"]!.GetValue<string>());
-        var paths = doc.Root["paths"]!.AsObject().Where(p => !p.Key.StartsWith("x-")).ToArray();
-        Assert.Equal(51, paths.Length);
+        var actual = PublicMethodPairs(doc, 51);
+        Assert.Equal(69, actual.Count);
+        Assert.Equal(Operations.Select(r => $"{r.Method} {r.PublicPath}").Order(), actual.Order());
+        var sectionCounts = Operations.GroupBy(r => r.Section)
+            .Select(section => section.Count(r => actual.Contains($"{r.Method} {r.PublicPath}")));
+        Assert.Equal(new[] { 9, 16, 6, 8, 9, 13, 3, 5 }, sectionCounts);
+    }
+
+    private static List<string> PublicMethodPairs(OpenApi doc, int expectedPaths)
+    {
+        var paths = doc.Root["paths"]!.AsObject().Select(p => p.Key).Where(path => !path.StartsWith("x-")).ToArray();
+        Assert.Equal(expectedPaths, paths.Length);
         var actual = new List<string>();
-        foreach (var (path, item) in paths)
+        foreach (var path in paths)
         {
-            foreach (var entry in doc.Resolve(item).AsObject())
+            foreach (var entry in doc.PathItem(path).AsObject())
             {
                 if (entry.Key is "summary" or "description" or "parameters" or "servers" or "options" || entry.Key.StartsWith("x-")) continue;
                 Assert.Contains(entry.Key, new[] { "get", "post", "put", "patch", "delete" });
                 actual.Add($"{entry.Key.ToUpperInvariant()} {path}");
             }
         }
-        Assert.Equal(69, actual.Count);
-        Assert.Equal(Operations.Select(r => $"{r.Method} {r.PublicPath}").Order(), actual.Order());
-        var sectionCounts = Operations.GroupBy(r => r.Section)
-            .Select(section => section.Count(r => actual.Contains($"{r.Method} {r.PublicPath}")));
-        Assert.Equal(new[] { 9, 16, 6, 8, 9, 13, 3, 5 }, sectionCounts);
+        return actual;
     }
 
     [Fact]
@@ -364,12 +719,18 @@ public class ApiContractTests
         var protectedCount = 0;
         foreach (var row in Operations)
         {
-            var operation = doc.Root["paths"]![row.PublicPath]![row.Method.ToLowerInvariant()]!;
-            CheckSecurity(row, operation);
+            var operation = CheckOperationSecurity(doc, row);
             if (operation["security"]!.AsArray().Count > 0) protectedCount++;
         }
         Assert.Equal(41, protectedCount);
         Assert.Equal(28, Operations.Length - protectedCount);
+    }
+
+    private static JsonNode CheckOperationSecurity(OpenApi doc, Operation row)
+    {
+        var operation = doc.PathItem(row.PublicPath)[row.Method.ToLowerInvariant()]!;
+        CheckSecurity(row, operation);
+        return operation;
     }
 
     private static void CheckSecurity(Operation row, JsonNode operation)
@@ -399,7 +760,7 @@ public class ApiContractTests
     {
         var doc = OpenApi.Load();
         doc.CheckReferences(doc.Root);
-        foreach (var row in Operations) PublicOperationHasItsSourceContract(row.CaseId);
+        foreach (var row in Operations) CheckPublicOperation(doc, row);
     }
 
     [Theory]
@@ -408,10 +769,98 @@ public class ApiContractTests
     public void PublicLocationParameterIsRequiredId(string caseId, string pair)
     {
         var row = Operations.Single(r => r.Pair == pair);
-        var doc = OpenApi.Load();
-        var path = doc.Root["paths"]![row.PublicPath];
-        Assert.True(path != null, caseId);
-        CheckParameters(row, doc, path!, path![row.Method.ToLowerInvariant()]!);
+        CheckLocationMapping(OpenApi.Load(), row, caseId);
+    }
+
+    private static void CheckLocationMapping(OpenApi doc, Operation row, string caseId)
+    {
+        var path = doc.PathItem(row.PublicPath);
+        var operation = path[row.Method.ToLowerInvariant()];
+        Assert.True(operation != null, caseId);
+        CheckParameters(row, doc, path, operation!);
+    }
+
+    private static OpenApi LocationPathDocument(bool useReferences)
+    {
+        var root = JsonNode.Parse("""
+            { "openapi":"3.0.3", "info":{"title":"Path Item fixture","version":"1"},
+              "paths":{}, "x-path-items":{},
+              "components":{"securitySchemes":{"cognito_authorizer":{"type":"apiKey","name":"Authorization","in":"header"}}} }
+            """)!;
+        var table = RequiredStrings("id", "locationId", "capacity", "tableNumber");
+        table["properties"]!["capacity"] = FixtureType("integer");
+        table["properties"]!["tableNumber"] = FixtureType("integer");
+        AddPath("dish", "/locations/{id}/dishes/{dishId}", "delete", RequiredStrings("message"));
+        AddPath("tables", "/locations/{id}/tables/all", "get", new JsonObject { ["type"] = "array", ["items"] = table });
+        return new OpenApi(root);
+
+        void AddPath(string key, string publicPath, string method, JsonNode success)
+        {
+            var parameters = new JsonArray(ParameterFixture("path", "id", true, "string"));
+            if (key == "dish") parameters.Add(ParameterFixture("path", "dishId", true, "string"));
+            var responses = new JsonObject();
+            foreach (var status in new[] { "200", "400", "401", "403", "500" })
+                responses[status] = new JsonObject
+                {
+                    ["description"] = status,
+                    ["content"] = FixtureContent("application/json", status == "200" ? success : RequiredStrings("error"))
+                };
+            var item = new JsonObject
+            {
+                ["parameters"] = parameters,
+                [method] = new JsonObject
+                {
+                    ["security"] = new JsonArray(new JsonObject { ["cognito_authorizer"] = new JsonArray() }),
+                    ["responses"] = responses
+                }
+            };
+            if (useReferences)
+            {
+                root["x-path-items"]![key] = item;
+                root["paths"]![publicPath] = new JsonObject { ["$ref"] = $"#/x-path-items/{key}" };
+            }
+            else root["paths"]![publicPath] = item;
+        }
+    }
+
+    [Theory]
+    [InlineData("API-OPENAPI-SET")]
+    [InlineData("per-operation")]
+    [InlineData("API-OPENAPI-SECURITY")]
+    [InlineData("API-OPENAPI-SCHEMAS")]
+    [InlineData("API-MAP-LOCATION-DISH")]
+    [InlineData("API-MAP-LOCATION-TABLES")]
+    public void LocalPathItemEquivalence(string check)
+    {
+        var dish = Operations.Single(r => r.Pair == "DELETE /locations/{locationId}/dishes/{dishId}");
+        var tables = Operations.Single(r => r.Pair == "GET /locations/{locationId}/tables/all");
+        foreach (var useReferences in new[] { false, true })
+        {
+            var doc = LocationPathDocument(useReferences);
+            switch (check)
+            {
+                case "API-OPENAPI-SET":
+                    Assert.Equal(new[] { "DELETE /locations/{id}/dishes/{dishId}", "GET /locations/{id}/tables/all" },
+                        PublicMethodPairs(doc, 2).Order(StringComparer.Ordinal));
+                    break;
+                case "per-operation":
+                    CheckPublicOperation(doc, dish);
+                    CheckPublicOperation(doc, tables);
+                    break;
+                case "API-OPENAPI-SECURITY":
+                    CheckOperationSecurity(doc, dish);
+                    CheckOperationSecurity(doc, tables);
+                    break;
+                case "API-OPENAPI-SCHEMAS":
+                    doc.CheckReferences(doc.Root);
+                    foreach (var row in new[] { dish, tables })
+                        CheckOperationSchemas(doc, row, doc.PathItem(row.PublicPath)[row.Method.ToLowerInvariant()]!);
+                    break;
+                case "API-MAP-LOCATION-DISH": CheckLocationMapping(doc, dish, check); break;
+                case "API-MAP-LOCATION-TABLES": CheckLocationMapping(doc, tables, check); break;
+                default: throw new ArgumentOutOfRangeException(nameof(check));
+            }
+        }
     }
 
     private static void CheckParameters(Operation row, OpenApi doc, JsonNode path, JsonNode operation)
@@ -425,8 +874,20 @@ public class ApiContractTests
 
         var pathNames = Regex.Matches(row.PublicPath, @"\{([^}]+)\}").Select(m => m.Groups[1].Value).ToArray();
         var queryFields = Fields(row.Query);
-        Assert.Equal(pathNames.Order(), parameters.Keys.Where(k => k.Location == "path").Select(k => k.Name).Order());
-        Assert.Equal(queryFields.Select(q => q.Name).Order(), parameters.Keys.Where(k => k.Location == "query").Select(k => k.Name).Order());
+        var expected = pathNames.Select(name => (Location: "path", Name: name))
+            .Concat(queryFields.Select(field => (Location: "query", Name: field.Name))).ToList();
+        if (row.Template.StartsWith("/guest/sessions/{guestSessionId}", StringComparison.Ordinal))
+        {
+            var bearer = parameters.SingleOrDefault(p => p.Key.Location == "header" &&
+                p.Key.Name.Equals("Authorization", StringComparison.OrdinalIgnoreCase));
+            if (bearer.Value != null)
+            {
+                expected.Add(bearer.Key);
+                Assert.True((bool?)bearer.Value["required"] == true);
+                doc.RequireShape(bearer.Value["schema"], "string");
+            }
+        }
+        Assert.Equal(expected.Order(), parameters.Keys.Order());
         foreach (var name in pathNames)
         {
             var parameter = parameters[("path", name)];
@@ -443,13 +904,20 @@ public class ApiContractTests
 
     private static void CheckError(OpenApi doc, Operation row, string status, JsonNode content)
     {
-        if (status == "400" && row.Pair is "POST /tables" or "GET /reports/generate")
+        var plain = status == "400" && row.Pair is "POST /tables" or "GET /reports/generate";
+        Assert.Equal(plain ? "text/plain" : "application/json", Assert.Single(content.AsObject()).Key);
+        if (plain)
         {
             doc.RequireShape(content["text/plain"]?["schema"], "string");
             return;
         }
         var schema = content["application/json"]?["schema"];
-        if (status == "400" && row.Pair == "GET /available-tables")
+        if (status == "404" && row.Pair == "GET /dishes/{id}")
+        {
+            doc.RequireShape(schema, "{error}");
+            Assert.Null(doc.InstanceError(schema, JsonSerializer.SerializeToElement(new { error = "Dish not found." })));
+        }
+        else if (status == "400" && row.Pair == "GET /available-tables")
             doc.RequireShape(schema, "Message");
         else if (status == "404" && row.Pair == "GET /guest/sessions/{guestSessionId}")
             doc.RequireShape(schema, "string");
@@ -458,8 +926,58 @@ public class ApiContractTests
                  row.Pair.StartsWith("DELETE /guest/groups/")))
             doc.RequireShape(schema, "GuestError");
         else
-            Assert.True(new[] { "{error}", "Message", "ValidationError", "GuestError", "string" }.Any(s => doc.Matches(schema, s)),
+            Assert.True(doc.MatchesAllowedShapes(schema, ["{error}", "Message", "ValidationError", "GuestError", "string"],
+                requireEveryShape: false),
                 $"{row.Pair} HTTP {status} needs a documented error representation.");
+        if (status == "400" && row.Pair == "POST /register")
+            Assert.Null(doc.InstanceError(schema, RegistrationValidationBody()));
+    }
+
+    internal static string? ResponseInstanceErrorFromPublicDocument(string publicPath, string method, string status, JsonElement body) =>
+        ResponseInstanceError(OpenApi.Load(), publicPath, method, status, body);
+
+    private static string? ResponseInstanceError(OpenApi doc, string publicPath, string method, string status, JsonElement body)
+    {
+        var content = ResponseContent(doc, publicPath, method, status);
+        return doc.InstanceError(content["application/json"]!["schema"], body);
+    }
+
+    private static JsonNode ResponseContent(OpenApi doc, string publicPath, string method, string status)
+    {
+        var path = doc.PathItem(publicPath);
+        return doc.Resolve(path[method]!["responses"]![status])["content"]!;
+    }
+
+    [Theory]
+    [InlineData(false, false, null)]
+    [InlineData(true, false, "Missing required property 'traceId' at $.")]
+    [InlineData(true, true, null)]
+    [Trait("CaseId", "API-WIRE-ERROR-OBJECT")]
+    public void Dish404InstanceMatchesResolvedSchema(bool requiresTraceId, bool suppliesTraceId, string? expectedError)
+    {
+        var root = JsonNode.Parse("""
+            {
+                "paths": {"/dishes/{id}": {"get": {"responses": {"404": {"$ref":"#/components/responses/DishMissing"}}}}},
+                "components": {
+                    "responses": {"DishMissing": {"content": {"application/json": {
+                        "schema": {"$ref":"#/components/schemas/MissingBody"}
+                    }}}},
+                    "schemas": {"MissingBody": {
+                        "type":"object", "required":["error"], "properties":{"error":{"type":"string"}}
+                    }}
+                }
+            }
+            """)!;
+        if (requiresTraceId)
+        {
+            var schema = root["components"]!["schemas"]!["MissingBody"]!;
+            schema["properties"]!["traceId"] = FixtureType("string");
+            schema["required"]!.AsArray().Add("traceId");
+        }
+        var body = suppliesTraceId
+            ? JsonSerializer.SerializeToElement(new { error = "Dish not found.", traceId = "test-trace" })
+            : JsonSerializer.SerializeToElement(new { error = "Dish not found." });
+        Assert.Equal(expectedError, ResponseInstanceError(new OpenApi(root), "/dishes/{id}", "get", "404", body));
     }
 
     private sealed record Field(string Name, bool Required, string Shape);
@@ -524,6 +1042,7 @@ public class ApiContractTests
     private sealed class OpenApi(JsonNode root)
     {
         internal JsonNode Root { get; } = root;
+        internal JsonNode PathItem(string publicPath) => Resolve(Root["paths"]![publicPath]);
 
         internal static OpenApi Load()
         {
@@ -580,6 +1099,68 @@ public class ApiContractTests
             foreach (var entry in obj) CheckReferences(entry.Value);
         }
 
+        internal string? InstanceError(JsonNode? node, JsonElement value, string path = "$")
+        {
+            if (node is not JsonObject) return $"Missing schema at {path}.";
+            var schema = Resolve(node);
+            if (schema["allOf"] is JsonArray intersection)
+            {
+                foreach (var part in intersection)
+                    if (InstanceError(part, value, path) is string failure) return failure;
+            }
+            foreach (var keyword in new[] { "oneOf", "anyOf" })
+            {
+                if (schema[keyword] is not JsonArray alternatives) continue;
+                var count = alternatives.Count(branch => InstanceError(branch, value, path) == null);
+                if (count == 0 || (keyword == "oneOf" && count != 1))
+                    return $"{count} matching {keyword} alternatives at {path}.";
+            }
+            var type = (string?)schema["type"];
+            var kind = value.ValueKind;
+            if (type != null)
+            {
+                var compatible = kind == JsonValueKind.Null ? (bool?)schema["nullable"] == true : type switch
+                {
+                    "object" => kind == JsonValueKind.Object,
+                    "array" => kind == JsonValueKind.Array,
+                    "string" => kind == JsonValueKind.String,
+                    "number" => kind == JsonValueKind.Number,
+                    "integer" => kind == JsonValueKind.Number && value.TryGetInt64(out _),
+                    "boolean" => kind is JsonValueKind.True or JsonValueKind.False,
+                    _ => false
+                };
+                if (!compatible) return $"Expected {type} at {path}.";
+            }
+            if (schema["enum"] is JsonArray allowed && !allowed.Any(item => JsonNode.DeepEquals(item, JsonNode.Parse(value.GetRawText()))))
+                return $"Value outside enum at {path}.";
+            if (kind == JsonValueKind.String && schema["maxLength"] is JsonNode limit &&
+                value.GetString()!.EnumerateRunes().Count() > limit.GetValue<int>())
+                return $"String exceeds maxLength at {path}.";
+            if (kind == JsonValueKind.Array && schema["items"] is JsonNode items)
+            {
+                var index = 0;
+                foreach (var item in value.EnumerateArray())
+                {
+                    if (InstanceError(items, item, $"{path}[{index}]") is string failure) return failure;
+                    index++;
+                }
+            }
+            if (kind != JsonValueKind.Object) return null;
+            if (schema["required"] is JsonArray required)
+                foreach (var field in required)
+                    if (!value.TryGetProperty((string)field!, out _)) return $"Missing required property '{field}' at {path}.";
+            foreach (var field in value.EnumerateObject())
+            {
+                var propertySchema = schema["properties"]?[field.Name];
+                if (propertySchema == null && JsonNode.DeepEquals(schema["additionalProperties"], false))
+                    return $"Unexpected property '{field.Name}' at {path}.";
+                propertySchema ??= schema["additionalProperties"] as JsonObject;
+                if (propertySchema != null && InstanceError(propertySchema, field.Value, $"{path}.{field.Name}") is string failure)
+                    return failure;
+            }
+            return null;
+        }
+
         private JsonObject? Schema(JsonNode node)
         {
             var schema = Resolve(node).AsObject();
@@ -633,15 +1214,15 @@ public class ApiContractTests
         internal void RequireShape(JsonNode? schema, string expected) =>
             Assert.True(Matches(schema, expected), $"Expected {expected} at {schema?.GetPath() ?? "(absent schema)"}.");
 
-        internal bool MatchesSuccessShapes(JsonNode? schema, List<string> expected)
+        internal bool MatchesAllowedShapes(JsonNode? schema, IReadOnlyList<string> expected, bool requireEveryShape)
         {
             var leaves = new List<JsonObject>();
-            return CollectSuccessLeaves(schema, leaves) &&
-                leaves.All(leaf => expected.Any(shape => Matches(leaf, shape, exactSuccessAlternatives: true))) &&
-                expected.All(shape => leaves.Any(leaf => Matches(leaf, shape, exactSuccessAlternatives: true)));
+            return CollectAlternatives(schema, leaves) &&
+                leaves.All(leaf => expected.Any(shape => Matches(leaf, shape))) &&
+                (!requireEveryShape || expected.All(shape => leaves.Any(leaf => Matches(leaf, shape))));
         }
 
-        private bool CollectSuccessLeaves(JsonNode? node, List<JsonObject> leaves)
+        private bool CollectAlternatives(JsonNode? node, List<JsonObject> leaves)
         {
             if (node is not JsonObject) return false;
             var schema = Schema(node);
@@ -652,50 +1233,48 @@ public class ApiContractTests
                 leaves.Add(schema);
                 return true;
             }
-            // Every documented success body has a non-null top-level shape.
             return alternatives is JsonArray { Count: > 0 } branches &&
                 (schema["type"] != null || (bool?)schema["nullable"] != true) &&
-                branches.All(branch => CollectSuccessLeaves(ApplyUnionType(schema, branch), leaves));
+                branches.All(branch => CollectAlternatives(ApplyUnionConstraints(schema, branch), leaves));
         }
 
-        private static JsonNode? ApplyUnionType(JsonObject parent, JsonNode? branch)
+        private static JsonNode? ApplyUnionConstraints(JsonObject parent, JsonNode? branch)
         {
-            if (parent["type"] is not JsonNode type || branch is not JsonObject) return branch;
-            var constraint = new JsonObject { ["type"] = type.DeepClone() };
-            if (parent["nullable"] is JsonNode nullable) constraint["nullable"] = nullable.DeepClone();
-            return new JsonObject { ["allOf"] = new JsonArray(constraint, branch.DeepClone()) };
+            if (branch is not JsonObject) return null;
+            var constraints = new JsonObject();
+            foreach (var (key, value) in parent)
+                if (key is not ("oneOf" or "anyOf")) constraints[key] = value?.DeepClone();
+            return constraints.Count == 0 ? branch : new JsonObject { ["allOf"] = new JsonArray(constraints, branch.DeepClone()) };
         }
 
-        internal bool Matches(JsonNode? node, string expected, bool exactSuccessAlternatives = false)
+        private bool Matches(JsonNode? node, string expected)
         {
             if (node is not JsonObject) return false;
             var schema = Schema(node);
             if (schema is null) return false;
-            bool MatchesChild(JsonNode? child, string shape) => Matches(child, shape, exactSuccessAlternatives);
-
             if (expected is "DishInput" or "StateInput")
-                return MatchesChild(node, "DishNumeric") && MatchesChild(node, expected == "DishInput" ? "DishNames" : "GuestDishState");
+            {
+                var field = expected == "DishInput" ? "dishType" : "state";
+                return MatchesAllowedShapes(node, ["DishNumeric", expected == "DishInput" ? "DishNames" : "GuestDishState"],
+                    requireEveryShape: true) && DishEnumValues(field).All(value => InstanceError(node, value) == null);
+            }
 
             var nullable = expected.EndsWith('?');
             var union = (schema["oneOf"] ?? schema["anyOf"])?.AsArray();
             if (union != null)
             {
-                IEnumerable<JsonNode?> branches = exactSuccessAlternatives
-                    ? union.Select(branch => ApplyUnionType(schema, branch)).ToArray()
-                    : union;
-                var allowsNull = ((!exactSuccessAlternatives || schema["type"] == null) && (bool?)schema["nullable"] == true) ||
+                var branches = union.Select(branch => ApplyUnionConstraints(schema, branch)).ToArray();
+                var allowsNull = (schema["type"] == null && (bool?)schema["nullable"] == true) ||
                     branches.Any(branch => branch is JsonObject && (bool?)Schema(branch)?["nullable"] == true);
                 if (nullable != allowsNull) return false;
                 bool MatchesBranch(JsonNode? branch) => branch is JsonObject &&
-                    MatchesChild(branch, (bool?)Schema(branch)?["nullable"] == true ? expected : expected.TrimEnd('?'));
-                return exactSuccessAlternatives
-                    ? union.Count > 0 && branches.All(MatchesBranch)
-                    : branches.Any(MatchesBranch);
+                    Matches(branch, (bool?)Schema(branch)?["nullable"] == true ? expected : expected.TrimEnd('?'));
+                return branches.Length > 0 && branches.All(MatchesBranch);
             }
             if (nullable != ((bool?)schema["nullable"] ?? false)) return false;
             expected = expected.TrimEnd('?');
             var type = (string?)schema["type"];
-            if (expected.EndsWith("[]")) return type == "array" && MatchesChild(schema["items"], expected[..^2]);
+            if (expected.EndsWith("[]")) return type == "array" && Matches(schema["items"], expected[..^2]);
             if (Enums.TryGetValue(expected, out var values))
             {
                 var numbers = char.IsDigit(values[0][0]);
@@ -708,10 +1287,10 @@ public class ApiContractTests
             {
                 if (type != "object") return false;
                 if (schema["additionalProperties"] is JsonObject value)
-                    return MatchesChild(value, expected == "CategoryMap" ? "GuestDish[]" : "string[]");
+                    return Matches(value, expected == "CategoryMap" ? "GuestDish[]" : "string[]");
                 return expected == "CategoryMap" && schema["properties"] is JsonObject categories &&
                     categories.Select(p => p.Key).Order().SequenceEqual(Enums["DishNames"].Order()) &&
-                    categories.All(p => MatchesChild(p.Value, "GuestDish[]"));
+                    categories.All(p => Matches(p.Value, "GuestDish[]"));
             }
             if (expected.StartsWith('{') || Shapes.ContainsKey(expected))
             {
@@ -720,7 +1299,7 @@ public class ApiContractTests
                 var required = (schema["required"]?.AsArray() ?? []).Select(n => (string)n!).Order();
                 return fields.Select(f => f.Name).Order().SequenceEqual(properties.Select(p => p.Key).Order()) &&
                     fields.Where(f => f.Required).Select(f => f.Name).Order().SequenceEqual(required) &&
-                    fields.All(f => MatchesChild(properties[f.Name], f.Shape));
+                    fields.All(f => Matches(properties[f.Name], f.Shape));
             }
             return expected switch
             {

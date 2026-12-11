@@ -191,7 +191,10 @@ public class WireContractTests
         var json = Json(response, status);
         switch (caseId)
         {
-            case "API-WIRE-ERROR-OBJECT": Assert.Equal("Dish not found.", json.GetProperty("error").GetString()); break;
+            case "API-WIRE-ERROR-OBJECT":
+                Assert.Equal("Dish not found.", json.GetProperty("error").GetString());
+                Assert.Null(ApiContractTests.ResponseInstanceErrorFromPublicDocument("/dishes/{id}", "get", "404", json));
+                break;
             case "API-WIRE-ERROR-MESSAGE": Assert.Equal("Start time is in the past.", json.GetProperty("message").GetString()); break;
             case "API-WIRE-ERROR-GUEST":
                 Assert.Equal(guestMessage, json.GetProperty("message").GetString());
@@ -200,6 +203,7 @@ public class WireContractTests
             default:
                 Assert.Equal("Required field", json.GetProperty("title").GetString());
                 Assert.Equal("Email is required.", Assert.Single(json.GetProperty("errors").GetProperty("email").EnumerateArray()).GetString());
+                Assert.Null(ApiContractTests.ResponseInstanceErrorFromPublicDocument("/register", "post", "400", json));
                 break;
         }
     }
