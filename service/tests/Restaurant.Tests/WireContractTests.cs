@@ -139,7 +139,10 @@ public class WireContractTests
         const string message = "Pre-order canceled successfully.";
         var response = await Invoke("DELETE /orders/{reservationId}", RecordingRoutes.Request("DELETE", "/orders/R", "C"),
             _ => Production.Response("Json", 200, message));
-        Assert.Equal(message, Json(response, 200).GetString());
+        var received = Json(response, 200);
+        Assert.Equal(message, received.GetString());
+        Assert.Null(ApiContractTests.ResponseInstanceErrorFromPublicDocument(
+            "/orders/{reservationId}", "delete", "200", received));
     }
 
     private static APIGatewayProxyRequest ReportRequest(string path, string? format = null)
@@ -163,6 +166,8 @@ public class WireContractTests
         Assert.Equal("text/plain", MediaTypeHeaderValue.Parse(response.Headers["Content-Type"]).MediaType);
         Assert.False(response.IsBase64Encoded);
         Assert.Equal(message, response.Body);
+        Assert.Null(ApiContractTests.ResponseInstanceErrorFromPublicDocument(
+            "/reports/generate", "get", "200", JsonSerializer.SerializeToElement(response.Body), "text/plain"));
     }
 
     [Theory]
@@ -199,6 +204,8 @@ public class WireContractTests
             case "API-WIRE-ERROR-GUEST":
                 Assert.Equal(guestMessage, json.GetProperty("message").GetString());
                 Assert.Equal("GuestLimitExceeded", json.GetProperty("errorCode").GetString());
+                Assert.Null(ApiContractTests.ResponseInstanceErrorFromPublicDocument(
+                    "/guest/invites/{token}", "get", "400", json));
                 break;
             default:
                 Assert.Equal("Required field", json.GetProperty("title").GetString());

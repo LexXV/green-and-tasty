@@ -128,8 +128,9 @@ public class ApiContractTests
     {
         var path = doc.PathItem(row.PublicPath);
         var op = path[row.Method.ToLowerInvariant()]!;
-        CheckSecurity(row, op);
-        CheckParameters(row, doc, path, op);
+        var parameters = EffectiveParameters(doc, path, op);
+        CheckSecurity(row, op, parameters.Values);
+        CheckParameters(row, doc, parameters);
         CheckOperationSchemas(doc, row, op);
     }
 
@@ -156,7 +157,10 @@ public class ApiContractTests
     private static void CheckRequestContent(OpenApi doc, Operation row, JsonNode content)
     {
         Assert.Equal("application/json", Assert.Single(content.AsObject()).Key);
-        doc.RequireShape(content["application/json"]!["schema"], row.Body);
+        var schema = content["application/json"]!["schema"];
+        doc.RequireShape(schema, row.Body);
+        if (row.Pair == "POST /register")
+            Assert.Null(doc.InstanceError(schema, RegistrationRequestBody()));
     }
 
     private static JsonObject FixtureType(string type) => new() { ["type"] = type };
@@ -277,10 +281,99 @@ public class ApiContractTests
     }
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    [Trait("CaseId", "API-DECL-GET-REPORTS-GENERATE")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void ReportRowDiscriminators(bool swapped)
+    {
+        var doc = new OpenApi(new JsonObject());
+        var row = Operations.Single(operation => operation.Pair == "GET /reports/generate");
+        var union = FixtureUnion("oneOf", ReportArraySchema(true), ReportArraySchema(false));
+        var content = FixtureContent("application/json", union);
+        content.Add("text/plain", new JsonObject { ["schema"] = FixtureType("string") });
+        Assert.True(MatchesSuccessContent(doc, row, content));
+
+        var branches = union["oneOf"]!.AsArray();
+        for (var index = 0; index < branches.Count; index++)
+        {
+            var field = branches[index]!["items"]!["properties"]!["reportType"]!;
+            field["enum"] = new JsonArray(swapped ? 1 - index : index);
+        }
+        for (var index = 0; index < branches.Count; index++)
+        {
+            var instance = ReportRows(service: index == 0);
+            Assert.Equal(swapped, doc.InstanceError(branches[index], instance) != null);
+            Assert.Equal(swapped, doc.InstanceError(union, instance) != null);
+        }
+        Assert.Equal(!swapped, MatchesSuccessContent(doc, row, content));
+    }
+
+    [Theory]
+    [InlineData("API-DECL-GET-REPORTS-GENERATE", "API-WIRE-PLAIN-TEXT", "text/plain", "Reports were not found")]
+    [InlineData("API-DECL-DELETE-ORDERS-BY-RESERVATION-ID", "API-WIRE-JSON-STRING", "application/json", "Pre-order canceled successfully.")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void ExactSuccessStringAgreesWithSchema(string caseId, string wireCase, string media, string message)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        var doc = new OpenApi(new JsonObject());
+        var schema = FixtureType("string");
+        schema["enum"] = new JsonArray(message);
+        var content = FixtureContent(media, schema);
+        if (wireCase == "API-WIRE-PLAIN-TEXT")
+            content.Add("application/json", new JsonObject
+            {
+                ["schema"] = FixtureUnion("oneOf", ReportArraySchema(true), ReportArraySchema(false))
+            });
+        var body = JsonSerializer.SerializeToElement(message);
+        Assert.True(MatchesSuccessContent(doc, row, content));
+        Assert.Null(ResponseInstanceError(doc, content, media, body));
+        schema["enum"] = new JsonArray("wrong");
+        Assert.Equal("Value outside enum at $.", ResponseInstanceError(doc, content, media, body));
+        Assert.False(MatchesSuccessContent(doc, row, content));
+    }
+
+    [Theory]
+    [InlineData("API-DECL-GET-REPORTS-GENERATE", "API-WIRE-PLAIN-TEXT", "text/plain", "Reports were not found", "were not")]
+    [InlineData("API-DECL-DELETE-ORDERS-BY-RESERVATION-ID", "API-WIRE-JSON-STRING", "application/json", "Pre-order canceled successfully.", "canceled")]
+    [Trait("Revision", "M2aTESTr17")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void SuccessStringPattern(string caseId, string wireCase, string media, string message, string matchingPattern)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        var doc = new OpenApi(new JsonObject());
+        var schema = FixtureType("string");
+        var content = FixtureContent(media, schema);
+        if (wireCase == "API-WIRE-PLAIN-TEXT")
+            content["application/json"] = new JsonObject
+            {
+                ["schema"] = FixtureUnion("oneOf", ReportArraySchema(true), ReportArraySchema(false))
+            };
+        var body = JsonSerializer.SerializeToElement(message);
+        schema["pattern"] = matchingPattern;
+        Assert.True(MatchesSuccessContent(doc, row, content));
+        Assert.Null(ResponseInstanceError(doc, content, media, body));
+        schema["pattern"] = "^wrong$";
+        var accepted = MatchesSuccessContent(doc, row, content);
+        var error = ResponseInstanceError(doc, content, media, body);
+        Assert.Equal((false, "String does not match pattern at $."), (accepted, error));
+    }
+
+    [Theory]
     [InlineData("API-DECL-GET-DISHES-BY-ID", "Dish not found.", 15)]
     [InlineData("API-DECL-GET-USERS-BY-ID-PROFILE-IMAGE", "Profile image is not uploaded so far.", 37)]
     [InlineData("API-DECL-PUT-ME-PROFILE-IMAGE", "Photo was uploaded successfully!", 32)]
-    public void DocumentedStringMaxLength(string caseId, string message, int exactLength)
+    public void DocumentedStringMaxLength(string caseId, string message, int exactLength) =>
+        CheckStringLengthBoundary(caseId, message, "maxLength", exactLength, exactLength - 1);
+
+    [Theory]
+    [InlineData("API-DECL-GET-DISHES-BY-ID", "Dish not found.", 15)]
+    [InlineData("API-DECL-GET-USERS-BY-ID-PROFILE-IMAGE", "Profile image is not uploaded so far.", 37)]
+    [InlineData("API-DECL-PUT-ME-PROFILE-IMAGE", "Photo was uploaded successfully!", 32)]
+    public void DocumentedStringMinLength(string caseId, string message, int exactLength) =>
+        CheckStringLengthBoundary(caseId, message, "minLength", exactLength, exactLength + 1);
+
+    private static void CheckStringLengthBoundary(string caseId, string message, string keyword, int exactLength, int invalidLength)
     {
         var row = Operations.Single(operation => operation.CaseId == caseId);
         var doc = new OpenApi(new JsonObject());
@@ -295,10 +388,10 @@ public class ApiContractTests
             if (dish) CheckError(doc, row, "404", content);
             else Assert.True(MatchesSuccessContent(doc, row, content));
         }
-        limitedString["maxLength"] = exactLength;
+        limitedString[keyword] = exactLength;
         Check();
         Assert.Null(doc.InstanceError(schema, instance));
-        limitedString["maxLength"] = exactLength - 1;
+        limitedString[keyword] = invalidLength;
         Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(Check));
         Assert.NotNull(doc.InstanceError(schema, instance));
         if (!dish)
@@ -309,6 +402,29 @@ public class ApiContractTests
     {
         title = "Required field", errors = new Dictionary<string, string[]> { ["email"] = ["Email is required."] }
     });
+
+    private static JsonElement RegistrationRequestBody() => JsonSerializer.SerializeToElement(new
+    {
+        firstName = "Alex", lastName = "Lane", email = "alex@example.com",
+        password = "Green87!Meal", confirmPassword = "Green87!Meal"
+    });
+
+    [Fact]
+    [Trait("CaseId", "API-DECL-POST-REGISTER")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void RegistrationRequestOneOfCardinality()
+    {
+        var doc = new OpenApi(new JsonObject());
+        var row = Operations.Single(operation => operation.Pair == "POST /register");
+        var schema = RequiredStrings("firstName", "lastName", "email", "password", "confirmPassword");
+        var content = FixtureContent("application/json", schema);
+        var instance = RegistrationRequestBody();
+        CheckRequestContent(doc, row, content);
+        Assert.Null(doc.InstanceError(schema, instance));
+        schema["properties"]!["firstName"] = FixtureUnion("oneOf", FixtureType("string"), FixtureType("string"));
+        Assert.Equal("2 matching oneOf alternatives at $.firstName.", doc.InstanceError(schema, instance));
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => CheckRequestContent(doc, row, content)));
+    }
 
     [Fact]
     [Trait("CaseId", "API-DECL-POST-REGISTER")]
@@ -330,6 +446,34 @@ public class ApiContractTests
         schemas["Validation"] = FixtureType("string");
         Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => CheckError(doc, row, "400", content)));
         Assert.Equal("Expected string at $.", ResponseInstanceError(doc, "/register", "post", "400", body));
+    }
+
+    [Fact]
+    [Trait("Revision", "M2aTESTr17")]
+    [Trait("CaseId", "API-DECL-GET-GUEST-INVITES-BY-TOKEN")]
+    [Trait("CaseId", "API-WIRE-ERROR-GUEST")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void FullInviteErrorSchema()
+    {
+        var row = Operations.Single(operation => operation.CaseId == "API-DECL-GET-GUEST-INVITES-BY-TOKEN");
+        var doc = new OpenApi(JsonNode.Parse("""
+            {"paths":{"/guest/invites/{token}":{"get":{"responses":{"400":{"$ref":"#/components/responses/Full"}}}}},
+             "components":{"responses":{"Full":{"content":{"application/json":{
+                 "schema":{"$ref":"#/components/schemas/GuestError"}}}}},"schemas":{}}}
+            """)!);
+        var guestSchema = RequiredStrings("message", "errorCode");
+        guestSchema["properties"]!["errorCode"]!["enum"] = JsonSerializer.SerializeToNode(Enums["GuestCode"]);
+        doc.Root["components"]!["schemas"]!["GuestError"] = guestSchema;
+        var body = JsonSerializer.SerializeToElement(new
+        {
+            message = "Guest limit exceeded for this reservation.", errorCode = "GuestLimitExceeded"
+        });
+        var content = ResponseContent(doc, row.PublicPath, "get", "400");
+        CheckError(doc, row, "400", content);
+        Assert.Null(ResponseInstanceError(doc, row.PublicPath, "get", "400", body));
+        guestSchema["properties"]!["message"]!["enum"] = new JsonArray("wrong");
+        Assert.Equal("Value outside enum at $.message.", ResponseInstanceError(doc, row.PublicPath, "get", "400", body));
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => CheckError(doc, row, "400", content)));
     }
 
     [Theory]
@@ -504,8 +648,13 @@ public class ApiContractTests
         {
             var schema = mediaTypes["application/json"]?["schema"];
             if (doc.InstanceError(schema, ReportRows(true)) != null ||
-                doc.InstanceError(schema, ReportRows(false)) != null) return false;
+                doc.InstanceError(schema, ReportRows(false)) != null ||
+                ResponseInstanceError(doc, mediaTypes, "text/plain", JsonSerializer.SerializeToElement("Reports were not found")) != null)
+                return false;
         }
+        if (row.Pair == "DELETE /orders/{reservationId}" && ResponseInstanceError(doc, mediaTypes,
+            "application/json", JsonSerializer.SerializeToElement("Pre-order canceled successfully.")) != null)
+            return false;
         return expectedShapes.All(group => doc.MatchesAllowedShapes(mediaTypes[group.Key]?["schema"], group.Value, requireEveryShape: true));
     }
 
@@ -726,14 +875,127 @@ public class ApiContractTests
         Assert.Equal(28, Operations.Length - protectedCount);
     }
 
+    public static IEnumerable<object[]> GuestDocumentationCases =>
+        from row in Operations
+        where row.Template.StartsWith("/guest/sessions/{guestSessionId}", StringComparison.Ordinal)
+        from documentedTarget in new[] { true, false }
+        select new object[] { row.CaseId, documentedTarget };
+
+    [Theory]
+    [MemberData(nameof(GuestDocumentationCases))]
+    [Trait("CaseId", "API-OPENAPI-SECURITY")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void GuestBearerDocumentation(string caseId, bool documentedTarget)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        const string documented = "Supply the guest session bearer.";
+        var inherited = ParameterFixture("header", "Authorization", true, "string");
+        inherited["description"] = documentedTarget ? "Header value." : documented;
+        var target = ParameterFixture("header", "Authorization", true, "string");
+        target["description"] = documentedTarget ? documented : "Header value.";
+        var key = documentedTarget ? "P1" : "SessionBearer";
+        var op = new JsonObject
+        {
+            ["security"] = new JsonArray(),
+            ["parameters"] = new JsonArray(new JsonObject { ["$ref"] = $"#/components/parameters/{key}" })
+        };
+        var path = new JsonObject
+        {
+            ["parameters"] = new JsonArray(ParameterFixture("path", "guestSessionId", true, "string"), inherited),
+            [row.Method.ToLowerInvariant()] = op
+        };
+        var doc = new OpenApi(new JsonObject
+        {
+            ["paths"] = new JsonObject { [row.PublicPath] = path },
+            ["components"] = new JsonObject { ["parameters"] = new JsonObject { [key] = target } }
+        });
+
+        CheckParameters(row, doc, path, op);
+        foreach (var field in new[] { "summary", "description" })
+        {
+            op[field] = documented;
+            CheckOperationSecurity(doc, row);
+            op.Remove(field);
+        }
+        var verdict = Record.Exception(() => CheckOperationSecurity(doc, row));
+        if (documentedTarget) Assert.Null(verdict);
+        else Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(verdict);
+
+        inherited["description"] = documented;
+        op.Remove("parameters");
+        CheckParameters(row, doc, path, op);
+        CheckOperationSecurity(doc, row);
+    }
+
+    [Theory]
+    [InlineData("API-DECL-GET-GUEST-SESSIONS-BY-GUEST-SESSION-ID")]
+    [InlineData("API-DECL-GET-GUEST-SESSIONS-BY-GUEST-SESSION-ID-MENU")]
+    [InlineData("API-DECL-POST-GUEST-SESSIONS-BY-GUEST-SESSION-ID-DISHES")]
+    [InlineData("API-DECL-DELETE-GUEST-SESSIONS-BY-GUEST-SESSION-ID-DISHES")]
+    [InlineData("API-DECL-POST-GUEST-SESSIONS-BY-GUEST-SESSION-ID-SUBMIT")]
+    [Trait("Revision", "M2aTESTr17")]
+    [Trait("CaseId", "API-OPENAPI-SECURITY")]
+    [Trait("CaseId", "API-OPENAPI-SCHEMAS")]
+    public void GuestCredentialSource(string caseId)
+    {
+        var row = Operations.Single(operation => operation.CaseId == caseId);
+        var guestId = ParameterFixture("path", "guestSessionId", true, "string");
+        guestId["description"] = "Guest session identifier.";
+        var header = ParameterFixture("header", "Authorization", true, "string");
+        var operation = new JsonObject
+        {
+            ["security"] = new JsonArray(),
+            ["parameters"] = new JsonArray(new JsonObject { ["$ref"] = "#/components/parameters/P1" })
+        };
+        var path = new JsonObject { ["parameters"] = new JsonArray(guestId), [row.Method.ToLowerInvariant()] = operation };
+        var doc = new OpenApi(new JsonObject
+        {
+            ["paths"] = new JsonObject { [row.PublicPath] = path },
+            ["components"] = new JsonObject { ["parameters"] = new JsonObject { ["P1"] = header } }
+        });
+        var cases = new (string Name, string Header, bool Accept)[]
+        {
+            ("r10 split sources", "Bearer account ID token.", false),
+            ("session bearer", "Supply the guest session bearer.", true),
+            ("header syntax", "Authorization: Bearer <SessionToken>", true),
+            ("guest credential sent as bearer", "Send the guest session token as a bearer token", true),
+            ("account selected instead of guest", "Use the account ID token instead of the guest session bearer.", false),
+            ("guest selected instead of account", "Use the guest session bearer instead of the account ID token.", true)
+        };
+
+        (string Name, bool Expected, bool Actual) Observe(string name, bool expected)
+        {
+            var failure = Record.Exception(() => CheckOperationSecurity(doc, row));
+            if (failure != null)
+                Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(failure);
+            return (name, expected, failure == null);
+        }
+
+        CheckParameters(row, doc, path, operation);
+        var verdicts = new List<(string Name, bool Expected, bool Actual)>();
+        foreach (var example in cases)
+        {
+            header["description"] = example.Header;
+            verdicts.Add(Observe(example.Name, example.Accept));
+        }
+        operation["summary"] = "Supply the guest session bearer.";
+        header["description"] = "Bearer account ID token.";
+        verdicts.Add(Observe("account header overrides guest summary", false));
+        header["description"] = "Header value.";
+        verdicts.Add(Observe("neutral header uses guest summary", true));
+        Assert.All(verdicts, v => Assert.True(v.Expected == v.Actual,
+            $"{row.CaseId}, {v.Name}: expected accept={v.Expected}, actual={v.Actual}."));
+    }
+
     private static JsonNode CheckOperationSecurity(OpenApi doc, Operation row)
     {
-        var operation = doc.PathItem(row.PublicPath)[row.Method.ToLowerInvariant()]!;
-        CheckSecurity(row, operation);
+        var path = doc.PathItem(row.PublicPath);
+        var operation = path[row.Method.ToLowerInvariant()]!;
+        CheckSecurity(row, operation, EffectiveParameters(doc, path, operation).Values);
         return operation;
     }
 
-    private static void CheckSecurity(Operation row, JsonNode operation)
+    private static void CheckSecurity(Operation row, JsonNode operation, IEnumerable<JsonNode> parameters)
     {
         var security = operation["security"]!.AsArray();
         if (row.Cognito)
@@ -747,11 +1009,38 @@ public class ApiContractTests
             Assert.Empty(security);
             if (row.Template.StartsWith("/guest/sessions/{guestSessionId}"))
             {
-                var documentation = $"{operation["summary"]} {operation["description"]} {operation["parameters"]}";
-                Assert.Contains("bearer", documentation, StringComparison.OrdinalIgnoreCase);
-                Assert.Contains("session", documentation, StringComparison.OrdinalIgnoreCase);
+                var header = parameters.SingleOrDefault(p => (string?)p["in"] == "header" &&
+                    string.Equals((string?)p["name"], "Authorization", StringComparison.OrdinalIgnoreCase));
+                var documented = ClassifyCredential((string?)header?["description"]) switch
+                {
+                    CredentialDescription.Account => false,
+                    CredentialDescription.Guest => true,
+                    _ => ClassifyCredential((string?)operation["summary"]) == CredentialDescription.Guest
+                      || ClassifyCredential((string?)operation["description"]) == CredentialDescription.Guest
+                };
+                Assert.True(documented, $"{row.CaseId} must document the guest session bearer.");
             }
         }
+    }
+
+    private enum CredentialDescription { Neutral, Guest, Account }
+
+    private static CredentialDescription ClassifyCredential(string? description)
+    {
+        if (string.IsNullOrWhiteSpace(description)) return CredentialDescription.Neutral;
+
+        const StringComparison comparison = StringComparison.OrdinalIgnoreCase;
+        var alternative = description.IndexOf(" instead of ", comparison);
+        var selected = alternative < 0 ? description : description[..alternative];
+        if (selected.Contains("account ID token", comparison))
+            return CredentialDescription.Account;
+
+        var sessionCredential = selected.Contains("session bearer", comparison)
+            || selected.Contains("session token", comparison)
+            || selected.Contains("SessionToken", comparison);
+        return sessionCredential && selected.Contains("bearer", comparison)
+            ? CredentialDescription.Guest
+            : CredentialDescription.Neutral;
     }
 
     [Fact]
@@ -863,7 +1152,7 @@ public class ApiContractTests
         }
     }
 
-    private static void CheckParameters(Operation row, OpenApi doc, JsonNode path, JsonNode operation)
+    private static Dictionary<(string Location, string Name), JsonNode> EffectiveParameters(OpenApi doc, JsonNode path, JsonNode operation)
     {
         // Operation parameters override inherited parameters with the same (in, name) pair.
         Dictionary<(string Location, string Name), JsonNode> Read(JsonNode owner) =>
@@ -871,7 +1160,14 @@ public class ApiContractTests
                 .ToDictionary(p => ((string)p["in"]!, (string)p["name"]!), p => p);
         var parameters = Read(path);
         foreach (var entry in Read(operation)) parameters[entry.Key] = entry.Value;
+        return parameters;
+    }
 
+    private static void CheckParameters(Operation row, OpenApi doc, JsonNode path, JsonNode operation) =>
+        CheckParameters(row, doc, EffectiveParameters(doc, path, operation));
+
+    private static void CheckParameters(Operation row, OpenApi doc, Dictionary<(string Location, string Name), JsonNode> parameters)
+    {
         var pathNames = Regex.Matches(row.PublicPath, @"\{([^}]+)\}").Select(m => m.Groups[1].Value).ToArray();
         var queryFields = Fields(row.Query);
         var expected = pathNames.Select(name => (Location: "path", Name: name))
@@ -931,16 +1227,27 @@ public class ApiContractTests
                 $"{row.Pair} HTTP {status} needs a documented error representation.");
         if (status == "400" && row.Pair == "POST /register")
             Assert.Null(doc.InstanceError(schema, RegistrationValidationBody()));
+        if (status == "400" && row.Pair == "GET /guest/invites/{token}")
+            Assert.Null(doc.InstanceError(schema, JsonSerializer.SerializeToElement(new
+            {
+                message = "Guest limit exceeded for this reservation.",
+                errorCode = "GuestLimitExceeded"
+            })));
     }
 
-    internal static string? ResponseInstanceErrorFromPublicDocument(string publicPath, string method, string status, JsonElement body) =>
-        ResponseInstanceError(OpenApi.Load(), publicPath, method, status, body);
+    internal static string? ResponseInstanceErrorFromPublicDocument(
+        string publicPath, string method, string status, JsonElement body, string media = "application/json") =>
+        ResponseInstanceError(OpenApi.Load(), publicPath, method, status, body, media);
 
-    private static string? ResponseInstanceError(OpenApi doc, string publicPath, string method, string status, JsonElement body)
+    private static string? ResponseInstanceError(
+        OpenApi doc, string publicPath, string method, string status, JsonElement body, string media = "application/json")
     {
         var content = ResponseContent(doc, publicPath, method, status);
-        return doc.InstanceError(content["application/json"]!["schema"], body);
+        return ResponseInstanceError(doc, content, media, body);
     }
+
+    private static string? ResponseInstanceError(OpenApi doc, JsonNode content, string media, JsonElement body) =>
+        doc.InstanceError(content[media]?["schema"], body);
 
     private static JsonNode ResponseContent(OpenApi doc, string publicPath, string method, string status)
     {
@@ -989,7 +1296,7 @@ public class ApiContractTests
     }).ToArray();
 
     private const string DishFields = "id,name,description,dishType:DishDisplay,price:number,weight,calories,proteins,fats,carbohydrates,vitamins,imageUrl:string?,state:DishStateDisplay";
-    private const string ReportFields = "startDate:date,endDate:date,userId,locationId,locationName,reportType:ReportType";
+    private const string ReportFields = "startDate:date,endDate:date,userId,locationId,locationName";
 
     private static readonly Dictionary<string, string> Shapes = new()
     {
@@ -1017,9 +1324,9 @@ public class ApiContractTests
         ["Participant"] = "id:string?,type:ParticipantType,name,items:OrderItem[],total:number,isSubmitted:bool",
         ["FeedbackWrite"] = "reservationId,userId?:string?,comment?:string?,rating:int,type:FeedbackType",
         ["FeedbackItem"] = "reservationId,locationId,userId:string?,comment:string?,rating:int,createdAt:time,type:FeedbackType,username:string?",
-        ["ReportKey"] = ReportFields,
-        ["ServiceRow"] = ReportFields + ",waiterId,waiterName,waiterEmail,workingHours:number,totalOrders:int,avgServiceFeedback:number,minServiceFeedback:number,deltaAvgServiceFeedback:number,deltaTotalOrders:number",
-        ["SalesRow"] = ReportFields + ",totalOrders:int,avgCuisineFeedback:number,minCuisineFeedback:number,revenue:number,deltaAvgCuisineFeedback:number,deltaRevenue:number",
+        ["ReportKey"] = ReportFields + ",reportType:ReportType",
+        ["ServiceRow"] = ReportFields + ",reportType:ServiceReportType,waiterId,waiterName,waiterEmail,workingHours:number,totalOrders:int,avgServiceFeedback:number,minServiceFeedback:number,deltaAvgServiceFeedback:number,deltaTotalOrders:number",
+        ["SalesRow"] = ReportFields + ",reportType:SalesReportType,totalOrders:int,avgCuisineFeedback:number,minCuisineFeedback:number,revenue:number,deltaAvgCuisineFeedback:number,deltaRevenue:number",
         ["Notification"] = "id,message,orderId:string?,reservationId:string?,createdAt:time,isRead:bool",
         ["GuestError"] = "message,errorCode:GuestCode",
         ["ValidationError"] = "title,errors:ValidationMap"
@@ -1133,9 +1440,19 @@ public class ApiContractTests
             }
             if (schema["enum"] is JsonArray allowed && !allowed.Any(item => JsonNode.DeepEquals(item, JsonNode.Parse(value.GetRawText()))))
                 return $"Value outside enum at {path}.";
-            if (kind == JsonValueKind.String && schema["maxLength"] is JsonNode limit &&
-                value.GetString()!.EnumerateRunes().Count() > limit.GetValue<int>())
-                return $"String exceeds maxLength at {path}.";
+            if (kind == JsonValueKind.String)
+            {
+                var text = value.GetString()!;
+                if (schema["pattern"] is JsonValue pattern &&
+                    !Regex.IsMatch(text, pattern.GetValue<string>(), RegexOptions.ECMAScript,
+                        TimeSpan.FromSeconds(1)))
+                    return $"String does not match pattern at {path}.";
+                var length = text.EnumerateRunes().Count();
+                if (schema["minLength"] is JsonNode minimum && length < minimum.GetValue<int>())
+                    return $"String is shorter than minLength at {path}.";
+                if (schema["maxLength"] is JsonNode maximum && length > maximum.GetValue<int>())
+                    return $"String exceeds maxLength at {path}.";
+            }
             if (kind == JsonValueKind.Array && schema["items"] is JsonNode items)
             {
                 var index = 0;
@@ -1275,6 +1592,13 @@ public class ApiContractTests
             expected = expected.TrimEnd('?');
             var type = (string?)schema["type"];
             if (expected.EndsWith("[]")) return type == "array" && Matches(schema["items"], expected[..^2]);
+            if (expected is "ServiceReportType" or "SalesReportType")
+            {
+                var discriminator = expected == "ServiceReportType" ? 0 : 1;
+                if (JsonNode.DeepEquals(schema["enum"], new JsonArray(discriminator))) return type == "integer";
+                if (schema["enum"] is not JsonArray { Count: 2 }) return false;
+                expected = "ReportType";
+            }
             if (Enums.TryGetValue(expected, out var values))
             {
                 var numbers = char.IsDigit(values[0][0]);
@@ -1295,6 +1619,8 @@ public class ApiContractTests
             if (expected.StartsWith('{') || Shapes.ContainsKey(expected))
             {
                 if (type != "object" || schema["properties"] is not JsonObject properties) return false;
+                if (expected is "ServiceRow" or "SalesRow" && InstanceError(node, ReportRows(expected == "ServiceRow")[0]) != null)
+                    return false;
                 var fields = Fields(expected.StartsWith('{') ? expected[1..^1] : Shapes[expected]);
                 var required = (schema["required"]?.AsArray() ?? []).Select(n => (string)n!).Order();
                 return fields.Select(f => f.Name).Order().SequenceEqual(properties.Select(p => p.Key).Order()) &&

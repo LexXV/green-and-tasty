@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
@@ -196,8 +197,14 @@ public class RouteDispatchTests
             """{"reservationId":"R","startTime":"2030-01-10T17:00:00Z","endTime":"2030-01-10T18:30:00Z","guestCount":2}""");
         var response = await RecordingRoutes.Invoke(fixture.CreateFunction(), request);
         Assert.Single(fixture.Calls);
+        AssertConflictResponse(response, message);
+    }
+
+    private static void AssertConflictResponse(APIGatewayProxyResponse response, string message)
+    {
         Assert.Equal(409, response.StatusCode);
         Assert.Equal("application/json", response.Headers["Content-Type"]);
+        Assert.False(response.IsBase64Encoded);
         using var json = JsonDocument.Parse(response.Body);
         Assert.Equal(message, json.RootElement.GetProperty("error").GetString());
     }
@@ -211,11 +218,97 @@ public class RouteDispatchTests
         fixture.Register("GET /locations", _ => throw new InvalidOperationException(privateMarker));
         var response = await RecordingRoutes.Invoke(fixture.CreateFunction(), RecordingRoutes.Request("GET", "/locations"));
         Assert.Single(fixture.Calls);
+        AssertGenericFault(response, privateMarker);
+    }
+
+    private static void AssertGenericFault(APIGatewayProxyResponse response, string privateMarker)
+    {
         Assert.Equal(500, response.StatusCode);
-        Assert.False(string.IsNullOrWhiteSpace(response.Body));
-        Assert.DoesNotContain(privateMarker, response.Body);
-        Assert.DoesNotContain(nameof(InvalidOperationException), response.Body);
-        Assert.DoesNotContain(privateMarker, string.Join(" ", response.Headers?.Values ?? Array.Empty<string>()));
+        var clientBody = response.IsBase64Encoded
+            ? Encoding.UTF8.GetString(Convert.FromBase64String(response.Body))
+            : response.Body;
+        Assert.False(string.IsNullOrWhiteSpace(clientBody));
+        Assert.DoesNotContain(privateMarker, clientBody);
+        Assert.DoesNotContain(nameof(InvalidOperationException), clientBody);
+        if (response.Headers is { } headers)
+            foreach (var (name, value) in headers)
+            {
+                Assert.DoesNotContain(privateMarker, name);
+                Assert.DoesNotContain(privateMarker, value);
+            }
+        if (response.MultiValueHeaders is { } multiHeaders)
+            foreach (var (name, values) in multiHeaders)
+            {
+                Assert.DoesNotContain(privateMarker, name);
+                Assert.All(values, value => Assert.DoesNotContain(privateMarker, value));
+            }
+    }
+
+    [Theory]
+    [InlineData("ordinary-name")]
+    [InlineData("multi-name")]
+    [InlineData("multi-second-value")]
+    [Trait("Revision", "M2aTESTr17")]
+    [Trait("CaseId", "API-ERROR-UNEXPECTED")]
+    public void FaultHeaderMarker(string placement)
+    {
+        const string marker = "internal-fixture-8a91";
+        var response = new APIGatewayProxyResponse
+        {
+            StatusCode = 500,
+            Body = "Internal server error",
+            Headers = new Dictionary<string, string> { ["Content-Type"] = "text/plain" },
+            MultiValueHeaders = new Dictionary<string, IList<string>> { ["X-Diagnostic"] = ["first", "second"] }
+        };
+        AssertGenericFault(response, marker);
+        switch (placement)
+        {
+            case "ordinary-name": response.Headers["X-" + marker] = "clean"; break;
+            case "multi-name": response.MultiValueHeaders["X-" + marker] = ["clean"]; break;
+            case "multi-second-value": response.MultiValueHeaders["X-Diagnostic"][1] = marker; break;
+        }
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertGenericFault(response, marker)));
+    }
+
+    [Theory]
+    [InlineData("API-ERROR-DOMAIN")]
+    [InlineData("API-ERROR-UNEXPECTED")]
+    public void FaultResponseEncoding(string caseId)
+    {
+        var response = new APIGatewayProxyResponse
+        {
+            Headers = new Dictionary<string, string> { ["Content-Type"] = "application/json" }
+        };
+        if (caseId == "API-ERROR-DOMAIN")
+        {
+            const string message = "Overlap with another reservation.";
+            response.StatusCode = 409;
+            response.Body = JsonSerializer.Serialize(new { error = message });
+            response.IsBase64Encoded = false;
+            AssertConflictResponse(response, message);
+            response.IsBase64Encoded = true;
+            Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertConflictResponse(response, message)));
+            return;
+        }
+
+        const string privateMarker = "internal-fixture-8a91";
+        const string generic = "Internal server error";
+        static string Encoded(string value) => Convert.ToBase64String(Encoding.UTF8.GetBytes(value));
+        response.StatusCode = 500;
+        response.Body = generic;
+        AssertGenericFault(response, privateMarker);
+        response.IsBase64Encoded = true;
+        response.Body = Encoded(generic);
+        AssertGenericFault(response, privateMarker);
+        response.Body = Encoded(generic + " " + privateMarker);
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertGenericFault(response, privateMarker)));
+        response.Body = Encoded(nameof(InvalidOperationException));
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertGenericFault(response, privateMarker)));
+        response.Body = Encoded(" ");
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertGenericFault(response, privateMarker)));
+        response.Body = Encoded(generic);
+        response.Headers["X-Fixture"] = privateMarker;
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(Record.Exception(() => AssertGenericFault(response, privateMarker)));
     }
 }
 
