@@ -1,0 +1,3193 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Green & Tasty Restaurants API",
+    "version": "1.0.0",
+    "description": "HTTP operations for accounts, restaurant service, group dining and reports."
+  },
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Register an account",
+        "description": "Visitor creates own account in Customer group.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Registration"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Register an account.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid fields or mismatch.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Registration, confirmation or group failure, including duplicate signup.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/signin": {
+      "post": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Sign in",
+        "description": "Account holder.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SignIn"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Sign in.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SignInResult"}}}
+          },
+          "400": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Read the caller's profile",
+        "description": "Own account by subject and username.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Read the caller's profile.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/User"}}}
+          },
+          "401": {
+            "description": "Missing identity claims. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "put": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Update the caller's name",
+        "description": "Own account by subject and email claim.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ProfileUpdate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Update the caller's name.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid names.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing claims. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/me/change-password": {
+      "put": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Change the caller's password",
+        "description": "Account identified by body access token. Send the access token in the request body.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PasswordChange"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Change the caller's password.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid body or empty old password.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Find users by name",
+        "description": "Waiter searches account directory.",
+        "security": [{"cognito_authorizer": []}],
+        "parameters": [
+          {
+            "name": "fullName",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Full or partial account holder name."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Find users by name.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/User"}}}
+            }
+          },
+          "400": {
+            "description": "Invalid name.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Missing Waiter role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/users/{id}/profile-image": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Get a profile image",
+        "description": "Anyone with a user ID.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Get a profile image.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/ProfileImageUrl"},
+                    {"type": "string", "enum": ["Profile image is not uploaded so far."]}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/me/profile-image": {
+      "put": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Upload a profile image",
+        "description": "Own image by subject.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ProfileImageWrite"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Upload a profile image.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/ProfileImageUrl"},
+                    {"type": "string", "enum": ["Photo was uploaded successfully!"]}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Null payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/users/{id}/name": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Accounts and profiles"],
+        "summary": "Resolve a user's name",
+        "description": "Any account, any user ID.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Resolve a user's name.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserName"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/locations": {
+      "post": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Create a location",
+        "description": "Anyone can create a location.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LocationWrite"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Create a location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Location"}}}
+          },
+          "400": {
+            "description": "Body or occupancy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "List locations",
+        "description": "Public catalog.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List locations.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Location"}}}
+            }
+          },
+          "400": {
+            "description": "Serialization error.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"},
+          "503": {
+            "description": "Database failure.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/locations/{id}/dishes": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "List dishes linked to a location",
+        "description": "Public menu for location.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List dishes linked to a location.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/DishListItem"}}}
+            }
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Location absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/locations/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Get a location",
+        "description": "Public catalog.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Get a location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Location"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Location absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "put": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Update a location",
+        "description": "Any account, any location.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LocationWrite"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Update a location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Location"}}}
+          },
+          "400": {
+            "description": "Invalid input or missing location.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Delete a location",
+        "description": "Any account, any location.",
+        "security": [{"cognito_authorizer": []}],
+        "parameters": [
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "boolean", "default": false},
+            "description": "Defaults to false. Set true to remove dependent links."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete a location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Missing location or dependencies without force.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/locations/{id}/dishes/{dishId}": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}, {"$ref": "#/components/parameters/DishIdPath"}],
+      "delete": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Remove a dish from a location's menu",
+        "description": "Waiter, any location.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Remove a dish from a location's menu.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Missing path ID, location or menu link, including repeated removal.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/tables": {
+      "post": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Create a restaurant table",
+        "description": "Anyone can create a table for a location.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TableCreate"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Create a restaurant table.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Table"}}}
+          },
+          "400": {
+            "description": "Text for invalid body, blank location or nonpositive numbers.",
+            "content": {"text/plain": {"schema": {"type": "string"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/available-tables": {
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Find available tables",
+        "description": "Public availability across matching locations.",
+        "security": [],
+        "parameters": [
+          {"name": "locationId", "in": "query", "required": false, "schema": {"type": "string"}},
+          {
+            "name": "capacity",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "integer"},
+            "description": "Minimum number of seats."
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$",
+              "description": "UTC instant with a trailing Z."
+            },
+            "description": "Start of the requested interval in UTC with a trailing Z."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Find available tables.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Table"}}}
+            }
+          },
+          "400": {
+            "description": "{message} for past start.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/tables/{id}/available-time-slots": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Find available time slots",
+        "description": "Public availability for table.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "startTime",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$",
+              "description": "UTC instant with a trailing Z."
+            },
+            "description": "Start of the requested interval in UTC with a trailing Z."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Find available time slots.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/TimeSlot"}}}
+            }
+          },
+          "400": {
+            "description": "Missing ID or invalid time.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/locations/{id}/tables/all": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "List all tables at a location",
+        "description": "Waiter, any location.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "List all tables at a location.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Table"}}}
+            }
+          },
+          "400": {
+            "description": "Missing location ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/tables/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "put": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Update table capacity and number",
+        "description": "Waiter, any table.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TableUpdate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Update table capacity and number.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Table"}}}
+          },
+          "400": {
+            "description": "Missing ID, empty body or absent table.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Delete a table",
+        "description": "Waiter, any table.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Delete a table.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Absent table or active upcoming reservations.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/waiters": {
+      "post": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Assign a waiter",
+        "description": "Anyone can assign a registered user to a location.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/WaiterAssignment"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Assign a waiter.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown user.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Already assigned.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Remove a waiter assignment",
+        "description": "Anyone can remove a waiter assignment.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/WaiterAssignment"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Remove a waiter assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown waiter or user.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/waiters/{userId}/location": {
+      "parameters": [{"$ref": "#/components/parameters/UserIdPath"}],
+      "get": {
+        "tags": ["Locations, tables and waiters"],
+        "summary": "Get a waiter's assigned location",
+        "description": "Anyone with waiter ID.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Get a waiter's assigned location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/WaiterLocation"}}}
+          },
+          "400": {
+            "description": "Invalid ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "No assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/dishes": {
+      "post": {
+        "tags": ["Dishes"],
+        "summary": "Create a dish",
+        "description": "Anyone can create dishes and link locations.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DishWrite"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Create a dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Dish"}}}
+          },
+          "400": {
+            "description": "Invalid body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown location, possibly after dish creation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "get": {
+        "tags": ["Dishes"],
+        "summary": "Search the dish catalog",
+        "description": "Public catalog.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "dishType",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"},
+            "description": "Dish type as an enum name or integer string."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {"$ref": "#/components/schemas/SortBy"},
+            "description": "Sort by dish price or popularity in the selected direction."
+          },
+          {"name": "name", "in": "query", "required": false, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Search the dish catalog.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/DishListItem"}}}
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/dishes/popular": {
+      "get": {
+        "tags": ["Dishes"],
+        "summary": "List popular dishes",
+        "description": "Public catalog.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List popular dishes.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/DishListItem"}}}
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/dishes/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "get": {
+        "tags": ["Dishes"],
+        "summary": "Read dish details",
+        "description": "Public catalog.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read dish details.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Dish"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Dish absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "put": {
+        "tags": ["Dishes"],
+        "summary": "Update a dish",
+        "description": "Any account, any dish.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DishWrite"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Update a dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Dish"}}}
+          },
+          "400": {
+            "description": "Invalid input or absent dish.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Dishes"],
+        "summary": "Delete a dish",
+        "description": "Any account, any dish.",
+        "security": [{"cognito_authorizer": []}],
+        "parameters": [
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "boolean", "default": false},
+            "description": "Defaults to false. Set true to remove dependent links."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete a dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Absent dish or linked locations without force.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations": {
+      "post": {
+        "tags": ["Reservations"],
+        "summary": "Book a table",
+        "description": "Any authenticated non-Waiter books for self. A Waiter books at the assigned location.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Booking"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Book a table.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Reservation"}}}
+          },
+          "400": {
+            "description": "Invalid time, table, capacity or overlap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "get": {
+        "tags": ["Reservations"],
+        "summary": "List reservations",
+        "description": "Waiter sees assigned bookings. Customer sees own bookings. An Admin-only account receives 403.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "List reservations.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Reservation"}}}
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing permitted group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Reservations"],
+        "summary": "Cancel a reservation",
+        "description": "Owner or assigned waiter.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReservationCancellation"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Cancel a reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Missing ID or too late.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong caller.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"},
+          "503": {
+            "description": "Database failure.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      },
+      "put": {
+        "tags": ["Reservations"],
+        "summary": "Change the reservation time or seat count",
+        "description": "Owner or assigned waiter.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReservationUpdate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Change the reservation time or seat count.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Reservation"}}}
+          },
+          "400": {
+            "description": "Invalid time or capacity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong caller.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Reservation, table or location absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Overlap.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "get": {
+        "tags": ["Reservations"],
+        "summary": "Get a reservation",
+        "description": "Any account with subject, any reservation.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Get a reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Reservation"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Missing reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/status": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "patch": {
+        "tags": ["Reservations"],
+        "summary": "Change reservation status",
+        "description": "Waiter role, any reservation.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReservationStatusUpdate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Change reservation status.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid body, target Reserved or completion without feedback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/feedback": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "get": {
+        "tags": ["Reservations"],
+        "summary": "Get feedback for a reservation",
+        "description": "Anyone with reservation ID.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Get feedback for a reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReservationFeedback"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/table": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "patch": {
+        "tags": ["Reservations"],
+        "summary": "Reassign a reservation to another table",
+        "description": "Assigned waiter, both tables at waiter's location.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TableReassignment"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Reassign a reservation to another table.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Reservation"}}}
+          },
+          "400": {
+            "description": "Invalid table, capacity or overlap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "List active orders",
+        "description": "Orders for calling customer subject.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "List active orders.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Order"}}}
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "post": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Create an order",
+        "description": "Reservation owner while Reserved, assigned waiter while InProgress.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OrderCreate"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Create an order.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Order"}}}
+          },
+          "400": {
+            "description": "Invalid dishes, booking, cutoff or existing active order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject with groups present. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner or assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {
+            "description": "Missing groups claim.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/orders/{reservationId}": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "get": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Get the order for a reservation",
+        "description": "Order customer or any waiter.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Get the order for a reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Order"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Wrong caller.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "No order.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "put": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Replace the items in an order",
+        "description": "Same owner or waiter scope as creation.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OrderUpdate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Replace the items in an order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["Pre-order updated successfully.", "Order updated successfully."]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing subject with groups present, invalid state, dishes, cutoff or absent order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing groups claim. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong caller.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Cancel a pre-order",
+        "description": "Reservation owner.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Cancel a pre-order.",
+            "content": {
+              "application/json": {"schema": {"type": "string", "enum": ["Pre-order canceled successfully."]}}
+            }
+          },
+          "400": {
+            "description": "Invalid ID or absent order.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/orders/{reservationId}/submit": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "post": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Submit a pre-order",
+        "description": "Reservation owner.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Submit a pre-order.",
+            "content": {
+              "application/json": {"schema": {"type": "string", "enum": ["Pre-order submitted successfully."]}}
+            }
+          },
+          "400": {
+            "description": "Absent order.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/orders/{reservationId}/unsubmit": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "post": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Reopen a pre-order",
+        "description": "Reservation owner.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Reopen a pre-order.",
+            "content": {
+              "application/json": {"schema": {"type": "string", "enum": ["Pre-order unsubmitted successfully."]}}
+            }
+          },
+          "400": {
+            "description": "Absent order or cutoff.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/order/confirmations/{dishId}": {
+      "parameters": [
+        {"$ref": "#/components/parameters/ReservationIdPath"},
+        {"$ref": "#/components/parameters/DishIdPath"}
+      ],
+      "patch": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Confirm an ordered dish",
+        "description": "Assigned waiter, dish on reservation's order.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Confirm an ordered dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Missing order, ID or cutoff.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Absent booking or dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/order/cancellations/{dishId}": {
+      "parameters": [
+        {"$ref": "#/components/parameters/ReservationIdPath"},
+        {"$ref": "#/components/parameters/DishIdPath"}
+      ],
+      "patch": {
+        "tags": ["Personal orders and waiter actions"],
+        "summary": "Cancel an ordered dish",
+        "description": "Assigned waiter, dish on reservation's order.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Cancel an ordered dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Missing order, ID or cutoff.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or assignment.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Absent booking or dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/invite-token": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Get a reservation's group invite token",
+        "description": "Any account, any eligible reservation.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Get a reservation's group invite token.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InviteToken"}}}
+          },
+          "400": {
+            "description": "Coded for solo, expired or submitted.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "404": {
+            "description": "Missing reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {
+            "description": "If eligible booking lacks group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/guest/invites/{token}": {
+      "parameters": [{"$ref": "#/components/parameters/TokenPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Read a group invitation",
+        "description": "Visitor with group invite token.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read a group invitation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Invite"}}}
+          },
+          "400": {
+            "description": "Missing token, expired group or capacity reached.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "404": {
+            "description": "Unknown token.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/sessions": {
+      "post": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Join a group reservation",
+        "description": "Visitor with group ID. The owner occupies one seat.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionCreate"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Join a group reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionCreated"}}}
+          },
+          "400": {
+            "description": "Invalid body or coded group, booking or seat failure.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/sessions/{guestSessionId}": {
+      "parameters": [{"$ref": "#/components/parameters/GuestSessionIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Read the guest's cart",
+        "description": "Session bearer, own cart. Send the guest session bearer in the Authorization header as Bearer <SessionToken>. The session must match the path.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read the guest's cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Cart"}}}
+          },
+          "401": {
+            "description": "Invalid bearer.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing session (JSON string on lookup failure).",
+            "content": {"application/json": {"schema": {"type": "string"}}}
+          },
+          "500": {
+            "description": "If a saved dish disappeared.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/guest/sessions/{guestSessionId}/menu": {
+      "parameters": [{"$ref": "#/components/parameters/GuestSessionIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Read the guest's menu",
+        "description": "Session bearer, group's location. Send the guest session bearer in the Authorization header as Bearer <SessionToken>. The session must match the path.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read the guest's menu.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestMenu"}}}
+          },
+          "400": {
+            "description": "Invalid ID or coded invalid session/group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {
+            "description": "Invalid bearer.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "403": {
+            "description": "Forbidden.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/sessions/{guestSessionId}/dishes": {
+      "parameters": [{"$ref": "#/components/parameters/GuestSessionIdPath"}],
+      "post": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Add a dish to the guest's cart",
+        "description": "Session bearer, own editable cart. Send the guest session bearer in the Authorization header as Bearer <SessionToken>. The session must match the path.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Delta"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Add a dish to the guest's cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid delta, unavailable dish or submitted cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {
+            "description": "Invalid bearer.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Closed or submitted group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "delete": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Remove a dish from the guest's cart",
+        "description": "Session bearer, own editable cart. Send the guest session bearer in the Authorization header as Bearer <SessionToken>. The session must match the path.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Delta"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Remove a dish from the guest's cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid delta, absent dish or submitted cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {
+            "description": "Invalid bearer.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Closed or submitted group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/sessions/{guestSessionId}/submit": {
+      "parameters": [{"$ref": "#/components/parameters/GuestSessionIdPath"}],
+      "post": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Submit the guest's cart",
+        "description": "Session bearer, own editable cart. Send the guest session bearer in the Authorization header as Bearer <SessionToken>. The session must match the path.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Submit the guest's cart.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Empty cart or unavailable dish.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {
+            "description": "Invalid bearer.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing path ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Submitted cart or closed/submitted group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/groups/{groupReservationId}/status": {
+      "parameters": [{"$ref": "#/components/parameters/GroupReservationIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Get group participation and bonus status",
+        "description": "Anyone with group ID, including owner UI.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Get group participation and bonus status.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GroupStatus"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Unknown group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reservations/{reservationId}/guest-session-id": {
+      "parameters": [{"$ref": "#/components/parameters/ReservationIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Get the reservation owner's session ID",
+        "description": "Reservation owner.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Get the reservation owner's session ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OwnerSession"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Reservation or group absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/groups/{groupReservationId}/sessions": {
+      "parameters": [{"$ref": "#/components/parameters/GroupReservationIdPath"}],
+      "get": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Read group carts and the owner's subtotal",
+        "description": "Reservation owner.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Read group carts and the owner's subtotal.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Snapshot"}}}
+          },
+          "400": {
+            "description": "Missing ID.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Reservation or group absent.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/groups/{groupReservationId}/sessions/{guestSessionId}": {
+      "parameters": [
+        {"$ref": "#/components/parameters/GroupReservationIdPath"},
+        {"$ref": "#/components/parameters/GuestSessionIdPath"}
+      ],
+      "delete": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Remove a guest from the group",
+        "description": "Owner removes a guest of this open group.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Remove a guest from the group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Snapshot"}}}
+          },
+          "400": {
+            "description": "Owner seat, expired or submitted group.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GuestError"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Absent or mismatched session/group/booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/guest/groups/{groupReservationId}/submit": {
+      "parameters": [{"$ref": "#/components/parameters/GroupReservationIdPath"}],
+      "post": {
+        "tags": ["Group invitations and guest carts"],
+        "summary": "Submit the group's order",
+        "description": "Owner of body reservation, group must belong to it.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GroupSubmit"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Submit the group's order.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Delta"}}}
+            }
+          },
+          "400": {
+            "description": "Empty, expired or already submitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Wrong owner.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Missing/mismatched group or reservation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/feedback": {
+      "get": {
+        "tags": ["Feedback"],
+        "summary": "List feedback for a location",
+        "description": "Public reviews by location.",
+        "security": [],
+        "parameters": [
+          {"name": "locationId", "in": "query", "required": true, "schema": {"type": "string"}},
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Service (0) or CuisineExperience (1). Names are case-insensitive."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "TopRatedFirst (0), LowRatedFirst (1), NewestFirst (2) or OldestFirst (3)."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "integer"},
+            "description": "One-based page number."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List feedback for a location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackPage"}}}
+          },
+          "400": {
+            "description": "Invalid query.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "post": {
+        "tags": ["Feedback"],
+        "summary": "Create feedback",
+        "description": "Intended customer or anonymous reviewer. Body supplies identity.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackWrite"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Create feedback.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackItem"}}}
+          },
+          "400": {
+            "description": "Invalid booking or rating.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Resolved role.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "409": {
+            "description": "Type already exists for booking.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      },
+      "put": {
+        "tags": ["Feedback"],
+        "summary": "Update feedback",
+        "description": "Account subject must match a supplied non-null userId. Stored ownership unchecked.",
+        "security": [{"cognito_authorizer": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackWrite"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Update feedback.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid input or missing review of this type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"$ref": "#/components/schemas/ErrorBody"},
+                    {"$ref": "#/components/schemas/ValidationError"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Identity mismatch.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reports/generate": {
+      "get": {
+        "tags": ["Reports and notifications"],
+        "summary": "Generate report history",
+        "description": "Any account, any location. History belongs to caller.",
+        "security": [{"cognito_authorizer": []}],
+        "parameters": [
+          {"name": "locationId", "in": "query", "required": true, "schema": {"type": "string"}},
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"},
+            "description": "Use 0 or Service for staff performance, or 1 or Sales for location sales. Defaults to Service."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Generate report history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {"type": "array", "items": {"$ref": "#/components/schemas/ServiceRow"}},
+                    {"type": "array", "items": {"$ref": "#/components/schemas/SalesRow"}}
+                  ]
+                }
+              },
+              "text/plain": {"schema": {"type": "string", "enum": ["Reports were not found"]}}
+            }
+          },
+          "400": {
+            "description": "Text for invalid query.",
+            "content": {"text/plain": {"schema": {"type": "string"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/reports/download": {
+      "get": {
+        "tags": ["Reports and notifications"],
+        "summary": "Download a report",
+        "description": "Any account, caller's matching history.",
+        "security": [{"cognito_authorizer": []}],
+        "parameters": [
+          {"name": "locationId", "in": "query", "required": true, "schema": {"type": "string"}},
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"},
+            "description": "Use 0 or Service for staff performance, or 1 or Sales for location sales. Defaults to Service."
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string", "default": "csv"},
+            "description": "Choose csv, pdf or excel. Missing or unrecognized values select CSV."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Download a report.",
+            "content": {
+              "text/csv": {"schema": {"type": "string"}},
+              "application/pdf": {"schema": {"type": "string", "format": "binary"}},
+              "application/vnd.ms-excel": {"schema": {"type": "string", "format": "binary"}}
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename report_<first-row-start>-<first-row-end>.<extension>. Both dates use YYYY-MM-DD. Extensions are csv, pdf and xls.",
+                "schema": {"type": "string"},
+                "example": "attachment; filename=\"report_2030-12-01-2030-12-07.csv\""
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type, range or missing location.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "If no history row exists.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          }
+        }
+      }
+    },
+    "/reports": {
+      "get": {
+        "tags": ["Reports and notifications"],
+        "summary": "List the caller's report periods",
+        "description": "Any account, own history.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "List the caller's report periods.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/ReportKey"}}}
+            }
+          },
+          "401": {
+            "description": "Missing subject. The gateway also rejects an invalid or missing account ID token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [{"$ref": "#/components/schemas/ErrorBody"}, {"$ref": "#/components/schemas/Message"}]
+                }
+              }
+            }
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "tags": ["Reports and notifications"],
+        "summary": "List unread notifications",
+        "description": "Unread notifications for subject, intended for waiters.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "List unread notifications.",
+            "content": {
+              "application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Notification"}}}
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Missing subject.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    },
+    "/notifications/{id}/read": {
+      "parameters": [{"$ref": "#/components/parameters/IdPath"}],
+      "patch": {
+        "tags": ["Reports and notifications"],
+        "summary": "Mark a notification as read",
+        "description": "Notification recipient only.",
+        "security": [{"cognito_authorizer": []}],
+        "responses": {
+          "200": {
+            "description": "Mark a notification as read.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+          },
+          "400": {
+            "description": "Invalid ID or missing subject in handler.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {
+            "description": "Wrong recipient.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "404": {
+            "description": "Absent notification.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+          },
+          "500": {"$ref": "#/components/responses/InternalError"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cognito_authorizer": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Send Bearer followed by the account ID token."
+      }
+    },
+    "parameters": {
+      "IdPath": {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}},
+      "DishIdPath": {"name": "dishId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "UserIdPath": {"name": "userId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "ReservationIdPath": {"name": "reservationId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "TokenPath": {"name": "token", "in": "path", "required": true, "schema": {"type": "string"}},
+      "GuestSessionIdPath": {"name": "guestSessionId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "GroupReservationIdPath": {"name": "groupReservationId", "in": "path", "required": true, "schema": {"type": "string"}}
+    },
+    "responses": {
+      "InternalError": {
+        "description": "Internal server error.",
+        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorBody"}}}
+      },
+      "Unauthorized": {
+        "description": "Gateway authentication failed before dispatch.",
+        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Message"}}}
+      }
+    },
+    "schemas": {
+      "AccountName": {"type": "string", "minLength": 2, "maxLength": 50, "pattern": "^[A-Za-z'-]+$"},
+      "AccountEmail": {"type": "string", "maxLength": 254, "pattern": "^([\\w.\\-]+)@([\\w\\-]+)((\\.(\\w){2,3})+)$"},
+      "NewPassword": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 16,
+        "description": "Include an uppercase letter, a lowercase letter, a number and a symbol."
+      },
+      "ReservationStatus": {"type": "integer", "enum": [0, 1, 2, 3]},
+      "OrderStatus": {"type": "integer", "enum": [0, 1, 2, 3]},
+      "ItemState": {"type": "integer", "enum": [0, 1, 2]},
+      "FeedbackType": {"type": "integer", "enum": [0, 1]},
+      "ReportType": {"type": "integer", "enum": [0, 1]},
+      "DishTypeInput": {
+        "oneOf": [
+          {"type": "string", "enum": ["Appetizer", "MainCourse", "Dessert"]},
+          {"type": "integer", "enum": [0, 1, 2]}
+        ],
+        "default": 0
+      },
+      "DishStateInput": {
+        "oneOf": [
+          {"type": "string", "enum": ["OnStop", "Available", "OutOfStock"]},
+          {"type": "integer", "enum": [0, 1, 2]}
+        ],
+        "default": 0
+      },
+      "DishTypeDisplay": {"type": "string", "enum": ["Appetizer", "Main course", "Dessert", "Unknown"]},
+      "DishStateDisplay": {"type": "string", "enum": ["On stop", "Available", "Out of stock", "Unknown"]},
+      "GuestDishState": {"type": "string", "enum": ["OnStop", "Available", "OutOfStock"]},
+      "SortBy": {
+        "type": "string",
+        "enum": ["PriceAscending", "PriceDescending", "PopularityAscending", "PopularityDescending"]
+      },
+      "Tier": {"type": "string", "enum": ["TenPercentDiscount", "FreeDessert"]},
+      "GroupState": {"type": "string", "enum": ["Open", "Submitted", "Closed"]},
+      "BonusState": {"type": "string", "enum": ["InProgress", "Achieved", "Missed"]},
+      "ParticipantType": {"type": "string", "enum": ["Guest", "Owner"]},
+      "GuestCode": {
+        "type": "string",
+        "enum": [
+          "GroupReservationExpired",
+          "GroupReservationSubmitted",
+          "GuestLimitExceeded",
+          "GuestSessionExpired",
+          "OwnerSessionNotDeletable",
+          "Unknown"
+        ]
+      },
+      "ErrorMap": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+      "GuestDishCategories": {
+        "type": "object",
+        "description": "Nonempty menu categories among Appetizer, MainCourse and Dessert.",
+        "additionalProperties": {"type": "array", "items": {"$ref": "#/components/schemas/GuestDish"}}
+      },
+      "ErrorBody": {"type": "object", "required": ["error"], "properties": {"error": {"type": "string"}}},
+      "Message": {"type": "object", "required": ["message"], "properties": {"message": {"type": "string"}}},
+      "ValidationError": {
+        "type": "object",
+        "required": ["title", "errors"],
+        "properties": {"title": {"type": "string"}, "errors": {"$ref": "#/components/schemas/ErrorMap"}}
+      },
+      "GuestError": {
+        "type": "object",
+        "required": ["message", "errorCode"],
+        "properties": {"message": {"type": "string"}, "errorCode": {"$ref": "#/components/schemas/GuestCode"}}
+      },
+      "Registration": {
+        "type": "object",
+        "required": ["firstName", "lastName", "email", "password", "confirmPassword"],
+        "properties": {
+          "firstName": {"$ref": "#/components/schemas/AccountName"},
+          "lastName": {"$ref": "#/components/schemas/AccountName"},
+          "email": {"$ref": "#/components/schemas/AccountEmail"},
+          "password": {"$ref": "#/components/schemas/NewPassword"},
+          "confirmPassword": {"$ref": "#/components/schemas/NewPassword"}
+        }
+      },
+      "SignIn": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": {"$ref": "#/components/schemas/AccountEmail"},
+          "password": {"type": "string", "minLength": 1}
+        }
+      },
+      "SignInResult": {
+        "type": "object",
+        "required": ["message", "idToken", "accessToken"],
+        "properties": {
+          "message": {"type": "string"},
+          "idToken": {"type": "string"},
+          "accessToken": {"type": "string"}
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": ["id", "firstName", "lastName", "email", "role"],
+        "properties": {
+          "id": {"type": "string"},
+          "firstName": {"type": "string"},
+          "lastName": {"type": "string"},
+          "email": {"type": "string"},
+          "role": {"type": "string"}
+        }
+      },
+      "ProfileUpdate": {
+        "type": "object",
+        "required": ["firstName", "lastName"],
+        "properties": {
+          "firstName": {"$ref": "#/components/schemas/AccountName"},
+          "lastName": {"$ref": "#/components/schemas/AccountName"}
+        }
+      },
+      "PasswordChange": {
+        "type": "object",
+        "required": ["oldPassword", "newPassword", "accessToken"],
+        "properties": {
+          "oldPassword": {"type": "string"},
+          "newPassword": {"type": "string"},
+          "accessToken": {"type": "string", "description": "Account access token issued at sign-in."}
+        }
+      },
+      "ProfileImageWrite": {
+        "type": "object",
+        "required": ["base64Image"],
+        "properties": {"base64Image": {"type": "string", "description": "Image bytes in base64 or in a data URL."}}
+      },
+      "ProfileImageUrl": {
+        "type": "object",
+        "required": ["presignedUrl"],
+        "properties": {"presignedUrl": {"type": "string"}}
+      },
+      "UserName": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}}},
+      "LocationWrite": {
+        "type": "object",
+        "required": ["address", "description", "averageOccupancy"],
+        "properties": {
+          "address": {"type": "string"},
+          "description": {"type": "string"},
+          "totalCapacity": {"type": "integer", "default": 0},
+          "averageOccupancy": {"type": "string", "pattern": "^(?:100|[1-9]?[0-9])%?$"},
+          "imageBase64": {"type": "string", "nullable": true},
+          "rating": {"type": "number", "default": 0}
+        }
+      },
+      "Location": {
+        "type": "object",
+        "required": ["id", "address", "description", "totalCapacity", "averageOccupancy", "imageUrl", "rating"],
+        "properties": {
+          "id": {"type": "string"},
+          "address": {"type": "string"},
+          "description": {"type": "string"},
+          "totalCapacity": {"type": "integer"},
+          "averageOccupancy": {"type": "string"},
+          "imageUrl": {"type": "string", "nullable": true},
+          "rating": {"type": "number"}
+        }
+      },
+      "Table": {
+        "type": "object",
+        "required": ["id", "locationId", "capacity", "tableNumber"],
+        "properties": {
+          "id": {"type": "string"},
+          "locationId": {"type": "string"},
+          "capacity": {"type": "integer"},
+          "tableNumber": {"type": "integer"}
+        }
+      },
+      "TableCreate": {
+        "type": "object",
+        "required": ["locationId", "capacity", "tableNumber"],
+        "properties": {
+          "locationId": {"type": "string"},
+          "capacity": {"type": "integer"},
+          "tableNumber": {"type": "integer"}
+        }
+      },
+      "TableUpdate": {
+        "type": "object",
+        "required": ["tableNumber", "capacity"],
+        "properties": {"tableNumber": {"type": "integer"}, "capacity": {"type": "integer"}}
+      },
+      "TimeSlot": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": {"type": "string", "format": "date-time"},
+          "end": {"type": "string", "format": "date-time"}
+        }
+      },
+      "WaiterAssignment": {
+        "type": "object",
+        "required": ["email", "locationId"],
+        "properties": {"email": {"type": "string"}, "locationId": {"type": "string"}}
+      },
+      "WaiterLocation": {"type": "object", "required": ["locationId"], "properties": {"locationId": {"type": "string"}}},
+      "DishWrite": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "weight",
+          "calories",
+          "proteins",
+          "fats",
+          "carbohydrates",
+          "vitamins",
+          "locationIds"
+        ],
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "dishType": {"$ref": "#/components/schemas/DishTypeInput"},
+          "price": {"type": "number", "default": 0},
+          "weight": {"type": "string"},
+          "calories": {"type": "string"},
+          "proteins": {"type": "string"},
+          "fats": {"type": "string"},
+          "carbohydrates": {"type": "string"},
+          "vitamins": {"type": "string"},
+          "imageBase64": {"type": "string", "nullable": true},
+          "state": {"$ref": "#/components/schemas/DishStateInput"},
+          "locationIds": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Dish": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "dishType",
+          "price",
+          "weight",
+          "calories",
+          "proteins",
+          "fats",
+          "carbohydrates",
+          "vitamins",
+          "imageUrl",
+          "state"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "dishType": {"$ref": "#/components/schemas/DishTypeDisplay"},
+          "price": {"type": "number"},
+          "weight": {"type": "string"},
+          "calories": {"type": "string"},
+          "proteins": {"type": "string"},
+          "fats": {"type": "string"},
+          "carbohydrates": {"type": "string"},
+          "vitamins": {"type": "string"},
+          "imageUrl": {"type": "string", "nullable": true},
+          "state": {"$ref": "#/components/schemas/DishStateDisplay"}
+        }
+      },
+      "DishListItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "dishType",
+          "price",
+          "weight",
+          "calories",
+          "proteins",
+          "Fats",
+          "carbohydrates",
+          "vitamins",
+          "imageUrl",
+          "state"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "dishType": {"$ref": "#/components/schemas/DishTypeDisplay"},
+          "price": {"type": "number"},
+          "weight": {"type": "string"},
+          "calories": {"type": "string"},
+          "proteins": {"type": "string"},
+          "Fats": {"type": "string"},
+          "carbohydrates": {"type": "string"},
+          "vitamins": {"type": "string"},
+          "imageUrl": {"type": "string", "nullable": true},
+          "state": {"$ref": "#/components/schemas/DishStateDisplay"}
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "required": ["tableId", "startTime", "endTime"],
+        "properties": {
+          "tableId": {"type": "string"},
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC instant with a trailing Z."
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC instant with a trailing Z."
+          },
+          "guestCount": {"type": "integer", "default": 0},
+          "customerEmail": {"type": "string", "nullable": true},
+          "customerId": {"type": "string", "nullable": true}
+        }
+      },
+      "Reservation": {
+        "type": "object",
+        "required": [
+          "id",
+          "tableId",
+          "tableNumber",
+          "startTime",
+          "endTime",
+          "guestCount",
+          "status",
+          "customerId",
+          "waiterId",
+          "locationAddress",
+          "restaurantName",
+          "hasSubmittedPreOrder",
+          "guestInviteLinkAvailable"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "tableId": {"type": "string"},
+          "tableNumber": {"type": "integer", "nullable": true},
+          "startTime": {"type": "string", "format": "date-time"},
+          "endTime": {"type": "string", "format": "date-time"},
+          "guestCount": {"type": "integer"},
+          "status": {"$ref": "#/components/schemas/ReservationStatus"},
+          "customerId": {"type": "string", "nullable": true},
+          "waiterId": {"type": "string"},
+          "locationAddress": {"type": "string"},
+          "restaurantName": {"type": "string"},
+          "hasSubmittedPreOrder": {"type": "boolean"},
+          "guestInviteLinkAvailable": {"type": "boolean"}
+        }
+      },
+      "ReservationUpdate": {
+        "type": "object",
+        "required": ["reservationId", "startTime", "endTime"],
+        "properties": {
+          "reservationId": {"type": "string"},
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC instant with a trailing Z."
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC instant with a trailing Z."
+          },
+          "guestCount": {"type": "integer", "default": 0}
+        }
+      },
+      "ReservationCancellation": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string"}}},
+      "TableReassignment": {"type": "object", "required": ["tableId"], "properties": {"tableId": {"type": "string"}}},
+      "ReservationStatusUpdate": {
+        "type": "object",
+        "required": ["newStatus"],
+        "properties": {"newStatus": {"$ref": "#/components/schemas/ReservationStatus"}}
+      },
+      "ItemWrite": {
+        "type": "object",
+        "required": ["dishId", "quantity"],
+        "properties": {
+          "dishId": {"type": "string"},
+          "quantity": {"type": "integer", "minimum": 1},
+          "state": {"$ref": "#/components/schemas/ItemState"}
+        }
+      },
+      "OrderItem": {
+        "type": "object",
+        "required": ["dish", "quantity", "state"],
+        "properties": {
+          "dish": {"$ref": "#/components/schemas/Dish"},
+          "quantity": {"type": "integer"},
+          "state": {"$ref": "#/components/schemas/ItemState"}
+        }
+      },
+      "OrderCreate": {
+        "type": "object",
+        "required": ["reservationId", "orderItems"],
+        "properties": {
+          "reservationId": {"type": "string"},
+          "orderItems": {"type": "array", "items": {"$ref": "#/components/schemas/ItemWrite"}, "minItems": 1}
+        }
+      },
+      "OrderUpdate": {
+        "type": "object",
+        "required": ["orderItems"],
+        "properties": {"orderItems": {"type": "array", "items": {"$ref": "#/components/schemas/ItemWrite"}}}
+      },
+      "Order": {
+        "type": "object",
+        "required": [
+          "orderId",
+          "reservationId",
+          "reservationAddress",
+          "reservationTime",
+          "orderItems",
+          "status",
+          "groupBonusTier",
+          "discountPercent"
+        ],
+        "properties": {
+          "orderId": {"type": "string"},
+          "reservationId": {"type": "string"},
+          "reservationAddress": {"type": "string"},
+          "reservationTime": {"type": "string"},
+          "orderItems": {"type": "array", "items": {"$ref": "#/components/schemas/OrderItem"}},
+          "status": {"$ref": "#/components/schemas/OrderStatus"},
+          "groupBonusTier": {"type": "string", "enum": ["TenPercentDiscount", "FreeDessert", null], "nullable": true},
+          "discountPercent": {"type": "integer"}
+        }
+      },
+      "InviteToken": {"type": "object", "required": ["token"], "properties": {"token": {"type": "string"}}},
+      "Invite": {
+        "type": "object",
+        "required": [
+          "GroupReservationId",
+          "LocationId",
+          "RestaurantName",
+          "LocationAddress",
+          "StartTime",
+          "EndTime",
+          "MaxGuestCount",
+          "TableNumber",
+          "InviterName"
+        ],
+        "properties": {
+          "GroupReservationId": {"type": "string"},
+          "LocationId": {"type": "string"},
+          "RestaurantName": {"type": "string"},
+          "LocationAddress": {"type": "string"},
+          "StartTime": {"type": "string", "format": "date-time"},
+          "EndTime": {"type": "string", "format": "date-time"},
+          "MaxGuestCount": {"type": "integer"},
+          "TableNumber": {"type": "integer"},
+          "InviterName": {"type": "string"}
+        }
+      },
+      "SessionCreate": {
+        "type": "object",
+        "required": ["groupReservationId", "guestName"],
+        "properties": {"groupReservationId": {"type": "string"}, "guestName": {"type": "string"}}
+      },
+      "SessionCreated": {
+        "type": "object",
+        "required": ["SessionId", "SessionToken"],
+        "properties": {"SessionId": {"type": "string"}, "SessionToken": {"type": "string"}}
+      },
+      "OwnerSession": {
+        "type": "object",
+        "required": ["guestSessionId"],
+        "properties": {"guestSessionId": {"type": "string"}}
+      },
+      "Cart": {
+        "type": "object",
+        "required": ["name", "items", "total", "isSubmitted"],
+        "properties": {
+          "name": {"type": "string"},
+          "items": {"type": "array", "items": {"$ref": "#/components/schemas/OrderItem"}},
+          "total": {"type": "number"},
+          "isSubmitted": {"type": "boolean"}
+        }
+      },
+      "GuestDish": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "weight",
+          "calories",
+          "proteins",
+          "fats",
+          "carbohydrates",
+          "vitamins",
+          "imageUrl",
+          "state",
+          "selectable"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "price": {"type": "number"},
+          "weight": {"type": "string"},
+          "calories": {"type": "string"},
+          "proteins": {"type": "string"},
+          "fats": {"type": "string"},
+          "carbohydrates": {"type": "string"},
+          "vitamins": {"type": "string"},
+          "imageUrl": {"type": "string", "nullable": true},
+          "state": {"$ref": "#/components/schemas/GuestDishState"},
+          "selectable": {"type": "boolean"}
+        }
+      },
+      "GuestMenu": {
+        "type": "object",
+        "required": ["dishes"],
+        "properties": {"dishes": {"$ref": "#/components/schemas/GuestDishCategories"}}
+      },
+      "Delta": {
+        "type": "object",
+        "required": ["dishId", "quantity"],
+        "properties": {"dishId": {"type": "string"}, "quantity": {"type": "integer", "minimum": 1}}
+      },
+      "GroupSubmit": {
+        "type": "object",
+        "required": ["reservationId"],
+        "properties": {"reservationId": {"type": "string"}}
+      },
+      "Bonus": {
+        "type": "object",
+        "required": ["state", "tier", "discountPercent", "deadline"],
+        "properties": {
+          "state": {"$ref": "#/components/schemas/BonusState"},
+          "tier": {"type": "string", "enum": ["TenPercentDiscount", "FreeDessert", null], "nullable": true},
+          "discountPercent": {"type": "integer"},
+          "deadline": {"type": "string", "format": "date-time", "nullable": true}
+        }
+      },
+      "GroupStatus": {
+        "type": "object",
+        "required": ["currentParticipants", "maxCapacity", "status", "orderedCount", "bonus"],
+        "properties": {
+          "currentParticipants": {"type": "integer"},
+          "maxCapacity": {"type": "integer"},
+          "status": {"$ref": "#/components/schemas/GroupState"},
+          "orderedCount": {"type": "integer"},
+          "bonus": {"$ref": "#/components/schemas/Bonus"}
+        }
+      },
+      "Participant": {
+        "type": "object",
+        "required": ["id", "type", "name", "items", "total", "isSubmitted"],
+        "properties": {
+          "id": {"type": "string", "nullable": true},
+          "type": {"$ref": "#/components/schemas/ParticipantType"},
+          "name": {"type": "string"},
+          "items": {"type": "array", "items": {"$ref": "#/components/schemas/OrderItem"}},
+          "total": {"type": "number"},
+          "isSubmitted": {"type": "boolean"}
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": ["participants", "total", "owner"],
+        "properties": {
+          "participants": {"type": "array", "items": {"$ref": "#/components/schemas/Participant"}},
+          "total": {"type": "number"},
+          "owner": {
+            "type": "object",
+            "required": ["id", "type", "name", "items", "total", "isSubmitted"],
+            "properties": {
+              "id": {"type": "string", "nullable": true},
+              "type": {"$ref": "#/components/schemas/ParticipantType"},
+              "name": {"type": "string"},
+              "items": {"type": "array", "items": {"$ref": "#/components/schemas/OrderItem"}},
+              "total": {"type": "number"},
+              "isSubmitted": {"type": "boolean"}
+            },
+            "nullable": true
+          }
+        }
+      },
+      "FeedbackWrite": {
+        "type": "object",
+        "required": ["reservationId", "rating", "type"],
+        "properties": {
+          "reservationId": {"type": "string"},
+          "userId": {"type": "string", "nullable": true},
+          "comment": {"type": "string", "nullable": true},
+          "rating": {"type": "integer", "minimum": 1, "maximum": 5},
+          "type": {"$ref": "#/components/schemas/FeedbackType"}
+        }
+      },
+      "FeedbackItem": {
+        "type": "object",
+        "required": ["reservationId", "locationId", "userId", "comment", "rating", "createdAt", "type", "username"],
+        "properties": {
+          "reservationId": {"type": "string"},
+          "locationId": {"type": "string"},
+          "userId": {"type": "string", "nullable": true},
+          "comment": {"type": "string", "nullable": true},
+          "rating": {"type": "integer"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "type": {"$ref": "#/components/schemas/FeedbackType"},
+          "username": {"type": "string", "nullable": true}
+        }
+      },
+      "ReservationFeedback": {
+        "type": "object",
+        "required": ["service", "cuisineExperience"],
+        "properties": {
+          "service": {
+            "type": "object",
+            "required": [
+              "reservationId",
+              "locationId",
+              "userId",
+              "comment",
+              "rating",
+              "createdAt",
+              "type",
+              "username"
+            ],
+            "properties": {
+              "reservationId": {"type": "string"},
+              "locationId": {"type": "string"},
+              "userId": {"type": "string", "nullable": true},
+              "comment": {"type": "string", "nullable": true},
+              "rating": {"type": "integer"},
+              "createdAt": {"type": "string", "format": "date-time"},
+              "type": {"$ref": "#/components/schemas/FeedbackType"},
+              "username": {"type": "string", "nullable": true}
+            },
+            "nullable": true
+          },
+          "cuisineExperience": {
+            "type": "object",
+            "required": [
+              "reservationId",
+              "locationId",
+              "userId",
+              "comment",
+              "rating",
+              "createdAt",
+              "type",
+              "username"
+            ],
+            "properties": {
+              "reservationId": {"type": "string"},
+              "locationId": {"type": "string"},
+              "userId": {"type": "string", "nullable": true},
+              "comment": {"type": "string", "nullable": true},
+              "rating": {"type": "integer"},
+              "createdAt": {"type": "string", "format": "date-time"},
+              "type": {"$ref": "#/components/schemas/FeedbackType"},
+              "username": {"type": "string", "nullable": true}
+            },
+            "nullable": true
+          }
+        }
+      },
+      "FeedbackPage": {
+        "type": "object",
+        "required": ["items", "totalPages", "currentPage"],
+        "properties": {
+          "items": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackItem"}},
+          "totalPages": {"type": "integer"},
+          "currentPage": {"type": "integer"}
+        }
+      },
+      "ReportKey": {
+        "type": "object",
+        "required": ["startDate", "endDate", "userId", "locationId", "locationName", "reportType"],
+        "properties": {
+          "startDate": {"type": "string", "format": "date"},
+          "endDate": {"type": "string", "format": "date"},
+          "userId": {"type": "string"},
+          "locationId": {"type": "string"},
+          "locationName": {"type": "string"},
+          "reportType": {"$ref": "#/components/schemas/ReportType"}
+        }
+      },
+      "ServiceRow": {
+        "type": "object",
+        "required": [
+          "startDate",
+          "endDate",
+          "userId",
+          "locationId",
+          "locationName",
+          "reportType",
+          "waiterId",
+          "waiterName",
+          "waiterEmail",
+          "workingHours",
+          "totalOrders",
+          "avgServiceFeedback",
+          "minServiceFeedback",
+          "deltaAvgServiceFeedback",
+          "deltaTotalOrders"
+        ],
+        "properties": {
+          "startDate": {"type": "string", "format": "date"},
+          "endDate": {"type": "string", "format": "date"},
+          "userId": {"type": "string"},
+          "locationId": {"type": "string"},
+          "locationName": {"type": "string"},
+          "reportType": {"type": "integer", "enum": [0]},
+          "waiterId": {"type": "string"},
+          "waiterName": {"type": "string"},
+          "waiterEmail": {"type": "string"},
+          "workingHours": {"type": "number"},
+          "totalOrders": {"type": "integer"},
+          "avgServiceFeedback": {"type": "number"},
+          "minServiceFeedback": {"type": "number"},
+          "deltaAvgServiceFeedback": {"type": "number"},
+          "deltaTotalOrders": {"type": "number"}
+        }
+      },
+      "SalesRow": {
+        "type": "object",
+        "required": [
+          "startDate",
+          "endDate",
+          "userId",
+          "locationId",
+          "locationName",
+          "reportType",
+          "totalOrders",
+          "avgCuisineFeedback",
+          "minCuisineFeedback",
+          "revenue",
+          "deltaAvgCuisineFeedback",
+          "deltaRevenue"
+        ],
+        "properties": {
+          "startDate": {"type": "string", "format": "date"},
+          "endDate": {"type": "string", "format": "date"},
+          "userId": {"type": "string"},
+          "locationId": {"type": "string"},
+          "locationName": {"type": "string"},
+          "reportType": {"type": "integer", "enum": [1]},
+          "totalOrders": {"type": "integer"},
+          "avgCuisineFeedback": {"type": "number"},
+          "minCuisineFeedback": {"type": "number"},
+          "revenue": {"type": "number"},
+          "deltaAvgCuisineFeedback": {"type": "number"},
+          "deltaRevenue": {"type": "number"}
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "required": ["id", "message", "orderId", "reservationId", "createdAt", "isRead"],
+        "properties": {
+          "id": {"type": "string"},
+          "message": {"type": "string"},
+          "orderId": {"type": "string", "nullable": true},
+          "reservationId": {"type": "string", "nullable": true},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "isRead": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
