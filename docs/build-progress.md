@@ -49,6 +49,16 @@
 - A workspace usage limit interrupted M2a.BUILD r1. The five production files are present. The builder's command results are unavailable. The next step is a separate M2a.BUILD r2 proposal from `restaurant_builder` for the unfinished work.
 - M2a.BUILD r2 passed. All four projects built with zero warnings or errors. The full suite passed all 273 tests, covering 109 local M2a ledger definitions and the three original scaffold cases. The next step is a separate M2a.REVIEW r1 proposal from `restaurant_reviewer` on the developer's request.
 - M2a.REVIEW r1 passed. The independent reviewer confirmed all 109 local definitions and 273 passing tests, with no findings. The next step is a separate M2b.PLAN r1 proposal from `restaurant_planner` on the developer's request.
+- M2b.PLAN r1 passed. The storage plan and 88 definitions are ready for independent plan review. The next step is a separate M2b.PLAN-REVIEW r1 proposal from `restaurant_reviewer` on the developer's request.
+- M2b.PLAN-REVIEW r1 stopped on a missing repository capability for anonymous dish popularity sorting. M2b.TEST awaits a planner correction and independent recheck. On the developer's request, `restaurant_planner` proposes M2b.PLAN r2.
+- M2b.PLAN r2 passed. The plan and two ledger definitions now cover order lines across customers for anonymous dish search. On request, `restaurant_reviewer` proposes M2b.PLAN-REVIEW r2 to recheck the correction and complete the interrupted review. M2b.TEST remains pending.
+- M2b.PLAN-REVIEW r2 confirmed the order-line correction and stopped at DATA-REPO-NOTIFICATIONS. The storage plan and ledger omit the operation to save a new unread waiter notice. On request, `restaurant_planner` proposes M2b.PLAN r3. The remaining review and M2b.TEST are pending.
+- M2b.PLAN r3 passed. The plan and DATA-REPO-NOTIFICATIONS now cover saving an unread waiter notice separately and propagating a failed save. The developer will request M2b.PLAN-REVIEW r3 separately. The independent recheck and M2b.TEST remain pending.
+- M2b.PLAN-REVIEW r3 confirmed the notification save correction and stopped at DATA-REPO-FEEDBACK. The repository checks omit creating a new review. On request, `restaurant_planner` proposes M2b.PLAN r4. The rest of the independent review and M2b.TEST remain pending.
+- M2b.PLAN r4 passed. The plan and DATA-REPO-FEEDBACK now require saving both RF reviews and preserving the original Service key and author on edit. On request, `restaurant_reviewer` proposes M2b.PLAN-REVIEW r4 to recheck the correction and complete the interrupted review. M2b.TEST remains pending.
+- M2b.PLAN-REVIEW r4 confirmed the feedback creation correction and stopped at DATA-REPO-REPORTS. The weekly sender needs strongly consistent scans across all locations. On request, `restaurant_planner` proposes M2b.PLAN r5. The remaining review and M2b.TEST are pending.
+- M2b.PLAN r5 passed its documentation checks. DATA-REPO-REPORTS requires strongly consistent weekly scans across all locations on every page of both UTC periods. Manual scans retain the requested location. The developer will request M2b.PLAN-REVIEW r5 directly. The independent recheck and M2b.TEST remain pending.
+- M2b.PLAN-REVIEW r5 passed with no findings. The reviewer confirmed both weekly periods and manual location filtering in DATA-REPO-REPORTS and completed the interrupted storage plan review. On developer request, `restaurant_tests` proposes M2b.TEST r1. All 88 DATA cases remain pending.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -125,6 +135,412 @@
 | M2a / M2a.BUILD / r1 | restaurant_builder / approval recorded 2026-12-14T10:02:35Z / APPROVE M2a.BUILD r1 | interrupted by workspace usage limit | M2a.TEST-REVIEW r11 passed. The opening inventory, individual hashes and 32-file manifest matched. | Approved M2a.BUILD r1 below. | The builder edited Function.cs and added the registry, dispatcher, wire contracts and OpenAPI document. The coordinator edited this log and verified the inventory on resumption. Service check results are pending. |
 | M2a / M2a.BUILD / r2 | restaurant_builder / approval recorded 2026-12-14T12:35:56Z / APPROVE M2a.BUILD r2 | passed | M2a.TEST-REVIEW r11 passed. The five r1 file hashes, 32 fixed inputs and opening inventory matched. | Approved M2a.BUILD r2 below. | The coordinator edited only this log. The builder verified the recovered implementation and closed at 2026-12-14T12:37:59Z. All three commands exited 0 and all 273 tests passed. |
 | M2a / M2a.REVIEW / r1 | restaurant_reviewer / approval recorded 2026-12-14T13:02:57Z / APPROVE M2a.REVIEW r1 | passed | M2a.BUILD r2 passed. All opening paths and hashes matched. | Approved M2a.REVIEW r1 below. | The coordinator edited only this log. The reviewer closed at 2026-12-14T13:06:29Z with no findings. All three commands exited 0, all 273 tests passed and all 109 local ledger definitions matched. |
+| M2b / M2b.PLAN / r1 | restaurant_planner / 2026-12-14T13:39:01Z / APPROVE M2b.PLAN r1 | passed | M2a.REVIEW r1 passed. Baseline matched. | Approved M2b.PLAN r1 below. | The planner added `docs/plans/M2b.md` and appended 88 cases to `docs/acceptance-ledger.md`. The coordinator edited `docs/build-progress.md`. Documentation checks passed by 2026-12-14T13:46:32Z. |
+| M2b / M2b.PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-14T14:13:47Z / APPROVE M2b.PLAN-REVIEW r1 | correction required | M2b.PLAN r1 passed. Opening inventory and all 18 inputs matched. | Approved M2b.PLAN-REVIEW r1 below. | The reviewer found a missing source of order-line counts for GET /dishes. The coordinator edited only this log and verified the closing inventory at 2026-12-14T14:15:40Z. |
+| M2b / M2b.PLAN / r2 | restaurant_planner / approval recorded 2026-12-14T14:24:24Z / APPROVE M2b.PLAN r2 | passed | M2b.PLAN-REVIEW r1 found missing cross-customer order-line access. Opening inventory and hashes matched. | Approved M2b.PLAN r2 below. | The planner edited `docs/plans/M2b.md` and two rows in `docs/acceptance-ledger.md`. The coordinator updated `docs/build-progress.md` and verified the planner changes by 2026-12-14T14:26:28Z. |
+| M2b / M2b.PLAN-REVIEW / r2 | restaurant_reviewer / approval recorded 2026-12-14T14:46:44.1655151Z / APPROVE M2b.PLAN-REVIEW r2 | correction required | M2b.PLAN r2 passed. Opening inventory and hashes matched. | Approved M2b.PLAN-REVIEW r2 below. | The order-line recheck passed. The reviewer found a missing save operation for unread waiter notices. The coordinator edited only this log and verified the closing inventory at 2026-12-14T14:48:33.8949338Z. |
+| M2b / M2b.PLAN / r3 | restaurant_planner / approval recorded 2026-12-14T14:59:21Z / APPROVE M2b.PLAN r3 | passed | M2b.PLAN-REVIEW r2 identified the missing waiter notice save. Opening inventory and hashes matched. | Approved M2b.PLAN r3 below. | The planner edited `docs/plans/M2b.md` and the DATA-REPO-NOTIFICATIONS row in `docs/acceptance-ledger.md`. The coordinator updated `docs/build-progress.md` and verified the planner changes by 2026-12-14T15:01:30.6084819Z. |
+| M2b / M2b.PLAN-REVIEW / r3 | restaurant_reviewer / approval recorded 2026-12-14T15:10:20.5587578Z / APPROVE M2b.PLAN-REVIEW r3 | correction required | M2b.PLAN r3 passed. Opening inventory and hashes matched. | Approved M2b.PLAN-REVIEW r3 below. | The notification save recheck passed. The reviewer found missing support for feedback creation in the plan and ledger. The coordinator edited only this log and verified the closing inventory at 2026-12-14T15:12:46.7461891Z. |
+| M2b / M2b.PLAN / r4 | restaurant_planner / approval recorded 2026-12-14T15:23:09Z / APPROVE M2b.PLAN r4 | passed | M2b.PLAN-REVIEW r3 identified the missing feedback creation operation. Opening inventory and hashes matched. | Approved M2b.PLAN r4 below. | The planner edited `docs/plans/M2b.md` and DATA-REPO-FEEDBACK in `docs/acceptance-ledger.md`. The coordinator updated `docs/build-progress.md` and verified the planner changes by 2026-12-14T15:25:49Z. |
+| M2b / M2b.PLAN-REVIEW / r4 | restaurant_reviewer / approval verified 2026-12-14T15:39:50.6496408Z / APPROVE M2b.PLAN-REVIEW r4 | correction required | M2b.PLAN r4 passed. Opening baseline matched. | Approved M2b.PLAN-REVIEW r4 below. | The feedback recheck passed. The reviewer stopped on the missing weekly Reports scan and changed zero paths. The coordinator edited only `docs/build-progress.md`. |
+| M2b / M2b.PLAN / r5 | restaurant_planner / approval verified 2026-12-14T15:50:58Z / APPROVE M2b.PLAN r5 | passed | M2b.PLAN-REVIEW r4 identified missing weekly scans across all locations. Opening inventory and hashes matched. | Approved M2b.PLAN r5 below. | The planner edited `docs/plans/M2b.md` and DATA-REPO-REPORTS in `docs/acceptance-ledger.md`. The coordinator verified the planner changes at 2026-12-14T15:54:17Z and recorded the results in `docs/build-progress.md`. |
+| M2b / M2b.PLAN-REVIEW / r5 | restaurant_reviewer / approval verified 2026-12-14T16:01:47.0469759Z / APPROVE M2b.PLAN-REVIEW r5 | passed | M2b.PLAN r5 passed. Opening baseline matched. | Approved M2b.PLAN-REVIEW r5 below. | The reviewer confirmed DATA-REPO-REPORTS and completed the independent review with no findings or changed paths. The coordinator edited only `docs/build-progress.md`. |
+
+### Approved M2b.PLAN-REVIEW r5
+
+The developer approved `APPROVE M2b.PLAN-REVIEW r5` for `restaurant_reviewer` to recheck [DATA-REPO-REPORTS after M2b.PLAN r5](#m2bplan-r5) and complete the review interrupted by the [r4 finding](#m2bplan-review-r4). M2a.REVIEW r1 and M2b.PLAN r5 passed. At `2026-12-14T16:01:47.0469759Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `69E09118CEC9E0D6FF489686D4D0A2D77AE4539E6AE3DB59047AB33E6238848C` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+| `docs/build-progress.md` | `BEC1CBA1E65B2E9D75662A3BB325A5D275FD1AD6D0302B0B34C77A9B3B08A8DF` |
+| First 17 r1 manifest inputs | `E46BE46EF85A706D0F5C230B422E0E84D20A689BB1D9B080900564EF2F3AF97A` |
+| All 18 r1 manifest inputs | `F60E611C12FBA0F5E0DD0E871A3FCA6A140F63A11700A59B052FD5B4F7BE6217` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Check the three Reports bindings and the waiter/day UTC-midnight key. With the recorder clock at `2030-01-11T08:00:00Z`, verify the inclusive UTC periods January 4–11, 2030 and December 27, 2029–January 3, 2030. Each scan starts with a fresh cursor, preserves bounds in the key's timestamp encoding, follows continuation keys through an empty page until exhausted and excludes dates outside the period.
+- Require `ConsistentRead=true` and no location argument or filter on every weekly page of both ranges. Each range returns W at L on its first date and V at M on its last. On a manual `GET /reports/generate` cache miss, every page of both ranges must retain `locationId=L` and return only W at L. Manual consistency remains unspecified.
+- Check fixture isolation and reset, caller history, GUID snapshots, Locations reads and ownership of manual and weekly formulas, mail and zero weekly history writes. M2b covers interface and recorder definitions. M7b and M7d own concrete behavior.
+- Resume the consumer review, including the feedback, notification and order-line corrections. Trace all 13 repository interfaces, both mapping directions, pagination, conditional writes, UTC boundaries, numeric states, legacy defaults, guest hashes and owner quantities.
+- Compare 13 Syndicate tables and 14 table-qualified indexes with the packet. Verify ownership, bindings, keys, types, projections, capacity, TTL and autoscaling. Check dependencies, fixtures, target paths, proposed commands and the expected missing-manifest failure after successful compilation.
+- Expect 197 unique IDs, 109 unchanged API cases and 88 pending eight-column DATA definitions covering one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Distinguish local evidence from later-slice and deployed checks.
+
+Reuse the [r1 PowerShell block](#approved-m2bplan-review-r1), [r3 additions](#approved-m2bplan-review-r3) and [r4 feedback selection](#approved-m2bplan-review-r4) in full. Use process-local Git options `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Run the inventory through the manifest loop, experience hash and UTC timestamp before logging approval, at handoff and at close. Run the remaining reads, diffs and ledger checks during review with this additional selection.
+
+```powershell
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-REPORTS|DATA-MAP-REPORTS|DATA-TABLE-REPORTS|DATA-GSI-REPORTS|DATA-VARIANT-SALES-HISTORY'
+```
+
+Only the coordinator edits `docs/build-progress.md` twice with `apply_patch`. Add the active attempt and approved proposal first. Verify that only this entry changed and relay the exact approval and replacement hashes. At close preserve earlier attempts, record actual paths, checks, hashes, evidence by ID, findings or stop reason, remaining work and owner. Close the attempt and update Current handoff and Open work.
+
+Expect an empty reviewer source diff and evidence in chat by case ID and file location. No additions, deletions, plan or ledger edits, tests, builds, downloads, generation, caches, cloud calls, billable effects, commit, push or deployment. Stop at the first finding, changed input outside the declared log edits, extra path, changed scope or command, unexpected result or interruption. A correction requires a separate planner proposal. A pass leaves M2b.TEST pending a separate proposal on request.
+
+### Approved M2b.PLAN r5
+
+The developer approved `APPROVE M2b.PLAN r5` for `restaurant_planner` to correct the [M2b.PLAN-REVIEW r4 finding](#m2bplan-review-r4). At `2026-12-14T15:50:58Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `A957F3F7C4C40B421B9DAB6A87BA21E0AA8F29CCEE4C03E021236838220C4C7B` |
+| `docs/acceptance-ledger.md` | `75B09AB9F8DF8FB1A5A01104F09A0FD1DA00E0618BC28F94E2DFBDEC98653E58` |
+| `docs/build-progress.md` | `35BFEEE365EEF67F8EAF134A71C6D2A5060442CC3934AF82999F36A6A48053FC` |
+| First 15 fixed inputs in the r1 review manifest | `8416A2EC97DBD43523629091C9EAB6F115C5989B7A932FEBD9920672375E34D5` |
+| First 17 inputs | `56342011E488318744F735B5CEDA75671211E8C3061176378C195DE2CB0DB483` |
+| All 18 inputs | `562B3F22C62A744749426776639BA30DC9FB081F8EE484C24CE08DF7BF5E74A4` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Edit `docs/plans/M2b.md` under Interfaces and consumers. Separate the M7a waiter/day load and save, M7b–c manual reports and M7d weekly sender. Retain the UTC midnight key, caller history, GUID snapshots and sender's Locations reads.
+- Freeze the local recorder clock at `2030-01-11T08:00:00Z`. Include January 4–11, 2030 and December 27, 2029–January 3, 2030. Match the UTC timestamp encoding of `Reports.date`. For each range place W at L on the first date and V at M on the last. Exclude out-of-range dates. Start each range with a fresh cursor and follow continuation keys through an empty page until no key remains.
+- Require `ConsistentRead=true`, unchanged bounds and no location argument or filter on every weekly page. Expect both locations. For a manual generation cache miss, retain `locationId=L` on every page of both ranges and return only W at L. Leave manual consistency unspecified. Reset the clock, recorder and pages. Keep these records separate from the M7 fixture.
+- Edit only DATA-REPO-REPORTS in `docs/acceptance-ledger.md`. Preserve the three table bindings, link r1 and r5, and keep the interface and recorder case pending. M7b owns manual HTTP outcomes, calculations and history. M7d owns the actual scans, calculations, mail and zero history writes.
+- Only the coordinator edits `docs/build-progress.md`. Record approval before handoff and relay the exact approval and replacement hashes. At close preserve earlier attempts, record actual paths, results, hashes and discrepancies or the stop reason, and update the attempt, current handoff and open work. The developer will request M2b.PLAN-REVIEW r5 directly. M2b.TEST remains pending.
+
+Use `apply_patch` for each owner's edits. At opening, handoff and close reuse the [r3 planner commands](#approved-m2bplan-r3), including the [r1 review PowerShell block](#approved-m2bplan-review-r1). Replace the notification selection with this command.
+
+```powershell
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-REPORTS|DATA-MAP-REPORTS|DATA-TABLE-REPORTS|DATA-GSI-REPORTS|DATA-VARIANT-SALES-HISTORY'
+```
+
+Compare with the opening copies. Expect 197 unique IDs in their original order, 109 unchanged API cases, 88 pending eight-column DATA definitions and no whitespace errors. Keep all other cases, bindings, mapping, history and schema unchanged. Stop on changed inputs outside the declared edits, an extra path, changed scope or command, unexpected result or interruption. No file additions or deletions, tests, builds, implementation, downloads, generation, remote actions, commit, push or deployment.
+
+### Approved M2b.PLAN-REVIEW r4
+
+The developer approved `APPROVE M2b.PLAN-REVIEW r4` for `restaurant_reviewer` to recheck the [feedback creation correction](#m2bplan-r4) and complete the independent review interrupted by the [r3 finding](#m2bplan-review-r3). At `2026-12-14T15:39:50.6496408Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `A957F3F7C4C40B421B9DAB6A87BA21E0AA8F29CCEE4C03E021236838220C4C7B` |
+| `docs/acceptance-ledger.md` | `75B09AB9F8DF8FB1A5A01104F09A0FD1DA00E0618BC28F94E2DFBDEC98653E58` |
+| `docs/build-progress.md` | `86F58E13D76F06383018440C2E64B4B72EC9BE6EB123361BA4426E312704DC7E` |
+| First 17 r1 manifest inputs | `56342011E488318744F735B5CEDA75671211E8C3061176378C195DE2CB0DB483` |
+| All 18 r1 manifest inputs | `41BFF24AFE8DC66741200538005980AD6F8DF8650E119F88975A6776DB0B97F5` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Recheck DATA-REPO-FEEDBACK against the plan, table, index, mapping, numeric types and RF acceptance case. Check that the fresh recorder saves Service at `2030-01-10T13:31:00Z` and CuisineExperience one second later under distinct `(reservationId, createdAt)` keys. Verify each field, the Service edit from Prompt service and 3 to Attentive service and 4, its preserved key and null author, the unchanged second row, both queries and fixture reset. Trace concrete writes, duplicate rejection, role and rating checks and HTTP behavior to M6c.
+- Recheck the waiter notice save and failure behavior, cross-customer order-line counting and their consumers. Finish tracing all 13 repository interfaces, both mapping directions, pagination, conditional writes, UTC boundaries, numeric states, legacy defaults, guest hashes and owner quantities.
+- Compare all 13 Syndicate tables and 14 table-qualified indexes with the packet. Verify ownership, bindings, keys, types, projections, capacity, TTL and autoscaling. Check dependencies, fixture isolation, planned paths and commands and the expected first behavioral failure after compilation.
+- Expect 197 unique IDs, 109 unchanged API cases and 88 pending eight-column DATA definitions covering one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Distinguish local evidence from later-slice and deployed checks.
+
+Reuse the [r1 PowerShell block](#approved-m2bplan-review-r1) and [r3 additions](#approved-m2bplan-review-r3) in full. Run the inventory through the manifest loop, experience hash and UTC timestamp before logging approval, at handoff and at close. Run the remaining reads, diffs and ledger checks during review with this additional selection.
+
+```powershell
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-FEEDBACK|DATA-MAP-FEEDBACK|DATA-ENUM-FEEDBACK-|DATA-GSI-FEEDBACK-|DATA-TABLE-FEEDBACK'
+```
+
+Only the coordinator edits `docs/build-progress.md` twice with `apply_patch`. Add the active attempt and approved proposal first. Relay the exact approval and replacement hashes. At close add the M2b.PLAN-REVIEW r4 results, preserve earlier attempts, record actual paths, checks, hashes, any finding or stop reason, remaining work and owner. Close the attempt and update Current handoff and Open work.
+
+Expect an empty reviewer source diff and evidence in chat by case ID and file location. No additions, deletions, plan or ledger edits, tests, builds, downloads, generation, caches, cloud calls, billable effects, commit, push or deployment. Account and region do not apply. Stop on the first finding, a changed input outside the declared log edits, an extra path, changed scope or command, unexpected result or interruption. A correction requires a separate planner proposal. A pass leaves M2b.TEST pending a separate proposal.
+
+### Approved M2b.PLAN r4
+
+The developer approved `APPROVE M2b.PLAN r4` for `restaurant_planner` to correct the [M2b.PLAN-REVIEW r3 finding](#m2bplan-review-r3). At `2026-12-14T15:22:35Z` the coordinator completed the opening checks at HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `DE3EF3F0625C058F77FC3E41E2E43367BDBF640EDC5FC1A063E6282236DD606F` |
+| `docs/acceptance-ledger.md` | `081756D4E0561CEF2987C2BF34D5A6B34BDF1A21F4F707B5B181D23BEE940C37` |
+| `docs/build-progress.md` | `66099EB49D4F01267A2BC01550AD04B94AAE744EDFFBDEDFFB12A7F8451F6A19` |
+| First 15 fixed inputs in the r1 review manifest | `8416A2EC97DBD43523629091C9EAB6F115C5989B7A932FEBD9920672375E34D5` |
+| First 17 inputs | `8A44AB1A698F2B21988C1446F449DA43754EF55E8F12789E67A3FA0D5D9EA29A` |
+| All 18 inputs | `953B12D35A7BC334B51022741B8460F0569A2D7FF6249CBEEDA5EBCBD2CEA4B2` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Edit `docs/plans/M2b.md` under Interfaces and consumers. Separate the M6a notice and M6c feedback rows. Keep the notice behavior. Specify a typed save for one new Feedback record in `FEEDBACK_TABLE_NAME`, reservation queries and paged `feedbackGlobalIndex` reads by location and creation time. Edits use both key components and change only comment and rating.
+- Start with an empty recording repository for RF at L. At `2030-01-10T13:31:00Z` save Service (type 0, Prompt service, 3, null author). One second later save CuisineExperience (type 1, Seasonal menu, 5). Preserve both distinct (reservationId, createdAt) keys, locationId, nullable userId, comment, rating and type. Edit Service to Attentive service and 4. Expect two rows, the original Service key and null author and an unchanged CuisineExperience row. Reset the clock and recorder.
+- M6c owns concrete writes, public creation and reads, duplicate rejection, role and rating checks and authenticated edits. Name M2b.PLAN-REVIEW r4 as the next proposal.
+- Edit only `DATA-REPO-FEEDBACK` in `docs/acceptance-ledger.md`. Cover the two saves and edit, retain the queries and link both r1 and r4. Keep the local interface and recorder case pending.
+- Only the coordinator edits `docs/build-progress.md`. Record approval before handoff and relay the exact approval and replacement hashes. At close preserve earlier attempts, record actual paths, results, hashes and discrepancies or the stop reason, and update the handoff and open work. Independent review and M2b.TEST require separate proposals.
+
+Use `apply_patch` for each owner's edits. At opening, handoff and close reuse the [r3 planner commands](#approved-m2bplan-r3), including the [r1 review PowerShell block](#approved-m2bplan-review-r1). Replace the notification selection with this command.
+
+```powershell
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-FEEDBACK|DATA-MAP-FEEDBACK|DATA-ENUM-FEEDBACK-|DATA-GSI-FEEDBACK-|DATA-TABLE-FEEDBACK'
+```
+
+Compare with the opening copies. Expect 197 unique IDs in their original order, 109 unchanged API cases, 88 pending eight-column DATA definitions, unchanged feedback mapping, enum, table and index rows and no whitespace errors. Stop on changed inputs outside the declared edits, extra paths, changed commands or scope, unexpected results or interruption. No file additions or deletions, tests, builds, implementation, generation, downloads, remote actions, commit, push or deployment.
+
+### Approved M2b.PLAN-REVIEW r3
+
+The developer approved `APPROVE M2b.PLAN-REVIEW r3` for `restaurant_reviewer` to recheck the [r2 finding](#m2bplan-review-r2) after [M2b.PLAN r3](#m2bplan-r3) and complete the interrupted independent review. At `2026-12-14T15:10:00.5435219Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `DE3EF3F0625C058F77FC3E41E2E43367BDBF640EDC5FC1A063E6282236DD606F` |
+| `docs/acceptance-ledger.md` | `081756D4E0561CEF2987C2BF34D5A6B34BDF1A21F4F707B5B181D23BEE940C37` |
+| `docs/build-progress.md` | `ABA732C12C049A495CEE09F91239956D3265027C9CB9C09B2456093CFEA91FB8` |
+| First 17 r1 manifest inputs | `8A44AB1A698F2B21988C1446F449DA43754EF55E8F12789E67A3FA0D5D9EA29A` |
+| All 18 r1 manifest inputs | `1B05A70D3A303E3FC1129ACDB7968AB6389443350839234DEB04AC56E4E8AA02` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Recheck DATA-REPO-NOTIFICATIONS against the plan, mapping and optional references. Check the separate typed save to `notificationsTable` on fresh recorders. Success preserves the identifiers, unread status, timestamp and message. A failed save propagates the storage error and leaves no notice. Retain point lookup, read updates and paged unread retrieval.
+- Keep the M2b three-guest fixture separate from M4d's solo booking. Trace the order-first write, HTTP 201 and one notice, SOLO-NOTICE with HTTP 500 and the surviving order but no notice, repeat HTTP 400 and the waiter exception. M4d owns these observations.
+- Recheck the order-line correction and all consumers. Compare 13 tables and 14 indexes with the contract. Trace mappings, repository interfaces, conditional writes, pagination, UTC boundaries, numeric states, legacy defaults, guest hashes and owner quantities. Check fixture isolation, dependencies, target paths, verification commands and the expected first behavioral failure after compilation.
+- Expect 197 unique IDs, 109 unchanged API cases and 88 pending eight-column DATA definitions covering one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Distinguish local evidence from later-slice and deployed checks.
+
+Reuse the [approved r1 PowerShell block](#approved-m2bplan-review-r1). Run the inventory through the manifest loop before logging approval, at handoff and at close. Include the first two commands below at each checkpoint. Run the remaining r1 reads and ledger checks during review with the additional commands below.
+
+```powershell
+Get-FileHash -LiteralPath docs/build-plan/experience.md -Algorithm SHA256
+[DateTime]::UtcNow.ToString('o')
+Get-Content -Encoding utf8 -LiteralPath docs/build-plan/experience.md
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-(NOTIFICATIONS|DISHES|ORDERS)|DATA-MAP-NOTIFICATIONS|DATA-VARIANT-UNREAD-NOTICE'
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+$storage = Get-Content -Encoding utf8 -LiteralPath docs/acceptance-ledger.md |
+  Where-Object { $_ -match '^\| `DATA-' }
+$storage.Count
+$storage | Where-Object { ($_ -split '\|').Count -ne 10 -or ($_ -split '\|')[6].Trim() -ne 'Pending' }
+```
+
+Only the coordinator edits `docs/build-progress.md` with `apply_patch` twice. Record the active attempt and approved proposal first. Relay the exact approval and replacement hashes. At close preserve earlier attempts, record actual paths, checks, hashes, findings or stop reason, remaining work and owner, and update the attempt, current handoff and open work.
+
+Expect an empty reviewer source diff and evidence in chat by case ID and file location. No additions, deletions, ledger edits, tests, builds, downloads, generation, caches, AWS calls, billable effects, commit, push or deployment. Account and region do not apply. Stop on a finding, changed input outside the declared log edits, extra path, changed scope or command, unexpected result or interruption. A correction requires a separate planner proposal. A pass leaves M2b.TEST pending a separate proposal.
+
+### Approved M2b.PLAN r3
+
+The developer approved `APPROVE M2b.PLAN r3` for `restaurant_planner` to correct the [M2b.PLAN-REVIEW r2 finding](#m2bplan-review-r2). At `2026-12-14T14:58:47.6538082Z` the coordinator completed the opening checks at HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `34840D5D235D9D15D6EB8E55DD91C555614A0E490003A82EF475E915BB928429` |
+| `docs/acceptance-ledger.md` | `453704EF0F41187CC18242425D5B9713011DD74A58962192A2631755F854A473` |
+| `docs/build-progress.md` | `C2C243F5C9C804584D381F4D0D8E73A35D68EB5B4CD1A8601A6B8858FDD03FD8` |
+| First 15 fixed inputs in the r1 review manifest | `8416A2EC97DBD43523629091C9EAB6F115C5989B7A932FEBD9920672375E34D5` |
+| First 17 inputs | `0573D667E073C399144BAC004B88900711936C2D9F8021AF7C1F5861F182759C` |
+| All 18 inputs | `65ADC6157E2C1746C64A779F80A28BA430F05EF09BA3E1AF3FB88EE838087554` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Edit `docs/plans/M2b.md` under Interfaces and consumers. Specify a typed save of a new unread waiter notice in `notificationsTable` independent of the order write. Use a fresh recording repository for each outcome. Preserve id N, userId W, orderId O, reservationId R, isRead false, createdAt `2030-01-07T10:00:00Z` and a message with table 4, three guests, 17:00 UTC and 2 × Spring Salad. A storage error before saving reaches the caller and leaves no notice.
+- Keep M4d's solo booking R1 at T1 with one seat separate from the M2b fixture. M4d checks customer order creation before the notice, HTTP 201 and one notice, and SOLO-NOTICE with HTTP 500, the original order still readable by R1, no new notice and HTTP 400 on repeat. Waiter creation during service skips the notice. Name M2b.PLAN-REVIEW r3 as the next proposal.
+- Edit only `DATA-REPO-NOTIFICATIONS` in `docs/acceptance-ledger.md`. Cover both recorder outcomes and retain point access, read updates and paged unread lookup in repository order. Preserve the r1 link and add the r3 approval link. Keep the mapping and optional reference cases unchanged.
+- Only the coordinator edits `docs/build-progress.md`. Record approval before handoff and relay the exact approval and replacement hashes. At close preserve previous attempts, record actual paths, results, hashes and discrepancies or the stop reason, and update the handoff and open work. The developer will request independent review separately. M2b.TEST remains pending.
+
+Use `apply_patch` for each owner's edits. At opening, handoff and close reuse the [r1 review PowerShell block](#approved-m2bplan-review-r1) with `$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')` and `foreach ($last in 14,16,17)`. Include the following commands.
+
+```powershell
+Get-FileHash -LiteralPath docs/build-plan/experience.md -Algorithm SHA256
+Get-Content -Encoding utf8 -LiteralPath docs/plans/M2b.md
+Select-String -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-NOTIFICATIONS|DATA-MAP-NOTIFICATIONS|DATA-VARIANT-UNREAD-NOTICE'
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+$storage = Get-Content -Encoding utf8 -LiteralPath docs/acceptance-ledger.md |
+  Where-Object { $_ -match '^\| `DATA-' }
+$storage.Count
+$storage | Where-Object { ($_ -split '\|').Count -ne 10 -or ($_ -split '\|')[6].Trim() -ne 'Pending' }
+```
+
+Compare with the opening copies. Expect 197 unique IDs in the original order, 109 unchanged API cases, 88 pending eight-column DATA definitions and no whitespace errors. Stop on changed inputs outside the declared edits, an extra path, unexpected result, changed scope or interruption. No file additions or deletions, tests, builds, implementation, downloads, generation, remote actions, commit, push or deployment.
+
+### Approved M2b.PLAN-REVIEW r2
+
+The developer approved `APPROVE M2b.PLAN-REVIEW r2` for `restaurant_reviewer` to recheck the [r1 finding](#m2bplan-review-r1) after [M2b.PLAN r2](#m2bplan-r2) and complete the independent offline review. At `2026-12-14T14:46:11.1110447Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `34840D5D235D9D15D6EB8E55DD91C555614A0E490003A82EF475E915BB928429` |
+| `docs/acceptance-ledger.md` | `453704EF0F41187CC18242425D5B9713011DD74A58962192A2631755F854A473` |
+| `docs/build-progress.md` | `E79DF4819C88A0DD6545AB61AC96A45CCB0D156CF8F1110603B7E067E79B1969` |
+| First 17 r1 manifest inputs | `0573D667E073C399144BAC004B88900711936C2D9F8021AF7C1F5861F182759C` |
+| All 18 r1 manifest inputs | `01854A2493251973C5889548D315DCA37701EAB397BE93BD754C21601B7BCF1A` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Recheck the plan, DATA-REPO-ORDERS and DATA-REPO-DISHES. Verify a read-only scan across customers and reservations, repeated dish IDs, continuation through an empty page and customer privacy. Salad quantities 3 and 1 yield two lines. Bowl quantity 5 yields one. Check both M3e popularity sorts for anonymous `GET /dishes` and the separate catalog scan order for `GET /dishes/popular`.
+- Compare all 13 Syndicate tables and 14 table-qualified indexes with the packet. Check keys, types, bindings, projections, capacity, TTL and autoscaling. Trace both mapping directions and all 13 repository interfaces, including paging, conditional submission, UTC dates, numeric states, legacy defaults, guest hashes and owner quantities. Check consumers, fixture isolation, dependencies, target paths, verification commands and the planned first failure after compilation.
+- Expect 197 unique IDs, 109 unchanged API cases and 88 eight-column DATA cases with pending local results. Check one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Distinguish local, later-slice and deployed observations.
+
+Reuse the [approved r1 PowerShell block](#approved-m2bplan-review-r1). Run the inventory and hashes through the `foreach ($last in 16,17)` loop before logging approval, at handoff and at close. Include the first two commands below at each checkpoint. Run the remaining r1 reads and ledger checks during review with the additional reads below.
+
+```powershell
+Get-FileHash -LiteralPath docs/build-plan/experience.md -Algorithm SHA256
+[DateTime]::UtcNow.ToString('o')
+Get-Content -Encoding utf8 -LiteralPath docs/build-plan/experience.md
+Select-String -Encoding utf8 -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-(DISHES|ORDERS)'
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+```
+
+Only the coordinator edits `docs/build-progress.md` using `apply_patch` twice. Record approval, proposal and active attempt first, then relay the exact approval and replacement hashes. At close preserve earlier attempts, record actual paths, results, hashes, discrepancies and pending checks, close the attempt and update the handoff and open work.
+
+Expect an empty reviewer source diff and evidence in chat by case ID and file location. No files added or deleted, ledger edits, tests, builds, downloads, generation, caches, AWS calls or billable effects. Account and region do not apply. Stop on changed inputs outside the declared log edits, extra paths, changed scope or command, unexpected result or interruption. A finding returns to the planner under a separate proposal. A pass permits a separate M2b.TEST r1 proposal on request.
+
+### Approved M2b.PLAN r2
+
+The developer approved `APPROVE M2b.PLAN r2` for `restaurant_planner` to address the [M2b.PLAN-REVIEW r1 finding](#m2bplan-review-r1). At `2026-12-14T14:23:33Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `7390531E324EF0408563694BE83DBE2F734786AAC512BDE588AA8E476F83F083` |
+| `docs/acceptance-ledger.md` | `5F640E72076148948DF2928AFF77FAD9056A2673EB253DDCA74B985D2A06F128` |
+| `docs/build-progress.md` | `6A34A9694CC3B256B9C4C343CD56B2BAAFFC539E89C30E2601B359055E273E9A` |
+| First 15 fixed inputs in the r1 review manifest | `8416A2EC97DBD43523629091C9EAB6F115C5989B7A932FEBD9920672375E34D5` |
+| All 18 r1 review inputs | `F11127AD4A24746F73B3ADD7CCBE6DA9BB958272E4AE50021294FEB79DE86BD2` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+- Edit `docs/plans/M2b.md` under Interfaces and consumers. Specify a read-only paged scan of `ordersTable` across customers and reservations. Return one dish ID per stored order line, preserving repeats and continuation keys. Keep customer data private. Retain all point reads, index queries, specialty reads and guest fallback. Link the correction to r2 and name the next review revision.
+- Use fresh recording pages with the existing synthetic clock. Order O for C and R contains salad ×3 and bowl ×5. An empty page has a continuation key. Order OX for X and RX contains salad ×1. Expect two salad IDs and one bowl ID. M3e owns both popularity sorts for anonymous `GET /dishes`. Anonymous `GET /dishes/popular` returns the full catalog in scan order without needing Orders.
+- Edit only `DATA-REPO-ORDERS` and `DATA-REPO-DISHES` in `docs/acceptance-ledger.md` to specify these capabilities. Keep the eight columns, stable IDs, r1 links, pending local results and local-only classification. Add r2 approval links. Expect 197 unique IDs, 109 unchanged API cases and 88 pending DATA definitions.
+- Only the coordinator edits `docs/build-progress.md`. Record approval before handoff and relay the exact approval and replacement progress hash. At close preserve previous attempts, record actual paths, results, hashes and discrepancies, and update the handoff and open work. On success, the next proposal on request is an independent M2b.PLAN-REVIEW r2 recheck by `restaurant_reviewer` to complete the interrupted review. M2b.TEST remains pending.
+
+Use `apply_patch` for each owner's edits. Reuse the [approved r1 review PowerShell commands](#approved-m2bplan-review-r1) with `foreach ($last in 14,16,17)` for the manifest hashes. Include the following commands.
+
+```powershell
+Get-FileHash -LiteralPath docs/build-plan/experience.md -Algorithm SHA256
+Get-Content -Encoding utf8 -LiteralPath docs/plans/M2b.md
+Select-String -LiteralPath docs/acceptance-ledger.md -Pattern 'DATA-REPO-(DISHES|ORDERS)'
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+```
+
+Check the inventory and hashes at opening, handoff and close. Allow only the declared edits. Stop on changed inputs, extra paths, an unexpected result or interruption. No file additions or deletions, tests, implementation, downloads, generated files, AWS actions or billable effects. Account and region do not apply.
+
+### Approved M2b.PLAN-REVIEW r1
+
+The developer approved `APPROVE M2b.PLAN-REVIEW r1` for `restaurant_reviewer`. M2b.PLAN r1 passed. At `2026-12-14T14:13:15Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. `service/deployment_resources.json` was absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/plans/M2b.md` | `7390531E324EF0408563694BE83DBE2F734786AAC512BDE588AA8E476F83F083` |
+| `docs/acceptance-ledger.md` | `5F640E72076148948DF2928AFF77FAD9056A2673EB253DDCA74B985D2A06F128` |
+| `docs/build-progress.md` | `F8FD572E4250DB5A01276C3D356F7CAE8CB1F2849CFDE3BE5393B5365233883A` |
+| First 17 files in the manifest below | `A661996832DCDC8D09F2EAB66952284604263AB61CD0A04823C827111898E692` |
+| All 18 files | `03CF431EF84427670EFB5C56CE9F77E63F31909D23B14F3CFB7579A4973721C4` |
+
+Independently review the storage plan and 88 ledger definitions offline against the approved plan, build packet and M2a contracts.
+
+- Compare the 13 tables and 14 table-qualified indexes with `platform.md`. Verify Syndicate ownership, key names and types, projections, capacity, TTL and autoscaling.
+- Trace both mapping directions, 13 repository interfaces, paging, conditional submission, UTC dates, numeric states, legacy values, guest hashes and owner quantities. Check fixture isolation, dependencies, consumers, implementation paths, verification commands and the planned first failure after successful compilation.
+- Expect 197 unique IDs. Preserve all 109 API definitions and check 88 eight-column storage cases covering one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Distinguish local, later-slice and deployed observations. All 88 local results remain pending.
+
+Use the inventory and hashes before logging approval, at handoff and at close. Only the coordinator edits this log with `apply_patch` twice. Record the active attempt and approval first. Relay the exact approval and replacement hashes to the reviewer. At close, preserve earlier attempts, record actual paths, hashes, checks, findings or stop reason and pending work, close the attempt and update the handoff and open work.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse --verify HEAD
+git @g status --porcelain=v1 --untracked-files=all
+git @g diff --cached --name-status
+git @g diff --check
+Test-Path -LiteralPath service/deployment_resources.json
+$paths = @(
+  'AGENTS.md','.codex/agents/restaurant-planner.toml',
+  '.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-contract/SKILL.md',
+  '.agents/skills/restaurant-platform-proof/SKILL.md',
+  'docs/build-plan/README.md','docs/build-plan/api-contract.md',
+  'docs/build-plan/platform.md','docs/build-plan/acceptance.md',
+  'docs/plans/M2a.md','service/Directory.Build.props',
+  'service/dnapp/lambdas/api-handler/APIHandler.csproj',
+  'service/dnapp/lambdas/api-handler/WireContracts.cs',
+  'service/tests/Restaurant.Tests/Restaurant.Tests.csproj',
+  '.codex/agents/restaurant-reviewer.toml','docs/plans/M2b.md',
+  'docs/acceptance-ledger.md','docs/build-progress.md'
+)
+$rows = foreach ($path in $paths) {
+  (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash + '  ' + $path
+}
+$rows
+foreach ($last in 16,17) {
+  $bytes = [Text.Encoding]::UTF8.GetBytes(($rows[0..$last] -join "`n") + "`n")
+  [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','')
+}
+Get-Content -Encoding utf8 -LiteralPath $paths
+git @g diff -- docs/acceptance-ledger.md
+Select-String -LiteralPath docs/plans/M2b.md -Pattern '[ \t]+$'
+$ids = Select-String -LiteralPath docs/acceptance-ledger.md -Pattern '^\| `((?:DATA|API)-[A-Z0-9-]+)`' |
+  ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+$ids | Group-Object { ($_ -split '-')[0..1] -join '-' }
+```
+
+Expect an empty reviewer source diff and findings in chat by case ID and file location. No files added or deleted, ledger edits, tests, downloads, generated files, caches, cloud calls or billable effects. Account and region do not apply. Stop on changed inputs outside the declared log edits, extra paths, an unexpected result, changed scope or interruption. A pass permits a separate M2b.TEST r1 proposal on request. Findings return to the planner under a separate proposal.
+
+### Approved M2b.PLAN r1
+
+The developer approved `APPROVE M2b.PLAN r1` for `restaurant_planner`. M2a.REVIEW r1 passed with 109 local definitions, 273 passing tests and no findings. At `2026-12-14T13:39:01Z` the coordinator verified HEAD `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git reported no staged, unstaged or untracked paths. Both `docs/plans/M2b.md` and `service/deployment_resources.json` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| First 14 files in the manifest below | `8CDD80370A601063381FC864BA8887FD9E447736DD1D7899179A976821FBB6DF` |
+| `docs/acceptance-ledger.md` | `ADE7F177DD3D0F6811EF116CB0308FA9DF3C1D28A91E18E0A768F446E8CF8030` |
+| `docs/build-progress.md` | `38FD9FBACEF0E0471A15B2F77C31292B9C99E7E414933A8D265872E87C027D4F` |
+| All 16 files | `E8C6733F8A172A1420A49A7E2F855AB08DF47AF85F853AD8D44B63080AEC6759` |
+
+The coordinator uses `apply_patch` to record the active attempt and this approval after matching the opening inventory and hashes. Relay the exact approval and replacement progress hash to the planner. At handoff allow only that progress edit. Use `apply_patch` for the two planner files.
+
+- Add `docs/plans/M2b.md`. Cover the 13 Syndicate tables, 14 indexes, stored attributes, repository interfaces, synthetic fixtures, consumers, implementation targets and verification commands. Specify on-demand capacity for GuestSessions and its indexes, provisioned 1/1 for the rest, ALL projections, disabled TTL and autoscaling, and numeric keys only for tableNumber. Distinguish storage records from wire DTOs, UTC report midnight from history dates and feedback timestamps, bonus defaults, guest hashes and empty owner dishes.
+- Edit `docs/acceptance-ledger.md`. Append 88 permanent eight-column definitions after API-WIRE-XLS, preserving all 109 M2a cases. Include one DATA-MANIFEST-SET, 13 DATA-TABLE, 14 DATA-GSI, 13 DATA-MAP, 13 DATA-REPO, 25 DATA-ENUM and nine DATA-VARIANT cases. Check both raw mapping directions, paged reads, exact keys, the conditional submission boundary and each numeric state. The variants cover an empty specialty list, walk-in, legacy order, discount, dessert, owner marker, submitted guest, unread notification and Sales history.
+- Edit `docs/build-progress.md` again at close. Preserve earlier attempts, close the active row, record the actual paths, counts, hashes, check outcomes and discrepancies, update the handoff and replace the open-work row with the next action. Leave unfinished work pending.
+
+Use fresh synthetic fixtures per case, a clock at `2030-01-07T10:00:00Z`, booking day `2030-01-10`, recording dependencies and zero external effects. Identify sources, actors, credentials, entry points, HTTP applicability, effects, planned tests and pending local and deployed observations. Explain local-only cases. M2b owns no HTTP operations. M2c owns function manifests and gateway bindings. M5e verifies the transaction, rollback and merged quantities. M6–M7 verify completion and reporting calculations. M8–M9 supply remote evidence.
+
+Sample ledger additions and conditional closing progress edits follow.
+
+```diff
++## M2b — storage declarations and mappings
++| `DATA-TABLE-ORDERS` · Orders | M2b.TEST | Local manifest reader, no credentials | Orders has partition orderId S and sort customerId S, provisioned 1/1, TTL and autoscaling disabled. No writes. | StorageManifestTests.cs | Pending | Pending · deployed schema | [PLAN r1](build-progress.md#approved-m2bplan-r1) |
++| `DATA-VARIANT-LEGACY-ORDER` · Stored values | M2b.TEST | Local mapper, O/C without groupBonusTier, discountPercent or createdAt | Read null tier and zero percent. Missing creation time is accepted. No writes. | StorageMappingTests.cs | Pending | Local only · synthetic legacy input | [PLAN r1](build-progress.md#approved-m2bplan-r1) |
+
++- M2b.PLAN r1 passed. The storage plan and 88 definitions are ready for independent plan review.
++### M2b.PLAN r1
++<Actual paths, counts, hashes, command outcomes and discrepancies>
+-| M2b.PLAN r1 | M2a.REVIEW r1 passed with no findings. | Storage planning is pending. | On the developer's request, `restaurant_planner` proposes M2b.PLAN r1 in chat. |
++| M2b.PLAN-REVIEW r1 | M2b.PLAN r1 passed. | Independent review pending. | On request, `restaurant_reviewer` proposes the review. |
+```
+
+Use the following PowerShell at the applicable opening, handoff and closing points. Read back the planner documents and compare every schema row and index with `docs/build-plan/platform.md`. Expect 197 unique IDs, two tracked Markdown edits, one new plan, an empty staging area, no whitespace errors and no service changes. Stop on changed inputs, extra paths, unexpected results or interruption.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse --verify HEAD
+git @g status --porcelain=v1 --untracked-files=all
+Test-Path -LiteralPath docs/plans/M2b.md
+Test-Path -LiteralPath service/deployment_resources.json
+
+$paths = @(
+  'AGENTS.md','.codex/agents/restaurant-planner.toml',
+  '.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-contract/SKILL.md',
+  '.agents/skills/restaurant-platform-proof/SKILL.md',
+  'docs/build-plan/README.md','docs/build-plan/api-contract.md',
+  'docs/build-plan/platform.md','docs/build-plan/acceptance.md',
+  'docs/plans/M2a.md','service/Directory.Build.props',
+  'service/dnapp/lambdas/api-handler/APIHandler.csproj',
+  'service/dnapp/lambdas/api-handler/WireContracts.cs',
+  'service/tests/Restaurant.Tests/Restaurant.Tests.csproj',
+  'docs/acceptance-ledger.md','docs/build-progress.md'
+)
+$rows = foreach ($path in $paths) {
+  (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash + '  ' + $path
+}
+$rows
+foreach ($last in 13,15) {
+  $bytes = [Text.Encoding]::UTF8.GetBytes(($rows[0..$last] -join "`n") + "`n")
+  [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','')
+}
+
+Get-Content -Encoding utf8 -LiteralPath docs/plans/M2b.md,docs/acceptance-ledger.md
+
+$ids = Select-String -Path docs/acceptance-ledger.md -Pattern '^\| `((?:DATA|API)-[A-Z0-9-]+)`' |
+  ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+$ids | Group-Object { ($_ -split '-')[0..1] -join '-' }
+
+git @g diff --check
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g ls-files --others --exclude-standard
+
+Select-String -Path docs/plans/M2b.md -Pattern '[ \t]+$'
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/plans/M2b.md,docs/acceptance-ledger.md,docs/build-progress.md
+```
+
+Document later targets under `service/tests/Restaurant.Tests/` for StorageManifestTests.cs, StorageMappingTests.cs and StorageRepositoryTests.cs. The first behavioral failure must identify the missing 13-table declaration after successful restore and compilation. Future implementation covers `service/deployment_resources.json`, API `Storage/` entities, mapping and repository interface files, the API project and affected NuGet locks. Document the following commands for separately approved work.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build
+```
+
+This step has no deletions, generated files, dependency changes, downloads, test runs, AWS calls, commits or deployments. Account alias and region do not apply. Independent plan review requires a separate proposal on request.
 
 ### Approved M2a.REVIEW r1
 
@@ -3634,6 +4050,228 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2b.PLAN-REVIEW r5
+
+The coordinator recorded `APPROVE M2b.PLAN-REVIEW r5` and verified the handoff at `2026-12-14T16:02:37.1706306Z`. Only the approved entry in `docs/build-progress.md` changed. The coordinator relayed the exact approval and replacement hashes to `restaurant_reviewer`. The reviewer verified them at `2026-12-14T16:02:59.9871930Z` and completed the independent storage plan review with no findings.
+
+| Case or check | Review evidence |
+|---|---|
+| [DATA-REPO-REPORTS](acceptance-ledger.md#L296) and [recorder fixture](plans/M2b.md#L78) | The three bindings and UTC-midnight waiter/day key agree. The inclusive periods are January 4–11, 2030 and December 27, 2029–January 3, 2030. In each period, [weekly scans](build-plan/platform.md#L284) require `ConsistentRead=true` and no location argument or filter on every page. The first date returns W at L and the last returns V at M. [Manual generation](build-plan/platform.md#L254) on a cache miss retains L on every page of both ranges and excludes M. Manual consistency remains unspecified. Both modes start each period with a fresh cursor, preserve bounds in the key's timestamp encoding, follow continuation keys through an empty page, exclude out-of-range dates and reset the fixture. |
+| [DATA-REPO-LOCATIONS, DATA-REPO-REPORTS-HISTORY, DATA-MAP-REPORTS, DATA-MAP-REPORTS-HISTORY and DATA-VARIANT-SALES-HISTORY](acceptance-ledger.md#L276) | The plan covers sender Locations reads, caller history, GUID snapshots, daily timestamps, date-only history and both variants. M7b and M7d own the distinct manual and weekly formulas. Weekly delivery requires zero history writes. |
+| [DATA-REPO-FEEDBACK, DATA-REPO-NOTIFICATIONS, DATA-REPO-DISHES and DATA-REPO-ORDERS](plans/M2b.md#L66) | The plan retains both typed feedback saves and preserves the original Service key and author on edit. It specifies separate notice success and failure, line counts across customers and catalog scan order. |
+| [DATA-MANIFEST-SET, DATA-TABLE and DATA-GSI](acceptance-ledger.md#L223) | All 13 Syndicate tables and 14 table-qualified indexes match the packet for ownership, bindings, key order and types, projections, capacity, TTL and autoscaling settings. |
+| [DATA-REPO, DATA-MAP, DATA-ENUM and DATA-VARIANT](plans/M2b.md#L45) | The 13 interfaces and both mapping directions cover full keys, pagination, conditional submission, UTC timestamps, numeric states, legacy defaults, guest digests and owner quantities. The stored eight salads count the owner once. The guest response contains seven. |
+| Ledger and [planned checks](plans/M2b.md#L127) | There are 197 unique IDs, including 109 unchanged API cases and 88 pending eight-column DATA definitions. Counts matched one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. Dependencies, SDK pins, target files and proposed commands agree. The first expected behavioral failure is the missing manifest after compilation and test discovery succeed. |
+
+| Input from handoff through review close | SHA-256 |
+|---|---|
+| First 17 r1 manifest inputs | `E46BE46EF85A706D0F5C230B422E0E84D20A689BB1D9B080900564EF2F3AF97A` |
+| `docs/build-progress.md` before the closing edit | `02975AE64D064B54E3DE951E4722806512C464937AA74B3D0D78DF2FB5781759` |
+| All 18 r1 manifest inputs | `75DA172B0614EBAB34DE4716B18A8B087D1E495CD17217A52C44EA812A47CDC0` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+The reviewer closed at `2026-12-14T16:04:15.0778901Z`. The coordinator confirmed the same inventory and hashes at `2026-12-14T16:04:45.4388057Z`. HEAD remained `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. The service manifest remained absent. All reviewer command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and progress log.
+
+The reviewer changed zero paths. The coordinator edited only `docs/build-progress.md` to record approval and results. The source diff for this step was empty. No tests, builds, downloads, generation or remote actions ran. All 88 DATA observations remain pending. On developer request, `restaurant_tests` proposes M2b.TEST r1 for separate approval.
+
+### M2b.PLAN r5
+
+The coordinator recorded `APPROVE M2b.PLAN r5` and verified the handoff at `2026-12-14T15:51:56Z`. Only the approved entry in `docs/build-progress.md` changed before handoff. The coordinator relayed the exact approval and replacement hashes to `restaurant_planner`. The planner verified the handoff before editing.
+
+| Path and case | Observed result |
+|---|---|
+| [docs/plans/M2b.md](plans/M2b.md#interfaces-and-consumers) | The plan separates daily storage, manual reporting and weekly delivery. The weekly recorder requires `ConsistentRead=true` with no location constraint on every page for January 4–11, 2030 and December 27, 2029–January 3, 2030. Each range includes W at L and V at M at opposite endpoints. Manual scans retain L and exclude M. Both modes use the key's UTC encoding and fresh cursors, follow continuation keys through an empty page and exclude dates outside the range. |
+| [docs/acceptance-ledger.md](acceptance-ledger.md#L296) | Only DATA-REPO-REPORTS changed. It retains the three Reports bindings and the waiter/day key. The 197 unique IDs stayed in order. All 109 API cases were unchanged. All 88 DATA cases retained eight columns and pending local results. The table, mapping, history and index definitions were unchanged. |
+| `docs/build-progress.md` | The coordinator recorded approval and results in two edits and preserved earlier attempts. The developer will request the independent recheck. The coordinator did not contact the reviewer. |
+
+| Input | SHA-256 |
+|---|---|
+| Progress log from handoff through planner close | `92878E67EA9EE0EA9DB046206A4241F88BAF2E2A9CD9B7D1558F1F39C7D68705` |
+| All 18 inputs at handoff | `2850C41AAC1709EDACDBAE7A94617D0DCAAD29EC0F6D462FDB36D428BFFF1EF0` |
+| Closing `docs/plans/M2b.md` | `69E09118CEC9E0D6FF489686D4D0A2D77AE4539E6AE3DB59047AB33E6238848C` |
+| Closing `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+| First 17 inputs at planner close | `E46BE46EF85A706D0F5C230B422E0E84D20A689BB1D9B080900564EF2F3AF97A` |
+| All 18 inputs before the closing progress edit | `C42E7A1DE0284C4CC4438B8AEC7916F9A86AB4F0C9427941A1BDFA2FFDD4DF77` |
+
+At `2026-12-14T15:54:17Z` the coordinator confirmed the planner's closing hashes and compared both files with the opening copies. HEAD, the three dirty paths, fixed inputs, experience document and absent service manifest matched the opening inventory. No paths were staged. The command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and progress log. There were no discrepancies. No tests, builds, downloads, generation or remote actions ran. The independent review and M2b.TEST remain pending.
+
+### M2b.PLAN-REVIEW r4
+
+The coordinator recorded `APPROVE M2b.PLAN-REVIEW r4` and verified the handoff at `2026-12-14T15:40:32.1265155Z` before relaying approval to `restaurant_reviewer`. The reviewer verified the handoff at `2026-12-14T15:40:52.5672263Z` and stopped on one finding during the consumer review.
+
+**Missing weekly scan across all locations in DATA-REPO-REPORTS.** The [repository plan](plans/M2b.md#L62) and [ledger case](acceptance-ledger.md#L296) permit an interface that requires a location and supports only eventually consistent reads. Location filtering fits [manual report generation](build-plan/platform.md#L254). The [weekly sender](build-plan/platform.md#L284) requires strongly consistent scans across all locations for both UTC periods.
+
+The reviewer recommended retaining the manual scan and specifying a paged, strongly consistent Reports scan without a location filter. A recorder should check consistency, continuation, matching UTC key encoding and both inclusive periods with rows from two locations. The [weekly fixture](build-plan/acceptance.md#L265) covers January 4–11, 2030 and December 27, 2029–January 3, 2030. M7d owns the actual scans, calculations and mail evidence.
+
+| Completed check | Result |
+|---|---|
+| [DATA-REPO-FEEDBACK](acceptance-ledger.md#L293) and [RF fixture](plans/M2b.md#L61) | Passed. The plan requires both typed saves one second apart at distinct keys with all supplied fields. Editing Service preserves its key and null author and leaves CuisineExperience unchanged. Both queries and the fixture reset are present. The table, index, mapping and type definitions agree. M6c owns the HTTP outcomes. |
+| [DATA-REPO-NOTIFICATIONS](acceptance-ledger.md#L295), [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [DATA-REPO-ORDERS](acceptance-ledger.md#L290) | The separate unread save and error propagation remain specified. Cross-customer order-line counts continue through an empty page and preserve separate catalog scan order. |
+| [DATA-MANIFEST-SET, DATA-TABLE and DATA-GSI](acceptance-ledger.md#L223) | All 13 tables and 14 table-qualified indexes matched, including key types, capacity, projections and bindings. |
+| Ledger | The 197 unique IDs include 109 unchanged API cases and 88 pending eight-column DATA definitions. Counts matched one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. |
+
+| Input from handoff through review close | SHA-256 |
+|---|---|
+| First 17 r1 manifest inputs | `56342011E488318744F735B5CEDA75671211E8C3061176378C195DE2CB0DB483` |
+| `docs/build-progress.md` before the closing edit | `E56F03BBBAB9B0D817ED5E6F6FBCC5A436D9E2A9DC995C64D55EEAE17DDB3CB1` |
+| All 18 r1 manifest inputs | `F9FF346CCF580AAF61844EC3E81C8C2C29CD0086794ADEED04DB2D7E28D39D7F` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+The reviewer closed at `2026-12-14T15:42:05.7286938Z`. The coordinator confirmed the same inventory and hashes at `2026-12-14T15:42:35.8368931Z`. HEAD remained `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. The service manifest remained absent. All reviewer command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and progress log.
+
+The reviewer changed zero paths. The coordinator edited only `docs/build-progress.md` to record approval and results. No tests, builds, downloads, generation or remote actions ran. The planner correction and independent recheck each need a separate proposal and approval. The remaining review and M2b.TEST are pending.
+
+### M2b.PLAN r4
+
+The coordinator recorded `APPROVE M2b.PLAN r4` and verified the handoff at `2026-12-14T15:23:30Z`. Only the approved entry in `docs/build-progress.md` changed before handoff. The coordinator relayed the exact approval and replacement hashes to `restaurant_planner`. The planner verified the handoff before editing.
+
+| Path and case | Observed result |
+|---|---|
+| [docs/plans/M2b.md](plans/M2b.md#interfaces-and-consumers) | The M6c interface now requires a typed save for new feedback. The RF recorder captures Service and CuisineExperience one second apart at distinct keys. Editing Service retains its key and null author and leaves CuisineExperience unchanged. Both queries and the M6a notice behavior remain intact. M6c owns the concrete writes and HTTP outcomes. |
+| [docs/acceptance-ledger.md](acceptance-ledger.md#L293) | Only DATA-REPO-FEEDBACK changed. It covers both saves, the edit and both queries. All 197 unique IDs stayed in order. All 109 API cases were unchanged. All 88 DATA cases retained eight columns and pending local results. The Feedback table, index, mapping and enum definitions were unchanged. |
+| `docs/build-progress.md` | The coordinator recorded the approved proposal and the results in two edits. Earlier attempts remain intact. The independent recheck and M2b.TEST remain pending. |
+
+| Input | SHA-256 |
+|---|---|
+| Progress log from handoff through planner close | `93280568E9A89CB04E9E07822A39AB544AFB4C01C0A40A16C204F0F8BEA1397F` |
+| All 18 inputs at handoff | `8A9AE32A2284D5F92E6E293F3C45EDFF7886809B8EAD576B296FFAAFFD32571A` |
+| Closing `docs/plans/M2b.md` | `A957F3F7C4C40B421B9DAB6A87BA21E0AA8F29CCEE4C03E021236838220C4C7B` |
+| Closing `docs/acceptance-ledger.md` | `75B09AB9F8DF8FB1A5A01104F09A0FD1DA00E0618BC28F94E2DFBDEC98653E58` |
+| First 17 inputs at planner close | `56342011E488318744F735B5CEDA75671211E8C3061176378C195DE2CB0DB483` |
+| All 18 inputs before the closing log edit | `27CB3661081E86C3F194DA92C07577303648A611C3DC53CE0C8F1DB2E1524A29` |
+
+At `2026-12-14T15:25:49Z` the coordinator confirmed the planner's closing hashes and compared both documents with their opening copies. HEAD, the first 15 fixed inputs and the experience guide matched the opening baseline. Git showed the same two unstaged paths, untracked plan and no staged paths. The service manifest remained absent. All command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and progress log. The documentation checks passed with no discrepancies. No tests, builds, downloads, generation or remote actions ran.
+
+### M2b.PLAN-REVIEW r3
+
+The coordinator recorded `APPROVE M2b.PLAN-REVIEW r3` and verified the handoff at `2026-12-14T15:10:55.5208599Z` before relaying approval to `restaurant_reviewer`. The reviewer confirmed the handoff at `2026-12-14T15:11:26.2942018Z` and stopped on one finding during the consumer review.
+
+**Missing creation of feedback.** The [repository plan](plans/M2b.md#L60) and [DATA-REPO-FEEDBACK](acceptance-ledger.md#L293) allow an interface that can query and edit reviews but cannot create the first review for `POST /feedback`. [DATA-MAP-FEEDBACK](acceptance-ledger.md#L273) checks attribute conversion. The [HTTP contract](build-plan/api-contract.md#L281) and [acceptance case](build-plan/acceptance.md#L208) require creation of both Service and CuisineExperience reviews, then an edit of Service that preserves the original key and author.
+
+The reviewer recommends a typed save for new feedback. A recording repository should accept both RF rows one second apart at distinct `(reservationId, createdAt)` keys and preserve location, nullable author, comment, rating and type. Retain the edit and query operations. M6c owns duplicate rejection, HTTP outcomes and concrete writes. A planner correction and independent recheck each need a separate proposal and approval.
+
+| Completed check | Result |
+|---|---|
+| [Notification save](plans/M2b.md#L59), [DATA-REPO-NOTIFICATIONS](acceptance-ledger.md#L295), [DATA-MAP-NOTIFICATIONS](acceptance-ledger.md#L275) and [DATA-VARIANT-UNREAD-NOTICE](acceptance-ledger.md#L344) | Passed. The plan requires a separate save that preserves all supplied fields or propagates the storage error with no notice. M4d covers the order-first write, HTTP 201, SOLO-NOTICE with HTTP 500 and the surviving order, repeat HTTP 400 and the waiter exception. |
+| [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [DATA-REPO-ORDERS](acceptance-ledger.md#L290) | The plan retains paged order-line counts across customers and a separate catalog scan order. |
+| Storage declarations and bindings | The 13 tables, 14 indexes and runtime bindings matched the [platform specification](build-plan/platform.md#L120). |
+| Ledger | The 197 unique IDs include 109 unchanged API cases and 88 pending eight-column DATA cases. Counts matched one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. |
+
+| Input from handoff through review close | SHA-256 |
+|---|---|
+| First 17 r1 manifest inputs | `8A44AB1A698F2B21988C1446F449DA43754EF55E8F12789E67A3FA0D5D9EA29A` |
+| `docs/build-progress.md` before the closing edit | `72227F3F6441FA3A0E9CD4BD5D03C7BA14BFE063DD8CA0A29EDC595AF80090E3` |
+| All 18 r1 manifest inputs | `8FE1F50409BAA82C6BF7448B08EFD124E822486F0CD4D274525DFB00EBA2B71A` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+The reviewer closed at `2026-12-14T15:12:16.4075790Z`. The coordinator verified the same inventory and hashes at `2026-12-14T15:12:46.7461891Z`. HEAD stayed `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed unstaged edits to the ledger and progress log, the untracked plan and no staged paths. The service manifest remained absent. All reviewer command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and log.
+
+The reviewer changed zero paths. The coordinator edited only `docs/build-progress.md` to record approval and results. No tests, builds, downloads, generation or remote actions ran. The remaining review and M2b.TEST are pending.
+
+### M2b.PLAN r3
+
+The coordinator recorded `APPROVE M2b.PLAN r3` and verified the handoff at `2026-12-14T14:59:34.4354316Z` before relaying the approval to `restaurant_planner`. Only the approved entry in `docs/build-progress.md` changed at handoff. The planner verified the replacement hashes before editing. The coordinator compared both returned documents with the opening copies and confirmed the following changes.
+
+| Path and case | Observed result |
+|---|---|
+| [docs/plans/M2b.md](plans/M2b.md#interfaces-and-consumers) | The repository contract specifies a separate typed save for one unread waiter notice. A fresh recorder preserves all supplied fields on success or reports the storage error without saving a notice. The plan separates the R/T4 storage fixture from M4d's R1/T1 solo booking and names the r3 recheck. M4d owns write ordering, the surviving order, the HTTP outcomes and the waiter exception. |
+| [docs/acceptance-ledger.md](acceptance-ledger.md#L295) | Only DATA-REPO-NOTIFICATIONS changed. The definition covers both save outcomes, retains point access, read updates and paged unread lookup, and links both approvals. All 197 unique IDs stayed in order. All 109 API cases were unchanged. All 88 DATA cases retained eight columns and pending local results. |
+| `docs/build-progress.md` | The coordinator recorded approval and results in two edits. Earlier attempts remain intact. The developer will initiate the independent review. |
+
+| Input | SHA-256 |
+|---|---|
+| Progress log from handoff through planner close | `82E148A7B830788E2A9CE80F058564E8EB6D108B64CD445B089B11DB25426843` |
+| All 18 inputs at handoff | `7AE3E479E6F52DBADAE4E66E40FE98C661F564B1DC2F5793DC8A7B22E84FD59C` |
+| Closing `docs/plans/M2b.md` | `DE3EF3F0625C058F77FC3E41E2E43367BDBF640EDC5FC1A063E6282236DD606F` |
+| Closing `docs/acceptance-ledger.md` | `081756D4E0561CEF2987C2BF34D5A6B34BDF1A21F4F707B5B181D23BEE940C37` |
+| First 17 inputs at planner close | `8A44AB1A698F2B21988C1446F449DA43754EF55E8F12789E67A3FA0D5D9EA29A` |
+| All 18 inputs before the closing log edit | `FB851064780804E9519FB25E2146E0BF27424B1B63179CCFB72BCB6536ABF815` |
+
+At `2026-12-14T15:01:30.6084819Z` the coordinator confirmed the planner's closing hashes. HEAD, the first 15 fixed inputs and the experience guide matched the opening baseline. Git showed the same two unstaged paths, untracked plan and empty staged inventory. The service manifest remained absent. All command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and progress log. There were no discrepancies. No tests, builds, downloads, generation or remote actions ran. The documentation checks passed. Independent review and M2b.TEST remain pending.
+
+### M2b.PLAN-REVIEW r2
+
+The coordinator relayed `APPROVE M2b.PLAN-REVIEW r2` to `restaurant_reviewer` after recording approval and verifying the handoff at `2026-12-14T14:46:49.9044267Z`. The reviewer confirmed the prior correction and stopped during the consumer review on one new finding.
+
+**Missing save operation for an unread waiter notice.** The [repository plan](plans/M2b.md#L57) and [DATA-REPO-NOTIFICATIONS](acceptance-ledger.md#L295) allow an interface with only lookup, unread listing and marking a notice as read. The mapping cases cover stored attributes. M4d also needs to create a notice after saving the customer's order. The [order contract](build-plan/api-contract.md#L198) and [SOLO-NOTICE](build-plan/acceptance.md#L280) require the order to survive a failure of that separate write.
+
+The reviewer recommended a typed save operation for a new unread notice with the recipient, message, timestamp and both IDs. A recording repository should accept the notice and propagate a save failure. M4d owns HTTP behavior, write ordering and the failure scenario. The correction requires a separate proposal from `restaurant_planner` and an independent recheck. The rest of the review and M2b.TEST remain pending.
+
+| Completed check | Result |
+|---|---|
+| [Order-line recheck](plans/M2b.md#L55), [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [DATA-REPO-ORDERS](acceptance-ledger.md#L290) | Passed. The read-only scan across customers continues through an empty page. Salad quantities 3 and 1 yield two lines and bowl quantity 5 yields one. Both anonymous popularity sorts for `GET /dishes` and the separate catalog scan order for `GET /dishes/popular` match the contract. |
+| Storage declarations | The 13 table and 14 index definitions matched the schema. |
+| Ledger inventory | The 197 unique IDs included 109 unchanged API cases and 88 pending DATA definitions. The latter cover one manifest, 13 tables, 14 indexes, 13 mappings, 13 repositories, 25 numeric codes and nine variants. |
+
+The reviewer verified the handoff at `2026-12-14T14:47:10.4134028Z` and closed at `2026-12-14T14:48:10.1486166Z`. The coordinator confirmed the same inventory and hashes at `2026-12-14T14:48:33.8949338Z` before this closing edit.
+
+| Input from handoff through review close | SHA-256 |
+|---|---|
+| First 17 r1 manifest inputs | `0573D667E073C399144BAC004B88900711936C2D9F8021AF7C1F5861F182759C` |
+| `docs/build-progress.md` | `2A8184A4DD83D7A84C0F7626DB99A9B3445116F061210CD27B3EEC194E993CD6` |
+| All 18 r1 manifest inputs | `E9DF2F230E31DCB81073BDA88942697300BAF237CFC4023799C26F1C5BBBC904` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+
+HEAD remained `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git listed the two unstaged edits and the untracked plan from the opening inventory. Nothing was staged and `service/deployment_resources.json` remained absent. All command groups exited 0. Whitespace checks passed with LF-to-CRLF notices for the ledger and log. The reviewer changed no paths. The coordinator edited only `docs/build-progress.md` to record approval and results. No tests, builds, downloads, generation or remote actions ran.
+
+### M2b.PLAN r2
+
+The coordinator recorded `APPROVE M2b.PLAN r2` in `docs/build-progress.md` and relayed it to `restaurant_planner` after verifying the handoff at `2026-12-14T14:24:32Z`. Only the progress log changed between opening and handoff. The planner verified the replacement hashes before editing. The coordinator compared the returned files with the opening copies and confirmed the following changes.
+
+| Path | Result |
+|---|---|
+| [docs/plans/M2b.md](plans/M2b.md#interfaces-and-consumers) | The read-only Orders scan accepts no customer or reservation scope. It carries repeated dish IDs and continuation keys through an empty page. The fixture specifies two salad lines and one bowl line across two customers. M3e owns both popularity sorts for `GET /dishes`. `GET /dishes/popular` retains catalog scan order. The plan names the r2 recheck. |
+| [docs/acceptance-ledger.md](acceptance-ledger.md#L286) | Only DATA-REPO-DISHES and DATA-REPO-ORDERS changed. Both retain their r1 links and add r2 approval links. All 197 unique IDs stayed in order. The 109 API cases were unchanged. All 88 DATA cases retained eight columns and pending local results. |
+| `docs/build-progress.md` | The coordinator recorded the approval and handoff, closed the attempt, preserved earlier attempts and updated the next action. |
+
+| Verified input | SHA-256 |
+|---|---|
+| Progress log from handoff through planner close | `D25BF38B63BE67DC1A4A712A1136C396714742BB1B2376796219674AE9252C81` |
+| All 18 inputs at handoff | `A1F0658E68D8C43CFDAC612D53F35691BDD15FF61C284AE73C0760489494274A` |
+| Revised storage plan | `34840D5D235D9D15D6EB8E55DD91C555614A0E490003A82EF475E915BB928429` |
+| Revised acceptance ledger | `453704EF0F41187CC18242425D5B9713011DD74A58962192A2631755F854A473` |
+| First 17 inputs at planner close | `0573D667E073C399144BAC004B88900711936C2D9F8021AF7C1F5861F182759C` |
+| All 18 inputs before the closing log edit | `0075A2C4C16DE47798CF4C1C3824C635F3C90F01CD53C8B55B47C51FDD3FF6E1` |
+
+The read-only command groups exited 0. The first 15 fixed inputs and experience guide retained their opening hashes. HEAD, the two unstaged edits and the untracked plan matched the opening inventory. Nothing was staged and the service manifest remained absent. Git and the direct plan check found no whitespace errors. Git issued LF-to-CRLF notices for the ledger and progress log. There were no discrepancies. No tests, builds, downloads, generation or remote actions ran. The independent recheck and M2b.TEST remain pending.
+
+### M2b.PLAN-REVIEW r1
+
+The coordinator relayed `APPROVE M2b.PLAN-REVIEW r1` to `restaurant_reviewer` after recording approval. The reviewer stopped on one finding before completing the review.
+
+**Missing order-line counts for anonymous dish search.** The [storage plan](plans/M2b.md#L54) and ledger cases [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [DATA-REPO-ORDERS](acceptance-ledger.md#L290) permit catalog reads, order reads by key and queries scoped to a customer or reservation. Anonymous [GET /dishes](plans/M2a.md#L83) has neither scope. Its [popularity sort](build-plan/api-contract.md#L121) counts order lines per dish across orders. The separate `GET /dishes/popular` operation returns the catalog in scan order.
+
+The reviewer recommended specifying paged access to order lines or equivalent counts in the plan and ledger. A suggested fixture puts the same dish on two pages in orders for different customers. Quantities three and one yield two order lines. M3e owns sorting. The remaining review and M2b.TEST await a separately approved correction and independent recheck.
+
+| Completed check | Result |
+|---|---|
+| Schema | All 13 tables and 14 table-qualified indexes matched, including ownership, key order and types, capacity and projection. |
+| Ledger | The diff appended 88 eight-column storage cases after the 109 unchanged API cases. All 197 IDs were unique. Counts matched one manifest, 13 tables, 14 indexes, 13 mappings, 13 repository contracts, 25 numeric codes and nine variants. All 88 local observations remain pending. |
+| Commands | The read-only command groups exited 0. Git and the direct plan check found no whitespace errors. Git issued LF-to-CRLF notices for the ledger and progress log. |
+
+At close, HEAD remained `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git showed the same two unstaged edits and untracked plan, with nothing staged. The service manifest remained absent. The plan, ledger and 17 fixed input hashes matched the opening values. From handoff through review, the progress SHA-256 was `ADA46C01A2F7382BEC7A0F7A3322AA2FA825EFC93213769F7E5D84771AFAFE7C` and the 18-file manifest was `495F6C8EDC62FCDCCE70E9E5C3306C8FCE8428170E77B89276D8EEAB9FCBDD86`.
+
+The coordinator edited only `docs/build-progress.md` for approval and close. The reviewer made no edits. There were no tests, downloads, generated files or remote actions.
+
+### M2b.PLAN r1
+
+The coordinator relayed `APPROVE M2b.PLAN r1` to `restaurant_planner` after recording approval. The planner verified the same HEAD, the 14 fixed inputs, the unchanged ledger and the absence of both the new plan and service manifest. The only handoff change was this log. The 16-file handoff manifest was `A963A7AB22CE1234400F537070CE764A685D86BE6A379B1499A85ECD344CBC79`.
+
+| Actual path | Change | SHA-256 before the coordinator's closing entry |
+|---|---|---|
+| `docs/plans/M2b.md` | Added by the planner | `7390531E324EF0408563694BE83DBE2F734786AAC512BDE588AA8E476F83F083` |
+| `docs/acceptance-ledger.md` | Edited by the planner | `5F640E72076148948DF2928AFF77FAD9056A2673EB253DDCA74B985D2A06F128` |
+| `docs/build-progress.md` | Edited by the coordinator. The handoff hash held throughout the planner's work. | `AA0A041EF66978CB530DBA90198A61204AC1B5D2179C5BEB5103E1FCDCA0D364` |
+
+| Local documentation check | Observation | Result |
+|---|---|---|
+| Plan and ledger readback | The planner matched primary keys and persisted fields for all 13 tables and all 14 table-qualified indexes against the [DynamoDB schema](build-plan/platform.md#dynamodb-schema). | Passed |
+| Case counts and duplicates | 197 unique IDs, including the 109 prior API cases. The 88 new eight-column rows cover one manifest, 13 tables, 14 indexes, 13 mappings, 13 repository contracts, 25 numeric codes and nine variants. The duplicate query returned zero groups. | Passed |
+| Inventory and hashes | The coordinator confirmed both planner hashes, the fixed input manifest and the unchanged handoff log. HEAD remained `ce8c2d82b1a908d77b78747e5d5b52e84ed499dd`. Git listed the two unstaged edits and the untracked plan above. The staged inventory was empty. The plan was present and `service/deployment_resources.json` remained absent. | Passed |
+| Whitespace | Git's diff check exited 0. The direct plan check found no trailing whitespace. Git issued LF-to-CRLF notices for the ledger and progress log. | Passed |
+
+The local readback and inventory commands completed with exit 0. There were no discrepancies, service changes, test runs, downloads, generated files or remote actions. All 88 [M2b local observations](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending. The [plan](plans/M2b.md) assigns deployed observations to later steps where applicable.
+
 ### M2a.REVIEW r1
 
 The coordinator relayed `APPROVE M2a.REVIEW r1` to `restaurant_reviewer` with handoff progress SHA-256 `E80009D3BE4BDCF31E1A486C4608AD9D500BAB36D336F8C52A1CFBD4BA2B49AE`. The reviewer verified the baseline at `2026-12-14T13:03:58Z`, inspected all five production files and the reviewed tests, and ran each approved service command once. The independent review found no defects or pending local checks within M2a.
@@ -4757,4 +5395,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2b.PLAN r1 | M2a.REVIEW r1 passed with no findings. | Storage planning is pending. | On the developer's request, `restaurant_planner` proposes M2b.PLAN r1 in chat. |
+| M2b.TEST r1 | The storage plan review passed. All 88 DATA cases await tests. | The planned missing-manifest failure has yet to be observed. | On developer request, `restaurant_tests` proposes M2b.TEST r1 for separate approval. |
