@@ -77,6 +77,8 @@
 - [M2b.TEST-REVIEW r3](#m2btest-review-r3) passed with no findings. The independent replay passed all 13 repository cases, including all four report scans. BUILD r8 remains blocked pending a full-suite retry. On developer request, `restaurant_builder` can propose M2b.BUILD r9.
 - [M2b.BUILD r9](#m2bbuild-r9) passed all 361 local tests, including all 88 storage cases. The full run confirmed the recorder correction in `DATA-REPO-REPORTS`. On developer request, `restaurant_reviewer` can propose M2b.REVIEW r1 for independent review.
 - [M2b.REVIEW r1](#m2breview-r1) passed with no findings. The independent run passed all 361 tests and matched every local DATA case once. M7b and M7d retain verification of live cross-year filtering. On developer request, `restaurant_planner` can propose M2c.PLAN r1 for the gateway and functions.
+- [M2c.PLAN r1](#m2cplan-r1) passed. The gateway and functions plan added 209 case definitions.
+- [M2c.PLAN-REVIEW r1](#m2cplan-review-r1) passed with no findings. All 209 local observations remain pending. On developer request, `restaurant_tests` can propose M2c.TEST r1.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -181,6 +183,180 @@
 | M2b / M2b.TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-15T14:55:21.2680577Z / APPROVE M2b.TEST-REVIEW r3 | passed | TEST r5 passed the filtered run. BUILD r8 remains blocked. The opening baseline matched. | [Approved M2b.TEST-REVIEW r3](#approved-m2btest-review-r3) | The reviewer changed no authored files and found no issues. The coordinator edited only `docs/build-progress.md`. [M2b.TEST-REVIEW r3](#m2btest-review-r3) passed all 13 repository cases. |
 | M2b / M2b.BUILD / r9 | restaurant_builder / 2026-12-15T15:06:44.1944428Z / APPROVE M2b.BUILD r9 | passed | TEST-REVIEW r3 passed. The opening baseline matched. | [Approved M2b.BUILD r9](#approved-m2bbuild-r9) | The builder changed no authored files. The coordinator edited `docs/build-progress.md` and `docs/acceptance-ledger.md`. [M2b.BUILD r9](#m2bbuild-r9) passed 361 tests with zero failures or skips. |
 | M2b / M2b.REVIEW / r1 | restaurant_reviewer / 2026-12-15T15:24:37.0296866Z / APPROVE M2b.REVIEW r1 | passed | BUILD r9 passed. The opening baseline matched. | [Approved M2b.REVIEW r1](#approved-m2breview-r1) | The reviewer changed no authored files and found no issues. The coordinator edited only `docs/build-progress.md`. [M2b.REVIEW r1](#m2breview-r1) passed 361 tests, including all 88 storage cases. |
+| M2c / PLAN / r1 | restaurant_planner / 2026-12-15T16:12:19.5446665Z / APPROVE M2c.PLAN r1 | passed | M2a and M2b reviews passed | [Proposal](#approved-m2cplan-r1) | Added `docs/plans/M2c.md`, appended 209 cases to `docs/acceptance-ledger.md` and updated `docs/build-progress.md`. [Verification](#m2cplan-r1) confirmed 406 unique IDs. |
+| M2c / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-15T16:39:25.8731105Z / APPROVE M2c.PLAN-REVIEW r1 | passed | M2c.PLAN r1 passed | [Proposal](#approved-m2cplan-review-r1) | The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. [Verification](#m2cplan-review-r1) confirmed 209 new definitions with no findings. |
+
+### Approved M2c.PLAN-REVIEW r1
+
+The developer approved `APPROVE M2c.PLAN-REVIEW r1` for `restaurant_reviewer` to review the [M2c plan](plans/M2c.md) and [209 ledger definitions](acceptance-ledger.md#m2c--gateway-and-functions) offline. [M2c.PLAN r1](#m2cplan-r1) passed after the independent reviews of M2a and M2b.
+
+**Opening baseline.** The coordinator verified the proposal inventory from `2026-12-15T16:27:12.9570039Z` at `2026-12-15T16:39:25.8731105Z`. HEAD was `7c3a545bbf0c58995b64eb784d53930c167c3f53`. The ledger and progress log had unstaged edits. The M2c plan was untracked. Staging was empty.
+
+| Input | SHA-256 |
+|---|---|
+| 49 fixed inputs in Git order | `A5828211D75F86DF4DB159D36102631F9169F35340F11ED3D98614E0AD66419C` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| `docs/build-progress.md` | `8FDE87787069A174711BCA85D3641CE1B75C111C86E4CE9D1C6A6F0C841E01F2` |
+
+**Review scope**
+
+- Compare the actual plan and ledger changes with the approved scope, roadmap, decisions and acceptance rules. Expect 197 unchanged definitions and 209 new eight-column cases with 406 unique IDs overall. Check traceability, actors, credentials, inputs, statuses, effects, test paths and pending evidence by ID.
+- Derive 69 methods from the contract tables. Check 41 Cognito and 28 NONE operations, guest credentials, wire casing and schemas, the two location mappings, 51 OPTIONS declarations, 51 Lambda preflights and 120 proxy integrations. Check the `dev` alias, `develop` stage, authorizer, invoke permission, CORS, binary media, downloads and whole-API tester policy.
+- Check seven gateway properties, ten CIDR outcomes including preservation of existing output, seven proxy responses, twelve function checks, the worker mapping and Swagger case. Reconcile three handlers, Linux targets, runtime settings, IAM, environment bindings, 13 tables and 14 GSIs with the packet and service files.
+- Check isolated fixtures, fixed UTC clock, recording dependencies, expected pre-build 404, missing deliverables and setup failures. Trace Syndicate, Terraform and publishing ownership, including private origin, redrive and scheduled delivery. Keep deployed observations, M7b and M7d cross-year checks and D1, D8 and D9 open. The documents use synthetic account `000000000000` and region `us-west-2`.
+
+**Commands.** Repeat the inventory at baseline, handoff and close. Only the coordinator's declared approval entry may change the handoff progress hash.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+[DateTime]::UtcNow.ToString('o')
+git @g rev-parse HEAD
+git @g status --short --untracked-files=all
+$fixed = git @g ls-files .agents/skills .codex/agents .gitignore AGENTS.md 'docs/build-plan/*.md' docs/plans global.json service
+$rows = foreach ($p in $fixed) { "$p $((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)" }
+$sha = [Security.Cryptography.SHA256]::Create()
+$rows.Count
+[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+Get-FileHash docs/plans/M2c.md,docs/acceptance-ledger.md,docs/build-progress.md | Format-List Path,Hash
+```
+
+Read relevant sections in batches using `$p` from the fixed inputs or three documents above and `$start` and `$count` for the selected lines. Compare the rows manually with the independent sources.
+
+```powershell
+Get-Content -LiteralPath $p -Encoding UTF8 | Select-Object -Skip $start -First $count
+git @g diff -- docs/acceptance-ledger.md
+git @g diff --check
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g ls-files --others --exclude-standard
+Select-String -Path docs/plans/M2c.md -Pattern '[ \t]+$'
+$ids = Select-String -Path docs/acceptance-ledger.md -Pattern '^\| `((?:DATA|API)-[A-Z0-9-]+)`' |
+  ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+$ids | Where-Object { $_ -like 'API-GW-*' } | Group-Object { ($_ -split '-')[2] }
+Select-String -Path docs/acceptance-ledger.md -Pattern '^\| `API-GW-' |
+  Where-Object { ($_.Line -split '\|').Count -ne 10 }
+```
+
+Expect successful commands, zero duplicates, malformed rows or whitespace errors, and unchanged source and locks. Report findings in chat with file, line and case references. Stop on a changed input, extra path, unexpected result or interruption.
+
+**Approved effects.** The reviewer expects an empty authored diff. No additions, deletions, generated files, caches, downloads, tests, builds, AWS calls, costs, commits, pushes or deployments. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` calls. First record approval after verifying the baseline and relay the replacement hash. Then record the actual result, paths, handoff and open work. Preserve prior attempts.
+
+```diff
++| M2c / PLAN-REVIEW / r1 | restaurant_reviewer / <UTC> / APPROVE M2c.PLAN-REVIEW r1 | active | M2c.PLAN r1 passed | [Proposal](#approved-m2cplan-review-r1) | Pending |
++### Approved M2c.PLAN-REVIEW r1
++<Approved baseline, checks, commands, hunks and effects>
+```
+
+```diff
+-<Active attempt and pending review handoff>
++<Attempt status, actual paths and evidence link>
++### M2c.PLAN-REVIEW r1
++<UTC times, exits, hashes, case counts, findings and discrepancies>
++<Next proposal on pass, or specific blocker and owner>
+```
+
+### Approved M2c.PLAN r1
+
+The developer approved `APPROVE M2c.PLAN r1` for `restaurant_planner` only. The developer will request independent review personally. [M2a.REVIEW r1](#m2areview-r1) and [M2b.REVIEW r1](#m2breview-r1) passed. The last review confirmed 361 passing tests, 13 tables and 14 GSIs. M7b and M7d retain the live cross-year checks.
+
+**Opening baseline.** At `2026-12-15T16:12:19.5446665Z` the coordinator verified HEAD `7c3a545bbf0c58995b64eb784d53930c167c3f53`, a clean working tree, empty staging and absence of `docs/plans/M2c.md`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 fixed inputs in Git order | `68FE6DFEDA4245244C188DBC827E6055AEA8E128305350B514669217F430C09A` |
+| `docs/acceptance-ledger.md` | `B540359E90D2B03E53470501588A833C860FE2195741A5EEA17D070E6E504FEF` |
+| `docs/build-progress.md` | `EEC0C6D874379857A96D24D812EFF6D431305F8555EB19F23C35C2BBDC46EA8B` |
+
+**Approved changes.** Use `apply_patch` for the following three documents. No deletes.
+
+- The planner adds `docs/plans/M2c.md`. Compare the 69 independent contract rows with the registry, public OpenAPI and rendered gateway. Cover 41 Cognito and 28 NONE operations, guest bearer checks, exact casing, schemas, statuses and only the two documented locationId to id mappings. Include 51 unauthenticated OPTIONS declarations and 51 Lambda preflights before dispatch, all 120 aws_proxy POST bindings to api-handler:dev, develop, scoped invoke permission, CORS on successes and errors, exposed download names, PDF/XLS binary media and the whole-API tester policy. Validate CIDRs before writing output.
+- The planner edits `docs/acceptance-ledger.md` after DATA-VARIANT-SALES-HISTORY. Preserve the 197 existing rows. Append 209 permanent eight-column definitions with source, entry point, actor and credential, input, expected result and effects, planned test, pending local evidence, applicable deployment evidence or local-only reason, and approval link.
+- The coordinator edits `docs/build-progress.md` to record the active attempt and approval after verifying the baseline, then relays the exact approval and replacement progress hash. At close record actual paths, counts, hashes, results, discrepancies, handoff and open work. Preserve prior attempts.
+
+| New API-GW- cases | Count |
+|---|---:|
+| ROUTE- with existing declaration suffixes | 69 |
+| OPTIONS- and PREFLIGHT- with stable path names | 51 each |
+| SET, STAGE, AUTHORIZER, POLICY, BINARY, 4XX, 5XX | 7 |
+| CIDR- IPv4, equivalent IPv6, different prefix, empty, bad JSON, wrong shape, malformed, mixed invalid, IPv4 /0, IPv6 /0 | 10 |
+| PROXY- success, 404, domain error, unexpected 500, CSV, PDF, XLS | 7 |
+| FUNCTION- configuration, environment, role/policy and Linux build for each of three Lambdas | 12 |
+| WORKER-MAPPING, SWAGGER | 2 |
+
+**Sample hunks.** The closing edits depend on successful verification.
+
+```diff
++## M2c — gateway and functions
++| `API-GW-ROUTE-POST-REGISTER` · `POST /register` | M2c.TEST | Rendered gateway, anonymous visitor | NONE, preserve Registration and HTTP 200 Message, POST proxy to api-handler:dev. No invocation or writes. | GatewayContractTests.cs | Pending | Pending · stage inventory | [PLAN r1](build-progress.md#approved-m2cplan-r1) |
++| `API-GW-PREFLIGHT-REGISTER` · `OPTIONS /register` | M2c.TEST | API Lambda, browser without credentials | 200 before dispatch, origin *, allow POST, Authorization and Content-Type. No stored or emitted effects. | GatewayCorsTests.cs | Pending | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) |
+
++| M2c / PLAN / r1 | restaurant_planner / <UTC> / APPROVE M2c.PLAN r1 | active | M2a and M2b reviews passed | [Proposal](#approved-m2cplan-r1) | Pending |
++### Approved M2c.PLAN r1
++<Approved scope, baseline, hunks, commands and expected effects>
++- M2c.PLAN r1 passed. The gateway and functions plan and 209 definitions are ready for independent review.
++### M2c.PLAN r1
++<Actual paths, UTC times, counts, hashes, outcomes and discrepancies>
+-| M2c after [M2b.REVIEW r1](#m2breview-r1) | The gateway and functions plan is pending. | M2a and M2b passed independent review. M7b and M7d retain live cross-year filtering checks. | On developer request, `restaurant_planner` can propose M2c.PLAN r1. Execution requires separate approval. |
++| M2c.PLAN-REVIEW r1 | Independent plan review pending. | M7b and M7d retain live cross-year checks. | On request, `restaurant_reviewer` proposes the review. |
+```
+
+**Future work to describe only.** Under `service/tests/Restaurant.Tests/` target GatewayContractTests.cs, GatewayCorsTests.cs, GatewayRendererTests.cs, LambdaManifestTests.cs and SwaggerUiTests.cs. Use fresh synthetic fixtures and isolated renderer directories, a fake context, recording handlers, UTC `2030-01-07T10:00:00Z` where needed, and no external calls. Expect a known-path OPTIONS request to return 404 before implementation and the renderer, manifests, Linux targets and Swagger assets to be absent. Missing tools remain pending.
+
+Target `service/scripts/render-gateway.py`, API preflight and response handling in `service/dnapp/lambdas/api-handler/` and each Lambda’s lambda_config.json, deployment_resources.json, .csproj and packages.lock.json. Cover exact handlers, dotnet10, linux-x64, 128 MB, 100 seconds, 512 MB, published dev aliases, log retention, case-sensitive environment maps, scoped Lambda roles and policies, and worker-only SQS mapping with batch 10, window 0 and ReportBatchItemFailures. Check existing M2b table and index bindings. Plan `service/swagger-ui/{index.html,error.html,swagger-ui.css,swagger-ui-bundle.js,swagger-ui-standalone-preset.js}` from `swagger-ui-dist@4.5.0` with the stage-bound definition supplied at M8e.
+
+Future Git Bash checks use the synthetic account 000000000000 in us-west-2 and the ignored renderer output.
+
+```bash
+cd service
+AWS_REGION=us-west-2 TF_VAR_account_id=000000000000 POOL_ID=us-west-2_example \
+TEST_CIDRS='["192.0.2.10/32"]' python3.11 scripts/render-gateway.py
+jq -e '.info.title == "restaurant-backend-api" and (.paths | length) == 51' restaurant_oas_v3.json
+dotnet restore Restaurant.slnx --locked-mode
+dotnet build Restaurant.slnx --no-restore --no-incremental
+dotnet test tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build
+```
+
+Syndicate owns the backend and mapping. M2d Terraform owns identity, buckets, private browser origin, queues, redrive and Scheduler targeting the unqualified sender. M8–M9 retain deployed access, preflight, binaries, worker, DLQ and scheduled delivery evidence. D1, D8 and D9 remain open for release access, deployment inputs and controlled mail. No planning blocker or contract change was proposed.
+
+**PLAN verification.** Repeat the inventory at opening, handoff and close. Expect only the declared progress edit at handoff.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+[DateTime]::UtcNow.ToString('o')
+git @g rev-parse HEAD
+git @g status --short --untracked-files=all
+$fixed = git @g ls-files .agents/skills .codex/agents/restaurant-planner.toml .gitignore AGENTS.md 'docs/build-plan/*.md' docs/plans/M2a.md docs/plans/M2b.md global.json service
+$rows = foreach ($p in $fixed) { "$p $((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)" }
+$sha = [Security.Cryptography.SHA256]::Create()
+$rows.Count
+[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+Get-FileHash docs/acceptance-ledger.md,docs/build-progress.md | Format-List Path,Hash
+Test-Path -LiteralPath docs/plans/M2c.md
+```
+
+Read back the plan and definitions against the contract and platform sections. Check the original ledger prefix, all 69 methods and 51 path mappings, case groups, eight-column rows, links and scope.
+
+```powershell
+Get-Content -Encoding UTF8 docs/plans/M2c.md,docs/acceptance-ledger.md
+$ids = Select-String -Path docs/acceptance-ledger.md -Pattern '^\| `((?:DATA|API)-[A-Z0-9-]+)`' |
+  ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+$ids | Where-Object { $_ -like 'API-GW-*' } | Group-Object { ($_ -split '-')[2] }
+Select-String -Path docs/acceptance-ledger.md -Pattern '^\| `API-GW-' |
+  Where-Object { ($_.Line -split '\|').Count -ne 10 }
+git @g diff --check
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g ls-files --others --exclude-standard
+Select-String -Path docs/plans/M2c.md -Pattern '[ \t]+$'
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/plans/M2c.md,docs/acceptance-ledger.md,docs/build-progress.md
+```
+
+Expect 406 unique IDs, zero malformed new rows, two tracked Markdown edits, one new plan, empty staging, unchanged fixed inputs and no whitespace errors. Stop on changed inputs, extra paths, unexpected results or interruption. PLAN has no downloads, generated outputs, test runs, service changes, AWS access, commits, pushes or deployments.
 
 ### Approved M2b.REVIEW r1
 
@@ -5368,6 +5544,37 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2c.PLAN-REVIEW r1
+
+**Passed with no findings.** The independent offline review confirmed that the [M2c plan](plans/M2c.md) and [ledger definitions](acceptance-ledger.md#m2c--gateway-and-functions) match the approved scope and packet. The reviewer changed no files. The coordinator edited only `docs/build-progress.md` to record approval, results and the next step.
+
+The coordinator verified the [opening baseline](#approved-m2cplan-review-r1) at `2026-12-15T16:39:25.8731105Z`, recorded approval and verified the handoff at `16:40:14.1757228Z`. The coordinator relayed `APPROVE M2c.PLAN-REVIEW r1` and the replacement progress hash to `restaurant_reviewer`. The review ran from `16:40:32.4998286Z` to `16:42:42.4192601Z`. The coordinator confirmed the closing inventory at `16:43:04.9249192Z`. All command blocks exited 0.
+
+| Reviewed cases and evidence | Observation |
+|---|---|
+| Ledger lines 347–658 | The 197 prior definitions were unchanged. All 209 new `API-GW-*` rows have eight columns. All 406 IDs are unique. All 209 local observations remain pending. Of these, 194 also require deployed evidence and 15 explain why they are local only. |
+| `API-GW-ROUTE-*`, `API-GW-OPTIONS-*`, `API-GW-PREFLIGHT-*` at ledger lines 359–592 and plan lines 35–48 | The eight operation tables and `api-contract.md` lines 365–390 agree with the 69 operations. The split is 41 Cognito and 28 NONE, including five guest methods with application authentication. Only ledger lines 381 and 385 map `locationId` to `id`. Each of 51 public paths has a separate OPTIONS declaration and Lambda preflight case. The plan covers all 120 integrations, alias, stage and authorization. |
+| Gateway properties, `API-GW-CIDR-*` and `API-GW-PROXY-*` at ledger lines 600–637 | The plan covers seven properties, ten CIDR outcomes and seven proxy responses. `API-GW-STAGE` checks the integration ARN locally. M8c must verify effective invoke permission under `platform.md` line 630. Source inspection of `RouteDispatcher.cs` lines 37–38 and `RouteRegistry.cs` lines 127–131 supports the expected initial 404 for `API-GW-PREFLIGHT-REGISTER`. The target is 200 before dispatch. |
+| `API-GW-FUNCTION-*`, `API-GW-WORKER-MAPPING` and `API-GW-SWAGGER` at ledger lines 645–658 and plan lines 58–101 | The twelve function cases, worker mapping and Swagger case match the packet. The review traced three entry points, 27 API bindings, worker and sender bindings, 13 tables, 14 GSIs, IAM, Linux targets and resource ownership. |
+
+HEAD, the 49 fixed inputs, plan and ledger retained their opening hashes. The progress SHA-256 after approval and through reviewer close was `821A668C685D0547F36F77906D1226FA4C77F61B29C2332240955A92078E9728`. Git showed the two existing unstaged Markdown edits and the untracked plan. Staging was empty. Whitespace checks passed with LF-to-CRLF notices for both tracked Markdown files.
+
+There were no discrepancies or interruptions. No tests, builds, downloads, generation or AWS calls ran. Live delivery, redrive, hosting and access remain pending. M7b and M7d retain the live cross-year checks. D1, D8 and D9 remain open. On developer request, `restaurant_tests` can propose M2c.TEST r1.
+
+### M2c.PLAN r1
+
+**Passed.** The coordinator verified the [approved baseline](#approved-m2cplan-r1) at `2026-12-15T16:12:19.5446665Z`, recorded the approval and confirmed the sole progress edit at `16:13:25.1181117Z`. The coordinator relayed `APPROVE M2c.PLAN r1` and the replacement progress hash to `restaurant_planner`. The planner verified the handoff at `16:13:41.7091126Z` and the closing inventory at `16:17:16.2883731Z`. The coordinator repeated the inventory and document checks at `16:17:36.5009871Z`. The command blocks exited 0.
+
+| Actual path | Change | SHA-256 at planner close |
+|---|---|---|
+| [docs/plans/M2c.md](plans/M2c.md) | Planner added the gateway and functions plan. | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| [docs/acceptance-ledger.md](acceptance-ledger.md#m2c--gateway-and-functions) | Planner retained 197 definitions and appended 209. | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| `docs/build-progress.md` | Coordinator recorded approval and later added this result. The hash covers the handoff before the closing edit. | `355175D01E0FD54E4FBBE29F9B976919074B1EF7606B9EADA03C4CE59A295BA5` |
+
+The ledger contained 406 unique IDs. All 209 new rows had eight columns. The 69 route definitions matched the source operations, with 41 Cognito and 28 NONE. The two approved location mappings yielded 51 public paths, each with a separate OPTIONS declaration and Lambda preflight case. The remaining definitions covered seven gateway properties, ten CIDR outcomes, seven proxy responses, twelve function checks, one worker mapping and one Swagger check. All M2c observations remain pending.
+
+HEAD and all 46 fixed inputs matched the opening baseline. Git reported two tracked edits, one untracked plan, empty staging and no whitespace errors. Git issued LF-to-CRLF notices for both tracked Markdown files. No discrepancies, service changes, test runs, downloads, generation or cloud actions occurred. The developer will request independent review separately.
+
 ### M2b.REVIEW r1
 
 **Passed with no findings.** The [approved independent review](#approved-m2breview-r1) verified the implementation, tests and locks. The offline run passed 361 tests with zero failures and zero skips. All local M2b checks are complete.
@@ -7311,4 +7518,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2c after [M2b.REVIEW r1](#m2breview-r1) | The gateway and functions plan is pending. | M2a and M2b passed independent review. M7b and M7d retain live cross-year filtering checks. | On developer request, `restaurant_planner` can propose M2c.PLAN r1. Execution requires separate approval. |
+| M2c.TEST r1 | The 209 local observations await authored tests. | The plan passed review. M7b and M7d retain live cross-year checks. | On developer request, `restaurant_tests` proposes M2c.TEST r1 for separate approval. |
