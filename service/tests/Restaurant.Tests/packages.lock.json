@@ -85,6 +85,19 @@
           "Fare": "[2.1.1, 3.0.0)"
         }
       },
+      "AWSSDK.Core": {
+        "type": "Transitive",
+        "resolved": "4.0.101",
+        "contentHash": "7Q0z0fLpy+w6h4G5z/qZ6PYGzZ0DgYjYkVdGMnhtjkgQaKX+Sjm0YxfFxFILRewxC4o6wwnrbvwaSj41LgRRfg=="
+      },
+      "AWSSDK.DynamoDBv2": {
+        "type": "Transitive",
+        "resolved": "4.0.1.5",
+        "contentHash": "dEB4cpExECcw+Gx8RJaVQXxvyHvZflcu2w3W8K507ofYWjOiPf6F6ibESDgjZf4CuqcCP9tdgp5uzusm1PHm/Q==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.0.9, 5.0.0)"
+        }
+      },
       "Castle.Core": {
         "type": "Transitive",
         "resolved": "5.1.1",
@@ -199,6 +212,8 @@
       "apihandler": {
         "type": "Project",
         "dependencies": {
+          "AWSSDK.Core": "[4.0.101, )",
+          "AWSSDK.DynamoDBv2": "[4.0.1.5, )",
           "Amazon.Lambda.APIGatewayEvents": "[2.4.0, )",
           "Amazon.Lambda.Core": "[2.2.0, )",
           "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"

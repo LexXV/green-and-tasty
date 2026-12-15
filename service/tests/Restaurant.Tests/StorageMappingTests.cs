@@ -462,5 +462,21 @@ internal sealed class StorageFixture(string caseId)
         var decoded = Mapper("Decode", MapType, entityType).Invoke(null, [RawMap(row)]);
         Assert.NotNull(decoded);
         CheckEntity(row, decoded!);
+        if (name == "ReportHistory")
+        {
+            string[] excluded = row["reportType"] is Code { Number: 0 }
+                ? ["AvgCuisineFeedback", "MinCuisineFeedback", "Revenue",
+                   "DeltaAvgCuisineFeedback", "DeltaRevenue"]
+                : ["WaiterId", "WaiterName", "WaiterEmail", "WorkingHours",
+                   "AvgServiceFeedback", "MinServiceFeedback",
+                   "DeltaAvgServiceFeedback", "DeltaTotalOrders"];
+            var type = decoded!.GetType();
+            foreach (var member in excluded)
+            {
+                var property = type.GetProperty(member, BindingFlags.Public | BindingFlags.Instance);
+                if (property?.GetValue(decoded) is not null)
+                    throw new XunitException($"{caseId} decoded unexpected {type.Name}.{member}.");
+            }
+        }
     }
 }

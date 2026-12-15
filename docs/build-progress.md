@@ -61,6 +61,22 @@
 - M2b.PLAN-REVIEW r5 passed with no findings. The reviewer confirmed both weekly periods and manual location filtering in DATA-REPO-REPORTS and completed the interrupted storage plan review. On developer request, `restaurant_tests` proposes M2b.TEST r1. All 88 DATA cases remain pending.
 - M2b.TEST r1 passed its expected-failure check. The manifest probe identified the missing file. All 273 existing tests passed and the 88 new DATA tests failed at the expected missing inputs. The developer will request M2b.TEST-REVIEW r1 directly.
 - M2b.TEST-REVIEW r1 stopped on a missing check in `DATA-MAP-REPORTS-HISTORY` and `DATA-VARIANT-SALES-HISTORY`. Decoded records can contain values from the other report type. On developer request, `restaurant_tests` proposes M2b.TEST r2. The remaining review and replay are pending before BUILD.
+- M2b.TEST r2 passed its expected-failure check. Both history cases now check for populated fields from the other report type after decoding. The missing mapper prevented execution of those assertions. On developer request, `restaurant_reviewer` proposes M2b.TEST-REVIEW r2 to recheck the correction and complete the interrupted inspection and replay.
+- M2b.TEST-REVIEW r2 passed with no findings. The reviewer confirmed both history corrections by inspection and matched all 88 expected failures by ID. The 273 existing tests passed. All 88 DATA observations remain pending implementation. On developer request, `restaurant_builder` proposes M2b.BUILD r1.
+- M2b.BUILD r1 stopped during the API lock refresh. The two approved SDK references and the API lock diff are present. The restore exit is unknown. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA cases remain pending. On developer request, `restaurant_builder` proposes M2b.BUILD r2 from the observed state.
+- M2b.BUILD r2 stopped at the locked API restore request. The tool returned no session ID or exit code. The r1 API files, reviewed test edit and test lock are unchanged. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA cases remain pending. On developer request, `restaurant_builder` proposes M2b.BUILD r3.
+- M2b.BUILD r3 stopped at the locked API restore request. The tool reported an interruption after 178.3 seconds and returned no cell ID, session ID or exit code. The closing inventory matched the handoff. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA cases remain pending. On developer request, `restaurant_builder` proposes M2b.BUILD r4.
+- M2b.BUILD r4 is blocked. The developer directed the coordinator to interrupt the builder after its preparation notice. API restore dispatch and completion remain unknown. The closing inventory matched the handoff. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA cases remain pending. A retry requires a separate proposal and approval.
+- M2b.BUILD r5 reached its 180-second request limit. The coordinator interrupted the builder. The API restore has no confirmed dispatch or exit. The closing inventory matched the handoff. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA observations remain pending. A retry requires a separate proposal and approval.
+- M2b.BUILD r6 stopped before launch. Windows denied the process query needed to identify an earlier API restore. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA observations remain pending. A retry requires a separate proposal and approval.
+- M2b.BUILD r7 verified the API lock and stopped before the test lock refresh. The SDK reported installing an HTTPS development certificate outside the approved outputs. M2b.TEST-REVIEW r2 remains the last passing step. All 88 DATA observations remain pending. A new revision needs separate approval.
+- M2b.BUILD r8 stopped at `DATA-REPO-REPORTS`. The build and manifest probe passed. The full suite returned 360 passes and one failure. The previous weekly report range returned zero of two expected rows. Both manual ranges remain unobserved. M2b.TEST-REVIEW r2 remains the last passing step. The next proposal needs a separate developer request.
+- [M2b.TEST r3](#m2btest-r3) completed the read-only investigation. The recorder compares encoded UTC timestamps as strings. The saved evidence omits the encoded values and comparison results for the period spanning New Year. `DATA-REPO-REPORTS` remains failed and M2b.BUILD remains blocked. On developer request, `restaurant_tests` can propose a separate diagnostic check of those values.
+- [M2b.TEST r4](#m2btest-r4) reproduced the exclusion of both endpoints in one isolated probe. The month-first SDK strings put the December lower bound after the January upper bound in ordinal order. `DATA-REPO-REPORTS` remains failed and BUILD remains blocked. On developer request, `restaurant_tests` can propose M2b.TEST r5 for the recorder and fixture.
+- [M2b.TEST r5](#m2btest-r5) passed all 13 repository cases. The recorder now checks the encoded report bounds and compares UTC instants. Both weekly and both manual periods passed. M2b.BUILD r8 remains blocked. On developer request, `restaurant_reviewer` can propose M2b.TEST-REVIEW r3 for the revised test.
+- [M2b.TEST-REVIEW r3](#m2btest-review-r3) passed with no findings. The independent replay passed all 13 repository cases, including all four report scans. BUILD r8 remains blocked pending a full-suite retry. On developer request, `restaurant_builder` can propose M2b.BUILD r9.
+- [M2b.BUILD r9](#m2bbuild-r9) passed all 361 local tests, including all 88 storage cases. The full run confirmed the recorder correction in `DATA-REPO-REPORTS`. On developer request, `restaurant_reviewer` can propose M2b.REVIEW r1 for independent review.
+- [M2b.REVIEW r1](#m2breview-r1) passed with no findings. The independent run passed all 361 tests and matched every local DATA case once. M7b and M7d retain verification of live cross-year filtering. On developer request, `restaurant_planner` can propose M2c.PLAN r1 for the gateway and functions.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -149,6 +165,1188 @@
 | M2b / M2b.PLAN-REVIEW / r5 | restaurant_reviewer / approval verified 2026-12-14T16:01:47.0469759Z / APPROVE M2b.PLAN-REVIEW r5 | passed | M2b.PLAN r5 passed. Opening baseline matched. | Approved M2b.PLAN-REVIEW r5 below. | The reviewer confirmed DATA-REPO-REPORTS and completed the independent review with no findings or changed paths. The coordinator edited only `docs/build-progress.md`. |
 | M2b / M2b.TEST / r1 | restaurant_tests / 2026-12-15T07:47:07.0388573Z / APPROVE M2b.TEST r1 | passed (expected failure) | M2b.PLAN-REVIEW r5 passed. Opening baseline matched. | Approved M2b.TEST r1 below. | The author added three storage test files. The coordinator verified their hashes at 2026-12-15T07:56:27.7798548Z and edited only `docs/build-progress.md`. See Check results for the 88 expected failures. |
 | M2b / M2b.TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-15T08:08:24.2149375Z / APPROVE M2b.TEST-REVIEW r1 | correction required | M2b.TEST r1 passed its expected-failure check. Opening baseline matched. | Approved M2b.TEST-REVIEW r1 below. | The reviewer found that two history tests allow fields from the other report type after decoding. The coordinator verified the closing inventory at 2026-12-15T08:10:43.2291524Z and edited only `docs/build-progress.md`. |
+| M2b / M2b.TEST / r2 | restaurant_tests / 2026-12-15T08:41:12.2436867Z / APPROVE M2b.TEST r2 | passed (expected failure) | M2b.TEST-REVIEW r1 finding. Opening baseline matched. | Approved M2b.TEST r2 below. | The author edited `StorageMappingTests.cs` for both decoded history variants. The coordinator verified the diff and hashes at 2026-12-15T08:44:00.2598095Z and edited only `docs/build-progress.md`. All 88 failures matched r1 by ID. |
+| M2b / M2b.TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-15T08:50:27.6060091Z / APPROVE M2b.TEST-REVIEW r2 | passed | M2b.TEST r2 passed its expected-failure check. Opening baseline matched. | Approved M2b.TEST-REVIEW r2 below. | The reviewer completed inspection and replay with no findings or source changes. The coordinator verified the closing inventory at 2026-12-15T08:53:40.7158906Z and edited only `docs/build-progress.md`. |
+| M2b / M2b.BUILD / r1 | restaurant_builder / 2026-12-15T09:10:59.7921758Z / APPROVE M2b.BUILD r1 | blocked | M2b.TEST-REVIEW r2 passed. The opening inventory and hashes matched. | Approved M2b.BUILD r1 below. | The API project and API lock changed. The coordinator edited only `docs/build-progress.md`. The first restore returned no exit code. The coordinator verified the partial diff at 2026-12-15T10:15:07.1521086Z. |
+| M2b / M2b.BUILD / r2 | restaurant_builder / 2026-12-15T11:52:30.3431195Z / APPROVE M2b.BUILD r2 | blocked | M2b.TEST-REVIEW r2 passed. The partial r1 diff and opening hashes matched. | [Approved M2b.BUILD r2](#approved-m2bbuild-r2) | The coordinator edited only `docs/build-progress.md`. The API restore request returned no session ID or result. The closing inventory matched the handoff. See [M2b.BUILD r2](#m2bbuild-r2). |
+| M2b / M2b.BUILD / r3 | restaurant_builder / 2026-12-15T12:06:59.3557163Z / APPROVE M2b.BUILD r3 | blocked | M2b.TEST-REVIEW r2 passed. The r2 closing inventory and proposed r3 baseline matched. | [Approved M2b.BUILD r3](#approved-m2bbuild-r3) | Only the coordinator edited `docs/build-progress.md`. The locked API restore request was interrupted without a result. The closing inventory matched the handoff. See [M2b.BUILD r3](#m2bbuild-r3). |
+| M2b / M2b.BUILD / r4 | restaurant_builder / 2026-12-15T12:17:36.0512667Z / APPROVE M2b.BUILD r4 | blocked | M2b.TEST-REVIEW r2 passed. The r3 closing inventory and proposed r4 baseline matched. | [Approved M2b.BUILD r4](#approved-m2bbuild-r4) | The developer requested interruption. Only the coordinator edited `docs/build-progress.md`. The locked API restore remains pending. See [M2b.BUILD r4](#m2bbuild-r4). |
+| M2b / M2b.BUILD / r5 | restaurant_builder / 2026-12-15T12:29:37.7774778Z / APPROVE M2b.BUILD r5 | blocked | M2b.TEST-REVIEW r2 passed. The r4 closing inventory and proposed r5 baseline matched. | [Approved M2b.BUILD r5](#approved-m2bbuild-r5) | Only the coordinator edited `docs/build-progress.md`. The locked API restore request reached the 180-second limit without a result. See [M2b.BUILD r5](#m2bbuild-r5). |
+| M2b / M2b.BUILD / r6 | restaurant_builder / 2026-12-15T12:42:02.1985103Z / APPROVE M2b.BUILD r6 | blocked | M2b.TEST-REVIEW r2 passed. The r5 closing inventory, r6 baseline and 29 cached archives matched. | [Approved M2b.BUILD r6](#approved-m2bbuild-r6) | Only the coordinator edited `docs/build-progress.md`. Windows denied access to the process details needed to identify an earlier restore. See [M2b.BUILD r6](#m2bbuild-r6). |
+| M2b / M2b.BUILD / r7 | restaurant_builder / 2026-12-15T12:50:09.7638105Z / APPROVE M2b.BUILD r7 | blocked | M2b.TEST-REVIEW r2 passed. The r6 closing inventory, r7 baseline and 29 cached archives matched. | [Approved M2b.BUILD r7](#approved-m2bbuild-r7) | Only the coordinator edited `docs/build-progress.md`. The locked API restore passed. The SDK reported an unexpected certificate installation. See [M2b.BUILD r7](#m2bbuild-r7). |
+| M2b / M2b.BUILD / r8 | restaurant_builder / 2026-12-15T13:02:04.0435573Z / APPROVE M2b.BUILD r8 | blocked | M2b.TEST-REVIEW r2 passed. The r7 API restore exited 0. The approved inputs, archives and r7 logs matched. | [Approved M2b.BUILD r8](#approved-m2bbuild-r8) | The builder refreshed the test lock and added the four storage files. The coordinator edited the progress log and ledger. [M2b.BUILD r8](#m2bbuild-r8) stopped at DATA-REPO-REPORTS with 360 passes and one failure. |
+| M2b / M2b.TEST / r3 | restaurant_tests / 2026-12-15T13:27:09.6693202Z / APPROVE M2b.TEST r3 | passed (investigation only) | M2b.TEST-REVIEW r2 passed. M2b.BUILD r8 stopped at DATA-REPO-REPORTS. The opening baseline matched. | [Approved M2b.TEST r3](#approved-m2btest-r3) | The coordinator edited only `docs/build-progress.md`. The author changed no files. [M2b.TEST r3](#m2btest-r3) identified the missing comparison evidence. BUILD remains blocked. |
+| M2b / M2b.TEST / r4 | restaurant_tests / 2026-12-15T13:36:03.4576679Z / APPROVE M2b.TEST r4 | passed (diagnostic only) | TEST r3 identified missing values. BUILD r8 blocked. | [Approved M2b.TEST r4](#approved-m2btest-r4) | The coordinator edited only `docs/build-progress.md`. The author changed no files. [M2b.TEST r4](#m2btest-r4) reproduced both endpoint exclusions. |
+| M2b / M2b.TEST / r5 | restaurant_tests / 2026-12-15T14:42:22.8002136Z / APPROVE M2b.TEST r5 | passed (filtered run) | TEST r4 reproduced the recorder failure. BUILD r8 blocked. | [Approved M2b.TEST r5](#approved-m2btest-r5) | The author edited `StorageRepositoryTests.cs`. The coordinator edited `docs/build-progress.md`. [M2b.TEST r5](#m2btest-r5) passed all 13 repository cases, including all four report scans. |
+| M2b / M2b.TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-15T14:55:21.2680577Z / APPROVE M2b.TEST-REVIEW r3 | passed | TEST r5 passed the filtered run. BUILD r8 remains blocked. The opening baseline matched. | [Approved M2b.TEST-REVIEW r3](#approved-m2btest-review-r3) | The reviewer changed no authored files and found no issues. The coordinator edited only `docs/build-progress.md`. [M2b.TEST-REVIEW r3](#m2btest-review-r3) passed all 13 repository cases. |
+| M2b / M2b.BUILD / r9 | restaurant_builder / 2026-12-15T15:06:44.1944428Z / APPROVE M2b.BUILD r9 | passed | TEST-REVIEW r3 passed. The opening baseline matched. | [Approved M2b.BUILD r9](#approved-m2bbuild-r9) | The builder changed no authored files. The coordinator edited `docs/build-progress.md` and `docs/acceptance-ledger.md`. [M2b.BUILD r9](#m2bbuild-r9) passed 361 tests with zero failures or skips. |
+| M2b / M2b.REVIEW / r1 | restaurant_reviewer / 2026-12-15T15:24:37.0296866Z / APPROVE M2b.REVIEW r1 | passed | BUILD r9 passed. The opening baseline matched. | [Approved M2b.REVIEW r1](#approved-m2breview-r1) | The reviewer changed no authored files and found no issues. The coordinator edited only `docs/build-progress.md`. [M2b.REVIEW r1](#m2breview-r1) passed 361 tests, including all 88 storage cases. |
+
+### Approved M2b.REVIEW r1
+
+The developer approved `APPROVE M2b.REVIEW r1` for `restaurant_reviewer` only. [PLAN-REVIEW r5](#m2bplan-review-r5) and [TEST-REVIEW r3](#m2btest-review-r3) passed. [BUILD r8](#m2bbuild-r8) supplied the implementation and locks and failed the cross-year report case. [TEST r5](#m2btest-r5) corrected the recorder. [BUILD r9](#m2bbuild-r9) passed all 361 local tests.
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with zero staged paths. Let `$a` stand for `service/dnapp/lambdas/api-handler` and `$t` for `service/tests/Restaurant.Tests`. The seven unstaged edits are `docs/acceptance-ledger.md`, `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json`, `$t/StorageMappingTests.cs`, `$t/StorageRepositoryTests.cs` and `$t/packages.lock.json`. The four untracked files are `service/deployment_resources.json`, `$a/Storage/Entities.cs`, `$a/Storage/RepositoryContracts.cs` and `$a/Storage/StorageMappings.cs`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 inputs in [TEST r5 inventory order](#approved-m2btest-r5) | `CCC6CCFCABBCC277AD2CFF56FB03DC84C5C073B6A289081FF7A01E2BD5804A0D` |
+| 48 inputs excluding the ledger | `8CA01EE715EAD70978A854B047DEC99714E03EE3C013666AAA8A513213683299` |
+| `docs/build-progress.md` | `7343F38F517260BC8A4819832F37EBA66F5B165A7097DC7DF4815397F57EDA63` |
+| `docs/acceptance-ledger.md` | `B540359E90D2B03E53470501588A833C860FE2195741A5EEA17D070E6E504FEF` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+**Inventory.** Repeat the [TEST r5 procedure](#approved-m2btest-r5) for `$g`, `$inputs`, `$rows` and `Get-InputManifestHash` before recording approval, at handoff and at close. The coordinator must reverse only this insertion in memory to reproduce the opening progress hash and relay the replacement hash. Keep it through reviewer close.
+
+```powershell
+git @g rev-parse HEAD
+git @g status --short --untracked-files=all
+git @g ls-files -- service
+Get-InputManifestHash $rows
+Get-InputManifestHash ($rows | Where-Object { $_ -notlike '*docs/acceptance-ledger.md' })
+Get-FileHash -LiteralPath 'docs/build-progress.md','docs/acceptance-ledger.md','.codex/agents/restaurant-reviewer.toml','.agents/skills/restaurant-platform-proof/SKILL.md' -Algorithm SHA256
+git @g diff --check
+git @g diff -- service docs/acceptance-ledger.md docs/build-progress.md
+```
+
+**Independent inspection.** Use `Get-Content -LiteralPath … -Encoding UTF8`, `Select-String -LiteralPath … -Encoding UTF8`, `ConvertFrom-Json` for locks and the Git diff above. Read the untracked files directly. Compare approved BUILD and TEST revisions, the [storage plan](plans/M2b.md), schema, API consumers, acceptance fixtures and 88 DATA definitions with the actual implementation and three storage tests.
+
+- Check Syndicate ownership, duplicate and case-sensitive names, 13 tables, 14 table-qualified GSIs, key order and types, `ALL` projections, on-demand GuestSessions, 1/1 provisioned capacity elsewhere, disabled TTL and autoscaling.
+- Trace 13 mappings in both directions against independent raw fixtures, 25 numeric codes and nine variants. Check SDK UTC timestamps, optional fields, saved awards, owner quantities, digest-only identity and exclusive history variants.
+- Check 13 typed repository interfaces, bindings, complete keys, continuation through empty pages, eventual GSI reads, cross-customer line counts, conditional submission, unread notice success and failure, feedback creation and preservation on edit, and report scans.
+- Check `AWSSDK.Core` 4.0.101 and `AWSSDK.DynamoDBv2` 4.0.1.5, API direct and test transitive lock entries, matching content hashes, Core constraint `[4.0.0.9, 5.0.0)` and unchanged job locks. Inspect the r8 failure and r9 recovery against the corrected tests.
+
+Use fresh synthetic fixtures and recorders, baseline `2030-01-07T10:00:00Z`, feedback at `2030-01-10T13:31:00Z` and one second later, and reports at `2030-01-11T08:00:00Z`. Check W's January 10 UTC midnight key and both inclusive periods, January 4–11, 2030 and December 27, 2029–January 3, 2030. Each scan must preserve encoded bounds across three pages and exclude outside rows. Weekly scans require strong consistency on every page and both W/L and V/M. Manual scans retain L and return W/L alone. M7b and M7d retain verification of live filtering.
+
+**Local verification.** Only after inspection passes, reuse the [TEST r5 seven process settings and directory checks](#approved-m2btest-r5) before each launch with `service/obj/m2b-r8/home` and `service/obj/m2b-r8/packages`. Verify the local package source with `Test-Path -LiteralPath 'C:\Users\Admin\.nuget\packages' -PathType Container`. Run each command once, in order, from the repository root with ordinary sandbox permissions and a 150-second limit per command. Capture UTC times and `$LASTEXITCODE` immediately after each command.
+
+```powershell
+$dn = 'C:/Program Files/dotnet/dotnet.exe'
+& $dn restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+& $dn build service/Restaurant.slnx --no-restore --no-incremental
+& $dn test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect three zero exits, four projects built with zero warnings or errors, 361 passes and zero failures or skips. Reconcile 273 existing tests and 88 unique DATA IDs in memory against the ledger, including 28 manifest, 47 mapping and 13 repository cases. Match `DATA-MANIFEST-SET` by method and trait. Separate inspection evidence from runner output. Allow known Git line-ending and VSTest temporary-directory notices.
+
+Allow ignored project `obj/`, `bin/Debug/net10.0/`, generated MSBuild and NuGet files, assemblies, PDBs, runtime files, local CLI and package caches and temporary runner artifacts. Verify all 49 input hashes remain unchanged at close, including restored asset contents, four locks and r8 suite evidence. No downloads, shared cache writes, new evidence files, certificate or PATH changes, credentials, application writes, HTTP, AWS calls, commit, push or deployment. Account and region are inapplicable.
+
+**Authored paths.** The expected reviewer source diff is empty. The coordinator edits only `docs/build-progress.md` using `apply_patch` twice. Preserve the ledger and prior attempts. Verify closing inventory, hashes, progress diff and whitespace.
+
+```diff
++| M2b / M2b.REVIEW / r1 | restaurant_reviewer / <UTC> / APPROVE M2b.REVIEW r1 | active | BUILD r9 passed | [Approved M2b.REVIEW r1](#approved-m2breview-r1) | Pending |
++### Approved M2b.REVIEW r1
++<approved scope, hashes, commands and output limits>
+@@ after reviewer return, update Current handoff, Session attempts, Check results and Open work
++### M2b.REVIEW r1
++<actual paths, UTC times, hashes, exits, warnings, counts, case evidence by ID, findings and pending checks>
+```
+
+Stop on a finding, drift, extra path, missing input, changed scope or command, interruption, timeout, missing exit or unexpected result. Report evidence through the stop with file and line references. Leave unobserved checks pending. No fix, retry or next step is included.
+
+### Approved M2b.BUILD r9
+
+The developer approved `APPROVE M2b.BUILD r9` for `restaurant_builder` to retry the full local suite once. [BUILD r8](#m2bbuild-r8) passed the locked restore, nonincremental build and manifest probe. The suite passed 360 tests and failed `DATA-REPO-REPORTS`. [TEST r5](#m2btest-r5) corrected the recorder. [TEST-REVIEW r3](#m2btest-review-r3) independently passed all 13 repository cases with no findings.
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with zero staged paths. Let `$a` stand for `service/dnapp/lambdas/api-handler` and `$t` for `service/tests/Restaurant.Tests`. The seven unstaged edits are `docs/acceptance-ledger.md`, `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json`, `$t/StorageMappingTests.cs`, `$t/StorageRepositoryTests.cs` and `$t/packages.lock.json`. The four untracked files are `service/deployment_resources.json`, `$a/Storage/Entities.cs`, `$a/Storage/RepositoryContracts.cs` and `$a/Storage/StorageMappings.cs`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 inputs in [TEST r5 inventory order](#approved-m2btest-r5) | `FF9924BD148D27F8F15A7050C4999C40FC894E9A0270143CFC88973A7AF6D9E8` |
+| 48 inputs excluding the ledger | `8CA01EE715EAD70978A854B047DEC99714E03EE3C013666AAA8A513213683299` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `docs/build-progress.md` | `B955820365CB930CEBFD7889A9C6F0F5C4170339C93242ED2002B2A1BBBDAAAA` |
+| `docs/acceptance-ledger.md` | `7B8C6F8F0B2F61E4427C42B124A8153B0A97F9D5C7BA4139C4D7AF68450244B3` |
+| `$t/StorageRepositoryTests.cs` | `95D41A4228F8EFB3A81052E402B26A31CF744241964964C2059F622E3BB31764` |
+
+**Inventory and checks.** Repeat the [TEST r5 PowerShell inventory and hashing procedure](#approved-m2btest-r5) before recording approval, at handoff and at builder close. Use the same path variables and ordered input list. Calculate the 48-input hash by excluding the ledger. The coordinator verifies the exact approval insertion in memory and relays the replacement progress hash. Keep it through builder close.
+
+```powershell
+git @g rev-parse HEAD
+git @g status --short --untracked-files=all
+git @g ls-files -- service
+Get-InputManifestHash $rows
+Get-InputManifestHash ($rows | Where-Object { $_ -notlike '*docs/acceptance-ledger.md' })
+Get-FileHash -LiteralPath '.codex/agents/restaurant-builder.toml','docs/build-progress.md','docs/acceptance-ledger.md',"$t/StorageRepositoryTests.cs","$t/StorageMappingTests.cs" -Algorithm SHA256
+git @g diff --check
+git @g diff -- docs/build-progress.md docs/acceptance-ledger.md "$t/StorageRepositoryTests.cs"
+```
+
+**One local run.** Reuse the seven [TEST r5 process settings and directory checks](#approved-m2btest-r5) with `service/obj/m2b-r8/home` and `service/obj/m2b-r8/packages`. Run once from the repository root under ordinary sandbox permissions with a 150-second limit. Build from the reviewed sources with existing restored assets.
+
+```powershell
+$dn = 'C:/Program Files/dotnet/dotnet.exe'
+& $dn test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore --logger "console;verbosity=detailed"
+$LASTEXITCODE
+```
+
+Expect exit 0, zero compiler warnings or errors, 361 passes, zero failures and zero skips. Reconcile 273 existing tests and 88 distinct DATA IDs against the ledger. Expect 28 manifest, 47 mapping and 13 repository cases. Identify `DATA-MANIFEST-SET` by method and trait. Allow the known VSTest temporary-directory notice and Git line-ending notices.
+
+Use fresh synthetic fixtures and recorders, the baseline clock at `2030-01-07T10:00:00Z`, feedback at `2030-01-10T13:31:00Z` and one second later, and reports at `2030-01-11T08:00:00Z`. In `DATA-REPO-REPORTS`, check January 4–11, 2030 and December 27, 2029–January 3, 2030 inclusively. Expect W/L and V/M on strongly consistent weekly scans and only W/L on manual scans. Continue across the empty page in each scan. M7b and M7d retain verification of live filtering.
+
+Allow ignored project `bin/Debug/net10.0/`, `obj/Debug/net10.0/`, generated MSBuild files, DLLs, PDBs, runtime files, CLI caches and temporary runner artifacts. Preserve locks, restored assets and r8 logs. No restore, downloads, new evidence files, certificate or PATH changes, external calls, persistent writes to application data, commit, push or deployment.
+
+**Authored paths.** The builder changes no authored files. The coordinator uses `apply_patch` for two existing files. Edit `docs/build-progress.md` before handoff for the approval, active attempt and proposal. After return, update Current handoff, Session attempts, Check results and Open work with actual paths, times, hashes, exits, warnings, results by ID, discrepancies and pending checks. Preserve earlier attempts. Edit `docs/acceptance-ledger.md` after builder close only for observed local DATA results and evidence. Append r9 evidence alongside r8. Preserve definitions, deployed results and M2a. Verify final inventory, document diffs, whitespace and fixed hashes. Reversing the approved ledger changes in memory must reproduce the opening ledger hash.
+
+```diff
++| M2b / M2b.BUILD / r9 | restaurant_builder / <UTC> / APPROVE M2b.BUILD r9 | active | TEST-REVIEW r3 passed | [Approved M2b.BUILD r9](#approved-m2bbuild-r9) | Pending |
++### Approved M2b.BUILD r9
++<approved scope, inputs, commands and expected effects>
+@@ after return
++### M2b.BUILD r9
++<actual status, changes, evidence and next owner>
+@@ DATA-REPO-REPORTS if verified
+-... | Failed | ... | ... · [BUILD r8](build-progress.md#m2bbuild-r8) |
++... | Passed | ... | ... · [BUILD r8](build-progress.md#m2bbuild-r8) · [BUILD r9](build-progress.md#m2bbuild-r9) |
+```
+
+Stop on drift, extra paths, missing inputs, changed scope or command, interruption, timeout, missing exit or unexpected result. Report observations and leave unobserved checks pending. No fix or repeat. A pass permits a separately requested `M2b.REVIEW r1` proposal from `restaurant_reviewer`.
+
+### Approved M2b.TEST-REVIEW r3
+
+The developer approved `APPROVE M2b.TEST-REVIEW r3` for `restaurant_reviewer` only. M2b.PLAN-REVIEW r5 and M2b.TEST-REVIEW r2 passed. [BUILD r8](#m2bbuild-r8) recorded 360 passes and one failure in `DATA-REPO-REPORTS`. [TEST r3](#m2btest-r3) identified the recorder comparison and [TEST r4](#m2btest-r4) reproduced the cross-year failure. [TEST r5](#m2btest-r5) changed the recorder and passed all 13 repository cases.
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`, zero staged paths. Use `$a` for `service/dnapp/lambdas/api-handler` and `$t` for `service/tests/Restaurant.Tests`. The seven unstaged edits are `docs/acceptance-ledger.md`, `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json`, `$t/StorageMappingTests.cs`, `$t/StorageRepositoryTests.cs` and `$t/packages.lock.json`. The four untracked paths are `service/deployment_resources.json`, `$a/Storage/Entities.cs`, `$a/Storage/RepositoryContracts.cs` and `$a/Storage/StorageMappings.cs`.
+
+| Opening input | SHA-256 |
+|---|---|
+| [TEST r5 inventory](#approved-m2btest-r5), 49 inputs | `FF9924BD148D27F8F15A7050C4999C40FC894E9A0270143CFC88973A7AF6D9E8` |
+| 48 inputs excluding `StorageRepositoryTests.cs` | `547F88352FD172B7EC27A03FCCDAFAF32E2ECF77AEE8543A30904B2E65D23752` |
+| `$t/StorageRepositoryTests.cs` | `95D41A4228F8EFB3A81052E402B26A31CF744241964964C2059F622E3BB31764` |
+| `$t/StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/build-progress.md` | `2727D782DE906E07B5465918517067346868C5894C2C5316C8676BF6CFB03A23` |
+
+**Inspection.** Repeat the [TEST r5 inventory and hashes](#approved-m2btest-r5) before recording approval, at handoff and at close. Include `Get-FileHash -LiteralPath '.codex/agents/restaurant-reviewer.toml' -Algorithm SHA256`. The coordinator verifies the exact approval insertion in memory and relays the replacement progress hash. Keep it through reviewer close.
+
+Use `Get-Content -Encoding UTF8 -LiteralPath`, `Select-String -LiteralPath` and the Git diff to compare the r5 test change with its approved scope, plan, ledger, packet, r8 evidence, fixtures, new storage files and report bindings. Check whether the assertions detect incorrect mapped keys and bounds, omitted endpoints, included outside rows, broken continuation, unwanted location filtering and missing weekly consistency. Trace the public mapper against the independent SDK conversion, UTC parsing and inclusive comparisons, including the loss of fractional seconds observed in r4. Check worker load and save for W on January 10, 2030 at midnight UTC.
+
+At `2030-01-11T08:00:00Z`, check both January 4–11, 2030 and December 27, 2029–January 3, 2030. Each scan starts with a fresh cursor, preserves bounds across three pages, continues through an empty page and excludes both outside rows. Weekly scans require strong consistency on every page and no location filter. Expect W/L and V/M. Manual scans retain L on each page and return W/L alone. Manual read consistency is unspecified.
+
+**Filtered replay.** Only after inspection passes, reuse the [TEST r5 process settings and directory checks](#approved-m2btest-r5) with `service/obj/m2b-r8/home` and `service/obj/m2b-r8/packages`. Run once from the repository root under ordinary sandbox permissions with a 150-second limit.
+
+```powershell
+$dn = 'C:/Program Files/dotnet/dotnet.exe'
+& $dn test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore --filter "FullyQualifiedName~Restaurant.Tests.StorageRepositoryTests.TypedOperationsAndBindings" --logger "console;verbosity=detailed"
+$LASTEXITCODE
+```
+
+Expect exit 0, zero compiler warnings or errors, 13 distinct `DATA-REPO-*` passes and zero failures or skips. Allow the known VSTest temporary-directory notice. Separate inspection evidence from runner output.
+
+**Changes and limits.** The expected reviewer source diff is empty. Allow ignored project `bin/Debug/net10.0/` and `obj/Debug/net10.0/` outputs, generated MSBuild files, DLLs, PDBs, runtime files, CLI caches and temporary runner artifacts. Preserve locks, restored assets, r8 evidence and ledger. No restore, downloads, full suite, cloud or HTTP calls, persistent data, commit, push or deployment.
+
+The coordinator alone edits `docs/build-progress.md` twice with `apply_patch`. Record approval and the active attempt before handoff. After return, update Current handoff, Session attempts, Check results and Open work with status, actual paths, UTC times, hashes, exits, warnings, findings, results by case ID, four scan observations, pending checks and next owner. Preserve earlier attempts.
+
+Stop on a finding, changed input, extra path, unexpected result or interruption. Report evidence and pending work in chat. No fix or retry. A full BUILD retry requires separate approval. M7b and M7d retain live filtering verification.
+
+### Approved M2b.TEST r5
+
+The developer approved `APPROVE M2b.TEST r5` for `restaurant_tests` only. M2b.PLAN-REVIEW r5 and M2b.TEST-REVIEW r2 passed. [BUILD r8](#m2bbuild-r8) recorded 360 passes and one failure. `DATA-REPO-REPORTS` returned zero of two previous weekly rows before either manual scan ran. [TEST r4](#m2btest-r4) showed that ordinal comparison reverses the month-first bounds across New Year. The SDK also omitted the upper bound's .999 milliseconds.
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with zero staged paths. The six unstaged edits are `docs/acceptance-ledger.md`, `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json`, `$t/StorageMappingTests.cs` and `$t/packages.lock.json`. The four untracked paths are `service/deployment_resources.json`, `$a/Storage/Entities.cs`, `$a/Storage/RepositoryContracts.cs` and `$a/Storage/StorageMappings.cs`. See the path variables below.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `00E21DF49BE7DAB9BF6E744E1726BB3101A02E43EAE0EA5572F4CB8F9A32DE27` |
+| `$t/StorageRepositoryTests.cs` | `D3C7D6E7EED8D899592244E528AF8ED14AE1744A408C9B214A8C855D714F3385` |
+| `$t/StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| All 49 inputs | `07525DD6CCB2C58E311132C4971EF0F881A3D4F99944A2AD6713342BA4050FA1` |
+| 48 fixed inputs excluding `StorageRepositoryTests.cs` | `547F88352FD172B7EC27A03FCCDAFAF32E2ECF77AEE8543A30904B2E65D23752` |
+
+**Files and scope.** Use `apply_patch` for both paths. The coordinator edits `docs/build-progress.md` twice. Add the active attempt and approval before handoff. Verify that insertion and relay the replacement hash. After return, update Current handoff, Session attempts, Check results and Open work with actual paths, times, hashes, exit, warnings, results by ID, observed and pending periods, discrepancies and next owner and action. Preserve earlier attempts and the failed BUILD r8 ledger record.
+
+The author edits only `service/tests/Restaurant.Tests/StorageRepositoryTests.cs`. Use the public mapper for the scan arguments. Verify both endpoint records and check the received bounds on every page against the independent SDK conversion in `StorageFixture.Timestamp`. Compare UTC instants in the recorder.
+
+```diff
+ using System.Collections;
++using System.Globalization;
+@@ Contract.Period
+-    var from = Text("fromInclusive", Timestamp(first));
+-    var through = Text("throughInclusive", Timestamp(last.AddDays(1).AddMilliseconds(-1)));
++    Fixture.Verify(entity, start);
++    Fixture.Verify(entity, end);
++    var encode = Fixture.PublicType("StorageMappings")
++        .GetMethod("Timestamp", [typeof(DateTime)])?
++        .CreateDelegate<Func<DateTime, string>>()
++        ?? throw new XunitException($"{id} missing StorageMappings.Timestamp(DateTime).");
++    var lastInstant = last.AddDays(1).AddMilliseconds(-1);
++    var from = Text("fromInclusive", encode(first));
++    var through = Text("throughInclusive", encode(lastInstant));
++
++    static DateTime ReadBound(object? value, DateTime expected)
++    {
++        var text = Assert.IsType<string>(value);
++        Assert.Equal(Timestamp(expected), text);
++        return DateTime.Parse(text, CultureInfo.InvariantCulture,
++            DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
++    }
+@@ On every page, including the empty page
++    var lower = ReadBound(received[1], first);
++    var upper = ReadBound(received[2], lastInstant);
+     return pages[page].Where(row =>
+     {
+-        var date = Timestamp((DateTime)row["date"]!);
+-        return string.CompareOrdinal(date, (string)received[1]!) >= 0
+-            && string.CompareOrdinal(date, (string)received[2]!) <= 0
++        var date = Assert.IsType<DateTime>(row["date"]);
++        Assert.Equal(DateTimeKind.Utc, date.Kind);
++        return date >= lower && date <= upper
+             && (weekly || Equals(row["locationId"], received[3]));
+```
+
+**Inventory and hashes.** Check before recording approval, at handoff and at close. Allow only the test edit after handoff. The coordinator verifies the final progress diff.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+$a = 'service/dnapp/lambdas/api-handler'
+$t = 'service/tests/Restaurant.Tests'
+$r = Join-Path (Get-Location).Path 'service/obj/m2b-r8'
+$dn = 'C:/Program Files/dotnet/dotnet.exe'
+
+git @g rev-parse HEAD
+git @g status --short --untracked-files=all
+
+$inputs = @('AGENTS.md','.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-contract/SKILL.md','.codex/agents/restaurant-tests.toml',
+  '.gitignore','docs/build-plan/README.md','docs/build-plan/api-contract.md',
+  'docs/build-plan/platform.md','docs/build-plan/acceptance.md',
+  'docs/plans/M2b.md','docs/acceptance-ledger.md') + @(git @g ls-files -- service) + @(
+  'service/deployment_resources.json',"$a/Storage/Entities.cs",
+  "$a/Storage/RepositoryContracts.cs","$a/Storage/StorageMappings.cs",
+  'service/obj/m2b-r8/suite.out','service/obj/m2b-r8/suite.err','service/obj/m2b-r8/suite.status',
+  $dn,"$t/obj/project.assets.json","$a/obj/project.assets.json",
+  'service/dnapp/lambdas/reports-handler/obj/project.assets.json',
+  'service/dnapp/lambdas/report-sender/obj/project.assets.json')
+
+$rows = foreach ($p in $inputs) {
+  "$((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)  $p"
+}
+
+function Get-InputManifestHash([string[]]$lines) {
+  $bytes = [Text.Encoding]::UTF8.GetBytes(($lines -join "`n") + "`n")
+  (Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
+}
+
+$rows.Count
+Get-InputManifestHash $rows
+Get-InputManifestHash ($rows | Where-Object { $_ -notlike '*StorageRepositoryTests.cs' })
+Get-FileHash -LiteralPath 'docs/build-progress.md',"$t/StorageRepositoryTests.cs","$t/StorageMappingTests.cs" -Algorithm SHA256
+git @g diff --check
+git @g diff -- docs/build-progress.md "$t/StorageRepositoryTests.cs"
+```
+
+**One local check.** Reuse the r8 CLI home, packages and restored assets. Verify both directories and the seven process values before launch. Run once from the repository root with ordinary sandbox permissions and a 150-second limit.
+
+```powershell
+$settings = @{
+  DOTNET_CLI_HOME = (Join-Path $r 'home')
+  NUGET_PACKAGES = (Join-Path $r 'packages')
+  DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
+  DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'
+  DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+  DOTNET_NOLOGO = '1'
+  DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+}
+foreach ($key in $settings.Keys) {
+  [Environment]::SetEnvironmentVariable($key,$settings[$key],'Process')
+  if ([Environment]::GetEnvironmentVariable($key,'Process') -cne $settings[$key]) {
+    throw $key
+  }
+}
+foreach ($path in @($env:DOTNET_CLI_HOME,$env:NUGET_PACKAGES)) {
+  if (-not (Test-Path -LiteralPath $path -PathType Container)) {
+    throw $path
+  }
+}
+
+& $dn test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore --filter "FullyQualifiedName~Restaurant.Tests.StorageRepositoryTests.TypedOperationsAndBindings" --logger "console;verbosity=detailed"
+$LASTEXITCODE
+```
+
+**Expected observations.** Expect exit 0, zero compiler warnings or errors, 13 distinct `DATA-REPO-*` passes, zero failures and zero skips. Allow the known VSTest temporary-directory notice. Keep the worker load and save for W on D at midnight UTC. Freeze the clock at `2030-01-11T08:00:00Z`. Check January 4–11, 2030 and December 27, 2029–January 3, 2030. Start each scan with a fresh cursor. Check inclusive bounds on all three pages, continue through the empty page and exclude both outside rows. Weekly scans require strong consistency on every page and no location filter. Expect W/L and V/M. Manual scans retain L on each page and return W/L alone. M7b and M7d own verification of live filtering.
+
+Allow the filtered command to rebuild the test project and references as needed. Allow ignored `bin/Debug/net10.0/`, `obj/Debug/net10.0/`, generated MSBuild files, DLLs, PDBs, runtime files, CLI cache and temporary runner artifacts. Preserve r8 evidence. No authored additions or deletions, production, plan, ledger, dependency or lock changes, downloads, restore, full suite, cloud calls, credentials, HTTP, persistent data, commit, push or deployment.
+
+Stop on drift, extra paths, missing local inputs, changed command, timeout, interruption or unexpected result. Record missing observations as pending. BUILD remains blocked pending separate approval for independent test review and a subsequent BUILD retry.
+
+
+### Approved M2b.TEST r4
+
+The developer approved `APPROVE M2b.TEST r4` for `restaurant_tests` only. M2b.PLAN-REVIEW r5 and M2b.TEST-REVIEW r2 passed. [M2b.BUILD r8](#m2bbuild-r8) recorded 360 passes and one failure. [M2b.TEST r3](#m2btest-r3) traced `DATA-REPO-REPORTS` to the recorder's ordinal comparisons. The encoded values were missing.
+
+**Scope.** Run one local F# Interactive probe in memory using the two SDK DLLs in the r8 test output. Reproduce the [fixture conversion](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L360) and the [previous weekly predicate](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L455). Capture runtime, culture, encoded bounds and endpoint strings, five ordinal comparisons and two inclusion decisions.
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Zero staged paths. Using the [r3 inventory](#approved-m2btest-r3) with zero-based indexes, the six unstaged paths are `docs/build-progress.md` and inputs 9 and 11–14. Inputs 15–18 are the four untracked paths.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `28936A968EE47CB4375275BD59DB0E8CE19C4FD9F1AE95C304453DD711CB5798` |
+| 22 fixed r3 inputs | `DF33ACF5AA9562AB5EF43E53D73897A672F107838A8BC5F71A60E27FA75FEC9C` |
+| 29 inputs including the seven below | `AA7856796DEBDC7688BAE2E993E340E38D0422F07487754D24CEB87036ECA899` |
+
+Reuse the [r3 baseline PowerShell block](#approved-m2btest-r3). Append these paths in order and repeat the manifest hash calculation. The coordinator verifies the baseline before recording approval, verifies the sole entry and relays the replacement progress hash. Repeat inventory, hashes and diff checks at handoff and close. The coordinator verifies the final progress diff.
+
+```powershell
+$bin = 'service/tests/Restaurant.Tests/bin/Debug/net10.0'
+$dn = 'C:/Program Files/dotnet'
+$fs = "$dn/sdk/10.0.404/FSharp"
+$files += @("$bin/AWSSDK.Core.dll","$bin/AWSSDK.DynamoDBv2.dll",
+    "$dn/dotnet.exe","$fs/fsi.dll","$fs/fsi.deps.json",
+    "$fs/fsi.runtimeconfig.json","$fs/FSharp.Core.dll")
+```
+
+**Files and effects.** The coordinator edits only `docs/build-progress.md` in two writes. The author changes zero files.
+
+```diff
+@@ Session attempts before handoff
++| M2b / M2b.TEST / r4 | restaurant_tests / <UTC> / APPROVE M2b.TEST r4 | active | TEST r3 identified missing values. BUILD r8 blocked. | Approved M2b.TEST r4 below. | Pending |
++### Approved M2b.TEST r4
++<Approved diagnostic, baseline, command, expected observations and stop conditions.>
+@@ Current handoff, Session attempts, Check results and Open work after return
++<Record UTC times, actual paths, exit, culture, runtime, encoded strings,
++comparisons, decisions and inference or missing evidence. Preserve prior
++attempts, BUILD failure, unobserved manual scans and next owner/action.>
+```
+
+**Diagnostic command.** Run from the repository root with the variables above and the seven process-local settings in [BUILD r8](#approved-m2bbuild-r8). Reuse its existing `$r` directory, omit `New-Item` and verify all settings before launch.
+
+```powershell
+@'
+open System
+open System.IO
+open System.Reflection
+let load name =
+    Assembly.LoadFrom(Path.GetFullPath("service/tests/Restaurant.Tests/bin/Debug/net10.0/" + name + ".dll"))
+load "AWSSDK.Core" |> ignore
+let sdk = load "AWSSDK.DynamoDBv2"
+let entry = sdk.GetType("Amazon.DynamoDBv2.DocumentModel.DynamoDBEntry", true)
+let convert = entry.GetMethod("op_Implicit", [|typeof<DateTime>|])
+let asString = entry.GetMethod("AsString", Type.EmptyTypes)
+let stamp (d:DateTime) =
+    asString.Invoke(convert.Invoke(null, [|box d|]), null) :?> string
+let f = DateTime(2030,1,11,8,0,0,DateTimeKind.Utc).Date
+let first, last = f.AddDays(-15.0), f.AddDays(-8.0)
+let lo = stamp first
+let hi = stamp (last.AddDays(1.0).AddMilliseconds(-1.0))
+printfn "runtime=%O culture=%s" Environment.Version Globalization.CultureInfo.CurrentCulture.Name
+printfn "lower=%A upper=%A lowerVsUpper=%d" lo hi (String.CompareOrdinal(lo,hi))
+for (label,d) in [("W/L",first);("V/M",last)] do
+    let s = stamp d
+    let a,b = String.CompareOrdinal(s,lo), String.CompareOrdinal(s,hi)
+    printfn "%s encoded=%A vsLower=%d vsUpper=%d included=%b" label s a b (a >= 0 && b <= 0)
+;;
+#quit;;
+'@ | & "$dn/dotnet.exe" "$fs/fsi.dll" --nologo --quiet --readline-
+$LASTEXITCODE
+```
+
+**Expected evidence.** Expect exit 0 and complete console output. The [contract](plans/M2b.md#interfaces-and-consumers) includes W at L at midnight UTC on December 27, 2029 and V at M at midnight UTC on January 3, 2030. The upper bound is `2030-01-03T23:59:59.999Z`. The r3 hypothesis predicts that W equals the lower bound, the lower bound sorts after the upper bound and both endpoints fail the predicate. Record the observed values even if they contradict that hypothesis. This isolated probe cannot establish the historical test process's culture or prove a production scan.
+
+No scripts on disk, generated project files, installations, downloads, credentials, HTTP requests, AWS calls, persisted data, restore, build, test replay, fix, ledger changes or review. Stop on drift, extra paths, missing output, unexpected results or interruption. Keep BUILD blocked and both manual periods unobserved. Any follow-up requires separate approval.
+
+### Approved M2b.TEST r3
+
+The developer approved `APPROVE M2b.TEST r3` for `restaurant_tests` only. M2b.PLAN-REVIEW r5 and [M2b.TEST-REVIEW r2](#m2btest-review-r2) passed. [M2b.BUILD r8](#m2bbuild-r8) returned 360 passes, one failure and zero skips. The current weekly period passed. `DATA-REPO-REPORTS` returned zero of two expected rows for the previous period. Neither manual scan ran.
+
+**Scope.** Inspect the saved r8 evidence and existing source. Trace the synthetic report fixtures, key and bound encoding, inclusive comparisons, page cursors and location filters against the [M2b plan](plans/M2b.md#interfaces-and-consumers) and ledger. Report the first demonstrable discrepancy with file and line references. If the evidence is insufficient, identify the missing observation and stop.
+
+Freeze the reference clock at `2030-01-11T08:00:00Z`. Check January 4–11, 2030 and December 27, 2029–January 3, 2030. Each period uses the UTC encoding of `Reports.date`, includes both endpoints and excludes outside rows. Each scan starts with a fresh cursor and follows continuation through an empty page. Weekly scans require strong consistency on every page and no location filter. Expect W at L and V at M. Fresh manual scans require L on every page and return W only. The scope covers the local interface and recorder.
+
+**Files and effects.** The coordinator edits only `docs/build-progress.md`. Before handoff, add the active attempt and this approved proposal. After return, update the handoff, attempt, results and open work with actual paths, times, findings or missing evidence, and the next owner and action. Preserve earlier attempts, the r8 failure and the unobserved manual scans. The author changes zero files. No changes to tests, fixtures, production, ledger, dependencies or locks. No downloads, generated files, build, test replay, credentials, HTTP requests, AWS calls or stored effects.
+
+```diff
+@@ Session attempts before handoff
++| M2b / M2b.TEST / r3 | restaurant_tests / <UTC> / APPROVE M2b.TEST r3 | active | TEST-REVIEW r2 passed. BUILD r8 blocked at DATA-REPO-REPORTS. | Approved M2b.TEST r3 below. | Pending |
++### Approved M2b.TEST r3
++<Approved scope, baseline, paths, commands, expected observations and stop conditions.>
+@@ Current handoff, Session attempts, Check results and Open work after return
++<Record actual status, timestamps, paths, checks, finding and line references or missing evidence.>
++<Preserve BUILD r8 failure and unobserved manual scans. Record the next separately proposed action and owner.>
+```
+
+**Opening baseline.** HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Zero staged paths. The six unstaged edits are `docs/build-progress.md` and fixed inputs 9, 11, 12, 13 and 14 below. The four untracked additions are inputs 15 through 18. Indexes start at zero.
+
+- Opening progress SHA-256 `EB6A484E18DD128CE3C3564E6E20AA8D32110480A57D81B698CE614E2BBC2077`.
+- Fixed 22-input SHA-256 `DF33ACF5AA9562AB5EF43E53D73897A672F107838A8BC5F71A60E27FA75FEC9C`.
+
+The coordinator verifies the baseline before recording approval. The author verifies it at handoff and close, accepting only the approval entry and its replacement progress hash. The coordinator checks the closing inventory and progress diff. Each manifest line contains the uppercase file SHA-256, two spaces and its relative path. Join lines with LF and hash the UTF-8 bytes without a BOM or final LF.
+
+```powershell
+$files = @(
+'AGENTS.md'
+'.codex/agents/restaurant-tests.toml'
+'.agents/skills/propose-diff/SKILL.md'
+'.agents/skills/restaurant-contract/SKILL.md'
+'docs/build-plan/README.md'
+'docs/build-plan/api-contract.md'
+'docs/build-plan/platform.md'
+'docs/build-plan/acceptance.md'
+'docs/plans/M2b.md'
+'docs/acceptance-ledger.md'
+'service/tests/Restaurant.Tests/StorageRepositoryTests.cs'
+'service/tests/Restaurant.Tests/StorageMappingTests.cs'
+'service/dnapp/lambdas/api-handler/APIHandler.csproj'
+'service/dnapp/lambdas/api-handler/packages.lock.json'
+'service/tests/Restaurant.Tests/packages.lock.json'
+'service/deployment_resources.json'
+'service/dnapp/lambdas/api-handler/Storage/Entities.cs'
+'service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs'
+'service/dnapp/lambdas/api-handler/Storage/StorageMappings.cs'
+'service/obj/m2b-r8/suite.out'
+'service/obj/m2b-r8/suite.err'
+'service/obj/m2b-r8/suite.status'
+)
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty rev-parse HEAD
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty status --short --untracked-files=all
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-progress.md
+$lines = foreach ($file in $files) { "$((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash)  $file" }
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes(($lines -join "`n")))).Replace('-','')
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff --check
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff -- docs/build-progress.md
+```
+
+After handoff, inspect the saved failure, contract, recorder and mapping source.
+
+```powershell
+Get-Content -Encoding UTF8 -LiteralPath $files[20,21]
+Select-String -Encoding UTF8 -LiteralPath $files[19] -Pattern 'DATA-REPO-REPORTS|StorageRepositoryTests.cs|Failed!|Total tests' -Context 3,8
+Select-String -Encoding UTF8 -LiteralPath $files[4..9] -Pattern 'M2b|Reports|weekly|F − 15|2029-12-27' -Context 1,3
+Select-String -Encoding UTF8 -LiteralPath $files[10,11,15,16,17,18] -Pattern 'Report|DateTime|Utc|Ordinal|Scan|Cursor|Page' -Context 3,6
+Get-Content -Encoding UTF8 -LiteralPath $files[10,11,16,17,18]
+```
+
+Stop on changed inputs, extra paths, inconsistent evidence, unexpected command results or interruption. BUILD remains blocked. Any fix, retry or independent review requires its own proposal and developer approval.
+
+### Approved M2b.BUILD r8
+
+The developer approved `APPROVE M2b.BUILD r8` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures from missing storage artifacts. Resume at the test lock after the [r7 locked API restore](#m2bbuild-r7) exited 0. Preserve its three logs. The reported certificate installation remains unverified. Exclude certificate inspection, generation, trust and removal, earlier process inspection, SDK warmup and a standalone API restore.
+
+The coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the opening inputs by `2026-12-15T13:02:04.0435573Z`. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`. Only `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json` and `$t/StorageMappingTests.cs` were unstaged. Nothing was staged or untracked. The three storage tests were tracked. The manifest, `$a/Storage/` and `service/obj/m2b-r8/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `8439BB234F070BE84D0BBC0E6D3365198AFF28601C18E782A12DB8D4210FAB41` |
+| 37 inputs in [TEST r1 inventory order](#approved-m2btest-r1) | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding the test lock | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| 29 cached archives in [BUILD r6 order](#approved-m2bbuild-r6) | `BED3255B15244E2299F6E0D5E3556C2557302D9EE553E82ADAF69C3A313B14B6` |
+| `$a/APIHandler.csproj` | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `$a/packages.lock.json` | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `$t/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `$t/StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+The plan, builder definition and platform skill hashes match [BUILD r5](#approved-m2bbuild-r5). Repeat the TEST r1 and [BUILD r1 supplemental inventories](#approved-m2bbuild-r1), r6 archive comparisons and r7 evidence hashes at opening, handoff and builder close. Compare the 36 fixed inputs separately. Verify each archive against its SHA-512 sidecar and metadata against the locks. Reuse `$g`, `$tests`, `$added` and `$mutable`. Use the linked Git checks, `Get-Content`, `Select-String`, `Test-Path`, `Get-FileHash` and `ConvertFrom-Json` on declared paths.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the two API SDK dependencies and their transitive records. Match API versions and hashes. Preserve the Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory), ordered keys, numeric tableNumber and ALL projections. Use on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Define 13 public storage entities, typed lines and numeric enums. Preserve optional fields, sequences, awards, guest digests and exclusive history variants. |
+| Add | `$a/Storage/StorageMappings.cs` | Implement public static `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and dictionary-backed `StorageBindings`. Preserve full keys, case-sensitive overrides, pagination, eventual GSI reads, cross-customer line scans, conditional submission, separate notices, feedback save and edit and distinct inclusive location and strongly consistent weekly scans. |
+| Edit | `docs/build-progress.md` | The coordinator records approval and results separately, preserving r1–r7. |
+| Edit | `docs/acceptance-ledger.md` | The coordinator records observed local DATA results and evidence after builder close. |
+
+The expected generated change in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Create the isolated root once. Set and verify all process-local values in every wrapper before launching .NET. Stop before launch on a mismatch. Use ordinary sandbox permissions and the read-only local source.
+
+```powershell
+$r = Join-Path (Get-Location).Path 'service/obj/m2b-r8'
+New-Item -ItemType Directory -Path $r
+$env:DOTNET_CLI_HOME = Join-Path $r 'home'
+$env:NUGET_PACKAGES = Join-Path $r 'packages'
+$env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_NOLOGO = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+```
+
+Run from the repository root in order.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies --source C:\Users\Admin\.nuget\packages
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require exit 0, only the expected test-lock graph, unchanged protected inputs and no unexpected SDK effects. Add the four production files with `apply_patch`, then run in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Use the r6 hidden `Start-Process` wrapper once per .NET command with `-PassThru`, redirected `<step>.out` and `<step>.err`, and `Add-Content` for UTC request, PID, start, exit and code in `<step>.status`. Use `tests-lock`, `solution`, `build`, `probe` and `suite` under `$r`. Retain the handle before `.WaitForExit(150000)`. Poll every ten seconds and report at 60 and 120 seconds. On timeout stop only the identified r8 child and end the step. The coordinator interrupts a blocked tool request at 180 seconds from receiving its request marker. No duplicate requests or inferred exits.
+
+Allow ignored r8 logs, CLI home and first-run markers, extracted packages, four projects' `obj/` and `bin/`, assets, generated MSBuild and runtime outputs and temporary runner artifacts. Preserve the API project and lock, both job locks and reviewed tests byte for byte. No downloads, shared cache writes, online audit, persistent environment changes, deletions, test edits, HTTP or browser changes, cloud calls, commit, push or deployment.
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile 273 existing tests and 88 DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Reset synthetic records, pages and overrides per case without credentials or HTTP effects. Use UTC `2030-01-07T10:00:00Z`, feedback at `2030-01-10T13:31:00Z` and one second later, and reports at `2030-01-11T08:00:00Z`. Check both history exclusions, owner quantities, digest-only identity, saved awards, conditional outcomes, empty-page continuation, notice failure, feedback keys and both inclusive report ranges.
+
+Recheck the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Record actual paths, hashes, process evidence, warnings, exits, results by ID, discrepancies, Current handoff and Open work. For verified passes only, change local `Pending` to `Passed` and append `[BUILD r8](build-progress.md#m2bbuild-r8)` to evidence. Keep unobserved checks pending and preserve definitions, deployed results and M2a. Verify final inventory, hashes, whitespace and document diffs.
+
+Stop on drift, missing packages, unrelated lock changes, certificate or PATH activity, an extra path, changed command or scope, interruption, timeout, missing exit or unexpected result. A fix, retry or independent review needs its own proposal and approval.
+
+### Approved M2b.BUILD r7
+
+The developer approved `APPROVE M2b.BUILD r7` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures from missing storage artifacts. Preserve the [r1 API changes](#m2bbuild-r1) and the reviewed tests. Earlier restore exits remain unknown. [BUILD r6](#m2bbuild-r6) stopped before launch when Windows denied the process query.
+
+The coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the opening inputs by `2026-12-15T12:50:09.7638105Z`. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`. Only `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json` and `$t/StorageMappingTests.cs` were unstaged. Nothing was staged or untracked. All three storage tests were tracked. The manifest, `$a/Storage/` and `service/obj/m2b-r7/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `BFD3A46CFCF22113FD07609ECA5C693B441C19D698CBB6FFC0BC6DF3F203570E` |
+| 37 inputs in [TEST r1 inventory order](#approved-m2btest-r1) | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding the test lock | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| 29 cached archives in [BUILD r6 order](#approved-m2bbuild-r6) | `BED3255B15244E2299F6E0D5E3556C2557302D9EE553E82ADAF69C3A313B14B6` |
+
+The other individual hashes match [BUILD r5](#approved-m2bbuild-r5). Verify each archive against its SHA-512 sidecar and each metadata content hash against the locks. Repeat the TEST r1 and [BUILD r1 supplemental inventories](#approved-m2bbuild-r1) at opening, handoff and close. Check the 36 fixed inputs separately. Reuse `$g`, `$tests`, `$added` and `$mutable`.
+
+Check the start times of running .NET processes first.
+
+```powershell
+Get-Process -ErrorAction Stop |
+  Where-Object ProcessName -eq 'dotnet' |
+  Select-Object Id, StartTime
+```
+
+Exclude processes started before the first approval at `2026-12-15T09:10:59.7921758Z` UTC. If any candidate remains or a start time is unavailable, request separate tool permission for one read-only query outside the sandbox.
+
+```powershell
+Get-CimInstance -ClassName Win32_Process -Filter "Name='dotnet.exe'" -Property ProcessId,CreationDate,CommandLine -OperationTimeoutSec 15 -ErrorAction Stop
+```
+
+Inspect command lines only in memory. Report only relevant PIDs, UTC starts and classifications. Exclude clearly unrelated commands and exited candidates. Stop on an active earlier API restore, unresolved candidate, denial or failed query. Never terminate an earlier process. A clear inventory permits a fresh locked API restore. It cannot establish earlier exits.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the two API SDK dependencies and their transitive records. Match API versions and hashes and retain the Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory), ordered keys, numeric tableNumber and ALL projections. Use on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Define 13 public entities, typed lines, numeric enums, optional fields, sequences, saved awards, guest digests and exclusive history variants. |
+| Add | `$a/Storage/StorageMappings.cs` | Implement static `Encode<T>` and `Decode<T>` with explicit attribute names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and `StorageBindings`. Preserve full keys, case-sensitive overrides, cursor and consistency contracts, cross-customer line scans, conditional submission, separate notices, feedback save and edit and distinct manual and weekly report scans. |
+| Edit | `docs/build-progress.md` | The coordinator records approval and results separately, preserving r1–r6. |
+| Edit | `docs/acceptance-ledger.md` | The coordinator records observed local DATA results and evidence after builder close. |
+
+The expected generated change in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Reuse the [r6 archive checks, local source, process wrapper, output groups and Git/hash commands](#approved-m2bbuild-r6) with `m2b-r7` replacing `m2b-r6` and the process check above replacing the r6 query. Create ignored `service/obj/m2b-r7/` with `New-Item -ItemType Directory`. Set process-local `DOTNET_CLI_HOME` and `NUGET_PACKAGES` to absolute `home` and `packages` subdirectories there. Run each .NET command once under ordinary sandbox permissions.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies --source C:\Users\Admin\.nuget\packages
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+```
+
+Require exit 0 and unchanged hashes of the API project, API lock and test lock before continuing.
+
+```powershell
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies --source C:\Users\Admin\.nuget\packages
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require only the expected test-lock graph. Add the four production files with `apply_patch`, then run in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Record UTC request, PID, start, exit and code in `<step>.status` with `<step>.out` and `<step>.err` for `api`, `tests-lock`, `solution`, `build`, `probe` and `suite`. Retain the hidden child handle before `.WaitForExit(150000)`. Poll every ten seconds and report at 60 and 120 seconds. On timeout stop only the identified r7 child and end the step. The coordinator interrupts a blocked tool request at 180 seconds from receipt of its marker, including any permission wait. No duplicate requests or inferred exits.
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile 273 existing tests and 88 DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Use the [reviewed clocks and isolated fixtures](plans/M2b.md#record-fixtures-and-mapping-checks). Check both history exclusions, owner quantities, digest-only identity, saved awards, empty-page continuation, conditional write outcomes, notice failure, feedback keys and both inclusive report ranges.
+
+Allow the named ignored r7 files, extracted packages, CLI home, project `obj/` and `bin/`, generated MSBuild and runtime outputs and temporary runner artifacts. Preserve the API project and lock, both job locks and reviewed tests byte for byte. No downloads, shared cache writes, online audit, deletion, test edits, HTTP or browser changes, cloud calls, commit, push or deployment.
+
+Recheck the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Record actual paths, hashes, process evidence, exits, warnings, results by ID, discrepancies, Current handoff and Open work. For verified passes only, change local `Pending` to `Passed` and append `[BUILD r7](build-progress.md#m2bbuild-r7)` to evidence. Keep unobserved checks pending and preserve definitions, deployed results and M2a. Verify final inventory, hashes, whitespace and document diffs.
+
+Stop on drift, extra paths, missing packages, unrelated lock changes, changed command or scope, interruption, timeout, missing exit or unexpected result. Fixes, retries and independent review need separate proposals and approvals.
+
+### Approved M2b.BUILD r6
+
+The developer approved `APPROVE M2b.BUILD r6` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures. Preserve the [r1 API changes](#m2bbuild-r1). The r2–r5 restore outcomes remain unknown. An existing assets file cannot prove completion.
+
+At `2026-12-15T12:42:02.1985103Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`. Only `docs/build-progress.md`, `$a/APIHandler.csproj`, `$a/packages.lock.json` and `$t/StorageMappingTests.cs` were unstaged. Nothing was staged or untracked. All three storage tests were tracked. The manifest, `$a/Storage/` and `service/obj/m2b-r6/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `220CBEB3BCD3B1EF573CAFE877B026FDF0C67365DE140B3EAF475701A1902811` |
+| 37 inputs in [TEST r1 inventory order](#approved-m2btest-r1) | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding `$t/packages.lock.json` | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| 29 cached archives, sorted unique uppercase SHA-512, two spaces and lowercase id/version rows, UTF-8 with final LF | `BED3255B15244E2299F6E0D5E3556C2557302D9EE553E82ADAF69C3A313B14B6` |
+
+All other individual opening hashes match [BUILD r5](#approved-m2bbuild-r5). Verify each archive against its SHA-512 sidecar and each metadata content hash against the respective lock. Repeat the TEST r1 and [BUILD r1 supplemental inventories](#approved-m2bbuild-r1) at opening, handoff and close. Reuse `$g`, `$tests`, `$added` and `$mutable`. Compare the 36 fixed inputs separately. Use `Get-Content` and `Select-String` on declared inputs and additions.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the two SDK dependencies in the hunk below and their transitive records. Match API versions and content hashes and preserve the Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory), ordered keys, numeric tableNumber and ALL projections. Use on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Define 13 public storage entities, nested lines, numeric enums, optional fields, sequences, saved awards, guest digests and exclusive history variants. |
+| Add | `$a/Storage/StorageMappings.cs` | Implement public static `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit types and names, numeric codes, SDK UTC timestamps, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and dictionary-backed `StorageBindings`. Preserve complete keys, argument names, cursors, eventual GSI reads and case-sensitive bindings. Include cross-customer dish-line scans, conditional submission, separate notices, feedback save and edit and separate inclusive manual and strongly consistent weekly scans. No concrete AWS operations. |
+| Edit | `docs/build-progress.md` | The coordinator records approval and results separately. |
+| Edit | `docs/acceptance-ledger.md` | The coordinator updates observed local DATA results and evidence after builder close. |
+
+The expected generated change in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Check `Get-Process -Name dotnet -ErrorAction SilentlyContinue` and, for active candidates, `Get-CimInstance Win32_Process -Filter "Name='dotnet.exe'"` for matching earlier restores. Report only relevant PIDs and start times. Stop on an active or unresolved prior restore. Recheck the archives from the four locks with `ConvertFrom-Json` and `Get-FileHash`.
+
+Use the read-only local source `C:\Users\Admin\.nuget\packages` under ordinary sandbox permissions. Create ignored `service/obj/m2b-r6/` with `New-Item -ItemType Directory`. Set process-local `DOTNET_CLI_HOME` and `NUGET_PACKAGES` to absolute `home` and `packages` subdirectories there. No downloads, shared cache changes or fresh online advisory check are planned.
+
+Launch each .NET command once from the repository root using `Start-Process -FilePath dotnet.exe -ArgumentList <arguments> -WindowStyle Hidden -PassThru -RedirectStandardOutput <step>.out -RedirectStandardError <step>.err`. Use `api`, `tests-lock`, `solution`, `build`, `probe` and `suite` under the ignored directory. Record UTC request, returned PID, start time, exit time and code in `<step>.status` with `Add-Content`. Use `.WaitForExit(150000)`. The coordinator can inspect the files with `Test-Path` and `Get-Content`. Report handles, outputs and exits as available. Poll every ten seconds and report at 60 and 120 seconds. On timeout stop only the identified child with `Stop-Process -Id <PID>`, record its state and stop the step. At 180 seconds from the coordinator's receipt of each request marker interrupt any blocked tool request. Missing PID or exit evidence remains unknown. No duplicate submission.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies --source C:\Users\Admin\.nuget\packages
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+```
+
+Require exit 0 and unchanged hashes of the API project, API lock and test lock before continuing.
+
+```powershell
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies --source C:\Users\Admin\.nuget\packages
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require only the expected test-lock graph. Add the four production files with `apply_patch`, then run in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile 273 existing tests and 88 DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Use the reviewed isolated fixtures, [fixed UTC clocks](plans/M2b.md#record-fixtures-and-mapping-checks) and fresh recorders. Check both corrected history exclusions, owner quantities, digest-only guest identity, saved awards, empty-page continuation, conditional write outcomes, notice failure, feedback keys and both inclusive report ranges.
+
+Allow the named ignored r6 outputs, extracted packages, SDK home, the four projects' ignored `obj/` and `bin/`, assets, generated MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. Preserve API project and lock, both job locks and reviewed tests byte for byte. No authored test, plan, HTTP, browser, AWS, deployment, commit, push or deletion work.
+
+Recheck the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Preserve r1–r5. Record actual paths, hashes, process evidence, exits, warnings, results by ID, discrepancies, Current handoff and Open work. After close update only observed local DATA results, changing Pending to Passed on verified passes and appending `[BUILD r6](build-progress.md#m2bbuild-r6)` to evidence. Keep unobserved checks pending. Preserve definitions, deployed results and M2a. Verify final status, hashes, whitespace and document diffs.
+
+Stop on drift, extra paths, missing packages, unrelated lock changes, changed command or scope, interruption, timeout, missing exit or unexpected result. Any fix, retry or independent review needs a separate proposal and approval.
+
+### Approved M2b.BUILD r5
+
+The developer approved `APPROVE M2b.BUILD r5` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures. Preserve the [r1 API changes](#m2bbuild-r1). Attempts [r2](#m2bbuild-r2) through [r4](#m2bbuild-r4) left the API restore unconfirmed. Verify the API lock before refreshing the test lock.
+
+At `2026-12-15T12:29:37.7774778Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Only the four paths marked unstaged below were dirty. No paths were staged or untracked. The manifest and API `Storage/` directory were absent. All three storage tests were tracked. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs in [M2b.TEST r1 inventory](#approved-m2btest-r1) order, UTF-8 with LF | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding only `$t/packages.lock.json` | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` (unstaged) | `8EB2B0F699055F753BD2100EAC53149F867E32AA723DD6F72EDB1F52EB4BFA88` |
+| `$a/APIHandler.csproj` (unstaged) | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `$a/packages.lock.json` (unstaged) | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `$t/StorageMappingTests.cs` (unstaged) | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `$t/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/plans/M2b.md` | `69E09118CEC9E0D6FF489686D4D0A2D77AE4539E6AE3DB59047AB33E6238848C` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+Preserve the API project, API lock, both job locks and reviewed test edit byte for byte. Use `apply_patch` for manual additions.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the API project's two SDK dependencies and their transitive records. Match API versions, content hashes and DynamoDBv2's Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 Syndicate tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory). Use ordered keys, numeric tableNumber, ALL projections, on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, and disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Public APIHandler.Storage entities for each table, nested dish lines and numeric enums. Preserve optional fields, sequences, award strings, guest digests and exclusive history fields. |
+| Add | `$a/Storage/StorageMappings.cs` | Public `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and dictionary-backed `StorageBindings`. Match keys, argument names, cursors, consistency defaults, literal indexes and case-sensitive API, worker and sender bindings. Include cross-customer line scans, conditional submission, separate notices, feedback save and edit and separate inclusive manual and weekly scans. No concrete AWS operations. |
+| Edit | `docs/build-progress.md` | The coordinator records approval and results separately. |
+| Edit | `docs/acceptance-ledger.md` | The coordinator records observed local DATA results and evidence after builder close. |
+
+Expected generated hunk in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Repeat the linked inventory and [BUILD r1 supplemental inventory](#approved-m2bbuild-r1) at opening, handoff and builder close. Filter out only the test lock for the 36 fixed rows. Reuse `$g`, `$tests`, `$added` and `$mutable`. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on declared inputs and additions.
+
+Run each .NET command separately from the repository root. Immediately before each request, the builder sends the coordinator the command name and a UTC start marker. The coordinator times the 180-second request limit from receipt, including preparation, permissions and tool waits. The marker alone establishes only the waiting period.
+
+Request elevated SDK and NuGet access separately for each command with a terminal session, ten-second command yields and a one-second outer yield. Omit the preliminary `yield_control()` call. Invoke `tools.exec_command` directly, capture the invocation time and emit it as soon as the pending promise is available, before awaiting the result. Report cell and session IDs, output and exit promptly. Track submission, permission and process startup separately.
+
+Poll available handles at intervals of at most ten seconds. Report known state at 60 and 120 seconds. At the deadline cancel a pending cell and send Ctrl+C only to an identified terminal session. The coordinator may interrupt a blocked builder at that deadline. Record missing dispatch or exit evidence as unknown. Do not duplicate or retry a command.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+```
+
+Require exit 0 and unchanged hashes for all three files before refreshing the test lock.
+
+```powershell
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require zero exits, unchanged API files and job locks and only the expected test-lock graph. Then author the four additions and run the following checks.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile detailed output with 273 existing tests and 88 distinct DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Verify both corrected history exclusions, owner quantities, digest-only identity, saved awards, UTC times, pagination through empty pages, conditional success and preservation on failure, notice errors, feedback keys and both inclusive report ranges. Manual scans retain L and weekly scans require strong consistency across all locations on every page. Use existing isolated fixtures, fresh recorders and [fixed clocks](plans/M2b.md#record-fixtures-and-mapping-checks).
+
+NuGet may download pinned packages, transitive dependencies and metadata. Allow package and HTTP caches, ignored `obj/` and `bin/` outputs in the four projects, assets, generated MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. No deletes, authored test or plan edits, job changes, HTTP or browser changes, cloud reads, AWS account or region, resource or data changes, mail, commit, push or deployment.
+
+Only the coordinator edits this log twice. Check the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Preserve r1–r4 and record actual paths, hashes, exits, request markers, dispatch, wait and session evidence, warnings, outputs, evidence by ID, discrepancies, Current handoff and Open work. After builder close edit only observed DATA local results and evidence in `docs/acceptance-ledger.md`. Change Pending to Passed on verified passes and append `[BUILD r5](build-progress.md#m2bbuild-r5)` to evidence. Preserve definitions, deployed columns and M2a. Leave unobserved checks pending. Verify final status, hashes, whitespace and both document diffs.
+
+Stop on changed inputs beyond the declared handoff, extra paths, unrelated lock changes, changed command or scope, interruption, timeout, missing exit or unexpected result. Report evidence through the stop. Fixes, retries and independent M2b.REVIEW r1 each require a separate proposal and approval.
+
+
+### Approved M2b.BUILD r4
+
+The developer approved `APPROVE M2b.BUILD r4` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures. Preserve the [r1 API changes](#m2bbuild-r1). Neither [r2](#m2bbuild-r2) nor [r3](#m2bbuild-r3) confirmed restore startup or completion. Verify the API lock before refreshing the test lock.
+
+At `2026-12-15T12:17:36.0512667Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Only the four paths marked unstaged below were dirty. No paths were staged or untracked. The manifest and API `Storage/` directory were absent. All three storage tests were tracked. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs in [M2b.TEST r1 inventory](#approved-m2btest-r1) order, UTF-8 with LF | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding only `$t/packages.lock.json` | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` (unstaged) | `43D39CE484A40D684E6603A6BDBE26F78CFD2DA5E40D57C3D02B44F21EC0B77B` |
+| `$a/APIHandler.csproj` (unstaged) | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `$a/packages.lock.json` (unstaged) | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `$t/StorageMappingTests.cs` (unstaged) | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `$t/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/plans/M2b.md` | `69E09118CEC9E0D6FF489686D4D0A2D77AE4539E6AE3DB59047AB33E6238848C` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+Preserve the API project, API lock, both job locks and reviewed test edit byte for byte. Use `apply_patch` for manual additions.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the API project's two SDK dependencies and their transitive records. Match API versions, content hashes and DynamoDBv2's Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 Syndicate tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory). Use ordered keys, numeric tableNumber, ALL projections, on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, and disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Public APIHandler.Storage entities for each table, nested dish lines and numeric enums. Preserve optional fields, sequences, award strings, guest digests and exclusive history fields. |
+| Add | `$a/Storage/StorageMappings.cs` | Public `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and dictionary-backed `StorageBindings`. Match keys, argument names, cursors, consistency defaults, literal indexes and case-sensitive API, worker and sender bindings. Include cross-customer line scans, conditional submission, separate notices, feedback save and edit and separate inclusive manual and weekly scans. No concrete AWS operations. |
+
+Expected generated hunk in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Repeat the linked inventory and [BUILD r1 supplemental inventory](#approved-m2bbuild-r1) at opening, handoff and builder close. Filter out only the test lock for the 36 fixed rows. Reuse `$g`, `$tests`, `$added` and `$mutable`. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on declared inputs and additions.
+
+Run each .NET command separately from the repository root. Request elevated SDK and NuGet access once per command with a terminal session and 10-second command yields. Before each request use `await yield_control()` to yield the outer cell for its ID before the permission prompt. Record and communicate the UTC dispatch time at the `tools.exec_command` call. Keep announcement and setup times separate.
+
+Start the 180-second limit at dispatch, including permission and tool waits. Poll the cell and then any returned session at intervals of at most 10 seconds within the time remaining. Report known state at 60 and 120 seconds. If permission handling blocks polling, the coordinator monitors independently using dispatch evidence. If only a time observed after dispatch is available, wait at least 180 seconds from that observation before interrupting. Never use the earlier announcement to interrupt. If neither dispatch evidence nor a pollable cell is available, report the limitation and leave timing unknown until the tool returns or the developer interrupts.
+
+At timeout terminate a pending cell and send Ctrl+C only to an identified terminal session. If control is blocked, the coordinator may interrupt the builder once the elapsed limit is established. Record actual duration and exit evidence. Cancellation alone leaves process state unknown. Without a confirmed exit leave the result pending. Do not duplicate or retry a command.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+```
+
+Require exit 0 and unchanged hashes for all three files before refreshing the test lock.
+
+```powershell
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require zero exits, unchanged API files and job locks and only the expected test-lock graph. Then author the four additions and run the following checks.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile detailed output with 273 existing tests and 88 distinct DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Verify both corrected history exclusions, owner quantities, digest-only identity, saved awards, UTC times, pagination through empty pages, conditional success and preservation on failure, notice errors, feedback keys and both inclusive report ranges. Manual scans retain L and weekly scans require strong consistency across all locations on every page. Use existing isolated fixtures, fresh recorders and [fixed clocks](plans/M2b.md#record-fixtures-and-mapping-checks).
+
+NuGet may download pinned packages, transitive dependencies and metadata. Allow package and HTTP caches, ignored `obj/` and `bin/` outputs in the four projects, assets, generated MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. No deletes, authored test or plan edits, job changes, HTTP or browser changes, cloud reads, AWS account or region, resource or data changes, mail, commit, push or deployment.
+
+Only the coordinator edits this log twice. Check the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Preserve r1–r3 and record actual paths, hashes, exits, dispatch, wait and session evidence, warnings, outputs, evidence by ID, discrepancies, Current handoff and Open work. After builder close edit only observed DATA local results and evidence in `docs/acceptance-ledger.md`. Change Pending to Passed on verified passes and append `[BUILD r4](build-progress.md#m2bbuild-r4)` to evidence. Preserve definitions, deployed columns and M2a. Leave unobserved checks pending. Verify final status, hashes, whitespace and both document diffs.
+
+Stop on changed inputs beyond the declared handoff, extra paths, unrelated lock changes, changed command or scope, interruption, timeout, missing exit or unexpected result. Report evidence through the stop. Fixes, retries and independent M2b.REVIEW r1 each require a separate proposal and approval.
+
+### Approved M2b.BUILD r3
+
+The developer approved `APPROVE M2b.BUILD r3` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures. [M2b.BUILD r1](#m2bbuild-r1) left the API project and lock changes in place without a confirmed restore exit. [M2b.BUILD r2](#m2bbuild-r2) returned no session ID, output or exit code. Process startup remains unknown. Verify the API lock before refreshing the test lock.
+
+At `2026-12-15T12:06:59.3557163Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Only the four paths marked unstaged below were dirty. No paths were staged or untracked. The manifest and API `Storage/` directory were absent. All three storage tests were tracked. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs in [M2b.TEST r1 inventory](#approved-m2btest-r1) order, UTF-8 with LF | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding only `$t/packages.lock.json` | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` (unstaged) | `F5B297E975F4B00184C82759DCB9F27A957CFAD74D6806C705CAB74C7324BE46` |
+| `$a/APIHandler.csproj` (unstaged) | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `$a/packages.lock.json` (unstaged) | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `$t/StorageMappingTests.cs` (unstaged) | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `$t/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+Preserve the API project, API lock, both job locks and reviewed test edit byte for byte. Use `apply_patch` for manual additions.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the API project's two SDK dependencies and their transitive records. Match API versions, content hashes and DynamoDBv2's Core constraint `[4.0.0.9, 5.0.0)`. |
+| Add | `service/deployment_resources.json` | Declare [13 Syndicate tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory). Use ordered keys, numeric tableNumber, ALL projections, on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, and disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Public APIHandler.Storage entities for each table, nested dish lines and numeric enums. Preserve optional fields, sequences, award strings, guest digests and exclusive history fields. |
+| Add | `$a/Storage/StorageMappings.cs` | Public `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, `StoragePage<T>` and dictionary-backed `StorageBindings`. Match keys, argument names, cursors, consistency defaults, literal indexes and case-sensitive API, worker and sender bindings. Include cross-customer line scans, conditional submission, separate notices, feedback save and edit and separate inclusive manual and weekly scans. No concrete AWS operations. |
+
+Expected generated hunk in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Repeat the linked inventory and [BUILD r1 supplemental inventory](#approved-m2bbuild-r1) at opening, handoff and builder close. Filter out only the test lock for the 36 fixed rows. Reuse `$g`, `$tests`, `$added` and `$mutable`. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on declared inputs and additions.
+
+Run each .NET command separately from the repository root. Start a separate 180-second clock before submitting each request, including permission and tool waits. Request elevated access for NuGet and the SDK. Use a terminal session and 10-second yields for both the outer cell and command. Poll the pending cell every 10 seconds within the time remaining. Once a session ID returns, poll that session with the same outer wait handling. Report elapsed time and known state at 60 and 120 seconds. At the deadline terminate a pending cell and send Ctrl+C only to the known session if available. Cell cancellation cannot confirm process termination. Without a confirmed exit, record the process state as unknown and the result as pending. Do not duplicate or retry the command.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+```
+
+Require exit 0 and unchanged hashes for all three files before refreshing the test lock.
+
+```powershell
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require zero exits, unchanged API files and only the expected test-lock graph. Then author the four additions and run the following checks.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile detailed output with 273 existing tests and 88 distinct DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Verify both corrected history exclusions, owner quantities, digest-only identity, saved awards, UTC times, pagination, conditional success and preservation on failure, notice errors, feedback keys and both inclusive report ranges. Manual scans retain L and weekly scans require strong consistency across all locations on every page. Use existing isolated fixtures, fresh recorders and [fixed clocks](plans/M2b.md#record-fixtures-and-mapping-checks).
+
+NuGet may download pinned packages, transitive dependencies and metadata. Allow package and HTTP caches, ignored `obj/` and `bin/` outputs in the four projects, assets, generated MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. No deletes, authored test or plan edits, job changes, HTTP or browser changes, cloud reads, AWS account or region, resource or data changes, mail, commit, push or deployment.
+
+Only the coordinator edits this log twice. Check the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Preserve r1 and r2 and record actual paths, hashes, exits, wait and session evidence, warnings, outputs, evidence by ID, discrepancies, Current handoff and Open work. After builder close edit only observed DATA local results and evidence in `docs/acceptance-ledger.md`. Change Pending to Passed on verified passes and append `[BUILD r3](build-progress.md#m2bbuild-r3)` to evidence. Preserve definitions, deployed columns and M2a. Leave unobserved checks pending. Verify final status, hashes, whitespace and both document diffs.
+
+Stop on changed inputs beyond the declared handoff, extra paths, unrelated lock changes, changed command or scope, interruption, timeout, missing exit or unexpected result. Report evidence through the stop. Fixes, retries and independent M2b.REVIEW r1 each require a separate proposal and approval.
+
+### Approved M2b.BUILD r2
+
+The developer approved `APPROVE M2b.BUILD r2` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) observed 273 passes and 88 expected failures. [M2b.BUILD r1](#m2bbuild-r1) left the API project and lock changes in place without a confirmed restore exit. Verify the API lock before refreshing the test lock.
+
+At `2026-12-15T11:52:30.3431195Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Only the four paths marked unstaged below were dirty. No paths were staged or untracked. The manifest and API `Storage/` directory were absent. All three storage tests were tracked. Use `$a = 'service/dnapp/lambdas/api-handler'` and `$t = 'service/tests/Restaurant.Tests'`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs in [M2b.TEST r1 inventory](#approved-m2btest-r1) order, UTF-8 with LF | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs excluding only `$t/packages.lock.json` | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` (unstaged) | `1AC35A2BBEB7AAE1BF9CDD2595A37CE9019C976F90E7DF8D7D7679FC1218ABAC` |
+| `$a/APIHandler.csproj` (unstaged) | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `$a/packages.lock.json` (unstaged) | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `$t/StorageMappingTests.cs` (unstaged) | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `$t/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+Preserve the API project, API lock, both job locks and reviewed test edit byte for byte. Use `apply_patch` for manual additions.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Regenerate | `$t/packages.lock.json` | Add only the API project's two SDK dependencies and their transitive records. Match API versions, content hashes and Core constraint. |
+| Add | `service/deployment_resources.json` | Declare [13 Syndicate tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory). Use ordered keys, numeric tableNumber, ALL projections, on-demand GuestSessions and its indexes, provisioned 1/1 elsewhere, and disabled TTL and autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Public APIHandler.Storage entities for each table, nested dish lines and numeric enums. Preserve optional fields, sequences, award strings, guest digests and exclusive history fields. |
+| Add | `$a/Storage/StorageMappings.cs` | Public `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names and types, numeric codes, SDK UTC encoding, date-only history, legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, StoragePage<T> and dictionary-backed StorageBindings. Match keys, argument names, cursors, consistency defaults, literal indexes and case-sensitive API, worker and sender bindings. Include cross-customer line scans, conditional submission, separate notices, feedback save and edit and separate inclusive manual and weekly scans. No concrete AWS operations. |
+
+Expected generated hunk in `apihandler.dependencies` follows.
+
+```diff
+- "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )"
++ "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
++ "AWSSDK.Core": "[4.0.101, )",
++ "AWSSDK.DynamoDBv2": "[4.0.1.5, )"
+```
+
+Repeat the linked inventory and [BUILD r1 supplemental inventory](#approved-m2bbuild-r1) at opening, handoff and builder close. Filter out only the test lock for the 36 fixed rows. Reuse `$g`, `$tests`, `$added` and `$mutable`. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on declared inputs and additions.
+
+Run each .NET command separately from the repository root. Poll every 10 seconds, report continuing waits after 60 seconds and interrupt only that invocation at 180 seconds. A timeout or missing exit ends the attempt with the affected check pending. No automatic retry.
+
+```powershell
+git @g diff -- $mutable "$t/StorageMappingTests.cs"
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+Get-FileHash -LiteralPath $mutable -Algorithm SHA256
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies
+git @g diff -- $mutable
+Get-FileHash -LiteralPath ($mutable + @('service/dnapp/lambdas/reports-handler/packages.lock.json','service/dnapp/lambdas/report-sender/packages.lock.json')) -Algorithm SHA256
+```
+
+Require zero exits, unchanged API files and only the expected test-lock graph. Then author the four additions and run the following checks.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect four projects built without warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile detailed output with 273 existing tests and 88 distinct DATA IDs covering 28 manifest, 47 mapping and 13 repository cases. Verify both corrected history exclusions, owner quantities, digest-only identity, saved awards, UTC times, pagination, conditional success and preservation on failure, notice errors, feedback keys and both inclusive report ranges. Use existing isolated fixtures, fresh recorders and [fixed clocks](plans/M2b.md#record-fixtures-and-mapping-checks).
+
+NuGet may download pinned packages, transitive dependencies and metadata. Allow package and HTTP caches, ignored `obj/` and `bin/` outputs in the four projects, assets, generated MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. No deletes, authored test or plan edits, job changes, HTTP or browser changes, cloud reads, AWS account or region, resource or data changes, mail, commit, push or deployment.
+
+Only the coordinator edits this log twice. Check the baseline before recording approval. Verify the sole approval entry and relay the exact approval and replacement progress hash. Keep it fixed through builder close. Preserve r1 and record actual paths, hashes, exits, warnings, outputs, evidence by ID, discrepancies, Current handoff and Open work. After builder close edit only observed DATA local results and evidence in `docs/acceptance-ledger.md`. Change Pending to Passed on verified passes and append `[BUILD r2](build-progress.md#m2bbuild-r2)` to evidence. Preserve definitions, deployed columns and M2a. Leave unobserved checks pending. Verify final status, hashes, whitespace and both document diffs.
+
+Stop on changed inputs beyond the declared handoff, extra paths, unrelated lock changes, changed command or scope, interruption or unexpected result. Report evidence through the stop. Fixes, retries and independent M2b.REVIEW r1 each require a separate proposal and approval.
+
+### Approved M2b.BUILD r1
+
+The developer approved `APPROVE M2b.BUILD r1` for `restaurant_builder` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST-REVIEW r2](#m2btest-review-r2) passed with 273 existing tests and 88 expected failures from missing production artifacts. Both corrected history assertions await execution against the mapper.
+
+The coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` at `2026-12-15T09:10:59.7921758Z`. The only unstaged edits were `docs/build-progress.md` and `service/tests/Restaurant.Tests/StorageMappingTests.cs`. No paths were staged or untracked. All three storage tests were tracked. The manifest and API `Storage/` directory were absent. Preserve the existing test edit byte for byte.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs from the [M2b.TEST r1 inventory](#approved-m2btest-r1) | `E7BADA15BC65F9A4ACB399B2F36FA6F5AF25771A125AB6E21BF6251F2AA5CE8C` |
+| 34 fixed inputs excluding the API project and two locks below | `77E7774A288F42487E674553627577772E033AFEDF4A7A6793AC33D378AB3C14` |
+| `docs/build-progress.md` | `02BF635BD836F9A629B635B6BDB85BBEDC66F99C3CEA2B2D6BE4FF7AC6A8983B` |
+| `StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+
+Use `apply_patch` for manual edits. The API directory `$a` is `service/dnapp/lambdas/api-handler`.
+
+| Action | Path | Intended change |
+|---|---|---|
+| Add | `service/deployment_resources.json` | Declare the [13 Syndicate tables and 14 table-qualified GSIs](plans/M2b.md#manifest-and-repository-inventory). Use ordered keys, S except numeric tableNumber, ALL projection, PAY_PER_REQUEST for GuestSessions and its indexes, provisioned 1/1 elsewhere, no TTL or autoscaling. |
+| Add | `$a/Storage/Entities.cs` | Public APIHandler.Storage entities for all 13 tables, nested dish lines and numeric enums separate from wire DTOs. Preserve nullable fields, empty lists, exact award strings, guest digests and exclusive Service and Sales fields. |
+| Add | `$a/Storage/StorageMappings.cs` | Public static `Encode<T>(T)` and `Decode<T>(Dictionary<string, AttributeValue>)` with explicit field names, numeric enum conversions, typed lists and maps, SDK UTC timestamps, date-only history, absent legacy defaults and explicit null feedback author. |
+| Add | `$a/Storage/RepositoryContracts.cs` | Define 13 typed async interfaces, StoragePage<T> and dictionary-backed StorageBindings. Match complete keys, argument names, cursor and consistency defaults, literal indexes and case-sensitive API, worker and sender overrides. Include cross-customer dish-line scan, conditional combined submission, independent notices, feedback save and edit and separate inclusive manual and weekly scans. No concrete AWS operations. |
+| Edit | `$a/APIHandler.csproj` | Add only the two API storage pins below. |
+| Regenerate | `$a/packages.lock.json` | Add the two direct SDK dependencies and their required dependency graph. |
+| Regenerate | `service/tests/Restaurant.Tests/packages.lock.json` | Reflect the API project references and transitive SDK graph. Preserve unrelated resolutions and both job locks. |
+
+```diff
+     <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.2.0" />
++    <PackageReference Include="AWSSDK.Core" Version="4.0.101" />
++    <PackageReference Include="AWSSDK.DynamoDBv2" Version="4.0.1.5" />
+```
+
+Repeat the linked PowerShell inventory at opening, handoff and builder close from the repository root. At close exclude `$mutable` from `$inputs` for the 34 fixed rows in original order with UTF-8 and LF. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on declared inputs and new paths. Supplement the inventory with these checks.
+
+```powershell
+$a = 'service/dnapp/lambdas/api-handler'
+$mutable = @("$a/APIHandler.csproj","$a/packages.lock.json",'service/tests/Restaurant.Tests/packages.lock.json')
+$added = @('service/deployment_resources.json',"$a/Storage/Entities.cs","$a/Storage/StorageMappings.cs","$a/Storage/RepositoryContracts.cs")
+Get-FileHash -LiteralPath ($tests + $mutable + @('.codex/agents/restaurant-builder.toml','.agents/skills/restaurant-platform-proof/SKILL.md')) -Algorithm SHA256
+git @g diff --check
+git @g diff -- docs/build-progress.md service/tests/Restaurant.Tests/StorageMappingTests.cs
+```
+
+Refresh the two locks separately after the project edit. Inspect both diffs and verify the job locks.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --no-dependencies
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies
+git @g diff -- $mutable
+Get-FileHash -LiteralPath service/dnapp/lambdas/reports-handler/packages.lock.json,service/dnapp/lambdas/report-sender/packages.lock.json -Algorithm SHA256
+```
+
+After authoring, run these checks in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- $mutable docs/acceptance-ledger.md docs/build-progress.md
+Get-FileHash -LiteralPath ($added + $mutable) -Algorithm SHA256
+```
+
+Expect zero exits, four projects built with zero warnings or errors, one passing probe and 361 passed with zero failed or skipped. Reconcile all 88 distinct DATA IDs against detailed output, including the named manifest probe, plus the 273 existing tests.
+
+- Check 28 manifest cases for the exact set, 13 tables and 14 GSIs.
+- Check 47 mappings for 13 full records, 25 numeric codes and nine variants. On decode, DATA-MAP-REPORTS-HISTORY excludes five Sales properties and DATA-VARIANT-SALES-HISTORY excludes eight Service properties, including zero and empty strings. Check raw keys, owner quantities, digest-only guest identity, saved awards and UTC instants.
+- Check 13 repository cases for full keys and bindings, eventual index reads, empty intermediate pages, one ID per order line, conditional success and preservation on failure, notice errors, feedback key preservation, caller history and both inclusive report ranges. Require location L on each manual page and strongly consistent all-location weekly pages.
+
+Use existing isolated fixtures, fresh recorders and fixed clocks at `2030-01-07T10:00:00Z`, RF feedback at `2030-01-10T13:31:00Z` and one second later, and report scans at `2030-01-11T08:00:00Z`. No HTTP, browser or deployed evidence.
+
+NuGet may download pinned packages, required transitive dependencies and metadata. Allow package and HTTP caches, four projects' ignored `obj/` and `bin/` outputs, assets, MSBuild files, DLLs, PDBs, runtime files and temporary runner artifacts. No deletions, authored test changes, handler or wire changes, plan edits, job dependencies, Terraform, gateway or Lambda manifest changes. No AWS account or region is required. No cloud reads, resource or data changes, billable actions, messages, mail, commit, push or deployment.
+
+Only the coordinator edits this log twice. Verify only the approval entry changed before relaying approval and the replacement progress hash. Keep it fixed through builder close. Preserve earlier attempts and record actual paths, hashes, exits, warnings, generated outputs, results by ID, discrepancies, Current handoff and Open work. After builder close the coordinator edits only observed DATA local results and evidence in `docs/acceptance-ledger.md`. Change Pending to Passed on verified passes and append `[BUILD r1](build-progress.md#m2bbuild-r1)` to evidence. Preserve definition links, deployed columns and all M2a rows. Leave unobserved checks pending. Verify final status, hashes, whitespace and both document diffs.
+
+Stop on changed inputs beyond the declared handoff, extra paths, unrelated lock changes, changed command or scope, interruption or unexpected result. Report evidence through the stop. Fixes, retries and independent M2b.REVIEW r1 require separate proposals and approvals.
+
+### Approved M2b.TEST-REVIEW r2
+
+The developer approved `APPROVE M2b.TEST-REVIEW r2` for `restaurant_reviewer` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. [M2b.TEST r2](#m2btest-r2) reproduced the expected failures after the [r1 review finding](#m2btest-review-r1). The missing mapper prevented execution of both new assertions.
+
+The coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` at `2026-12-15T08:50:27.6060091Z`. The only unstaged edits were `docs/build-progress.md` and `service/tests/Restaurant.Tests/StorageMappingTests.cs`. No paths were staged or untracked. All three storage tests were tracked. Both `service/deployment_resources.json` and `service/dnapp/lambdas/api-handler/Storage/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs from the [M2b.TEST r1 inventory](#approved-m2btest-r1), including three tests and four locks | `E7BADA15BC65F9A4ACB399B2F36FA6F5AF25771A125AB6E21BF6251F2AA5CE8C` |
+| `StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/build-progress.md` | `3C4BBAF133A3E4D603A7938AEB2D55432384C63D462170B6BB415196BC8A192A` |
+
+Repeat the linked PowerShell inventory at opening, handoff and close with the following commands. Verify that only this approval entry changed before relaying the exact approval and replacement progress hash. Keep the handoff hash through reviewer close.
+
+```powershell
+Get-FileHash -LiteralPath ($tests + '.codex/agents/restaurant-reviewer.toml') -Algorithm SHA256
+git @g diff --check
+git @g diff -- docs/build-progress.md service/tests/Restaurant.Tests/StorageMappingTests.cs
+```
+
+Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath` on the declared inputs. Compare the three storage tests with the approved plan, ledger, schema, API and acceptance cases. First recheck `DATA-MAP-REPORTS-HISTORY` and `DATA-VARIANT-SALES-HISTORY`. Decoded Service must exclude all five Sales properties. Decoded Sales must exclude all eight Service properties. Allow missing or null values. Reject populated values including zero and empty strings. Verify the independent raw fixtures, positive assertions and exact encoded key sets.
+
+Trace all 88 distinct IDs to discoverable tests. Check runtime interface assumptions, fresh clocks, fixtures and recorders, and absence of external effects.
+
+| Cases | Inspection |
+|---|---|
+| 28 manifest | Exact sets, duplicates, misplaced indexes, ordered keys, types, capacity, projection, TTL and autoscaling. |
+| 47 mapping | Both directions, numeric codes, variants, UTC instants, defaults, casing, nested order, awards, owner quantities, guest digests and feedback keys. |
+| 13 repository | Typed keys and bindings, eventual index reads, continuation through empty pages, catalog order, cross-customer line counts, conditional submission and rollback, notice save and failure, feedback creation and edit, caller history and inclusive report ranges. Require location L on each manual page and strongly consistent reads across all locations on every weekly page. |
+
+Only if inspection passes, run the following commands in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 1 and 1, zero build warnings or errors and exactly one missing-manifest probe failure before the full suite. Expect 361 total, 273 passed, 88 distinct DATA failures and zero skipped. Match the first unmet assertion by ID against the author's evidence for 28 missing-manifest, 47 missing-mapper and 13 missing-interface failures. All 88 behavioral observations remain pending BUILD.
+
+The reviewer reports findings in chat with an empty source diff. Locked restore may download pinned NuGet packages and metadata. Allow NuGet caches, ignored `obj/` and `bin/` outputs for four projects, generated MSBuild files, assets, DLLs, PDBs and temporary runner artifacts. No authored additions or deletions, source, test, dependency, lock, plan or ledger edits, AWS actions, commit, push or deployment.
+
+Only the coordinator edits `docs/build-progress.md` twice with `apply_patch`. Add the active attempt and approved proposal before handoff. Preserve earlier attempts, finalize the row and update Current handoff, Check results and Open work with actual paths, hashes, UTC times, exits, warnings, counts, findings by ID, pending checks and next owner.
+
+Stop at the first finding, changed input, extra path, changed scope or command, interruption or unexpected result. Setup failures leave behavioral checks pending. Any fix, retry, recheck or BUILD needs a separate proposal and approval.
+
+### Approved M2b.TEST r2
+
+The developer approved `APPROVE M2b.TEST r2` for `restaurant_tests` only. M2a.REVIEW r1 and M2b.PLAN-REVIEW r5 passed. M2b.TEST r1 produced the expected failures. [M2b.TEST-REVIEW r1](#m2btest-review-r1) found that both history cases could accept decoded fields from the other report type.
+
+At `2026-12-15T08:41:12.2436867Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and a clean working tree. All three storage tests were tracked. The service manifest and API handler `Storage/` directory were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 37 inputs from the [r1 inventory](#approved-m2btest-r1), including the three storage tests | `3E4151ED07E54F8C11A051C2B7ECFE6E85EDAE3099AA07689F151EEF9D2D0646` |
+| 36 fixed inputs excluding `StorageMappingTests.cs` | `3E27D29AD83F1D9DF71532C750521BF4D305AABA1FE1F850071673EACB25443F` |
+| `StorageMappingTests.cs` | `4B6F69A7FC8D55330A477699C766FDDF9CC56BBCDD1C7AC977A3DC2EFA721255` |
+| `docs/build-progress.md` | `4E01B56F33F04A44E16B716D4E6DC96935B0DBF9048AC07B8F2A1FB69BDB1039` |
+
+Edit only `service/tests/Restaurant.Tests/StorageMappingTests.cs` with `apply_patch`. After `CheckEntity(row, decoded!)` in `StorageFixture.Verify`, use the independent fixture's numeric report type for `ReportHistory`. Check the public instance properties listed below. Allow a missing property or null. Throw an `XunitException` naming the case ID, type and member for every populated value, including zero and empty strings.
+
+| Case | Excluded properties after decoding |
+|---|---|
+| `DATA-MAP-REPORTS-HISTORY` · Service (0) | `AvgCuisineFeedback`, `MinCuisineFeedback`, `Revenue`, `DeltaAvgCuisineFeedback`, `DeltaRevenue` |
+| `DATA-VARIANT-SALES-HISTORY` · Sales (1) | `WaiterId`, `WaiterName`, `WaiterEmail`, `WorkingHours`, `AvgServiceFeedback`, `MinServiceFeedback`, `DeltaAvgServiceFeedback`, `DeltaTotalOrders` |
+
+Preserve independent raw inputs, exact encoded key comparisons, positive assertions and case counts. Each case keeps a fresh synthetic fixture with clock `2030-01-07T10:00:00Z`, a distinct GUID, caller A, location L and the January 4–11 period. No credentials, HTTP calls, persistent writes or emitted effects.
+
+Repeat the [r1 PowerShell inventory](#approved-m2btest-r1) at opening, handoff and close. Also hash the same ordered rows excluding `$tests[1]` with the r1 UTF-8 and LF calculation. Include these commands.
+
+```powershell
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+git @g diff --check
+git @g diff -- docs/build-progress.md service/tests/Restaurant.Tests/StorageMappingTests.cs
+```
+
+Only the coordinator edits `docs/build-progress.md` twice with `apply_patch`. Verify only the approved entry changed before relaying the exact approval and replacement progress hash. At author close require that hash, the unchanged 36 fixed inputs and only the approved test edit alongside the approval entry. Preserve earlier attempts, finalize the row and update Current handoff, Check results and Open work with actual paths, hashes, exits, warnings, counts, evidence by ID, discrepancies and pending checks.
+
+After the test edit, run these commands from the repository root in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=DATA-MANIFEST-SET"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0, 1 and 1 with zero build warnings or errors. Require exactly one probe failure for the missing 13-table manifest before the full suite. Expect 361 total, 273 passed, 88 distinct DATA failures and zero skipped. Match 28 missing-manifest failures, 47 missing `StorageMappings` failures and 13 missing interfaces by ID. Both history cases should stop at the missing mapper. The added assertions await BUILD and all 88 observations remain pending.
+
+Locked restore may download pinned NuGet packages and metadata. Allow NuGet caches, ignored `obj/` and `bin/` outputs for four projects, generated MSBuild files, assets, DLLs, PDBs and temporary runner artifacts. No authored additions or deletions, production, dependency, lock, plan or ledger changes, AWS actions, commit, push or deployment.
+
+Stop on changed inputs outside the declared edits, extra paths, changed scope or command, interruption or unexpected result. Setup failures leave behavioral checks pending. Any fix or retry requires a fresh proposal. Independent recheck and completion of the interrupted inspection and replay require a separate M2b.TEST-REVIEW r2 proposal on request.
 
 ### Approved M2b.TEST-REVIEW r1
 
@@ -4170,6 +5368,522 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2b.REVIEW r1
+
+**Passed with no findings.** The [approved independent review](#approved-m2breview-r1) verified the implementation, tests and locks. The offline run passed 361 tests with zero failures and zero skips. All local M2b checks are complete.
+
+The coordinator verified the opening baseline at `2026-12-15T15:24:37.0296866Z` and recorded `APPROVE M2b.REVIEW r1`. At `15:25:39.2529542Z`, reversing the exact approval insertion in memory reproduced the opening progress hash. The coordinator relayed approval and the replacement progress hash to `restaurant_reviewer`.
+
+| Reviewer action on 2026-12-15 | UTC start–finish | Exit |
+|---|---|---:|
+| Handoff inventory and hashes | 15:25:56.3556966–15:25:56.7169581 | 0 |
+| Git whitespace and diff | 15:26:03.7802276–15:26:04.0534177 | 0 |
+| Approved revisions, storage inputs and r8 suite evidence | 15:26:13.3911077–15:27:05.6988276 | 0 |
+| Locked restore from the local package source | 15:27:20.5580973–15:27:22.1088059 | 0 |
+| Nonincremental build without restore | 15:27:26.7434559–15:27:38.5106444 | 0 |
+| Full detailed test run without build | 15:27:46.7708577–15:27:51.8753798 | 0 |
+| Ledger IDs and manifest trait for in-memory comparison | 15:28:03.3361715–15:28:03.5323115 | 0 |
+| Closing inventory, hashes, whitespace and diff | 15:28:07.5263867–15:28:08.1541708 | 0 |
+
+**Inspection.** The four additions, API project, two affected locks and three storage tests matched their approved scope. The [manifest](../service/deployment_resources.json) declared 13 Syndicate tables and 14 correctly placed GSIs. Two distinct tables each owned a `UserIdIndex`. Key order, types, case and `ALL` projections matched the schema. GuestSessions used on-demand billing. The other tables used 1/1 provisioned capacity. TTL and autoscaling were disabled.
+
+The API direct and test transitive locks agreed on versions and content hashes for `AWSSDK.Core` 4.0.101 and `AWSSDK.DynamoDBv2` 4.0.1.5. The Core constraint was `[4.0.0.9, 5.0.0)`. Both job locks stayed unchanged.
+
+The [mapping tests](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L445-L480) compared encoded attributes with independent fixtures, decoded separate raw maps and excluded fields from the other history variant. The records, codes and variants matched the approved casing, types, sequence order, timestamps, defaults, awards, owner quantities, digest-only guest identity, feedback and history contracts. The 13 repository interfaces and recorder assertions covered case-sensitive bindings, full keys, eventual GSI reads, empty-page continuation, per-line dish counts, conditional submission and preservation on failure, notice success and failure, and both RF feedback keys with the original Service author preserved after editing.
+
+**Local results by case ID.** Before each launch, the reviewer verified the seven process settings, both local directories and local package source. Restore found every project up to date. The build took 11.42 seconds with zero warnings and zero errors. It produced `ReportSender.dll`, `ReportsHandler.dll`, `APIHandler.dll` and `Restaurant.Tests.dll` in the respective `bin/Debug/net10.0/` directories. The xUnit VSTest adapter `2.5.3.1+6b60a9e56a` ran on 64-bit .NET `10.0.15`. VSTest reported 3.5341 seconds and the known user-private temporary-directory notice.
+
+| Local cases | Passed | Evidence |
+|---|---:|---|
+| Existing suite | 273 | 227 ApiContract, 24 RouteDispatch, 17 WireContract, 3 ApiHandler, 1 ReportsHandler and 1 ReportSender |
+| [DATA-MANIFEST-SET](acceptance-ledger.md#L223) | 1 | [Method and trait](../service/tests/Restaurant.Tests/StorageManifestTests.cs#L62-L63), 18 ms |
+| [DATA-TABLE-*](acceptance-ledger.md#L224-L236) | 13 | All physical tables |
+| [DATA-GSI-*](acceptance-ledger.md#L244-L257) | 14 | All table and index pairs |
+| [DATA-MAP-*](acceptance-ledger.md#L265-L277) | 13 | Both directions for each record |
+| [DATA-ENUM-*](acceptance-ledger.md#L305-L329) | 25 | All numeric codes |
+| [DATA-VARIANT-*](acceptance-ledger.md#L337-L345) | 9 | All variants |
+| [DATA-REPO-*](acceptance-ledger.md#L285-L297) | 13 | All repository contracts, including `DATA-REPO-REPORTS` in 86 ms |
+
+Each of the 88 linked ledger IDs passed exactly once. Detailed output identified 87 IDs directly. The reviewer matched `DATA-MANIFEST-SET` by the trait on `ManifestContainsExactlyThePhysicalTablesAndTheirIndexes`. No IDs were missing, extra or duplicated.
+
+[BUILD r8](#m2bbuild-r8) had returned zero of two expected rows in the previous weekly period. The [corrected report case](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L451-L510) checked W's January 10 UTC midnight key, verified the mapped endpoints and compared UTC instants using independently checked SDK bounds on every page. Inspection of this passing recorder case established the following assertions. Each three-page scan continued through an empty page and excluded outside dates.
+
+| Inclusive UTC period | Weekly, strongly consistent on every page | Manual, filtered to L |
+|---|---|---|
+| January 4–11, 2030 | W/L and V/M | W/L only |
+| December 27, 2029–January 3, 2030 | W/L and V/M | W/L only |
+
+M7b and M7d retain verification of live filtering across New Year.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md`. The reviewer made no authored changes, fixes or retries. The progress SHA-256 through reviewer close was `4855FDE6AD19B6ED706037C91CEB52A85EEF4657D14DEB9E4F2947C36EB993BF`. Both input manifests, the ledger, reviewer definition and platform skill matched their [opening values](#approved-m2breview-r1). Source, tests, four locks, restored assets and r8 evidence retained their contents. The reviewer reported no downloads, external calls, certificate or PATH changes or other discrepancies.
+
+At `15:28:47.3091495Z` the coordinator confirmed the closing inventory and approval insertion. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with the same seven unstaged and four untracked paths and zero staged paths. The whitespace check passed. Git printed the known LF-to-CRLF notices for both documents and both storage test edits.
+
+### M2b.BUILD r9
+
+**Passed.** The [approved full local run](#approved-m2bbuild-r9) passed 361 tests with zero failures and zero skips. The corrected `DATA-REPO-REPORTS` case passed in 66 ms. The builder ran the suite once and made no fixes.
+
+The coordinator verified the opening baseline at `2026-12-15T15:06:44.1944428Z` and recorded `APPROVE M2b.BUILD r9`. At `15:07:38.3182269Z`, removing the exact approval insertion in memory reproduced the opening progress hash. The coordinator relayed approval and the replacement progress hash to `restaurant_builder`.
+
+| Builder action on 2026-12-15 | UTC start–finish | Exit |
+|---|---|---:|
+| Handoff inventory, hashes and diff | 15:08:10.2673948–15:08:10.8263761 | 0 |
+| Seven process settings and two local directories | 15:08:22.1735510–15:08:22.2304233 | 0 |
+| Full `dotnet test --no-restore` with detailed console output | 15:08:22.2304233–15:08:26.1110148 | 0 |
+| Ledger IDs and manifest trait for in-memory comparison | 15:08:44.6590102–15:08:44.8124720 | 0 |
+| Closing inventory, hashes and diff | 15:08:48.0748333–15:08:48.7088436 | 0 |
+
+**Local evidence.** The four project DLLs were `APIHandler.dll`, `ReportSender.dll`, `ReportsHandler.dll` and `Restaurant.Tests.dll` under their respective `bin/Debug/net10.0/` directories. The build finished in 3.6 seconds with zero compiler warnings or errors. The xUnit VSTest adapter `2.5.3.1+6b60a9e56a` ran on 64-bit .NET `10.0.15`. VSTest reported 1.6718 seconds and the known user-private temporary-directory fallback notice. The terminal test summary reported 1.9 seconds. There were no certificate or PATH messages.
+
+| Local tests | Expected | Passed | Coverage |
+|---|---:|---:|---|
+| Existing suite | 273 | 273 | 227 ApiContract, 24 RouteDispatch, 17 WireContract, 3 ApiHandler, 1 ReportsHandler and 1 ReportSender |
+| Storage manifest | 28 | 28 | 1 set, 13 tables and 14 indexes |
+| Storage mappings | 47 | 47 | 13 record mappings, 25 numeric codes and 9 variants |
+| Repository interfaces | 13 | 13 | All 13 repository contracts, including both report periods |
+
+The [local DATA ledger](acceptance-ledger.md#m2b--storage-declarations-and-mappings) records each of the 88 passes. The detailed output identified 87 cases by ID argument. The passing `ManifestContainsExactlyThePhysicalTablesAndTheirIndexes` method carried the `DATA-MANIFEST-SET` trait. Each ledger ID matched once. No IDs were missing, extra or duplicated.
+
+The local cases used fresh synthetic fixtures and recorders, the baseline clock at `2030-01-07T10:00:00Z` and feedback at `2030-01-10T13:31:00Z` and one second later. The [report case](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L451) checked worker load and save for W at midnight UTC on January 10, 2030. With the clock at `2030-01-11T08:00:00Z`, all four scans continued through an empty middle page and excluded outside dates. These are assertions within one passing local case.
+
+| Inclusive UTC period | Weekly, strongly consistent | Manual, filtered to L |
+|---|---|---|
+| January 4–11, 2030 | W/L and V/M | W/L only |
+| December 27, 2029–January 3, 2030 | W/L and V/M | W/L only |
+
+**Actual changes.** The builder changed no authored files, created no new evidence files and reported no discrepancies. The coordinator edited only `docs/build-progress.md` and `docs/acceptance-ledger.md`. The progress SHA-256 through builder close was `9F367005C1351742066A16BBE847ACE591032D344FE5B2116B9FFF1DA0CC69EA`. Both manifests, the builder definition, the ledger and both storage test hashes matched the [opening values](#approved-m2bbuild-r9) through builder close. Locks, restored assets and r8 logs stayed unchanged.
+
+At `15:09:29.3498404Z` the coordinator confirmed the closing inventory and approval insertion. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with the same seven unstaged and four untracked paths and zero staged paths. The whitespace check passed with LF-to-CRLF notices for both documents and both storage test edits.
+
+The coordinator appended r9 evidence to all 88 local rows alongside [BUILD r8](#m2bbuild-r8) and changed the local result for `DATA-REPO-REPORTS` from Failed to Passed. At `15:09:49.3196405Z`, reversing those edits in memory reproduced the opening ledger hash. Definitions, deployed results and M2a stayed unchanged. The updated ledger SHA-256 was `B540359E90D2B03E53470501588A833C860FE2195741A5EEA17D070E6E504FEF`. The updated 49-input hash was `CCC6CCFCABBCC277AD2CFF56FB03DC84C5C073B6A289081FF7A01E2BD5804A0D`. The 48 fixed inputs matched the opening hash.
+
+Independent M2b.REVIEW r1 remains pending. M7b and M7d own verification of live cross-year filtering.
+
+### M2b.TEST-REVIEW r3
+
+**Passed with no findings.** The [approved independent review](#approved-m2btest-review-r3) confirmed the [TEST r5](#m2btest-r5) change. The filtered replay passed 13 distinct repository cases with zero failures or skips.
+
+The coordinator verified the opening baseline at `2026-12-15T14:55:21.2680577Z` and recorded `APPROVE M2b.TEST-REVIEW r3`. At `14:56:13.6382001Z`, removing the exact approval insertion in memory reproduced the opening progress hash. The coordinator relayed approval and the replacement progress hash to `restaurant_reviewer`.
+
+| Reviewer check on 2026-12-15 | UTC start–finish | Exit |
+|---|---|---:|
+| Handoff inventory, hashes and diff | 14:56:31.5174697–14:56:32.0132400 | 0 |
+| Approval, r8 evidence, test, fixture, mapping, binding and contract inspection | 14:56:39.5385510–14:56:59.6307604 | 0 |
+| Seven process settings and two local directories | 14:57:11.7089061–14:57:11.7315213 | 0 |
+| One filtered `dotnet test --no-restore` | 14:57:11.7315213–14:57:15.0021805 | 0 |
+| Closing inventory, hashes and diff | 14:57:18.7711292–14:57:19.5855419 | 0 |
+
+**Inspection.** The [report case](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L451) checks the three report table bindings and worker load and save for W on `2030-01-10T00:00:00Z`. With the clock at `2030-01-11T08:00:00Z`, the test verifies both mapped endpoint records against independent fixtures. On every page the recorder checks both public `StorageMappings.Timestamp` bounds against the fixture SDK encoding. It compares UTC instants inclusively. Dropping the upper bound’s `.999` still includes the final midnight and excludes the next midnight for these daily records.
+
+`Call`, `ReadPages` and `CheckRows` verify typed arguments, defaults, cursors, page counts, result counts and row values. Each scan starts with a fresh cursor, follows both continuation keys across an empty middle page and excludes both outside rows. The four observations below come from the assertions exercised by the single passing `DATA-REPO-REPORTS` case.
+
+| Inclusive UTC period | Weekly, strong consistency on all three pages, no location filter | Manual, L on all three pages |
+|---|---|---|
+| January 4–11, 2030 | W/L and V/M | W/L only |
+| December 27, 2029–January 3, 2030 | W/L and V/M | W/L only |
+
+**Runner evidence.** The output listed the four project DLLs under `bin/Debug/net10.0/` and zero compiler warnings or errors. VSTest reported 1.0906 seconds and the expected temporary-directory fallback notice.
+
+| Passed case | ms |
+|---|---:|
+| `DATA-REPO-GUEST-SESSIONS` | 92 |
+| `DATA-REPO-PROFILE-IMAGES` | 2 |
+| `DATA-REPO-TABLES` | 7 |
+| `DATA-REPO-GROUP-RESERVATIONS` | 33 |
+| `DATA-REPO-NOTIFICATIONS` | 11 |
+| `DATA-REPO-REPORTS` | 35 |
+| `DATA-REPO-LOCATIONS` | 8 |
+| `DATA-REPO-DISHES` | 16 |
+| `DATA-REPO-WAITERS` | 6 |
+| `DATA-REPO-REPORTS-HISTORY` | 20 |
+| `DATA-REPO-ORDERS` | 7 |
+| `DATA-REPO-FEEDBACK` | 29 |
+| `DATA-REPO-RESERVATIONS` | 37 |
+
+**Actual changes.** The reviewer changed no authored paths. The coordinator edited only `docs/build-progress.md` for approval and results. The reviewer reported no discrepancies. The progress SHA-256 through handoff and reviewer close was `5349E56CCBAD102C3BE195ABA569144316D9CEF6BC62524512768606656D004C`. Both manifest hashes, both test hashes and the reviewer definition hash matched the [opening values](#approved-m2btest-review-r3). Locks, restored assets, r8 evidence and the ledger stayed unchanged.
+
+At `14:57:52.5130623Z` the coordinator confirmed the closing inventory and approval insertion. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Git showed the same seven unstaged and four untracked paths, with zero staged paths. The whitespace check passed with LF-to-CRLF notices for the ledger, progress log and both storage test files. [BUILD r8](#m2bbuild-r8) remains the last full-suite result with 360 passes and one failure. A full BUILD retry requires separate approval. M7b and M7d retain verification of live cross-year filtering.
+
+### M2b.TEST r5
+
+**Filtered run passed.** The [approved test correction](#approved-m2btest-r5) passed 13 distinct repository cases with zero failures and zero skips. `DATA-REPO-REPORTS` passed both weekly periods and both manual periods. [BUILD r8](#m2bbuild-r8) remains the last full-suite result with 360 passes and one failure.
+
+The coordinator verified the baseline at `2026-12-15T14:42:22.8002136Z`. The first approval patch omitted a blank line from its context. Validation failed before any write and the opening progress hash still matched. The coordinator corrected the patch context and recorded `APPROVE M2b.TEST r5`. At `14:44:13.9589413Z`, removing the exact insertion in memory reproduced the opening hash. The coordinator relayed approval with the replacement progress hash below.
+
+| Author check on 2026-12-15 | UTC start–finish | Exit |
+|---|---|---:|
+| Handoff inventory and diff | 14:44:41.1546755–14:44:41.6108479 | 0 |
+| Seven process settings and both local directories | 14:45:04.3008839–14:45:04.3511050 | 0 |
+| One filtered `dotnet test --no-restore` | 14:45:04.3511050–14:45:10.8883756 | 0 |
+| Closing inventory and diff | 14:45:18.0136310–14:45:18.4838881 | 0 |
+
+All four project DLL paths appeared under `bin/Debug/net10.0/`. No compiler warnings or errors appeared. VSTest used a user-private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was unset. The runner reported 1.1492 seconds.
+
+| Passed case | ms |
+|---|---:|
+| `DATA-REPO-GUEST-SESSIONS` | 92 |
+| `DATA-REPO-PROFILE-IMAGES` | 3 |
+| `DATA-REPO-TABLES` | 9 |
+| `DATA-REPO-GROUP-RESERVATIONS` | 28 |
+| `DATA-REPO-NOTIFICATIONS` | 10 |
+| `DATA-REPO-REPORTS` | 38 |
+| `DATA-REPO-LOCATIONS` | 5 |
+| `DATA-REPO-DISHES` | 16 |
+| `DATA-REPO-WAITERS` | 5 |
+| `DATA-REPO-REPORTS-HISTORY` | 18 |
+| `DATA-REPO-ORDERS` | 5 |
+| `DATA-REPO-FEEDBACK` | 23 |
+| `DATA-REPO-RESERVATIONS` | 23 |
+
+**Report observations.** The worker load and save passed for W on D at midnight UTC. The [recorder](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L465) verified both mapped endpoint records. It supplied bounds from `StorageMappings.Timestamp`, compared each received bound to `StorageFixture.Timestamp` and tested inclusive UTC membership. With the clock at `2030-01-11T08:00:00Z`, all four scans started with fresh cursors, checked bounds on all three pages, continued through the empty page and excluded both outside rows.
+
+| Inclusive UTC period | Weekly, strong consistency on every page, all locations | Manual, L on every page |
+|---|---|---|
+| January 4–11, 2030 | W/L and V/M | W/L only |
+| December 27, 2029–January 3, 2030 | W/L and V/M | W/L only |
+
+**Actual changes.** The author edited only `service/tests/Restaurant.Tests/StorageRepositoryTests.cs` (+24/−5). The coordinator edited only `docs/build-progress.md` for approval and results. The author ran the approved command once with no discrepancies. The ledger, r8 evidence, production files and locks stayed unchanged.
+
+| Input at author close | SHA-256 |
+|---|---|
+| `StorageRepositoryTests.cs` | `95D41A4228F8EFB3A81052E402B26A31CF744241964964C2059F622E3BB31764` |
+| 49 inputs | `FF9924BD148D27F8F15A7050C4999C40FC894E9A0270143CFC88973A7AF6D9E8` |
+| 48 fixed inputs | `547F88352FD172B7EC27A03FCCDAFAF32E2ECF77AEE8543A30904B2E65D23752` |
+| `docs/build-progress.md` through handoff and author close | `6AA7DA3A828C30B0F605A2F4F26D73E587FBBA82583F54AD41F0D23FC6884588` |
+| `StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+
+At `14:45:47.8008511Z` the coordinator confirmed the closing inventory. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Git reported seven unstaged paths, four untracked paths and zero staged paths. The only new dirty path was the approved test file. The progress diff matched the handoff. The whitespace check passed with LF-to-CRLF notices for the ledger, progress log and both storage test files above. Independent test review and the full BUILD retry remain pending. M7b and M7d still need evidence for live filtering across New Year.
+
+### M2b.TEST r4
+
+**Diagnostic passed.** The [approved probe](#approved-m2btest-r4) reproduced the exclusion of both endpoints for the previous weekly period in `DATA-REPO-REPORTS`. The [BUILD r8 result](#m2bbuild-r8) remains 360 passes, one failure and zero skips. Neither manual period ran.
+
+The coordinator verified the opening baseline at `2026-12-15T13:36:03.4576679Z` and recorded `APPROVE M2b.TEST r4`. The first in-memory comparison removed an extra pre-existing blank line and exited 1. At `13:37:13.4509817Z`, removing exactly the 75 added lines in memory reproduced the opening hash. The file stayed unchanged during verification. The coordinator relayed the approval with replacement progress SHA-256 `ADE878C1234DD69E1A54CD95F99D6A076C3AD79320FDC481AE1AF4A2D75741C0`.
+
+| Author check on 2026-12-15 | UTC start–finish | Exit |
+|---|---|---:|
+| Handoff | 13:37:49.8006613–13:37:50.2799432 | 0 |
+| Seven process-local settings | 13:38:10.3536188–13:38:10.4004285 | 0 |
+| One local F# Interactive probe | 13:38:10.4004285–13:38:12.1850931 | 0 |
+| Closing inventory | 13:38:16.3891778–13:38:16.8662604 | 0 |
+
+With the clock fixed at `2030-01-11T08:00:00Z`, the [fixture conversion](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L360) and [recorder predicate](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L485) produced the following output in isolation.
+
+```text
+runtime=10.0.15 culture=ru-RU
+lower="12/27/2029 00:00:00" upper="01/03/2030 23:59:59" lowerVsUpper=1
+W/L encoded="12/27/2029 00:00:00" vsLower=0 vsUpper=1 included=false
+V/M encoded="01/03/2030 00:00:00" vsLower=-1 vsUpper=-2 included=false
+0
+```
+
+The [plan](plans/M2b.md#interfaces-and-consumers) includes both UTC midnights. The SDK returned month-first text. Under ordinal comparison, `12/27/2029` sorts after `01/03/2030`, leaving an empty interval. W equals the lower bound but exceeds the upper bound. V falls below the lower bound. The encoded upper bound also omits the input's `.999` milliseconds. The probe does not establish the r8 process's culture or the behavior of a production scan.
+
+At `13:38:37.5153237Z` the coordinator confirmed the closing inventory. HEAD, the 22- and 29-input hashes, the replacement progress hash, six unstaged paths, four untracked paths and zero staged paths matched at handoff and close. Git passed the whitespace check with LF-to-CRLF notices for the ledger, progress log and `StorageMappingTests.cs`. Only the coordinator edited `docs/build-progress.md` for approval and results. The author changed zero paths. No build, test replay, fix, ledger change, external action or review occurred.
+
+### M2b.TEST r3
+
+**Read-only investigation completed.** The [approved investigation](#approved-m2btest-r3) located the row filter in the test recorder. The exact encoding cause remains unverified. `DATA-REPO-REPORTS` still has the [M2b.BUILD r8](#m2bbuild-r8) result of zero rows against two expected. The saved suite exited 1 with 360 passes, one failure and zero skips. Neither manual period ran.
+
+The coordinator verified the opening baseline at `2026-12-15T13:27:09.6693202Z`. Removing the approval entry in memory reproduced the opening progress hash at `13:27:58.2358098Z`. The coordinator relayed `APPROVE M2b.TEST r3` with replacement progress SHA-256 `5AD8657CE80404191D279942E5290653F1E0C07A32C0F6B188D9543E07366FBA`.
+
+| Author check on 2026-12-15 | UTC start–finish | Exit | Observation |
+|---|---|---:|---|
+| Handoff | 13:28:19.4183427–13:28:19.8407946 | 0 | HEAD, inventory, fixed inputs, replacement progress hash and diff matched. |
+| Saved failure and contract | 13:28:30.0152084–13:28:33.1073748 | 0 | `service/obj/m2b-r8/suite.err` identified the case. `suite.out` lines 225–231 and 237–246 recorded the counts and stack through `StorageRepositoryTests.cs` lines 298, 491, 460 and 114. |
+| Source inspection | 13:28:40.6730773–13:28:42.5817325 | 0 | Traced the clock, endpoints, pages, filters and timestamp conversions. The logs contain no encoded timestamps or ordinal comparison results. |
+| Closing checks | 13:29:16.2326976–13:29:16.6982930 | 0 | Handoff inputs and inventory matched. The author changed no files. |
+
+**Case findings.** The [plan](plans/M2b.md#L78) and [ledger](acceptance-ledger.md#L296) require both endpoints in each weekly period. The [fixture](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L455) computes the correct periods from `2030-01-11T08:00:00Z`. January 4–11 passed. The previous period places W at L at `2029-12-27T00:00:00Z` and V at M at `2030-01-03T00:00:00Z`. Its upper bound is `2030-01-03T23:59:59.999Z`.
+
+The [page checks](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L303) and [scan loop](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L473) start each scan with a fresh cursor and follow three pages through an empty page. The weekly path requires strong consistency and bypasses the location filter. The failure occurred at `CheckRows` after the page checks. The [repository interface](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L158) declares the scan. The synthetic recorder selects the rows. No production scan ran.
+
+The [recorder](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L485) compares each timestamp against both bounds with `string.CompareOrdinal`. The [fixture encoder](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L359) converts UTC `DateTime` through `DynamoDBEntry` and `AsString()`. The [report key mapping](../service/dnapp/lambdas/api-handler/Storage/StorageMappings.cs#L193) also uses the SDK conversion. W and the lower bound represent the same instant. If conversion is stable, W compares equal to the lower bound. Its exclusion then implies that the lower bound sorts after the upper bound as text, leaving an empty interval. The encoded values and comparison results are needed to confirm that inference.
+
+The coordinator matched the author’s closing inventory at `13:29:38.4475306Z`. HEAD, the 22 fixed inputs, six unstaged edits, four untracked additions and zero staged paths matched the approved baseline. Git passed the whitespace check with LF-to-CRLF notices for the ledger, progress log and `StorageMappingTests.cs`. Only the coordinator edited `docs/build-progress.md` for approval and results. No builds, tests, downloads, generated files, external actions, fixes or independent reviews occurred. BUILD remains blocked pending separately approved work.
+
+### M2b.BUILD r8
+
+**Blocked at DATA-REPO-REPORTS.** The full local suite returned 360 passes, one failure and zero skips. The builder stopped at exit 1 without a fix or retry. Independent review remains pending.
+
+The coordinator verified the [approval entry](#approved-m2bbuild-r8) at `2026-12-15T13:03:16.6839929Z` and relayed `APPROVE M2b.BUILD r8` with the replacement progress hash. The builder verified the handoff at `13:03:43.2197408Z`. The inventory and diff checks exited 0. The builder checked all seven process-local values before each launch. Each command ran once under ordinary sandbox permissions on 2026-12-15.
+
+| Local command | Request UTC | PID | Start UTC | Exit UTC | Code | Observation |
+|---|---|---:|---|---|---:|---|
+| Test lock refresh | 13:04:12.1862243 | 12868 | 13:04:12.2031217 | 13:04:15.7368513 | 0 | Restore took 1.05 seconds. NuGet placed the two AWSSDK keys before Amazon in `apihandler.dependencies`. Only the order differed from the sample. Both transitive records, versions, content hashes and the Core constraint matched. |
+| Locked solution restore | 13:08:20.9544521 | 18240 | 13:08:20.9703630 | 13:08:22.5045216 | 0 | All four projects restored from the local source. |
+| Nonincremental build | 13:08:29.6633427 | 21992 | 13:08:29.6839255 | 13:08:36.7648436 | 0 | Four projects built in 6.78 seconds with zero warnings and zero errors. |
+| Manifest probe | 13:08:43.6741672 | 10284 | 13:08:43.6990454 | 13:08:46.2675560 | 0 | `DATA-MANIFEST-SET` passed in 31 ms. |
+| Full suite | 13:09:01.3483347 | 13832 | 13:09:01.3695051 | 13:09:03.6454669 | 1 | Of 361 expected passes, 273 existing tests and 87 DATA cases passed. `DATA-REPO-REPORTS` failed. |
+
+Both test runs reported the known VSTest fallback to a user-private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was unset. No certificate or PATH messages appeared. The r7 certificate-store observation remains unverified. The builder did not query or change certificate trust. No request timed out or required a second launch.
+
+**Case evidence.** The [local DATA ledger](acceptance-ledger.md#m2b--storage-declarations-and-mappings) records all 88 distinct observations by ID. The suite identified 87 rows by argument and the manifest set by its test method and trait. The separate probe adds no case to the total. The 28 manifest cases, all 47 mapping cases and 12 of 13 repository cases passed. Fixtures used fresh records and recorders, the baseline UTC clock at `2030-01-07T10:00:00Z`, RF feedback at `2030-01-10T13:31:00Z` and one second later, and reports at `2030-01-11T08:00:00Z`.
+
+The current weekly scan for January 4–11, 2030 passed. For December 27, 2029 through January 3, 2030, the recorder returned zero rows where the test expected the first and last rows for W at L and V at M. The [test stack](../service/tests/Restaurant.Tests/StorageRepositoryTests.cs#L298) runs through lines 298, 491, 460 and 114. The recorder compares timestamp strings ordinally at lines 485–488. The cause is unverified. Execution stopped before the two manual location scans, which remain pending.
+
+| Actual change or evidence | SHA-256 |
+|---|---|
+| Regenerated `service/tests/Restaurant.Tests/packages.lock.json` | `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E` |
+| Added `service/deployment_resources.json` | `C16C0DC564B29066C565B185961FB112F25C87B4ED0B26FED25B630FFBDCBE29` |
+| Added `service/dnapp/lambdas/api-handler/Storage/Entities.cs` | `348F960076EB6205D11ED1CA607D313223630AD935E626EEE9DBD54347718C23` |
+| Added `service/dnapp/lambdas/api-handler/Storage/StorageMappings.cs` | `539A8774A5DE959C1209DAA364516F188E9A0AE59B78EEAF327AF6662E1DE1E4` |
+| Added `service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs` | `4F29A08DFB2D42662CB89BAB01F8A1585724340053E4C3FE66F19920B62AD740` |
+| Coordinator edit to `docs/build-progress.md` before this result | `9D2BD8EC72968C7E022D906D78037996F8DB886DA179E3D322B6C93B71CF446A` |
+| Coordinator edit to `docs/acceptance-ledger.md` after builder close | `7B8C6F8F0B2F61E4427C42B124A8153B0A97F9D5C7BA4139C4D7AF68450244B3` |
+| Ignored `service/obj/m2b-r8/suite.out` | `2FC8E71EB8A891BD6377E7DC98AC672C0C973EEB90B00A5514CCB24A694FC286` |
+| Ignored `service/obj/m2b-r8/suite.err` | `57613AB09404139DF58B56F1C6FF8F0334CB4F4448F5A45CAE7593BA73CC94F0` |
+| Ignored `service/obj/m2b-r8/suite.status` | `98FBF0F4F9D5B04D3183BD0AA94302FA54CA790197131C303AC30B2327CF1840` |
+
+Ignored outputs include the isolated CLI home, packages and five sets of command logs in `service/obj/m2b-r8/`, project `obj/` and `bin/Debug/net10.0/` outputs and temporary runner artifacts. The builder's closing checks exited 0 at `13:09:24.8854158Z`. The coordinator matched the inventory at `13:09:45.1324626Z`. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with five unstaged paths, four untracked additions and no staged paths at builder close. The revised 37-input hash was `4A0C671FDD05A60476084CD055BC0062F41762CC7876C76DF87C3FE563B46FD5`. The 36 fixed inputs, 29 cached archives and r7 logs matched the opening hashes. The whitespace check passed with LF-to-CRLF notices for the existing progress and test edits.
+
+The coordinator then updated only the local DATA results and evidence links in the ledger. Reversing those fields in memory reproduced its opening SHA-256. Case definitions, deployed results and M2a stayed unchanged. The coordinator recorded the result here and preserved earlier attempts.
+
+### M2b.BUILD r7
+
+**Blocked after API lock verification.** The coordinator verified the [approval entry](#approved-m2bbuild-r7) at `2026-12-15T12:51:16.8811860Z` and relayed `APPROVE M2b.BUILD r7` with the replacement progress hash. The builder verified the handoff at `2026-12-15T12:51:51.2314363Z`. The inventory and diff group exited 0.
+
+| Local check | Observed result |
+|---|---|
+| Prior restore check | At `12:51:57.7314299Z` on 2026-12-15, `Get-Process` exited 0. The only running .NET process predated r1 approval. No candidates remained. The builder needed no CIM query or elevation. Earlier exits remain unknown. |
+| Locked API restore | The builder submitted the approved local-source command once. The request was logged at `12:52:23.9260121Z`. PID `24988` started at `12:52:23.9517118Z` and exited 0 at `12:52:26.5184178Z`. The API project, API lock and test lock retained their opening hashes. No interruption or retry occurred. |
+| Unexpected SDK output | The .NET SDK 10.0.404 first-run message in `api.err` reported installing an ASP.NET Core HTTPS development certificate. This effect was outside the listed outputs. The builder stopped before refreshing the test lock. No one queried the certificate store, requested trust or removed a certificate during r7. The actual store change remains unverified. |
+| Other SDK output | `api.out` reported that the SDK could not add the isolated `home/.dotnet/tools` directory to PATH. It reported restoring `APIHandler.csproj` in 1.01 seconds. |
+| Remaining checks | The test lock refresh, four production additions, solution restore, build, probe and suite did not run. Zero tests ran. All [88 DATA observations](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, comprising 28 manifest, 47 mapping and 13 repository cases. The ledger is unchanged. |
+
+The ignored `service/obj/m2b-r7/` directory contains `home/`, `packages/` and the three files below. The ignored `service/dnapp/lambdas/api-handler/obj/project.assets.json` references the isolated package directory.
+
+| Evidence or input | Closing SHA-256 |
+|---|---|
+| `api.status` | `00AA04146019747FDBC5906573A23FDAA72BC428AE06D3FA8F1C6AF8003C4824` |
+| `api.out` | `6E72A8C34424DAEA2BA42BE611E989B7150A000DD3E6B5D04417D3B1D2285743` |
+| `api.err` | `7481DCD3C3CCC43EF2F323EA1478A828C651FC4AAD4AF5B0D1A13302740FB9D1` |
+| `docs/build-progress.md` before this result | `5BC2F261542781B781B6EA78B97DF923C7BF5A910F84CFE71B0B8CACBD84BEF6` |
+| `service/dnapp/lambdas/api-handler/APIHandler.csproj` | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+The builder's closing checks exited 0 at `2026-12-15T12:52:45.0762310Z`. The coordinator confirmed the inventory at `12:52:51.3512587Z` and the cached archives at `12:53:01.8406436Z`. The 37-input, 36-fixed-input and 29-archive hashes matched the opening values. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with the same four unstaged paths and no staged or untracked paths. The whitespace and diff checks exited 0 with LF-to-CRLF notices for the existing progress and test edits.
+
+Only the coordinator edited `docs/build-progress.md` for approval and results. The builder changed no tracked files. The manifest and API `Storage/` remain absent.
+
+### M2b.BUILD r6
+
+**Blocked before the first restore.** The coordinator verified the [approval entry](#approved-m2bbuild-r6) at `2026-12-15T12:43:10.6137071Z` and relayed `APPROVE M2b.BUILD r6` with the replacement progress hash. The builder verified the handoff at `2026-12-15T12:43:31.4236065Z`. The inventory and diff group exited 0.
+
+| Local check | Observed result |
+|---|---|
+| Coordinator opening inventory | All 29 cached archives matched their SHA-512 sidecars. The metadata content hashes matched the four locks. |
+| Builder check for a previous API restore | `Get-Process -Name dotnet -ErrorAction SilentlyContinue` found running processes. Windows denied access to `Get-CimInstance Win32_Process -Filter "Name='dotnet.exe'"` with HRESULT `0x80041003`. The command group exited 1. Whether any process was an earlier API restore remains unknown. |
+| Builder execution | The builder stopped before its archive recheck, directory creation or launch. No process was started or stopped by r6. There was no retry. No r6 output files, package downloads or cache changes were reported. |
+| Local verification | API lock verification, test lock refresh, production additions, solution restore, build, probe and suite remain pending. Zero tests ran. All [88 DATA observations](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, comprising 28 manifest, 47 mapping and 13 repository cases. The ledger is unchanged. |
+
+The builder's closing inventory passed at `2026-12-15T12:43:58.8201882Z`. The coordinator confirmed the same inventory at `2026-12-15T12:44:00.8802441Z`. HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` with the four opening unstaged paths and zero staged or untracked paths. The whitespace and diff checks exited 0. Git issued LF-to-CRLF notices for the existing progress and test edits.
+
+| Closing input | SHA-256 |
+|---|---|
+| All 37 inputs | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` before this result | `B38366C86576F2E21E9426412660F638413034C629332FE51BC14FE7C104DDAF` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+Only the coordinator edited `docs/build-progress.md` for approval and results. The API project, all four locks and reviewed tests retained their opening hashes. The manifest, API `Storage/` and `service/obj/m2b-r6/` remain absent.
+
+### M2b.BUILD r5
+
+**Blocked at the locked API restore request.** The coordinator verified the [approval entry](#approved-m2bbuild-r5) at `2026-12-15T12:30:08.7975167Z` and relayed `APPROVE M2b.BUILD r5` with the replacement progress hash. The builder reported a matching handoff at `2026-12-15T12:30:26.8954378Z` and exit 0 for the inventory and diff group. Git issued LF-to-CRLF notices for the existing progress and test edits.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+```
+
+| UTC on 2026-12-15 | Coordinator observation |
+|---|---|
+| 12:30:29.578 | The builder marked the start of the request. |
+| 12:30:37.799 | The coordinator recorded receipt of the marker and started the 180-second wait. |
+| 12:31:37.821 and 12:32:37.806 | At 60 and 120 seconds the builder was running. No dispatch timestamp, cell ID, session ID, output or exit code had arrived. |
+| 12:33:37.813 | After 180.014 seconds of waiting, the coordinator interrupted the blocked builder and confirmed its status as interrupted. |
+
+No cell or terminal session was available to the coordinator for cancellation. The builder interruption leaves submission, permission, process startup, termination, duration, exit, warnings, downloads and cache effects unknown. No retry occurred.
+
+At `2026-12-15T12:33:52.2023363Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the same four unstaged paths, with zero staged or untracked paths. The inventory, whitespace and diff checks exited 0 with the same line-ending notices. The API project, API lock, both job locks and reviewed test edit retained their opening hashes.
+
+| Input | Closing SHA-256 |
+|---|---|
+| All 37 inputs | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` before this result | `03BE02B60AB6BA418A2B9C53A3D4687F712842647FC65FD5DE09AE4579733806` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+Only the coordinator edited `docs/build-progress.md` for approval and results. The test lock was unchanged. The manifest and three storage files remain absent. The solution restore, build, probe and suite were unreached. Zero tests ran. All [88 DATA observations](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, comprising 28 manifest, 47 mapping and 13 repository cases. The ledger remains unchanged.
+
+### M2b.BUILD r4
+
+**Blocked at the locked API restore step.** The coordinator verified the [approval entry](#approved-m2bbuild-r4) at `2026-12-15T12:18:13.0737860Z` and relayed `APPROVE M2b.BUILD r4` with the replacement progress hash. The builder reported a matching handoff at `2026-12-15T12:18:35.6817796Z` and exit 0 for the inventory and diff command group.
+
+The builder announced that it was preparing to yield the outer cell before requesting permission for the following command.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+```
+
+The coordinator received no dispatch timestamp, pollable cell ID, session ID, restore output or exit code. The preparation notice gave no evidence of submission. The coordinator could not time the 60- and 120-second checks or establish the 180-second limit. The developer chose “Interrupt the builder and record r4 as blocked”. The coordinator interrupted the running builder and confirmed its status as interrupted. No automatic timeout or retry occurred. Dispatch, permission status, process startup, completion, duration, warnings, downloads and cache effects remain unknown. Interrupting the builder does not establish that a restore process stopped.
+
+At `2026-12-15T12:24:57.2649105Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the same four unstaged paths as at handoff. Git showed zero staged or untracked paths. The inventory, whitespace and diff checks exited 0 with LF-to-CRLF notices for the existing progress and test edits. The API project, API lock, both job locks and reviewed test edit retained their opening hashes.
+
+| Input | Closing SHA-256 |
+|---|---|
+| All 37 inputs | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` before this result | `8682ADAE12698586D9BDFB2A263DB92F655AE0993388B60AA91643C06E9BFFDA` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+The only r4 change was the coordinator's approval and result in `docs/build-progress.md`. The test lock was unchanged. The manifest and three storage files remain absent. The solution restore, build, probe and suite were unreached. Zero tests ran. All [88 DATA observations](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, comprising 28 manifest, 47 mapping and 13 repository cases. The ledger remains unchanged.
+
+### M2b.BUILD r3
+
+**Blocked at the locked API restore request.** The coordinator verified the [approval entry](#approved-m2bbuild-r3) at `2026-12-15T12:07:30.8671026Z` and relayed `APPROVE M2b.BUILD r3` and the replacement progress hash. At `2026-12-15T12:07:49.9386107Z` the builder confirmed the inventory. The handoff and diff checks exited 0 with LF-to-CRLF notices for the existing progress and test edits.
+
+The builder submitted this request once from the repository root with elevated permissions for NuGet, a terminal session and 10-second yields for both the outer cell and the command.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+```
+
+The builder requested a start notification before submission. No notification or outer cell ID came back. The builder could not poll, send the scheduled 60- and 120-second reports or interrupt a specific process. The coordinator reported the elapsed wait to the developer using the builder's earlier announcement. The exact submission time is unavailable.
+
+The coordinator interrupted the builder using that estimate. The tool reported `aborted by user after 178.3s`, 1.7 seconds short of the approved 180-second limit. The tool returned no session ID, command output or exit code. The interruption does not establish whether the restore started, finished or continued. Permission status, warnings, downloads and cache effects are unknown. No retry ran.
+
+At `2026-12-15T12:11:10.8157563Z` the coordinator confirmed HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the same four unstaged paths, with no staged or untracked paths. The whitespace check passed with the same line-ending notices. The API project, API lock, both job locks and reviewed test edit retained their opening hashes.
+
+| Input | Closing SHA-256 |
+|---|---|
+| All 37 inputs | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` through builder close, before this result | `B7C27A94453D2DCB40B32301BF26FB97163C9F6328082F50A7FC657A4DD78AD7` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+Only the coordinator edited `docs/build-progress.md` for approval and results. The builder did not refresh the test lock or add the manifest or three C# files. The locked solution restore, build, probe and suite were unreached. Zero tests ran. All [88 DATA cases](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, including 28 manifest, 47 mapping and 13 repository cases. The ledger has no new observations. A retry requires its own proposal and approval.
+
+### M2b.BUILD r2
+
+**Blocked at the locked API restore request.** The coordinator verified the [approved entry](#approved-m2bbuild-r2) at `2026-12-15T11:53:35.2089042Z` and relayed `APPROVE M2b.BUILD r2` with the replacement progress hash. At `2026-12-15T11:53:58.9583388Z` the builder confirmed the handoff inventory. The whitespace check printed LF-to-CRLF notices for the existing progress and test edits.
+
+The builder requested elevated execution with a 10-second initial yield.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies
+```
+
+The coordinator interrupted the outstanding tool request after receiving no result or status response. The tool reported `aborted by user after 298.0s`. It returned no session ID, command output or exit code. Without a session ID the builder could neither poll at 10-second intervals nor interrupt the invocation at 180 seconds. The 298 seconds measure the tool wait. Permission status, process startup, restore completion, warnings, downloads and cache effects are unknown. No retry ran.
+
+At `2026-12-15T11:59:16.2499017Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the closing inventory.
+
+| Input | Closing SHA-256 |
+|---|---|
+| All 37 inputs | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+| 36 fixed inputs | `DEE7043AD2FE9457440DD9E6B818E93EF6A40D05B132F2CBEBB59DF91C86E565` |
+| `docs/build-progress.md` through builder close, before this result | `54A2C76D6E116EC98EF59DEE86B0B324D20A2E8333288935F9545FC6C2E83419` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| `docs/acceptance-ledger.md` | `4BACB407BEEDC7B72828F3BD155214B2BEE0DF207E23482AEC86567EA54B520F` |
+
+Git showed the same four unstaged paths and no staged or untracked paths. The whitespace check exited 0. The API project, API lock, both job locks and reviewed `StorageMappingTests.cs` matched their opening hashes. Only the coordinator edited `docs/build-progress.md` for approval and results.
+
+The test lock refresh, manifest and three C# additions, locked solution restore, build, probe and suite were unreached. Zero tests ran. All [88 DATA cases](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, including 28 manifest, 47 mapping and 13 repository cases. The ledger has no new observations. A retry requires a separate proposal and approval.
+
+### M2b.BUILD r1
+
+**Blocked during the API lock refresh.** The coordinator verified the [approved entry](#approved-m2bbuild-r1) at `2026-12-15T09:11:59.6109481Z` and relayed `APPROVE M2b.BUILD r1` with the replacement progress hash. The builder confirmed the handoff at `2026-12-15T09:12:22.6333126Z`. The opening and handoff inventory and diff checks exited 0.
+
+The builder added the two approved package references and invoked the following command.
+
+```powershell
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --no-dependencies
+```
+
+The coordinator interrupted the builder after more than an hour without a command result or a response to status requests. The tool reported `aborted by user after 3728.2s` when the coordinator interrupted the run. The builder received no command output or exit code. The generated API lock diff establishes the selected versions. Restore completion, warnings, downloads and cache outputs remain unverified. No retry ran.
+
+At `2026-12-15T10:15:07.1521086Z` the coordinator verified HEAD `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8` and the following partial result.
+
+| Path or input | Observation | SHA-256 |
+|---|---|---|
+| `service/dnapp/lambdas/api-handler/APIHandler.csproj` | Added only AWSSDK.Core 4.0.101 and AWSSDK.DynamoDBv2 4.0.1.5. | `89F7971B0BB2DD3FCB570601A5DF78B2BF5412CD338562D57DAFFE1E46E2F60C` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | The diff adds the two direct dependencies at the approved versions and DynamoDBv2's Core constraint. | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| `docs/build-progress.md` | Coordinator approval through the interrupted run, before this result entry. | `83CADBC62ABA1B98EC15C7B09CD924B3E40FD9978A2588F2DC474D1F49BA4629` |
+| `service/tests/Restaurant.Tests/StorageMappingTests.cs` | Existing unstaged edit preserved byte for byte. | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | Unchanged. The test project refresh did not run. | `15D269B7EA396ADCF0272ACD1323C244CC8818A87553B83E3E03A1356F50541A` |
+| 34 fixed inputs | Matched the opening inventory, including both job locks and the ledger. | `77E7774A288F42487E674553627577772E033AFEDF4A7A6793AC33D378AB3C14` |
+| 37 inputs | Only the API project and its lock differed from opening. | `28C19F41B1AB1D62203D9FB37C07B01E1E64BEE91FA0303D56F20D00727B2617` |
+
+Git showed four unstaged paths and no staged or untracked paths. The coordinator's whitespace check exited 0. Git printed LF-to-CRLF notices for the existing progress and test edits. The builder did not add `service/deployment_resources.json`, `Storage/Entities.cs`, `Storage/StorageMappings.cs` or `Storage/RepositoryContracts.cs`. The locked solution restore, build, manifest probe and full suite did not run. All [88 DATA cases](acceptance-ledger.md#m2b--storage-declarations-and-mappings) remain pending, including 28 manifest, 47 mapping and 13 repository cases. The ledger has no new observations. On developer request, the next step is a separate M2b.BUILD r2 proposal from `restaurant_builder`.
+
+### M2b.TEST-REVIEW r2
+
+The coordinator recorded `APPROVE M2b.TEST-REVIEW r2` and verified that only the approval entry changed at `2026-12-15T08:51:13.9085180Z`. The coordinator relayed approval and the replacement progress hash to `restaurant_reviewer`. The reviewer confirmed the handoff at `2026-12-15T08:51:34.0039152Z`.
+
+**Passed with no findings.** The reviewer confirmed the [r1 correction](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L462) by inspection. After checking expected decoded values, `DATA-MAP-REPORTS-HISTORY` rejects all five Sales properties when populated and `DATA-VARIANT-SALES-HISTORY` rejects all eight Service properties when populated. Both checks reject zero and empty strings. The independent raw inputs and exact encoded key comparisons remain in place.
+
+The 88 distinct ledger IDs matched 28 manifest, 47 mapping and 13 repository tests. The reviewer completed the inspection of keys, bindings, pagination, conditional submission, notice and feedback outcomes and both inclusive report ranges. The weekly recorder requires strongly consistent reads across locations. The manual recorder keeps location L on every page.
+
+| Check on December 15, 2026 (UTC) | Exit | Observation |
+|---|---:|---|
+| Handoff and inspection | 0 | The baseline matched. The reviewer found no issues in the tests or their coverage of the approved plan. |
+| Locked restore, 08:52:39–08:52:40 | 0 | All four projects were up to date. No package downloads were reported. |
+| Nonincremental build, 08:52:43–08:52:46 | 0 | Four projects built in 2.76 seconds with zero warnings and zero errors. |
+| Filtered probe, 08:52:49–08:52:51 | 1 | One expected failure in 3 ms. `DATA-MANIFEST-SET` expected 13 tables in the missing `service/deployment_resources.json`. |
+| Detailed suite, 08:52:54–08:52:57 | 1 | 361 tests in 1.9636 seconds. All 273 existing tests passed. The 88 failures had 88 distinct DATA IDs. Zero skipped. |
+| Reviewer close and coordinator verification | 0 | The inventories and whitespace checks passed. Both Git diff commands printed LF-to-CRLF notices for the two edited files. |
+
+Every failed ID and first unmet assertion matched the [author's case tables](#first-unmet-assertions-by-case-id). The missing manifest accounted for 28 failures, the missing `StorageMappings` type for 47 and the missing repository interfaces for 13. Both history tests stopped at `missing public storage type StorageMappings in APIHandler.` The new assertions have yet to run. All 88 DATA observations remain pending BUILD.
+
+The reviewer's source diff was empty. The build reported `ReportsHandler.dll`, `ReportSender.dll`, `APIHandler.dll` and `Restaurant.Tests.dll` in the respective ignored `bin/Debug/net10.0/` directories. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+At reviewer close `2026-12-15T08:53:15.4054068Z` and coordinator verification `2026-12-15T08:53:40.7158906Z`, HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Only the log and `service/tests/Restaurant.Tests/StorageMappingTests.cs` had unstaged edits. No paths were staged or untracked. The manifest and API handler `Storage/` directory remained absent. All three storage tests, four locks and the reviewer definition matched the [opening inventory](#approved-m2btest-review-r2).
+
+| Verified input | SHA-256 |
+|---|---|
+| 37 fixed inputs | `E7BADA15BC65F9A4ACB399B2F36FA6F5AF25771A125AB6E21BF6251F2AA5CE8C` |
+| `docs/build-progress.md` from handoff through coordinator verification | `73918BE9ACBEEF150ECA9845D40583BBFEA847A98A3CFA40CACF55754E7D22DC` |
+
+On developer request, `restaurant_builder` proposes M2b.BUILD r1. Implementation requires separate approval.
+
+### M2b.TEST r2
+
+The coordinator recorded `APPROVE M2b.TEST r2` and verified that only the approved entry changed at `2026-12-15T08:41:55.3127487Z`. The coordinator relayed approval and the replacement progress hash to `restaurant_tests`. The author confirmed the handoff at `2026-12-15T08:42:21.0016251Z`.
+
+The author added 16 lines to [StorageMappingTests.cs](../service/tests/Restaurant.Tests/StorageMappingTests.cs#L465). After comparing the expected decoded values, the test rejects populated properties from the other report type, including zero and empty strings. The independent raw fixtures and encoded key checks are unchanged. The coordinator edited only `docs/build-progress.md` to record approval and results.
+
+| Check on December 15, 2026 (UTC) | Exit | Observation |
+|---|---:|---|
+| Locked restore, 08:42:34–08:42:36 | 0 | All four projects were up to date. |
+| Nonincremental build, 08:42:42–08:42:52 | 0 | Four projects built in 8.70 seconds with zero warnings and zero errors. |
+| Filtered probe, 08:42:56–08:43:00 | 1 | Exactly one failure in 9 ms. `DATA-MANIFEST-SET` expected 13 tables in the missing `service/deployment_resources.json`. |
+| Detailed suite, 08:43:05–08:43:09 | 1 | 361 tests in 2.6170 seconds. All 273 existing tests passed. The 88 failures had 88 distinct DATA IDs. Zero skipped. |
+| Author handoff and close, coordinator verification | 0 | The inventories and whitespace checks passed. Both Git diff commands printed LF-to-CRLF notices for the log at handoff and both edited files at close. |
+
+The author matched every failed ID and first unmet assertion to the [M2b.TEST r1 results](#m2btest-r1) and [case tables](#first-unmet-assertions-by-case-id). The missing manifest accounted for 28 failures. The missing public `StorageMappings` type accounted for 47. The remaining 13 cases each reported the same missing repository interface as in r1.
+
+| Case | Added check | Observed first failure |
+|---|---|---|
+| `DATA-MAP-REPORTS-HISTORY` | Exclude all five Sales properties after decoding Service. | `missing public storage type StorageMappings in APIHandler.` |
+| `DATA-VARIANT-SALES-HISTORY` | Exclude all eight Service properties after decoding Sales. | `missing public storage type StorageMappings in APIHandler.` |
+
+At author close `2026-12-15T08:43:28.9648628Z` and coordinator verification `2026-12-15T08:44:00.2598095Z`, HEAD remained `2abc19f02fbc7a2896e330b46bc4cfbdcce8ccf8`. Git showed only the two approved unstaged edits and no staged or untracked paths. The service manifest and API handler `Storage/` directory remained absent. The test diff matched the approved hunk.
+
+| Verified input | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/StorageMappingTests.cs` | `B73C735DBC454BA6B428B8D7630C3EFEBE23E54834113462D57BF04A01F8E5E7` |
+| 37 inputs after the test edit | `E7BADA15BC65F9A4ACB399B2F36FA6F5AF25771A125AB6E21BF6251F2AA5CE8C` |
+| 36 unchanged inputs | `3E27D29AD83F1D9DF71532C750521BF4D305AABA1FE1F850071673EACB25443F` |
+| `docs/build-progress.md` from handoff through coordinator verification | `32B2207619D6BA93B63DFD118E3E89BFC01E12F1D30C1AB97C808470447E4801` |
+
+The results matched the approved expectations. The new assertions compiled and await the mapper implementation. All 88 DATA observations remain pending. The next step on developer request is a separate M2b.TEST-REVIEW r2 proposal for the independent recheck, remaining inspection and replay.
+
 ### M2b.TEST-REVIEW r1
 
 The coordinator recorded `APPROVE M2b.TEST-REVIEW r1`, verified that only the approved entry changed at `2026-12-15T08:09:06.8346856Z` and relayed the approval and replacement progress hash to `restaurant_reviewer`. The reviewer confirmed the handoff at `2026-12-15T08:09:20.1559847Z`.
@@ -5597,4 +7311,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2b.TEST r2 | Two history tests do not reject populated fields from the other report type after decoding. | BUILD awaits a correction, independent recheck and completion of the interrupted review and replay. | On developer request, `restaurant_tests` proposes checks for both decoded variants. |
+| M2c after [M2b.REVIEW r1](#m2breview-r1) | The gateway and functions plan is pending. | M2a and M2b passed independent review. M7b and M7d retain live cross-year filtering checks. | On developer request, `restaurant_planner` can propose M2c.PLAN r1. Execution requires separate approval. |

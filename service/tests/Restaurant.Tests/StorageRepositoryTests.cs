@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.Reflection;
 using Xunit.Sdk;
 using Row = System.Collections.Generic.Dictionary<string, object?>;
@@ -468,8 +469,24 @@ public class StorageRepositoryTests
             var start = At(first, "W", "L");
             var end = At(last, "V", "M");
             Row[][] pages = [[At(first.AddDays(-1), "W", "L"), start], [], [end, At(last.AddDays(1), "W", "L")]];
-            var from = Text("fromInclusive", Timestamp(first));
-            var through = Text("throughInclusive", Timestamp(last.AddDays(1).AddMilliseconds(-1)));
+            Fixture.Verify(entity, start);
+            Fixture.Verify(entity, end);
+            var encode = Fixture.PublicType("StorageMappings")
+                .GetMethod("Timestamp", [typeof(DateTime)])?
+                .CreateDelegate<Func<DateTime, string>>()
+                ?? throw new XunitException($"{id} missing StorageMappings.Timestamp(DateTime).");
+            var lastInstant = last.AddDays(1).AddMilliseconds(-1);
+            var from = Text("fromInclusive", encode(first));
+            var through = Text("throughInclusive", encode(lastInstant));
+
+            static DateTime ReadBound(object? value, DateTime expected)
+            {
+                var text = Assert.IsType<string>(value);
+                Assert.Equal(Timestamp(expected), text);
+                return DateTime.Parse(text, CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
+            }
+
             Argument[] filters = weekly
                 ? [from, through, new Argument("consistentRead", typeof(bool), true, UseDefault: true)]
                 : [from, through, Text("locationId", "L")];
@@ -480,11 +497,13 @@ public class StorageRepositoryTests
                         Assert.True(Assert.IsType<bool>(received[^1]));
                     else
                         Assert.Equal("L", received[3]);
+                    var lower = ReadBound(received[1], first);
+                    var upper = ReadBound(received[2], lastInstant);
                     return pages[page].Where(row =>
                     {
-                        var date = Timestamp((DateTime)row["date"]!);
-                        return string.CompareOrdinal(date, (string)received[1]!) >= 0
-                            && string.CompareOrdinal(date, (string)received[2]!) <= 0
+                        var date = Assert.IsType<DateTime>(row["date"]);
+                        Assert.Equal(DateTimeKind.Utc, date.Kind);
+                        return date >= lower && date <= upper
                             && (weekly || Equals(row["locationId"], received[3]));
                     }).Select(row => Fixture.Entity(entity, row)).ToArray();
                 });

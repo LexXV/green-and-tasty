@@ -1,0 +1,228 @@
+{
+  "Locations": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1
+  },
+  "Dishes": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1
+  },
+  "Tables": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "locationId-tableNumber-index",
+        "index_key_name": "locationId",
+        "index_key_type": "S",
+        "index_sort_key_name": "tableNumber",
+        "index_sort_key_type": "N",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "Waiters": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "userId",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "locationId-index",
+        "index_key_name": "locationId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "Reservations": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "GSI_ByTableId",
+        "index_key_name": "tableId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      },
+      {
+        "name": "GSI_WaiterId",
+        "index_key_name": "waiterId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      },
+      {
+        "name": "GSI_UserId",
+        "index_key_name": "customerId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "Orders": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "orderId",
+    "hash_key_type": "S",
+    "sort_key_name": "customerId",
+    "sort_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "GSI_CustomerId",
+        "index_key_name": "customerId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      },
+      {
+        "name": "GSI_ReservationId",
+        "index_key_name": "reservationId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "GroupReservations": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "groupReservationId",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "reservationToken",
+        "index_key_name": "reservationToken",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      },
+      {
+        "name": "reservationId",
+        "index_key_name": "reservationId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "GuestSessions": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "guestSessionId",
+    "hash_key_type": "S",
+    "billing_mode": "PAY_PER_REQUEST",
+    "global_indexes": [
+      {
+        "name": "groupReservationId",
+        "index_key_name": "groupReservationId",
+        "index_key_type": "S",
+        "projection_type": "ALL"
+      },
+      {
+        "name": "guestSessionTokenHash",
+        "index_key_name": "guestSessionTokenHash",
+        "index_key_type": "S",
+        "projection_type": "ALL"
+      }
+    ]
+  },
+  "Feedback": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "reservationId",
+    "hash_key_type": "S",
+    "sort_key_name": "createdAt",
+    "sort_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "locationId-createdAt-index",
+        "index_key_name": "locationId",
+        "index_key_type": "S",
+        "index_sort_key_name": "createdAt",
+        "index_sort_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "ProfileImages": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "userId",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1
+  },
+  "Notifications": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "UserIdIndex",
+        "index_key_name": "userId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  },
+  "Reports": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "waiterId",
+    "hash_key_type": "S",
+    "sort_key_name": "date",
+    "sort_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1
+  },
+  "ReportsHistory": {
+    "resource_type": "dynamodb_table",
+    "hash_key_name": "id",
+    "hash_key_type": "S",
+    "read_capacity": 1,
+    "write_capacity": 1,
+    "global_indexes": [
+      {
+        "name": "UserIdIndex",
+        "index_key_name": "userId",
+        "index_key_type": "S",
+        "projection_type": "ALL",
+        "read_capacity": 1,
+        "write_capacity": 1
+      }
+    ]
+  }
+}
