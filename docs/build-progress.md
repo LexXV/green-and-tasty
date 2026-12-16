@@ -83,6 +83,26 @@
 - [M2c.TEST-REVIEW r1](#m2ctest-review-r1) stopped on `API-GW-FUNCTION-API-ROLE` before replay. The test can accept a policy that omits the Reports scan or ReportsHistory writes. On developer request, `restaurant_tests` can propose M2c.TEST r2. Independent review must pass before BUILD.
 - [M2c.TEST r2](#m2ctest-r2) passed its expected-failure checks. Both omissions reproduced independently and all four controls passed after correction. The full suite matched 368 passes, 206 failures and zero skips. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r2 before BUILD.
 - [M2c.TEST-REVIEW r2](#m2ctest-review-r2) confirmed the report permission correction by inspection. The review stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without scans on Dishes and Orders. On developer request, `restaurant_tests` can propose M2c.TEST r3. BUILD awaits independent review.
+- [M2c.TEST r3](#m2ctest-r3) passed its expected-failure checks. Both scan omissions reproduced independently. All seven controls passed after correction. The full suite matched 371 passes, 206 failures and zero skips. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r3 before BUILD.
+- [M2c.TEST-REVIEW r3](#m2ctest-review-r3) confirmed the Dishes, Orders and report checks by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without the Locations scan. On developer request, `restaurant_tests` can propose M2c.TEST r4. BUILD awaits passing independent review.
+- [M2c.TEST r4](#m2ctest-r4) reproduced the missing Locations scan while retaining GetItem. All eight controls passed after correction. The full suite matched 372 passes, 206 failures and zero skips. The developer will initiate M2c.TEST-REVIEW r4. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r4](#m2ctest-review-r4) confirmed the Locations correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without write access to Waiters. On developer request, `restaurant_tests` can propose M2c.TEST r5. BUILD awaits passing independent review.
+- [M2c.TEST r5](#m2ctest-r5) stopped during the comparison with earlier results. The Waiters omission reproduced, all 11 controls passed after correction and the full suite matched the expected totals. The author could not extract the previous case table. A separate M2c.TEST r6 proposal can cover the remaining comparison of 209 IDs. The developer will initiate independent review. BUILD awaits passing review.
+- [M2c.TEST r6](#m2ctest-r6) matched all 209 permanent IDs and first observations against r4 and r1 in one fresh replay. Three passed and 206 failed as expected. The r5 comparison remains stopped. The developer will initiate M2c.TEST-REVIEW r5. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r5](#m2ctest-review-r5) confirmed the Waiters save checks by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without `dynamodb:DeleteItem` on Waiters. On developer request, `restaurant_tests` can propose M2c.TEST r7. BUILD awaits passing independent review.
+- [M2c.TEST r7](#m2ctest-r7) reproduced the missing Waiters delete check. All 12 controls passed after correction and all 209 permanent observations matched r6. The developer will initiate M2c.TEST-REVIEW r6. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r6](#m2ctest-review-r6) confirmed the Waiters delete correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts read-only access to Locations. On developer request, `restaurant_tests` can propose M2c.TEST r8. BUILD awaits passing independent review.
+- [M2c.TEST r8](#m2ctest-r8) reproduced and corrected the missing Locations save check. All 15 controls passed after correction and all 209 permanent observations matched r7. The next step is a separate M2c.TEST-REVIEW r7 proposal from `restaurant_reviewer` on developer request. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r7](#m2ctest-review-r7) confirmed the Locations save correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without `dynamodb:DeleteItem` on Locations. On developer request, `restaurant_tests` can propose M2c.TEST r9. BUILD awaits passing independent review.
+- [M2c.TEST r9](#m2ctest-r9) reproduced and corrected the missing Locations delete assertion. All 16 controls passed after correction and all 209 permanent observations matched r8. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r8. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r8](#m2ctest-review-r8) confirmed the Locations delete correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without permission to save rows in Tables. On developer request, `restaurant_tests` can propose M2c.TEST r10. BUILD awaits passing independent review.
+- [M2c.TEST r10](#m2ctest-r10) reproduced and corrected the missing Tables save assertion. All 19 controls passed after correction and all 209 permanent observations matched r9. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r9. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r9](#m2ctest-review-r9) confirmed the Tables save correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without permission to delete rows in Tables. On developer request, `restaurant_tests` can propose M2c.TEST r11. BUILD awaits passing independent review.
+- [M2c.TEST r11](#m2ctest-r11) reproduced and corrected the missing Tables delete assertion. All 20 controls passed after correction and all 209 permanent observations matched r10. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r10. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r10](#m2ctest-review-r10) confirmed the Tables delete correction by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without permission to save dishes. On developer request, `restaurant_tests` can propose M2c.TEST r12. BUILD awaits passing independent review.
+- [M2c.TEST r12](#m2ctest-r12) reproduced and corrected the missing Dishes save assertion. All 23 controls passed after correction and all 209 permanent observations matched r11. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r11. BUILD awaits passing independent review.
+- [M2c.TEST r13](#m2ctest-r13) reproduced and corrected the missing Dishes delete assertion. All 24 controls passed after correction and all 209 permanent observations matched r12. The [r11 review](#approved-m2ctest-review-r11) has no recorded outcome. On developer request, `restaurant_reviewer` can propose M2c.TEST-REVIEW r12. BUILD awaits passing independent review.
+- [M2c.TEST-REVIEW r12](#m2ctest-review-r12) confirmed both Dishes corrections by inspection. The reviewer stopped before replay because `API-GW-FUNCTION-API-ROLE` accepts a policy without permission to save reservations. On developer request, `restaurant_tests` can propose M2c.TEST r14. BUILD awaits passing independent review.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -193,6 +213,1362 @@
 | M2c / TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-15T18:14:15.2995795Z / APPROVE M2c.TEST-REVIEW r1 | correction required | M2c.TEST r1 passed its expected-failure check. The baseline matched. | [Proposal and baseline](#approved-m2ctest-review-r1) | The [review](#m2ctest-review-r1) stopped on missing API role assertions. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
 | M2c / TEST / r2 | restaurant_tests / 2026-12-16T08:03:51.3073262Z / APPROVE M2c.TEST r2 | passed (expected failures) | M2c.TEST-REVIEW r1 found two missing report permission checks. The baseline matched. | [Proposal and baseline](#approved-m2ctest-r2) | The author edited `LambdaManifestTests.cs`. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r2) include four passing controls and all r1 outcomes by ID. |
 | M2c / TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-16T08:22:39.6095740Z / APPROVE M2c.TEST-REVIEW r2 | blocked | M2c.TEST r2 passed its expected-failure checks. The baseline matched. | [Proposal and baseline](#approved-m2ctest-review-r2) | The [review](#m2ctest-review-r2) stopped on missing Dishes and Orders scan assertions. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r3 | restaurant_tests / 2026-12-16T08:38:33.4492894Z / APPROVE M2c.TEST r3 | passed (expected failures) | M2c.TEST-REVIEW r2 found two missing scan checks. All inputs matched. | [Proposal and baseline](#approved-m2ctest-r3) | The author edited `LambdaManifestTests.cs`. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r3) include the inventory order difference, seven passing controls and outcomes by ID. |
+| M2c / TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-16T08:49:32.2084264Z / APPROVE M2c.TEST-REVIEW r3 | blocked | M2c.TEST r3 passed its expected-failure checks. The baseline matched. | [Proposal and baseline](#approved-m2ctest-review-r3) | The [review](#m2ctest-review-r3) stopped on the missing Locations scan assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r4 | restaurant_tests / 2026-12-16T09:55:25.2457659Z / APPROVE M2c.TEST r4 | passed (expected failures) | M2c.TEST-REVIEW r3 found a missing Locations scan check. All inputs matched. | [Proposal and baseline](#approved-m2ctest-r4) | The author edited `LambdaManifestTests.cs`. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r4) include eight passing controls and outcomes by ID. |
+| M2c / TEST-REVIEW / r4 | restaurant_reviewer / 2026-12-16T10:22:49.3362668Z / APPROVE M2c.TEST-REVIEW r4 | blocked | M2c.TEST r4 passed its expected-failure checks. The baseline matched. | [Proposal and baseline](#approved-m2ctest-review-r4) | The [review](#m2ctest-review-r4) stopped on the missing Waiters write assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r5 | restaurant_tests / 2026-12-16T10:33:30.6189931Z / APPROVE M2c.TEST r5 | stopped | M2c.TEST-REVIEW r4 found a missing Waiters write assertion. The baseline matched. | [Proposal and baseline](#approved-m2ctest-r5) | The author edited `LambdaManifestTests.cs`. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r5) include 11 passing controls and the expected suite totals. The comparison by ID remains pending after a text extraction error. |
+| M2c / TEST / r6 | restaurant_tests / 2026-12-16T10:57:55.9731977Z / APPROVE M2c.TEST r6 | passed (expected failures) | The r5 comparison stopped. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r6) | The coordinator edited only `docs/build-progress.md`. The author generated the ignored TRX. All 209 [fresh results](#m2ctest-r6) matched r4 and r1. |
+| M2c / TEST-REVIEW / r5 | restaurant_reviewer / 2026-12-16T11:44:46.6059975Z / APPROVE M2c.TEST-REVIEW r5 | blocked | M2c.TEST r6 matched all 209 observations. The baseline matched. | [Proposal and baseline](#approved-m2ctest-review-r5) | The [review](#m2ctest-review-r5) stopped on the missing Waiters delete assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r7 | restaurant_tests / 2026-12-16T12:19:35.3659311Z / APPROVE M2c.TEST r7 | passed (expected failures) | M2c.TEST-REVIEW r5 found a missing Waiters delete assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r7) | The author edited `LambdaManifestTests.cs` and generated the ignored r7 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r7) include 12 passing controls and 209 permanent observations matching r6. |
+| M2c / TEST-REVIEW / r6 | restaurant_reviewer / 2026-12-16T12:35:45.7411352Z / APPROVE M2c.TEST-REVIEW r6 | blocked | M2c.TEST r7 corrected the Waiters delete check. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r6) | The [review](#m2ctest-review-r6) stopped on the missing Locations save assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r8 | restaurant_tests / 2026-12-16T12:46:11.9191071Z / APPROVE M2c.TEST r8 | passed (expected failures) | M2c.TEST-REVIEW r6 found the missing Locations save assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r8) | The author edited `LambdaManifestTests.cs` and generated the ignored r8 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r8) include 15 passing controls and 209 permanent observations matching r7. |
+| M2c / TEST-REVIEW / r7 | restaurant_reviewer / 2026-12-16T12:59:25.8717465Z / APPROVE M2c.TEST-REVIEW r7 | blocked | M2c.TEST r8 corrected the Locations save assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r7) | The [review](#m2ctest-review-r7) stopped on the missing Locations delete assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r9 | restaurant_tests / 2026-12-16T13:12:43.1334076Z / APPROVE M2c.TEST r9 | passed (expected failures) | M2c.TEST-REVIEW r7 found the missing Locations delete assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r9) | The author edited `LambdaManifestTests.cs` and generated the ignored r9 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r9) include 16 passing controls and 209 permanent observations matching r8. |
+| M2c / TEST-REVIEW / r8 | restaurant_reviewer / 2026-12-16T13:23:10.8158559Z / APPROVE M2c.TEST-REVIEW r8 | blocked | M2c.TEST r9 corrected the Locations delete check. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r8) | The [review](#m2ctest-review-r8) stopped on the missing Tables save assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r10 | restaurant_tests / 2026-12-16T13:35:40.2140679Z / APPROVE M2c.TEST r10 | passed (expected failures) | M2c.TEST-REVIEW r8 found the missing Tables save assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r10) | The author edited `LambdaManifestTests.cs` and generated the ignored r10 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r10) include 19 passing controls and 209 permanent observations matching r9. |
+| M2c / TEST-REVIEW / r9 | restaurant_reviewer / 2026-12-16T13:48:14.5116340Z / APPROVE M2c.TEST-REVIEW r9 | blocked | M2c.TEST r10 corrected the Tables save check. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r9) | The [review](#m2ctest-review-r9) stopped on the missing Tables delete assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r11 | restaurant_tests / 2026-12-16T14:04:42.0502568Z / APPROVE M2c.TEST r11 | passed (expected failures) | M2c.TEST-REVIEW r9 found the missing Tables delete assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r11) | The author edited `LambdaManifestTests.cs` and generated the ignored r11 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r11) include 20 passing controls and 209 permanent observations matching r10. |
+| M2c / TEST-REVIEW / r10 | restaurant_reviewer / 2026-12-16T14:16:23.8810325Z / APPROVE M2c.TEST-REVIEW r10 | blocked | M2c.TEST r11 corrected the Tables delete check. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r10) | The [review](#m2ctest-review-r10) stopped on the missing Dishes save assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+| M2c / TEST / r12 | restaurant_tests / 2026-12-16T14:26:14.1123585Z / APPROVE M2c.TEST r12 | passed (expected failures) | M2c.TEST-REVIEW r10 found the missing Dishes save assertion. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r12) | The author edited `LambdaManifestTests.cs` and generated the ignored r12 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r12) include 23 passing controls and 209 permanent observations matching r11. |
+| M2c / TEST / r13 | restaurant_tests / 2026-12-16T14:49:58.4890664Z / APPROVE M2c.TEST r13 | passed (expected failures) | M2c.TEST r12 passed its expected-failure checks. The author traced the missing Dishes delete assertion to the contract and source. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r13) | The author edited `LambdaManifestTests.cs` and generated the ignored r13 TRX. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r13) include 24 passing controls and 209 permanent observations matching r12. |
+| M2c / TEST-REVIEW / r12 | restaurant_reviewer / 2026-12-16T15:01:46.8808415Z / APPROVE M2c.TEST-REVIEW r12 | blocked | M2c.TEST r13 passed its expected-failure checks. The baseline matched. Review r11 has no recorded outcome. | [Proposal and baseline](#approved-m2ctest-review-r12) | The [review](#m2ctest-review-r12) stopped on the missing Reservations save assertion. The reviewer changed no files. The coordinator edited only `docs/build-progress.md`. |
+
+### Approved M2c.TEST-REVIEW r12
+
+The developer approved `APPROVE M2c.TEST-REVIEW r12` for `restaurant_reviewer` only. [M2c.TEST r12](#m2ctest-r12) corrected the Dishes save assertion. [M2c.TEST r13](#m2ctest-r13) corrected the delete assertion and reported 24 passing controls and 209 permanent observations matching r12. [Review r11](#approved-m2ctest-review-r11) has no recorded outcome. Preserve its history. Inspect both corrections and the remaining tests independently. Replay the checks once only if inspection passes.
+
+At `2026-12-16T15:01:46.8808415Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and the r11 and r12 review results directories were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `0D30A3CC0E21DF7ECEBDC70C3A0A2B7CE3442B494999B5EC9BD414E3E386E815` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `A9AC8766B299D1610E29CAE5D10DB3A5ACDE005434A66F3D73D47ACAE2D041E9` |
+| `docs/build-progress.md` before approval | `9F5DC05235540AA41E35DB7D297F556FF3EE6BB337892D3B091B1F921ACCEB15` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13/cases.trx` | `A76A4F30E579D69B77D6E1A3B3B9F8C65BF546EE83F94F9991938B007A245FD6` |
+| Seven retained r6–r12 TRXs | Each matched its [r13 opening reference](#approved-m2ctest-r13). |
+
+Start with [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Trace anonymous [POST /dishes](build-plan/api-contract.md#L110) with `DishWrite` and 201 `Dish`, and account ID-token [DELETE /dishes/{id}](build-plan/api-contract.md#L115) with optional `force` defaulting to false, 200 `Message` or 400 for an absent dish or a linked dish without force. Check [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [IDishRepository.SaveAsync and DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L59) by `id`. Distinguish menu unlinking from dish deletion.
+
+Verify that `ApiDishWritePermissions` accepts either `dynamodb:PutItem` or `dynamodb:UpdateItem` alone on the exact Dishes table ARN and rejects omission of both. Verify that `ApiDishDeletePermission` requires `dynamodb:DeleteItem` on that ARN. Check both precise omission diagnostics, preservation of unrelated grants, the other 20 controls and the worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet, including assertions beyond the first failure. Require one discoverable test per permanent ID across 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case. Use `restaurant-platform-proof` offline with fresh synthetic fixtures, recording dependencies, separate guest and account credentials, `2030-01-07T10:00:00Z` where applicable, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, documentation CIDRs, alias `dev` and stage `develop`.
+
+Repeat the [r3 reviewer PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check all ten results directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay exact approval and the replacement progress hash. Retain that hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Use `$g` and `$tests` from the inventory at the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the directory check to return `False`.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDish|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r12
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r12
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, all 24 controls passing and `OPTIONS /register expected 200, received 404.` Expect 594 total, 388 passed, 206 failed and zero skipped. Read the new and r13 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs, outcomes, first diagnostics, assertion frames and available name prefixes with the ledger and [r13 results](#m2ctest-r13). Require the same three proxy passes and seven failure groups. Reject missing, extra, duplicate, ambiguous or mismatched evidence.
+
+The expected incremental source diff is empty. The reviewer returns findings in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for this approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, commands, exits, warnings, hashes, case evidence, findings and pending checks. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r12/cases.trx`. Preserve source, plans, ledger, locks and the eight earlier TRXs.
+
+Stop at the first finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS actions, business writes, email, BUILD, commit, push or deployment. The absent actual API role, effective permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST r13
+
+The developer approved `APPROVE M2c.TEST r13` for `restaurant_tests` only. [M2c.TEST r12](#m2ctest-r12) passed its expected-failure checks. [M2c.TEST-REVIEW r11](#approved-m2ctest-review-r11) has an approval entry but no recorded outcome. The author identified a gap in [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647) from the source and contract. Require `dynamodb:DeleteItem` on the exact Dishes table ARN.
+
+Any account with a Cognito ID token can call [DELETE /dishes/{id}](build-plan/api-contract.md#L115). The optional Boolean query parameter `force` defaults to false. Success returns 200 Message. An absent dish or a linked dish without force returns 400. [Acceptance](build-plan/acceptance.md#L108) requires detail to return 404 after deletion of an unlinked dish. [IDishRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L60) uses the dish `id`.
+
+At `2026-12-16T14:49:58.4890664Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and the r13 and review r11 results directories were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3), including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `86202F742B57C2E25DC6AB9F5FC43872857A29AFBB1A40C359165B5CFE831486` |
+| `docs/build-progress.md` | `18A1FF4AE580D78AEF4834B6E908AE3F421FB1866507543AA4BB4AE01D669044` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/cases.trx` | `36BCA7F477F6B00AB03D2083ED3F10BEFFD722FC8D92B9965B232A64120CC177` |
+| Retained r6 through r11 TRXs | Each matched its [r12 opening reference](#approved-m2ctest-r12). |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check r6 through r13 and review r11 directories and TRXs with `Test-Path -LiteralPath`. Hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Preserve the seven earlier TRXs.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record exact approval, UTC time, proposal and verified baseline. Confirm that removing only this insertion in memory restores the opening hash. Relay exact approval and the replacement progress hash. Retain that hash through author close. Preserve earlier attempts and the unresolved review. Then update the handoff, attempt, results and open work with actual paths, times, commands, exits, warnings, hashes, controls before and after, observations by ID, discrepancies and pending checks.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add the fixture grant and one supplementary control. Check a fresh complete synthetic policy, then remove only Dishes delete access. Preserve both report grants, Dishes save and read access and other tables' delete grants.
+
+```diff
++    [Fact]
++    public void ApiDishDeletePermission()
++    {
++        const string dishes = TableArn + "Dishes";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        var api = Functions.Single(f => f.Key == "API");
++        CheckGrants(api, grants);
++        Assert.True(grants.Remove(("dynamodb:DeleteItem", dishes)));
++        Assert.Contains(("dynamodb:PutItem", dishes), grants);
++        Assert.Contains(("dynamodb:DescribeTable", dishes), grants);
++        Assert.Contains(("dynamodb:GetItem", dishes), grants);
++        Assert.Contains(("dynamodb:BatchGetItem", dishes), grants);
++        Assert.Contains(("dynamodb:Scan", dishes), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Locations"), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Tables"), grants);
++        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++        Assert.Equal("Missing dynamodb:DeleteItem on Dishes.", error.Message);
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:PutItem", TableArn + "Dishes"),
++            ("dynamodb:DeleteItem", TableArn + "Dishes"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDish|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 23 passes and only `ApiDishDeletePermission` failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(savesDish, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.");
++                var deletesDish = grants.Contains(("dynamodb:DeleteItem", TableArn + "Dishes"));
++                Assert.True(deletesDish, "Missing dynamodb:DeleteItem on Dishes.");
+                 foreach (var table in tables)
+```
+
+Run once in order with `$g` and `$tests` from the r3 inventory.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDish|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require warning-free builds, clean whitespace and all 24 controls passing after correction. The isolated preflight should exit 1 with `OPTIONS /register expected 200, received 404.` Require the directory check to return `False`. Expect full exit 1 with 594 total, 388 passed, 206 failed and zero skipped.
+
+Read the ledger with `Get-Content -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md` and both r12 and r13 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs once each against the ledger and r12. Require matching outcomes, first diagnostics, relevant assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect the same three proxy passes and [seven failure groups](#m2ctest-r12). The actual API role case still stops at the absent manifest.
+
+Retain fresh synthetic fixtures, recording dependencies and `2030-01-07T10:00:00Z` where applicable. The new control needs no clock or external calls. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13/cases.trx`. No authored additions or deletions. Preserve production files, plans, ledger, locks, worker and sender assertions and all permanent IDs.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS action, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD.
+
+### Approved M2c.TEST-REVIEW r11
+
+The developer approved `APPROVE M2c.TEST-REVIEW r11` for `restaurant_reviewer` only. [M2c.TEST r12](#m2ctest-r12) corrected the missing Dishes save assertion found in [review r10](#m2ctest-review-r10). The author reported 23 passing controls and 209 permanent observations matching r11. Inspect the tests independently. Replay the local checks once only if inspection passes.
+
+At `2026-12-16T14:36:43.2900657Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r11/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `8F0BC0C84B5BD989933F6A36E507C0CF431E702C056034D7B24A53971922B5D8` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `86202F742B57C2E25DC6AB9F5FC43872857A29AFBB1A40C359165B5CFE831486` |
+| `docs/build-progress.md` before approval | `BA19097FD6FC2AEC8ECC17C90E6CAD27AD9B8A12B1ED43B1E87469E29DDEEA08` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/cases.trx` | `36BCA7F477F6B00AB03D2083ED3F10BEFFD722FC8D92B9965B232A64120CC177` |
+| Six retained r6–r11 TRXs | Each matched its [r12 opening reference](#approved-m2ctest-r12). |
+
+Start with [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Trace anonymous [POST /dishes](build-plan/api-contract.md#L110), `DishWrite` and 201 `Dish` through [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [IDishRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L59) by `id`. Verify that `ApiDishWritePermissions` accepts either `dynamodb:PutItem` or `dynamodb:UpdateItem` alone on the exact Dishes table ARN. Omitting both must produce `Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.` Preserve Dishes description, point and batch reads, scan, both report grants and unrelated writes. Recheck the other 20 controls and worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Inspect assertions beyond the first failure. Require one discoverable test per ID across 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case. Use `restaurant-platform-proof` for offline checks. Retain the [r10 synthetic fixtures](#approved-m2ctest-review-r10), account `000000000000`, region `us-west-2`, alias `dev` and stage `develop`. No business writes, messages or email.
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close from the repository root. Check the eight result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay exact approval and the replacement progress hash. Retain that hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the directory check to return `False`.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDishWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r11
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r11
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, 23 passing controls and `OPTIONS /register expected 200, received 404.` Expect 593 total, 387 passed, 206 failed and zero skipped. Read the new and r12 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs, outcomes, first diagnostics, assertion frames and available name prefixes against the ledger and [r12 evidence](#m2ctest-r12). Require the three proxy passes and seven expected failure groups. Reject missing, duplicate, extra, ambiguous or mismatched evidence.
+
+The expected incremental source diff is empty. The reviewer returns findings in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for this approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending checks. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r11/cases.trx`. Preserve source, plans, ledger, locks and the seven earlier TRXs.
+
+Stop on the first finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS actions, BUILD, commit, push or deployment. The absent API role, effective permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST r12
+
+The developer approved `APPROVE M2c.TEST r12` for `restaurant_tests` only. [M2c.TEST r11](#m2ctest-r11) passed its expected-failure checks. [M2c.TEST-REVIEW r10](#m2ctest-review-r10) found that [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647) accepts a policy without permission to save dishes. Anonymous [POST /dishes](build-plan/api-contract.md#L110) accepts `DishWrite` and returns 201 Dish. [DATA-REPO-DISHES](acceptance-ledger.md#L286) and [IDishRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L59) identify the row by `id`. Require either `dynamodb:PutItem` or `dynamodb:UpdateItem` on the exact Dishes table ARN.
+
+At `2026-12-16T14:26:14.1123585Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3) including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `B739AC9A364D27C7E857247F35F08E875EB385A6BFCFD0962CAEA80859A9C642` |
+| `docs/build-progress.md` | `D6CC19BAEF2A1E7AC9BF3FE2ED5F9486E542FF09AC4CA573DDECBA4163899F12` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/cases.trx` | `093D820FDEB5005E1C1FAA3639F0F6C8DB6514CD8CFB5D0490985CFDA42FDCFC` |
+| Retained r6 through r10 TRXs | Each matched its [r11 opening hash](#approved-m2ctest-r11). |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check r6 through r12 directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Preserve r6 through r11.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record exact approval, UTC time, proposal and verified baseline. Confirm that removing only this insertion in memory restores the opening hash. Relay exact approval and the replacement progress hash. Retain that hash through author close. Preserve earlier attempts and update the handoff, attempt, results and open work with actual paths, times, commands, exits, warnings, hashes, controls before and after, observations by ID, discrepancies and pending checks.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add the fixture grant and three supplementary controls. Each row uses fresh synthetic grants with both report permissions and preserves Dishes reads and unrelated writes. These controls need no clock, credentials, HTTP calls or business effects.
+
+```diff
++    [Theory]
++    [InlineData("PutItem", null)]
++    [InlineData("UpdateItem", null)]
++    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.")]
++    public void ApiDishWritePermissions(string? save, string? expectedError)
++    {
++        const string dishes = TableArn + "Dishes";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        Assert.True(grants.Remove(("dynamodb:PutItem", dishes)));
++        Assert.DoesNotContain(("dynamodb:UpdateItem", dishes), grants);
++        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, dishes)));
++        Assert.Contains(("dynamodb:DescribeTable", dishes), grants);
++        Assert.Contains(("dynamodb:GetItem", dishes), grants);
++        Assert.Contains(("dynamodb:BatchGetItem", dishes), grants);
++        Assert.Contains(("dynamodb:Scan", dishes), grants);
++        var api = Functions.Single(f => f.Key == "API");
++        if (expectedError == null) CheckGrants(api, grants);
++        else
++        {
++            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++            Assert.Equal(expectedError, error.Message);
++        }
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:Scan", TableArn + "Dishes"),
++            ("dynamodb:PutItem", TableArn + "Dishes"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDishWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 22 passes and only the Dishes omission row failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(deletesTable, "Missing dynamodb:DeleteItem on Tables.");
++                var savesDish = grants.Contains(("dynamodb:PutItem", TableArn + "Dishes")) ||
++                                grants.Contains(("dynamodb:UpdateItem", TableArn + "Dishes"));
++                Assert.True(savesDish, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.");
+                 foreach (var table in tables)
+```
+
+Run once in order with `$g` and `$tests` from the r3 inventory.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiDishWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require warning-free builds, clean whitespace and all 23 controls passing after correction. Each save action alone must pass. Omitting both must produce the exact Dishes diagnostic. The isolated preflight should exit 1 with `OPTIONS /register expected 200, received 404.` Require the directory check to return `False`. Expect full exit 1 with 593 total, 387 passed, 206 failed and zero skipped.
+
+Read `docs/acceptance-ledger.md` with `Get-Content -Encoding UTF8 -LiteralPath` and both r11 and r12 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs against the ledger and r11. Require matching outcomes, first diagnostics, relevant assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect the same three proxy passes and [seven failure groups](#m2ctest-r11). The API role case still stops at the absent manifest.
+
+Retain the suite’s synthetic bindings, recording dependencies, fresh requests and fixed UTC clock where applicable. Allow pinned NuGet downloads, metadata and caches, four projects’ ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/cases.trx`. No authored additions or deletions. Preserve product files, plans, ledger, locks, worker and sender assertions and all permanent IDs.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS action, commit, push or deployment. Independent M2c.TEST-REVIEW r11 needs a separate proposal and approval before BUILD. Unreached assertions, effective permissions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r10
+
+The developer approved `APPROVE M2c.TEST-REVIEW r10` for `restaurant_reviewer` only. [M2c.TEST r11](#m2ctest-r11) corrected the Tables delete check identified in [review r9](#m2ctest-review-r9). All 20 controls passed and all 209 permanent observations matched r10. Inspect the tests independently. Replay the local checks once only if inspection passes.
+
+At `2026-12-16T14:16:23.8810325Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r10/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `2A4F85C9816ED6BC04110D49954843AAD32BE05E46EDD415FA9B54BC613E4380` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `B739AC9A364D27C7E857247F35F08E875EB385A6BFCFD0962CAEA80859A9C642` |
+| `docs/build-progress.md` before approval | `37097D5AAAB793529E5273007F3FAB2985DF1DDD8C233E530FD68463CAB99790` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/cases.trx` | `093D820FDEB5005E1C1FAA3639F0F6C8DB6514CD8CFB5D0490985CFDA42FDCFC` |
+| Five retained r6–r10 TRXs | Each matched its [r11 opening hash](#approved-m2ctest-r11). |
+
+Start with [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Trace the waiter's Cognito-authenticated [DELETE /tables/{id}](build-plan/api-contract.md#L89) with no body and 200 Message through [DATA-REPO-TABLES](acceptance-ledger.md#L287) and [ITableRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L68) by `id`. Verify that `ApiTableDeletePermission` accepts the complete synthetic policy, removes only `dynamodb:DeleteItem` on the exact Tables ARN and requires `Missing dynamodb:DeleteItem on Tables.` Preserve Tables save, description, point read and index query access, both report grants, Waiters and Locations deletion and unrelated writes. Recheck the other 19 controls and worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Map each permanent ID to one discoverable test. Inspect assertions beyond the first failure across 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case. Use `restaurant-platform-proof` for offline ownership, bindings, IAM and mapping checks.
+
+Use fresh synthetic fixtures and requests, recording dependencies, separate guest and account credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No business writes, messages or email.
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check the seven result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement progress hash. Retain the replacement hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the directory check to return `False`.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r10
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r10
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, 20 passing controls and `OPTIONS /register expected 200, received 404.` Expect 590 total, 384 passed, 206 failed and zero skipped. Read the new and r11 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs, outcomes, first diagnostics, assertion frames and available name prefixes against the ledger and r11. Require the three proxy error passes and [seven r11 failure groups](#m2ctest-r11). Reject missing, duplicate, extra, ambiguous or mismatched evidence.
+
+The expected incremental source diff is empty. The reviewer returns findings in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for this approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending checks. Allow pinned NuGet packages, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r10/cases.trx`. Preserve source, plans, ledger, locks and the six earlier TRXs.
+
+Stop on the first finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS actions, BUILD, commit, push or deployment. Effective permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST r11
+
+The developer approved `APPROVE M2c.TEST r11` for `restaurant_tests` only. [M2c.TEST-REVIEW r9](#m2ctest-review-r9) found that [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647) accepts a policy without permission to delete rows in Tables. A waiter with a Cognito ID token can call [DELETE /tables/{id}](build-plan/api-contract.md#L89) without a body and receive 200 with a Message. [DATA-REPO-TABLES](acceptance-ledger.md#L287) and [ITableRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L68) identify the row by `id`. Require `dynamodb:DeleteItem` on the exact Tables ARN.
+
+At `2026-12-16T14:04:42.0502568Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3) including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `CF747746A4612E59680ECEF0890AEC855E109D389BE90A1BB7D273A7A195CAB0` |
+| `docs/build-progress.md` | `C25BDFD1A074E4CF9917F6CE872E97E61CF64813553C3C316BA1E467E054380F` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/cases.trx` | `242A642694A7BC3218A863FDC08C0A71FF00EF67081D698154198A1620DE5948` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx` | `393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check r6–r11 directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Preserve r6–r10.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record approval, UTC time, proposal and verified baseline. Confirm that removing only this insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Keep the replacement hash through author close. Preserve earlier attempts and update the handoff, attempt, results and open work with actual paths, times, commands, exits, warnings, hashes, controls before and after, observations by ID, discrepancies and pending checks.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add a fixture grant and one control. Check a fresh complete synthetic policy, remove only Tables deletion and retain the other permissions. This control needs no clock, credentials, requests or business effects.
+
+```diff
++    [Fact]
++    public void ApiTableDeletePermission()
++    {
++        const string tables = TableArn + "Tables";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        var api = Functions.Single(f => f.Key == "API");
++        CheckGrants(api, grants);
++        Assert.True(grants.Remove(("dynamodb:DeleteItem", tables)));
++        Assert.Contains(("dynamodb:PutItem", tables), grants);
++        Assert.Contains(("dynamodb:DescribeTable", tables), grants);
++        Assert.Contains(("dynamodb:GetItem", tables), grants);
++        Assert.Contains(("dynamodb:Query", tables + "/index/*"), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Locations"), grants);
++        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++        Assert.Equal("Missing dynamodb:DeleteItem on Tables.", error.Message);
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:PutItem", TableArn + "Tables"),
++            ("dynamodb:DeleteItem", TableArn + "Tables"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 19 passes and only `ApiTableDeletePermission` failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(savesTable, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.");
++                var deletesTable = grants.Contains(("dynamodb:DeleteItem", TableArn + "Tables"));
++                Assert.True(deletesTable, "Missing dynamodb:DeleteItem on Tables.");
+                 foreach (var table in tables)
+```
+
+Run once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTable|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require warning-free builds, clean whitespace and all 20 controls passing after correction. The isolated preflight should exit 1 with `OPTIONS /register expected 200, received 404.` Require the directory check to return `False`. Expect full exit 1 with 590 total, 384 passed, 206 failed and zero skipped.
+
+Read `docs/acceptance-ledger.md` with `Get-Content -Encoding UTF8 -LiteralPath` and both r10 and r11 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs against the ledger and r10. Require matching outcomes, first diagnostics, relevant assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect the same three proxy passes and [seven failure groups](#m2ctest-r10). The API role case still stops at the absent manifest.
+
+Retain the suite’s synthetic bindings, recording dependencies, fresh requests and fixed UTC clock where applicable. Allow pinned NuGet downloads, metadata and caches, four projects’ ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/cases.trx`. No authored additions or deletions. Preserve product files, plans, ledger, locks, worker and sender assertions and all permanent IDs.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS action, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD. Unreached assertions, effective permissions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r9
+
+The developer approved `APPROVE M2c.TEST-REVIEW r9` for `restaurant_reviewer` only. [M2c.TEST r10](#m2ctest-r10) corrected the Tables save assertion identified in [review r8](#m2ctest-review-r8). All 19 controls passed and all 209 permanent observations matched r9. Inspect the tests independently. Replay the local checks once only if inspection passes.
+
+At `2026-12-16T13:48:14.5116340Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r9/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `C48D7CCE9C380A9E03FB179DBE2D30D24A7A09B0806B2F0A411C2651029A852B` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `CF747746A4612E59680ECEF0890AEC855E109D389BE90A1BB7D273A7A195CAB0` |
+| `docs/build-progress.md` before approval | `FB421E67675C07281014A43F8AFA1EAF95527A01C789C9AF411C424C56173F11` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/cases.trx` | `242A642694A7BC3218A863FDC08C0A71FF00EF67081D698154198A1620DE5948` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx` | `393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Start with [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Trace anonymous [POST /tables](build-plan/api-contract.md#L84) with `{locationId,capacity,tableNumber}` and 201 Table through [DATA-REPO-TABLES](acceptance-ledger.md#L287) and [ITableRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L67) by `id`. Verify that `ApiTableWritePermissions` accepts either save action alone on the exact Tables ARN and rejects omission of both with `Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.` Preserve table description, reads, index queries, both report grants and unrelated writes. Recheck the other 16 controls and worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Map each permanent ID to one discoverable test and inspect assertions beyond the first failure. Cover 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case.
+
+Use fresh synthetic fixtures and requests, recording dependencies, separate guest and account credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No business writes, messages or email.
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check the six result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement progress hash. Retain the replacement hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the directory check to return `False`.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTableWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r9
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r9
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, 19 passing controls and registration preflight 404 instead of 200. Expect 589 total, 383 passed, 206 failed and zero skipped. Read the new and r10 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs, outcomes, first diagnostics, assertion frames and available name prefixes against the ledger and r10. Reject missing, extra, duplicate, ambiguous or mismatched evidence. Require the three proxy error passes and seven failure groups recorded in [r10](#m2ctest-r10).
+
+The expected incremental source diff is empty. The reviewer returns evidence in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending checks. Allow pinned NuGet downloads, metadata and caches, four projects’ ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r9/cases.trx`. Preserve source, plans, ledger, locks and earlier evidence.
+
+Stop on the first finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS calls, BUILD, commit, push or deployment. Effective permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST r10
+
+The developer approved `APPROVE M2c.TEST r10` for `restaurant_tests` only. [M2c.TEST-REVIEW r8](#m2ctest-review-r8) found that [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647) accepts a policy without permission to save rows in Tables. Anonymous [POST /tables](build-plan/api-contract.md#L84) takes `{locationId,capacity,tableNumber}` and returns 201 with a Table. [DATA-REPO-TABLES](acceptance-ledger.md#L287) and [ITableRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L67) bind the row to Tables by `id`. Require either `dynamodb:PutItem` or `dynamodb:UpdateItem` on the exact Tables ARN.
+
+At `2026-12-16T13:35:40.2140679Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3) including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `D78BDBAD3893493E4101CABA7E2C0737BDFDB275B0B2A4DAD57DBDA6D18FD69B` |
+| `docs/build-progress.md` | `EE39FA4955F39386BA60642647CCA82AB8606663692BC5D093A68F27361C72CA` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx` | `393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check r6–r10 directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Preserve retained evidence.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record approval, UTC time, proposal and verified baseline. Confirm that removing only this insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Keep the replacement hash through author close. Preserve earlier attempts and update the handoff, attempt, results and open work with actual paths, times, commands, exits, warnings, hashes, controls before and after, observations by ID, deviations and pending checks.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add three controls and the fixture grant. Use a fresh synthetic policy per row with both report grants. Keep description, point reads, index queries and unrelated writes. These controls need no credentials, clock, HTTP calls or business effects.
+
+```diff
++    [Theory]
++    [InlineData("PutItem", null)]
++    [InlineData("UpdateItem", null)]
++    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.")]
++    public void ApiTableWritePermissions(string? save, string? expectedError)
++    {
++        const string tables = TableArn + "Tables";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        Assert.True(grants.Remove(("dynamodb:PutItem", tables)));
++        Assert.DoesNotContain(("dynamodb:UpdateItem", tables), grants);
++        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, tables)));
++        Assert.Contains(("dynamodb:DescribeTable", tables), grants);
++        Assert.Contains(("dynamodb:GetItem", tables), grants);
++        Assert.Contains(("dynamodb:Query", tables + "/index/*"), grants);
++        var api = Functions.Single(f => f.Key == "API");
++        if (expectedError == null) CheckGrants(api, grants);
++        else
++        {
++            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++            Assert.Equal(expectedError, error.Message);
++        }
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:DeleteItem", TableArn + "Locations"),
++            ("dynamodb:PutItem", TableArn + "Tables"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTableWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 18 passes and only the omission row failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(deletesLocation, "Missing dynamodb:DeleteItem on Locations.");
++                var savesTable = grants.Contains(("dynamodb:PutItem", TableArn + "Tables")) ||
++                                 grants.Contains(("dynamodb:UpdateItem", TableArn + "Tables"));
++                Assert.True(savesTable, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.");
+                 foreach (var table in tables)
+```
+
+Run once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiTableWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require warning-free builds, clean whitespace and all 19 controls passing after correction, including the exact omission diagnostic. Expect registration preflight to exit 1 with 404 instead of 200. Require the r10 directory absent immediately before full replay. Expect exit 1 with 589 total, 383 passed, 206 failed and zero skipped.
+
+Read `docs/acceptance-ledger.md` with `Get-Content -Encoding UTF8 -LiteralPath` and both r9 and r10 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs against the ledger and r9. Require matching outcomes, first diagnostics, relevant assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect the same three proxy passes and [seven failure groups](#m2ctest-r9). The actual API role manifest remains absent.
+
+Retain the [r9](#approved-m2ctest-r9) synthetic bindings, recording collaborators, fresh requests and fixed UTC clock where applicable. Allow pinned NuGet downloads, metadata and caches, four projects’ ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/cases.trx`. No authored additions or deletions. Preserve earlier evidence, all permanent IDs, worker and sender assertions, plans, ledger, product files and locks.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS action, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD. Unreached assertions, effective permissions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r8
+
+The developer approved `APPROVE M2c.TEST-REVIEW r8` for `restaurant_reviewer` only. [M2c.TEST r9](#m2ctest-r9) corrected the Locations delete check identified in [review r7](#m2ctest-review-r7). The author recorded 16 passing controls and 209 permanent observations matching r8. Inspect the tests independently. Replay the local checks once only if inspection passes.
+
+At `2026-12-16T13:23:10.8158559Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r8/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `1FFF905C912B2B47A89D3A9CCAE357D4316D72C88B0E3F994E76668609680B22` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `D78BDBAD3893493E4101CABA7E2C0737BDFDB275B0B2A4DAD57DBDA6D18FD69B` |
+| `docs/build-progress.md` before approval | `AF19A2759875DEA5D743B9DAE471970F03FD2CC078AA920C53CDA66C7FDEA51E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx` | `393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace Cognito [DELETE /locations/{id}](build-plan/api-contract.md#L82) through `DATA-REPO-LOCATIONS` and [ILocationRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L52) by `id`. Verify that `ApiLocationDeletePermission` accepts the complete fixture, removes only `dynamodb:DeleteItem` on the exact Locations table ARN and requires `Missing dynamodb:DeleteItem on Locations.` Preserve Locations save, scan, description and point read, Waiters deletion, both report grants and unrelated writes. Recheck the other 15 controls and worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Check one discoverable test per ID and inspect assertions beyond the first failure across 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case.
+
+Use fresh synthetic fixtures and requests, recording collaborators, separate account and guest credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No business writes, messages or email.
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check all five result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement progress hash. Retain the replacement hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the directory check to return `False`.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r8
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r8
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, 16 passing controls and registration preflight 404 instead of 200. Expect 586 total, 380 passed, 206 failed and zero skipped. Read the new and r9 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs, outcomes, first diagnostics, assertion frames and available name prefixes against the ledger and r9. Require three proxy error passes and the same failure groups as [r9](#m2ctest-r9).
+
+The expected reviewer source diff is empty. Return evidence in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending checks. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r8/cases.trx`. Preserve source, locks and earlier evidence.
+
+Stop on a finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS calls, BUILD, commit, push or deployment. Effective API permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST r9
+
+The developer approved `APPROVE M2c.TEST r9` for `restaurant_tests` only. [M2c.TEST r8](#m2ctest-r8) passed 15 controls and matched all 209 permanent observations. Correct the missing Locations delete assertion found in [M2c.TEST-REVIEW r7](#m2ctest-review-r7). A Cognito account can call [DELETE /locations/{id}](build-plan/api-contract.md#L82). [ILocationRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L52) deletes by `id`. Require `dynamodb:DeleteItem` on the exact Locations table ARN in `API-GW-FUNCTION-API-ROLE`.
+
+At `2026-12-16T13:12:43.1334076Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3) including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `048CD81001361D45B0BDADE05DBF197D63F8268CD5B88CF3D2CB7B0EDCB4651D` |
+| `docs/build-progress.md` | `B7F6C3F46AB5F05B7F8F9796130F2D1629E3A8769B6238DAF50DF5B888501A01` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check result directories and TRXs for r6 through r9 with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Preserve retained evidence. Require the r9 directory absent immediately before full replay.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record approval, UTC time, proposal and verified baseline. Confirm that removing only this insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Keep the replacement hash through author close. Then preserve earlier attempts and update the handoff, attempt, results and open work with actual paths, times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending checks.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add one control and the fixture grant. Check the complete fresh synthetic policy before removing the Locations delete grant alone. Retain the Locations save, scan and reads, Waiters rights, both report grants and unrelated writes. The control needs no clock, credentials, HTTP requests or business effects.
+
+```diff
++    [Fact]
++    public void ApiLocationDeletePermission()
++    {
++        const string locations = TableArn + "Locations";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        var api = Functions.Single(f => f.Key == "API");
++        CheckGrants(api, grants);
++        Assert.True(grants.Remove(("dynamodb:DeleteItem", locations)));
++        Assert.Contains(("dynamodb:PutItem", locations), grants);
++        Assert.Contains(("dynamodb:Scan", locations), grants);
++        Assert.Contains(("dynamodb:DescribeTable", locations), grants);
++        Assert.Contains(("dynamodb:GetItem", locations), grants);
++        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
++        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++        Assert.Equal("Missing dynamodb:DeleteItem on Locations.", error.Message);
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:PutItem", TableArn + "Locations"),
++            ("dynamodb:DeleteItem", TableArn + "Locations"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 15 passes and only `ApiLocationDeletePermission` failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(savesLocation, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.");
++                var deletesLocation = grants.Contains(("dynamodb:DeleteItem", TableArn + "Locations"));
++                Assert.True(deletesLocation, "Missing dynamodb:DeleteItem on Locations.");
+                 foreach (var table in tables)
+```
+
+Run once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocation|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require warning-free builds, clean whitespace and all 16 controls passing after correction, including the exact omission diagnostic. Expect registration preflight to exit 1 with 404 instead of 200. Expect full exit 1 with 586 tests, 380 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 16 controls and three proxy errors.
+
+Read the ledger with `Get-Content -Encoding UTF8 -LiteralPath` and both r8 and r9 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs against the ledger and r8. Compare outcomes, first diagnostics, relevant assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing roles, three missing Linux targets and one missing Swagger directory.
+
+Retain synthetic account `000000000000`, region `us-west-2`, fresh requests, recording collaborators and `2030-01-07T10:00:00Z` where applicable. Allow pinned NuGet downloads, metadata and caches, four projects’ ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx`. No authored additions or deletions. Preserve permanent IDs, worker and sender checks, plans, ledger, product files, locks and earlier evidence.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS call, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD. Unavailable checks, actual API permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r7
+
+The developer approved `APPROVE M2c.TEST-REVIEW r7` for `restaurant_reviewer` only. [M2c.TEST r8](#m2ctest-r8) corrected the Locations save assertion. All 15 controls passed and all 209 permanent observations matched r7. Inspect the tests independently. Run one local replay only if inspection passes.
+
+At `2026-12-16T12:59:25.8717465Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r7/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `A791AAF8E0E1F8ABF04DEA53D456B9E923798CD8C6CB43FEC276D5ADDC1F96B4` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `048CD81001361D45B0BDADE05DBF197D63F8268CD5B88CF3D2CB7B0EDCB4651D` |
+| `docs/build-progress.md` before approval | `1F8576CDC8974F2D4B33B2E6ECE53E3120F224D926EE15C050B4BC0C29E2E79B` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace anonymous [POST /locations](build-plan/api-contract.md#L77), `DATA-REPO-LOCATIONS` and [ILocationRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L51) by `id`. Verify that `ApiLocationWritePermissions` accepts PutItem alone or UpdateItem alone on the exact Locations table ARN. Removing both must yield exactly `Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.` Preserve the scan, description, point read, Waiters rights, both report grants and unrelated writes. Recheck all 12 earlier controls and the worker and sender assertions.
+
+Apply the [r1 inspection scope](#approved-m2ctest-review-r1) to the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Require one discoverable test per permanent ID and inspect assertions beyond the first failure. Cover 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case.
+
+Use fresh synthetic fixtures and requests, recording dependencies, separate guest and account credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No live account, business writes, messages or email.
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check the four result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement progress hash. Retain that hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the new results directory absent immediately before full replay.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocationWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r7
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r7
+```
+
+Expect .NET exits 0, 0, 0, 1 and 1, a warning-free build, 15 passing controls and registration preflight 404 instead of 200. Expect 585 total, 379 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 15 controls and three proxy errors.
+
+Read the new and r8 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 IDs against the ledger and r8. Compare outcomes, first diagnostics, assertion frames and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing roles, three missing Linux targets and one missing Swagger directory.
+
+The expected reviewer source diff is empty. Return findings and evidence in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending evidence. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and the new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r7/cases.trx`. Preserve retained evidence, source and locks.
+
+Stop on a finding, changed input, extra path, changed scope or command, interruption or unexpected result. No fixes, retries, renderer execution, gateway generation, AWS calls, BUILD, commit, push or deployment. Keep unavailable checks, the absent actual API role, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks pending.
+
+### Approved M2c.TEST r8
+
+The developer approved `APPROVE M2c.TEST r8` for `restaurant_tests` only. Correct the Locations save assertion and controls identified in [M2c.TEST-REVIEW r6](#m2ctest-review-r6). [M2c.TEST r7](#m2ctest-r7) matched all 209 permanent observations. Anonymous [POST /locations](build-plan/api-contract.md#L77) creates a location and [ILocationRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L51) saves the record keyed by id. Require either PutItem or UpdateItem on the exact Locations table ARN in `API-GW-FUNCTION-API-ROLE`.
+
+At `2026-12-16T12:46:11.9191071Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five M2c tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3) including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `1C0C35B096992ED5FFF506F4951BAE2D2DC875430214DB9BA8853A5BDA218C2B` |
+| `docs/build-progress.md` | `BA1CDB7291D3D59CFDFE477E8A3F8E5D0D77B05A563C0A5D96BC5E983BE9DF0C` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Check the three result directories and TRXs with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Require the r8 directory absent immediately before full replay.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. First record approval, scope, proposal and verified baseline. Confirm that removing only this approval insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Hold that hash through author close. Then preserve prior attempts and update the handoff, attempt, results and open work with actual paths, UTC times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending work.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add the default Locations grant and three supplementary controls with fresh synthetic grants per row. Preserve the Locations scan, description and point read, both report grants, Waiters rights and unrelated writes. These controls need no clock, credentials, HTTP requests, business writes or external clients.
+
+```diff
++    [Theory]
++    [InlineData("PutItem", null)]
++    [InlineData("UpdateItem", null)]
++    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.")]
++    public void ApiLocationWritePermissions(string? save, string? expectedError)
++    {
++        const string locations = TableArn + "Locations";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        Assert.True(grants.Remove(("dynamodb:PutItem", locations)));
++        Assert.DoesNotContain(("dynamodb:UpdateItem", locations), grants);
++        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, locations)));
++        Assert.Contains(("dynamodb:Scan", locations), grants);
++        Assert.Contains(("dynamodb:DescribeTable", locations), grants);
++        Assert.Contains(("dynamodb:GetItem", locations), grants);
++        var api = Functions.Single(f => f.Key == "API");
++        if (expectedError == null) CheckGrants(api, grants);
++        else
++        {
++            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++            Assert.Equal(expectedError, error.Message);
++        }
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:Scan", TableArn + "Locations"),
++            ("dynamodb:PutItem", TableArn + "Locations"),
+```
+
+Run once in order from the repository root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocationWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require all 12 prior controls and both valid alternatives to pass. Only the row omitting both writes should fail with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch inside the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(deletesWaiter, "Missing dynamodb:DeleteItem on Waiters.");
++                var savesLocation = grants.Contains(("dynamodb:PutItem", TableArn + "Locations")) ||
++                                    grants.Contains(("dynamodb:UpdateItem", TableArn + "Locations"));
++                Assert.True(savesLocation, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.");
+                 foreach (var table in tables)
+```
+
+Run once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiLocationWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require both builds warning-free, all 15 controls passing with the exact omission diagnostic, isolated registration preflight exit 1 with 404 instead of 200 and clean whitespace. Expect full exit 1 with 585 total, 379 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 15 controls and three proxy errors. Retain the synthetic account `000000000000`, region `us-west-2`, fresh requests, recording collaborators and `2030-01-07T10:00:00Z` where needed.
+
+Read the ledger with `Get-Content -Encoding UTF8 -LiteralPath` and the r7 and r8 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to reconcile all 209 permanent IDs against the ledger and r7. Compare each outcome, first diagnostic, relevant assertion frame and available name prefixes. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory.
+
+Allow locked NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and the new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx`. Preserve retained evidence, all permanent IDs, worker and sender checks, product files, plans, ledger and locks.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. No retry, additional fix, renderer execution, gateway generation, AWS call, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD. The actual API role, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r6
+
+The developer approved `APPROVE M2c.TEST-REVIEW r6` for `restaurant_reviewer` only. [M2c.TEST r7](#m2ctest-r7) passed its expected-failure checks after the [r5 finding](#m2ctest-review-r5). Independently inspect the Waiters delete correction and all 209 M2c cases. Run one local replay only if inspection passes.
+
+At `2026-12-16T12:35:45.7411352Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. No paths were staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r6/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including five tests and four service locks | `DE983C13241E46E39EF493BBF0B2461BFE6FC3975FBA08B19CA0C399F830DBDB` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `1C0C35B096992ED5FFF506F4951BAE2D2DC875430214DB9BA8853A5BDA218C2B` |
+| `docs/build-progress.md` before approval | `4C1EBABFC89E8042E595D64E96536220F1BC6D721D312EE34A003BCBE246B88D` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace anonymous `DELETE /waiters`, `DATA-REPO-WAITERS` and `IWaiterRepository.DeleteAsync` by `userId`. Check that `ApiWaiterDeletePermission` accepts a complete synthetic policy and removes only `dynamodb:DeleteItem` on the exact Waiters table ARN. Retain the save, description, read, index query, both report grants and Cognito group removal. Require exactly `Missing dynamodb:DeleteItem on Waiters.` Recheck the three save controls, eight catalog and report controls and unchanged worker and sender assertions.
+
+Complete the [r1 inspection](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Require one discoverable test per permanent ID and inspect assertions beyond the first failure. Cover 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case. Check 69 routes, two path mappings, 41 Cognito and 28 NONE operations, 51 preflights and 120 integrations.
+
+Use fresh synthetic fixtures and requests, recording dependencies, separate guest and account credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No live account, business writes, messages or email.
+
+Repeat the [r3 reviewer inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check both retained TRXs and the new review directory and TRX with `Test-Path -LiteralPath`. Hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement hash and retain that hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order. Require the new results directory absent immediately before full replay.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r6
+```
+
+Expect exits 0, 0, 0, 1 and 1, a warning-free build, 12 passing controls and registration preflight 404 instead of 200. Expect 582 total, 376 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 12 controls and three proxy errors.
+
+Read the new and r7 TRXs with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to all 209 permanent cases. Match each ID to the ledger and compare its outcome, first diagnostic, assertion frame and available name prefixes with r7. Reject missing, duplicate, extra, ambiguous or mismatched evidence. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing roles, three missing Linux targets and one missing Swagger directory.
+
+The expected reviewer source diff is empty. The reviewer returns findings and evidence in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending evidence. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and the new ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r6/cases.trx`. Preserve prior results, source and locks.
+
+Stop on a finding, changed input, extra path, changed scope or command, interruption or unexpected result. No renderer execution, gateway generation, AWS calls, BUILD, fixes, retries, commit, push or deployment. Keep unavailable checks, the absent actual API role, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks pending.
+
+### Approved M2c.TEST r7
+
+The developer approved `APPROVE M2c.TEST r7` for `restaurant_tests` only. [M2c.TEST r6](#m2ctest-r6) matched all 209 permanent observations. [M2c.TEST-REVIEW r5](#m2ctest-review-r5) found that `API-GW-FUNCTION-API-ROLE` accepts a policy missing `dynamodb:DeleteItem` on Waiters. [DELETE /waiters](build-plan/api-contract.md#L92) removes the assignment and [IWaiterRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L77) deletes by userId. The developer will initiate the independent review.
+
+At `2026-12-16T12:19:35.3659311Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. No paths were staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3), including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `E5059F601B508C642BA4BE3864C3B4CB4203BC1FB8567DD5E5FC40C6B9D5D8D2` |
+| `docs/build-progress.md` | `84D96DC8C7990D017D57EFC092464CC598310A028DD780729DB05B5B5E057E89` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. Use `Test-Path -LiteralPath` for the retained r6 TRX and the fresh r7 directory and `Get-FileHash -LiteralPath $trx -Algorithm SHA256` for existing TRXs. Require the r7 directory absent before the full run.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations. Record approval and this proposal first. Verify that removing only the approval insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash and hold that hash through author close. Then update the handoff, attempt, results and open work with actual paths, UTC times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending work. Preserve all earlier attempts.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add the exact grant to the shared fixture and one supplementary control. Check a fresh complete policy and remove only the Waiters delete permission. Use the existing synthetic account and region. This control needs no clock or external dependency.
+
+```diff
++    [Fact]
++    public void ApiWaiterDeletePermission()
++    {
++        const string waiters = TableArn + "Waiters";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        var api = Functions.Single(f => f.Key == "API");
++        CheckGrants(api, grants);
++        Assert.True(grants.Remove(("dynamodb:DeleteItem", waiters)));
++        Assert.Contains(("dynamodb:PutItem", waiters), grants);
++        Assert.Contains(("dynamodb:DescribeTable", waiters), grants);
++        Assert.Contains(("dynamodb:GetItem", waiters), grants);
++        Assert.Contains(("dynamodb:Query", waiters + "/index/*"), grants);
++        Assert.Contains(("cognito-idp:AdminRemoveUserFromGroup", PoolArn), grants);
++        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++        Assert.Equal("Missing dynamodb:DeleteItem on Waiters.", error.Message);
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:PutItem", TableArn + "Waiters"),
++            ("dynamodb:DeleteItem", TableArn + "Waiters"),
+```
+
+Run once in order from the repository root after the first patch.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exits 0, 0 and 1. Require 11 passing controls and only `ApiWaiterDeletePermission` failing with `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch to the API branch of `CheckGrants`.
+
+```diff
+                 Assert.True(savesWaiter, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.");
++                var deletesWaiter = grants.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"));
++                Assert.True(deletesWaiter, "Missing dynamodb:DeleteItem on Waiters.");
+                 foreach (var table in tables)
+```
+
+Run once in order after the second patch.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiter|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Expect both builds warning-free, 12 passing controls, the exact omission diagnostic and registration preflight 404 instead of 200. Expect full exit 1 with 582 total, 376 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 12 controls and three proxy errors. Use the existing synthetic fixtures, recording dependencies and `2030-01-07T10:00:00Z` where needed.
+
+Read both TRXs using `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)`. Apply [r6 identification](#approved-m2ctest-r6) to the 209 permanent cases. Match each ID to the ledger and compare its outcome, first diagnostic and relevant assertion frame to r6, checking truncated names. Reject missing, duplicate, extra, ambiguous or mismatched results. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing roles, three missing Linux targets and one missing Swagger directory.
+
+Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and the new ignored `M2c.TEST-r7/cases.trx`. Require clean whitespace and unchanged fixed inputs. Preserve r6 evidence, existing edits, 209 permanent IDs, worker and sender checks, product files, plans, ledger and locks.
+
+Stop on a changed input, extra path, altered command or scope, interruption or unexpected result. No retries, other fixes, renderer execution, gateway generation, AWS calls, commit, push or deployment. Independent review needs a separate proposal and approval before BUILD. The actual API role, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### Approved M2c.TEST-REVIEW r5
+
+The developer approved `APPROVE M2c.TEST-REVIEW r5` for `restaurant_reviewer` only. Independently inspect the Waiters correction from [M2c.TEST r5](#m2ctest-r5) and the complete M2c test suite. Preserve the stopped r5 comparison. [M2c.TEST r6](#m2ctest-r6) matched all 209 permanent observations.
+
+At `2026-12-16T11:44:46.6059975Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. No paths were staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r5/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 files in [r3 reviewer order](#approved-m2ctest-review-r3) including the five tests and four service locks | `9BBF24ADD55CFDB098672607E13FAD9EE443C5900A1651DCA7792125BD16F26F` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `E5059F601B508C642BA4BE3864C3B4CB4203BC1FB8567DD5E5FC40C6B9D5D8D2` |
+| `docs/build-progress.md` before approval | `147FC8D70D04D244D752C0264CF4BE3EC969B043E4A30E6EBEC01F5477677058` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace `POST /waiters`, Cognito `sub`, `DATA-REPO-WAITERS` and `IWaiterRepository.SaveAsync`. Verify that either `PutItem` or `UpdateItem` suffices on the exact Waiters table ARN. Removing both must preserve reads, index queries and unrelated grants and produce exactly `Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.` Recheck the eight catalog and report controls and unchanged worker and sender assertions.
+
+Complete the [r1 inspection](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Check one discoverable case per permanent ID and inspect assertions beyond the first failure. Cover 127 gateway contract, 58 CORS and download, 10 CIDR, 13 Lambda and one Swagger UI case. Verify 69 routes, two path mappings, 41 Cognito and 28 NONE operations, 51 preflights and 120 integrations.
+
+Use fresh synthetic fixtures, recording dependencies, separate guest and account credentials, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, alias `dev`, stage `develop`, documentation CIDRs and `2030-01-07T10:00:00Z` where needed. No live account, business writes, messages or email.
+
+Repeat the [r3 reviewer inventory](#approved-m2ctest-review-r3) at baseline, handoff and close. Check both TRX paths with `Test-Path -LiteralPath` and hash existing results with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. Verify that removing only this approval insertion in memory restores the opening progress hash. Relay the exact approval and replacement hash and retain that hash through reviewer close. Read declared inputs using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Run from the repository root.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run each command once in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiterWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r5
+```
+
+Expect exits 0, 0, 0, 1 and 1, a warning-free build, 11 passing controls and registration preflight 404 instead of 200. Expect 581 total, 375 passed, 206 failed and zero skipped. Passes comprise 361 earlier tests, 11 controls and three proxy errors. Compare both TRXs using `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)` and the [r6 identification procedure](#approved-m2ctest-r6). Match every permanent ID, outcome and first diagnostic and assertion frame to the ledger and r6. Expect 137 missing renderers, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing roles, three missing Linux targets and one missing Swagger directory.
+
+The expected reviewer source diff is empty. The reviewer returns findings and evidence in chat. Only the coordinator edits `docs/build-progress.md` with two `apply_patch` operations for approval and then the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, exits, warnings, results by ID, findings and pending evidence. Allow pinned NuGet downloads, metadata and caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs, temporary runner files and the new ignored `M2c.TEST-REVIEW-r5/cases.trx`. Preserve r6 evidence, source and locks.
+
+Stop on a finding, changed input, extra path, changed scope or command, interruption or unexpected result. No renderer execution, gateway generation, AWS calls, BUILD, fixes, retries, commit, push or deployment. Keep unavailable checks, the absent actual API role, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks pending.
+
+### Approved M2c.TEST r6
+
+The developer approved `APPROVE M2c.TEST r6` for `restaurant_tests` only. [M2c.TEST r5](#m2ctest-r5) recorded the Waiters correction, 11 passing controls and expected full-suite totals. Its comparison stopped during text extraction. The full console output is unavailable. Use one fresh replay of the 209 permanent cases to compare with [r4](#m2ctest-r4) and the [r1 case groups](#m2ctest-r1). Preserve the stopped r5 attempt.
+
+At `2026-12-16T10:57:55.9731977Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. Nothing was staged or untracked. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) and the r6 results directory were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3), including all four locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `E5059F601B508C642BA4BE3864C3B4CB4203BC1FB8567DD5E5FC40C6B9D5D8D2` |
+| `docs/build-progress.md` | `3878958C107243FCBA2589CAD91F35FE85AE9A12BC3863D6BF0B0711B352A580` |
+| 109 files under `service/tests/Restaurant.Tests/bin/Debug/net10.0` | `C32A66F9DF8C8BFE2B20431CFCA73EC155BE7124B56E0FA11F5E22E6C46612AE` |
+
+Repeat the r3 PowerShell inventory at baseline, handoff and close. For the binary directory, hash the files from `Get-ChildItem -LiteralPath $root -File -Recurse`. Sort complete `UPPERCASE_SHA256  relative/path` rows with `[StringComparer]::Ordinal` using paths relative to that directory. Hash the UTF-8 bytes with LF after every row. Require the results directory absent before replay.
+
+Only the coordinator edits `docs/build-progress.md` in two `apply_patch` operations. Verify that removing exactly the approval insertion in memory restores the opening hash. Relay the exact approval and replacement hash. Keep the replacement hash through author close. Preserve earlier attempts and update the handoff, attempt, results and open work with actual paths, UTC times, commands, exits, warnings, hashes, case evidence, discrepancies and pending work.
+
+Before replay, use `Get-Content -Encoding UTF8 -LiteralPath` for this file and `docs/acceptance-ledger.md`. Scan lines forward from the unique exact r1 results heading to the next level-three heading. Require one details block with the permanent-ID summary, eight labeled groups and closed text fences. Read only whole `API-GW-*` lines inside those fences. Verify labels, counts, uniqueness, case-sensitive equality with all 209 M2c ledger IDs and the r4 statement of agreement with r1. Stop before replay on any discrepancy.
+
+Run once at the repository root with existing binaries, synthetic fixtures, fresh requests, recording handlers and the fixed UTC clock where applicable.
+
+```powershell
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "DisplayName~API-GW-" --logger "trx;LogFileName=cases.trx" --results-directory service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6
+```
+
+Expect exit 1 with 209 results, three proxy error passes, 206 failures and zero skips. Require 137 missing renderers, 51 preflight 404s instead of 200 including registration, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory.
+
+Read `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` with `[xml](Get-Content -Raw -Encoding UTF8 -LiteralPath $trx)` and hash it with `Get-FileHash -LiteralPath $trx -Algorithm SHA256`. For each UnitTestResult, use the complete ID from its own failure message or the passing display name. Check all available names and truncated prefixes. Match the first diagnostic and relevant assertion frame to the file, status, missing origin or exact project lacking `linux-x64`. Compare each ID and observation with r1 and r4. Reject missing, extra, duplicate, ambiguous or mismatched evidence. Reference the r1 groups for exact matches and list discrepancies individually.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+```
+
+Retain the ignored TRX for verification. Allow temporary runner artifacts. No source changes, restore, rebuild, downloads, rerun of the 361 earlier tests or 11 controls, real credentials, external calls, business effects, renderer execution or gateway generation. Stop on changed inputs, extra paths, changed scope or commands, interruption or unexpected results. No fallback, retry, fix, review, commit, push or deployment. The real API role, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. The developer will initiate independent review before BUILD.
+
+### Approved M2c.TEST r5
+
+The developer approved `APPROVE M2c.TEST r5` for `restaurant_tests` only. [M2c.TEST r4](#m2ctest-r4) passed its expected-failure checks. [M2c.TEST-REVIEW r4](#m2ctest-review-r4) found that `API-GW-FUNCTION-API-ROLE` accepts a policy without write access to Waiters. [Waiter assignment](build-plan/platform.md#L150) and [IWaiterRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L76) require saving an assignment keyed by Cognito `sub`. Accept either PutItem or UpdateItem on the exact Waiters table ARN. The developer will initiate the independent review.
+
+At `2026-12-16T10:33:30.6189931Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged changes. Nothing was staged or untracked. All five tests were tracked and the nine product paths in the [r1 inventory](#approved-m2ctest-r1) remained absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3), including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `862F2FDCE2893CEAABACE9EE36707FB88E01A385E5F8011B21E823120641FEA6` |
+| `docs/build-progress.md` | `1E6C9206891214554EB12A5B0A8BACE0228F16215C8994DD7537E22988C505D2` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. List tracked tests and hash the target separately before the 49 ordered rows. Only the coordinator edits `docs/build-progress.md` in two `apply_patch` operations. Record approval and the proposal before execution. Verify that removing only this insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Keep the replacement hash through author close. Preserve earlier attempts and update the attempt, current handoff, check results and open work with actual paths, UTC times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending work.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` in two `apply_patch` operations. First add a default Waiters write and three supplementary controls. Use fresh synthetic grants per row for `000000000000` in `us-west-2`. Preserve the two report grants, Waiters reads, index queries and all unrelated grants. No clock, real credentials, HTTP calls or business writes are needed.
+
+```diff
++    [Theory]
++    [InlineData("PutItem", null)]
++    [InlineData("UpdateItem", null)]
++    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.")]
++    public void ApiWaiterWritePermissions(string? save, string? expectedError)
++    {
++        const string waiters = TableArn + "Waiters";
++        var grants = ApiGrantFixture();
++        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
++        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
++        Assert.True(grants.Remove(("dynamodb:PutItem", waiters)));
++        Assert.DoesNotContain(("dynamodb:UpdateItem", waiters), grants);
++        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, waiters)));
++        Assert.Contains(("dynamodb:DescribeTable", waiters), grants);
++        Assert.Contains(("dynamodb:GetItem", waiters), grants);
++        Assert.Contains(("dynamodb:Query", waiters + "/index/*"), grants);
++        var api = Functions.Single(f => f.Key == "API");
++        if (expectedError == null) CheckGrants(api, grants);
++        else
++        {
++            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
++            Assert.Equal(expectedError, error.Message);
++        }
++    }
++
+     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
+@@
+             ("dynamodb:Scan", TableArn + "Locations"),
++            ("dynamodb:PutItem", TableArn + "Waiters"),
+             ("dynamodb:PutItem", TableArn + "Orders"),
+```
+
+Run once in order from the repository root after the first patch.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiterWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Require exit 1 with ten passes and one failure. Only the Waiters omission must report `Assert.ThrowsAny() Failure: No exception was thrown`. Only then apply the second patch to the API branch of `CheckGrants`. Preserve the catalog, report, worker and sender assertions, all 209 permanent case IDs and existing edits.
+
+```diff
+                 Assert.True(savesHistory, "Missing dynamodb:PutItem or dynamodb:UpdateItem on ReportsHistory.");
++                var savesWaiter = grants.Contains(("dynamodb:PutItem", TableArn + "Waiters")) ||
++                                  grants.Contains(("dynamodb:UpdateItem", TableArn + "Waiters"));
++                Assert.True(savesWaiter, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.");
+                 foreach (var table in tables)
+```
+
+Run once in order after the second patch.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiWaiterWritePermissions|FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require locked restore and both builds to exit 0 with zero build warnings or errors. Expect 11 passing controls and exactly `Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.` for the omission. Expect registration preflight to exit 1 with 404 instead of 200. Expect full exit 1 with 581 total, 375 passed, 206 failed and zero skipped. Reconcile all 209 permanent outcomes with [r4](#m2ctest-r4). Expect 361 earlier passes, three proxy error passes and 11 controls. Expect 137 missing-renderer failures, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory. The actual API role remains unverified while its manifest is absent.
+
+Allow pinned NuGet downloads, metadata, caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs and temporary runner artifacts. Require clean whitespace, unchanged fixed inputs and only the two declared edits. No authored additions or deletions, production, project, lockfile, plan or ledger changes, renderer execution, gateway generation, AWS calls, commit, push or deployment.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. Any retry or fix requires fresh approval. Keep unreached checks, live AWS and browser evidence and M7b and M7d cross-year checks pending. BUILD requires a separately approved, passing independent M2c.TEST-REVIEW r5.
+
+### Approved M2c.TEST-REVIEW r4
+
+The developer approved `APPROVE M2c.TEST-REVIEW r4` for `restaurant_reviewer` only. [M2c.TEST r4](#m2ctest-r4) reproduced the missing Locations scan check, corrected it and recorded eight passing controls. Inspect independently before any replay. Run the local commands once only if inspection passes.
+
+At `2026-12-16T10:22:49.3362668Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. There were no staged or untracked paths. All five tests were tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) remained absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 ordered files including all five tests and four service locks | `ACDE888C664831EE9FF1F4DE6FAAC12AA375585A95BAC7A683FD4A09C6BFA7D0` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `862F2FDCE2893CEAABACE9EE36707FB88E01A385E5F8011B21E823120641FEA6` |
+| `docs/build-progress.md` before approval | `A326B2EA6F1CEB791F418DC83BCA8667C6049C609251F36E725997C3219C10DE` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace `GET /locations`, `DATA-REPO-LOCATIONS` and `ILocationRepository.ScanAsync` through the new control and API branch of `CheckGrants`. Require successful removal of only the Locations scan, retained `GetItem` and exactly `Missing dynamodb:Scan on Locations.` Verify the complete policy and independent Dishes and Orders omissions. Recheck all four report controls, both valid ReportsHistory write alternatives, the exact [r2 diagnostics](#approved-m2ctest-r2) and preservation of worker and sender checks.
+
+Complete the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Require one discoverable test per permanent ID and inspect assertions beyond the first failure for missing effects and incorrect outputs. Cover 127 gateway contract, 58 CORS, 10 renderer, 13 Lambda and one Swagger UI case.
+
+Use synthetic account `000000000000`, region `us-west-2`, alias `dev`, stage `develop`, pool `us-west-2_example`, documentation CIDRs, fresh fixtures, recording dependencies and `2030-01-07T10:00:00Z` where needed. Separate guest credentials from synthetic account claims. No real credentials, business writes, messages or email.
+
+Repeat the [r3 reviewer inventory](#approved-m2ctest-review-r3) at baseline, handoff and close from the repository root. Define `$tests` first. Exclude those five paths from tracked service inputs, then append the four reviewer inputs followed by the five tests. Check absence only for `$absent`. Remove only this approval insertion in memory to verify the opening progress hash. Relay the exact approval and replacement progress hash. Retain the replacement hash through reviewer close. Read declared inputs and progress using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Check existing edits and whitespace.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run the following once in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect restore, build and eight controls to exit 0 with zero build warnings or errors. Expect registration preflight to exit 1 with HTTP 404 instead of 200. Expect full exit 1 with 578 total, 372 passed, 206 failed and zero skipped. Reconcile all 209 permanent outcomes and first failures with [r4](#m2ctest-r4). Expect 361 earlier passes, three proxy error passes and eight controls. Expect 137 missing-renderer failures, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory.
+
+The expected reviewer source diff is empty. The reviewer returns findings and evidence in chat. Only the coordinator edits `docs/build-progress.md` with `apply_patch` for approval and then for the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, hashes, UTC times, commands, exits, warnings, results by ID and pending evidence. Allow pinned NuGet downloads and metadata, caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs and temporary runner artifacts. Verify unchanged source and locks. No authored additions or deletions, renderer execution, gateway generation, AWS calls, commit, push or deployment.
+
+Stop on a finding, changed input, extra path, changed command or scope, interruption or unexpected result. Fixes and retries require separate proposals. Keep the absent actual API role, unreached assertions, unavailable checks, live AWS and browser evidence and M7b and M7d cross-year checks pending. BUILD remains separate.
+
+### Approved M2c.TEST r4
+
+The developer approved `APPROVE M2c.TEST r4` for `restaurant_tests` only. [M2c.TEST r3](#m2ctest-r3) passed its expected-failure checks. [M2c.TEST-REVIEW r3](#m2ctest-review-r3) found that `API-GW-FUNCTION-API-ROLE` accepts a Locations point read without the scan required by [GET /locations](build-plan/api-contract.md#L78) and [DATA-REPO-LOCATIONS](acceptance-ledger.md#L285). Correct only this finding. The developer will initiate the independent review.
+
+At `2026-12-16T09:55:25.2457659Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. There were no staged or untracked paths. All five tests were tracked and the nine product paths in the [r1 inventory](#approved-m2ctest-r1) remained absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r3 order](#approved-m2ctest-r3), including all four service locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `AFBC916A11B649F71F15CDB34EEAB1061B8380CD923655D82647EE8BC3577546` |
+| `docs/build-progress.md` | `5A9799FEBE119F34F8AD82AACD589A97FFA1B810CB712468482D0EAD9F3DEBB8` |
+
+Repeat the [r3 PowerShell inventory](#approved-m2ctest-r3) at baseline, handoff and close. List tracked tests and hash the target before the 49 ordered rows. Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Record the approval and proposal before execution. Verify that removing this insertion in memory restores the opening hash. Relay the exact approval and replacement progress hash. Keep the replacement hash through author close. Preserve earlier attempts and update the attempt, current handoff, results and open work with actual paths, UTC times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending work.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` in two `apply_patch` operations. First add one supplementary row to `ApiCatalogScanPermissions`. Remove only the Locations scan from fresh synthetic grants for `000000000000` in `us-west-2`. Verify that GetItem remains. Keep the successful-removal assertion and exact diagnostic check. No clock, real credentials, HTTP calls or business writes are needed.
+
+```diff
+     [InlineData("Orders", "Missing dynamodb:Scan on Orders.")]
++    [InlineData("Locations", "Missing dynamodb:Scan on Locations.")]
+     public void ApiCatalogScanPermissions(string? omittedTable, string? expectedError)
+@@
+         if (omittedTable != null)
+             Assert.True(grants.Remove(("dynamodb:Scan", TableArn + omittedTable)));
++        if (omittedTable == "Locations")
++            Assert.Contains(("dynamodb:GetItem", TableArn + "Locations"), grants);
+```
+
+Run once in order from the repository root after the first patch.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Require exit 1 with seven passes and one failure. The Locations omission must report `Assert.ThrowsAny() Failure: No exception was thrown`. Only then extend the API branch of `CheckGrants`. Preserve the report, worker and sender assertions, all 209 permanent case IDs and existing edits.
+
+```diff
+-                foreach (var table in new[] { "Dishes", "Orders" })
++                foreach (var table in new[] { "Dishes", "Orders", "Locations" })
+```
+
+Run once in order after the second patch.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require locked restore and both builds to exit 0 with zero build warnings or errors. Expect eight passing controls, including rejection with `Missing dynamodb:Scan on Locations.` Expect registration preflight to exit 1 with 404 instead of 200. Expect full exit 1 with 578 total, 372 passed, 206 failed and zero skipped. Reconcile all 209 permanent outcomes and first failures with [r3](#m2ctest-r3). Expect 361 earlier passes, three proxy error passes and eight controls. Expect 137 missing-renderer failures, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory. The actual API role remains unverified while its manifest is absent.
+
+Allow pinned NuGet downloads, metadata, caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs and temporary runner artifacts. Require clean whitespace, unchanged fixed inputs and only the two declared edits. No authored additions or deletions, production, project, lockfile, plan or ledger changes, renderer execution, gateway generation, AWS calls, commit, push or deployment.
+
+Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. Keep unavailable checks, live AWS and browser evidence and M7b and M7d cross-year checks pending. BUILD requires a separately approved, passing independent M2c.TEST-REVIEW r4.
+
+
+### Approved M2c.TEST-REVIEW r3
+
+The developer approved `APPROVE M2c.TEST-REVIEW r3` for `restaurant_reviewer` only. [M2c.TEST r3](#m2ctest-r3) reproduced the two missing scans from [M2c.TEST-REVIEW r2](#m2ctest-review-r2) and passed its expected-failure checks. Independently inspect the corrected tests and remaining cases. Replay the local checks once only if inspection passes.
+
+At `2026-12-16T08:49:32.2084264Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826`. Only `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs` had unstaged edits. All five tests were tracked. There were no staged or untracked paths. All nine product paths in the [r1 inventory](#approved-m2ctest-r1) were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 52 fixed files including all five tests and four service locks | `D7B72E1ABEE9D1C2180BDE65F2746F9150E6DBA1A7176780141DC1697CC22E10` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `AFBC916A11B649F71F15CDB34EEAB1061B8380CD923655D82647EE8BC3577546` |
+| `docs/build-progress.md` before approval | `54AF0C10DA66536E77C451AE43863F89A7BDF1F2CEF54D254913DC2E5141FE49` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+
+Start with `API-GW-FUNCTION-API-ROLE`. Trace the three `ApiCatalogScanPermissions` controls through the API branch of `CheckGrants` against `DATA-REPO-DISHES`, `DATA-REPO-ORDERS` and `RepositoryContracts.cs`. Accept the complete policy. Verify that removing each scan succeeds, leaves unrelated grants intact and produces exactly `Missing dynamodb:Scan on Dishes.` or `Missing dynamodb:Scan on Orders.` Recheck all four report controls for the Reports scan, either PutItem or UpdateItem on ReportsHistory and the [r2 diagnostics](#approved-m2ctest-r2). Check preservation of worker and sender assertions.
+
+Complete the [r1 inspection scope](#approved-m2ctest-review-r1) against the [plan](plans/M2c.md), [ledger](acceptance-ledger.md#m2c--gateway-and-functions) and build packet. Require one discoverable test per permanent ID and inspect assertions beyond the first failure. Cover 127 gateway contract, 58 CORS, 10 renderer, 13 Lambda and one Swagger UI case. Use synthetic account `000000000000`, region `us-west-2`, alias `dev`, pool `us-west-2_example`, documentation CIDRs, fresh requests and fixtures, recording dependencies and `2030-01-07T10:00:00Z` where needed. Separate guest credentials from synthetic account claims. No real credentials, business writes, messages or email.
+
+Repeat the [r1 PowerShell inventory](#approved-m2ctest-r1) at baseline, handoff and close from the repository root. Define `$tests` first. Use `@(git @g ls-files -- service | Where-Object { $_ -notin $tests })` for the tracked service inputs. Check absence only for `$absent`. Before hashing the ordered rows, run the following.
+
+```powershell
+$inputs += @('.codex/agents/restaurant-reviewer.toml','.agents/skills/restaurant-platform-proof/SKILL.md','global.json','docs/build-plan/experience.md') + $tests
+git @g ls-files -- $tests
+```
+
+Remove only this approval insertion in memory to verify the opening progress hash. Relay the exact approval and replacement progress hash and retain that hash through reviewer close. Read declared inputs and progress using `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String -LiteralPath`. Check the existing edits and whitespace.
+
+```powershell
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Only if inspection passes, run the following once in order.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+```
+
+Expect restore, build and the seven controls to exit 0 with zero build warnings or errors. Expect the isolated registration preflight to exit 1 with 404 instead of 200. Expect the full suite to exit 1 with 577 total, 371 passed, 206 failed and zero skipped. Reconcile all 209 permanent outcomes and first failures with the [author's results](#m2ctest-r3). Expect 361 earlier passes, three proxy error passes and seven controls. Expect 137 missing-renderer failures, 51 preflight 404s, four missing origin headers, seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory.
+
+The expected source diff is empty. The reviewer returns findings in chat. Only the coordinator edits `docs/build-progress.md` with `apply_patch` for approval and then for the attempt, current handoff, results and open work. Preserve prior attempts and record actual paths, UTC times, hashes, commands, exits, warnings, results by ID, findings and pending evidence. Allow pinned NuGet downloads, metadata, caches, four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs and temporary runner artifacts. Verify source and locks remain unchanged. No authored additions or deletions, renderer execution, gateway generation, AWS calls, commit, push or deployment.
+
+Stop on a finding, changed input, extra path, changed command or scope, interruption or unexpected result. Fixes and retries require separate proposals. Keep unavailable checks, the absent actual API role, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks pending.
+
+### Approved M2c.TEST r3
+
+The developer approved `APPROVE M2c.TEST r3` for `restaurant_tests` only. [M2c.TEST r2](#m2ctest-r2) passed its expected-failure checks. [M2c.TEST-REVIEW r2](#m2ctest-review-r2) confirmed the report correction by inspection and found that `API-GW-FUNCTION-API-ROLE` accepts missing Dishes or Orders scans. Correct only this finding.
+
+At `2026-12-16T08:38:33.4492894Z` the coordinator confirmed HEAD `c731e59c809865ce5c13f5f9b512e5df50085826` with no staged, unstaged or untracked paths. All five M2c tests are tracked. The nine product paths in the [r1 inventory](#approved-m2ctest-r1) remain absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 49 fixed inputs in [r2 order](#approved-m2ctest-r2) | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `49D7E07C39DFAFE55CDF5C74E3C139599BC75D3712D61E268B15AE8C914647F7` |
+| `docs/build-progress.md` | `1B1888EBA2C36FFA4D278EABB8104525C4BD011EAAD3D8DAC4E88060BC36FD00` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+
+Repeat the r1 PowerShell inventory at baseline, handoff and close. Define `$tests` first. Use `@(git @g ls-files -- service | Where-Object { $_ -notin $tests })` for the tracked service inputs. Check absence only for `$absent`. Before hashing the rows run the following.
+
+```powershell
+$inputs += @('global.json','docs/build-plan/experience.md') + $tests[0,1,2,4]
+git @g ls-files -- $tests
+(Get-FileHash -LiteralPath $tests[3] -Algorithm SHA256).Hash
+```
+
+Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Verify that removing this approval insertion in memory restores the opening hash. Relay the exact approval and replacement hash. Keep that hash through author close. Preserve earlier attempts and update the attempt, current handoff, results and open work with actual paths, UTC times, hashes, commands, exits, warnings, controls before and after, results by ID, discrepancies and pending work.
+
+The author edits only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` with two `apply_patch` operations. First add `dynamodb:Scan` on both table ARNs in `ApiGrantFixture`. Add three supplementary `ApiCatalogScanPermissions` rows with fresh synthetic grants, the Reports scan and ReportsHistory PutItem. Keep ordinary reads, Dishes batch access, Orders index queries and all unrelated grants. Check that removing each selected grant succeeds. Use the existing synthetic account and region. No clock, real credentials, HTTP calls or business writes are needed.
+
+| Omitted scan | Expected API branch of `CheckGrants` after correction |
+|---|---|
+| None | Accept the complete policy. |
+| Dishes only | Reject with `Missing dynamodb:Scan on Dishes.` |
+| Orders only | Reject with `Missing dynamodb:Scan on Orders.` |
+
+Run once in order from the repository root after the first patch.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+```
+
+Expect exit 1 for the focused run. Require five passes including all four report controls and two failures because the checker threw no exception for either omission. Only then add the second patch. After the API Dishes batch read, require `dynamodb:Scan` separately on the Dishes and Orders table ARNs with the exact diagnostics above. Preserve the report, worker and sender assertions and all 209 permanent case IDs. Run once in order.
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName~LambdaManifestTests.ApiCatalogScanPermissions|FullyQualifiedName~LambdaManifestTests.ApiReportPermissions" --logger "console;verbosity=detailed"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --logger "console;verbosity=detailed"
+git @g diff --check
+git @g diff -- docs/build-progress.md $tests[3]
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+Get-FileHash -LiteralPath $tests -Algorithm SHA256
+```
+
+Require restore and both builds to exit 0 with zero build warnings or errors. Expect all seven controls to pass after correction. The isolated `OPTIONS /register` should exit 1 with 404 instead of 200. Expect full exit 1 with 577 tests, 371 passed, 206 failed and zero skipped. Reconcile all permanent outcomes and first failures with r1 and r2. The real API role case still lacks its deployment manifest. Require clean whitespace, only the two declared edits and unchanged fixed inputs and locks.
+
+Locked restore may download pinned NuGet packages and metadata. Allow NuGet caches, ignored `obj/` and `bin/Debug/net10.0/` outputs for four projects and temporary runner artifacts. No authored additions or deletions, production, project, lockfile, plan or ledger edits, renderer execution, gateway generation, cloud actions, commit, push or deployment. Stop on changed inputs, extra paths, altered commands or scope, interruption or unexpected results. Keep unavailable setup, live AWS and browser evidence and M7b and M7d cross-year checks pending. A separate independent M2c.TEST-REVIEW r3 proposal and passing review are required before BUILD.
 
 ### Approved M2c.TEST-REVIEW r2
 
@@ -5781,6 +7157,761 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2c.TEST-REVIEW r12
+
+**Correction required for [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647).** The API role test accepts a policy that cannot save a reservation. [POST /reservations](build-plan/api-contract.md#L129) takes an account ID token and a `Booking` body. The API must [save the reservation](build-plan/api-contract.md#L140) and return 201 `Reservation`. [Acceptance](build-plan/acceptance.md#L115) requires persisted R for C at T4 with W. [DATA-REPO-RESERVATIONS](acceptance-ledger.md#L289) and [IReservationRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L85) identify the row by `id`.
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L499-L540) grants `DescribeTable`, `GetItem` and index `Query` for Reservations. It omits both `PutItem` and `UpdateItem` on that table. [ApiDishDeletePermission](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L485) adds only the two report grants and expects that policy to pass. The [API branch of CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L593-L646) checks reads, index queries and specific writes without requiring a save on Reservations. The GroupReservations grants apply to a different table. The reviewer found this by source inspection. The actual API role manifest is absent.
+
+The reviewer recommended a separate test correction requiring either `dynamodb:PutItem` or `dynamodb:UpdateItem` on the exact Reservations table ARN. Check each option alone and omission of both while preserving unrelated grants.
+
+**Confirmed by inspection.** The [Dishes controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L451-L497) preserve unrelated grants. The [API assertions](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L629-L633) accept either save action and require the delete grant on the exact Dishes table ARN. The omission messages are `Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.` and `Missing dynamodb:DeleteItem on Dishes.` [Unlinking](build-plan/acceptance.md#L108) retains the dish. Deleting the unlinked dish removes it.
+
+| UTC on 2026-12-16 | Local check | Result |
+|---|---|---|
+| 15:01:46.1907576–15:01:46.8808415 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and eight retained TRXs matched the [approved baseline](#approved-m2ctest-review-r12). |
+| 15:02:40.6678192–15:02:41.3278830 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r12` and the replacement hash. |
+| 15:03:11.4110811–15:03:12.0099221 | Reviewer handoff | Exit 0. Inventory and approval verification matched. |
+| 15:03:21.2149989–15:03:21.6093754 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Git emitted LF-to-CRLF notices for both existing edits. No trailing whitespace in the five tests. |
+| 15:03:31.5783560–15:03:31.9369212 and 15:03:41.1399875–15:03:41.6335797 | `Get-Content` and `Select-String` inspections | Exit 0. Inspection stopped on the missing Reservations save assertion. |
+| 15:03:48.0284281–15:03:48.6452073 | Reviewer close | Exit 0. The closing inventory matched the handoff. |
+| 15:04:15.3019196–15:04:15.9646114 | Coordinator close before recording results | Exit 0. Inventory, retained evidence and both progress hashes matched the reviewer's closing values. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The two existing unstaged paths were `docs/build-progress.md` and `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. Nothing was staged or untracked. All five tests remained tracked. All nine product paths and both review results directories remained absent. All eight r6–r13 author TRXs matched. The 52-file SHA-256 remained `0D30A3CC0E21DF7ECEBDC70C3A0A2B7CE3442B494999B5EC9BD414E3E386E815`. The progress SHA-256 through close was `C5BA7364F6CEC668CF5CB49ECC10BA99B907419EF684F8185ECB88F661A75CCC`. Removing only the approval insertion in memory restored `9F5DC05235540AA41E35DB7D297F556FF3EE6BB337892D3B091B1F921ACCEB15`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The incremental source diff was empty. No restore, build, tests, downloads, generation or retry ran. The remaining inspection and replay are pending. The [r11 review](#approved-m2ctest-review-r11) still has no recorded outcome.
+
+### M2c.TEST r13
+
+**Passed the expected-failure checks.** [ApiDishDeletePermission](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L477-L497) reproduced the missing Dishes delete check in [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Before correction the checker accepted a policy that omitted the grant. After correction the [API branch of CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L632-L633) required `dynamodb:DeleteItem` on the exact Dishes table ARN and reported `Missing dynamodb:DeleteItem on Dishes.` for that omission.
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L517) included the grant. The new control checked the complete policy first, then removed only that grant. It preserved Dishes save, description, point and batch reads and scan access, both report grants and delete access on Waiters, Locations and Tables. Worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r13) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 14:49:57.9515649–14:49:58.4890664 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6–r12 TRXs and absent paths matched. |
+| 14:50:58.9483869–14:50:59.5392280 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r13` and the replacement hash. |
+| 14:51:21.7062146–14:51:22.3139837 | Author handoff | 0. Inventory, retained evidence, approval text and both progress hashes matched. |
+| 14:51:32–14:51:33 | First patch | Added one control and the fixture grant. |
+| 14:51:37–14:51:39 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 14:51:42–14:51:52 | First nonincremental build | 0. Four projects in 9.16 s, zero warnings and zero errors. |
+| 14:51:57–14:52:01 | Controls before correction | 1. Of 24 controls, 23 passed. Only `ApiDishDeletePermission` failed at `LambdaManifestTests.cs:495` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 14:52:11–14:52:12 | Second patch | Required the exact Dishes delete grant. |
+| 14:52:15–14:52:23 | Second nonincremental build | 0. Four projects in 7.42 s, zero warnings and zero errors. |
+| 14:52:26–14:52:29 | Controls after correction | 0. All 24 passed, including the exact omission diagnostic. |
+| 14:52:32–14:52:35 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 14:52:40–14:52:41 | r13 directory check | 0. Returned `False`. |
+| 14:52:46–14:52:51 | Full suite with fresh TRX | 1. 594 total, 388 passed, 206 failed and zero skipped. Test duration 2 s. |
+| 14:53:07.1201278–14:53:07.4955614 | Git checks, test whitespace scan and hashes | 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. No trailing whitespace in the five tests. |
+| 14:53:21.3933059–14:53:38 | Ledger and TRX reads and comparison | Reads exited 0. All 209 permanent observations matched r12, including 48 truncated name prefixes per TRX. |
+| 14:53:43.5862268–14:53:44.1300332 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 14:54:20.6513403–14:54:21.4160543 | Coordinator close before recording results | 0. Inventory, test hash, all eight TRX hashes and both progress hashes matched the author's closing values. |
+
+The 388 passes comprise 361 earlier tests, 24 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger once. Outcomes, first diagnostics, relevant assertion frames and available names matched [r12](#m2ctest-r12). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. There were no missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `A9AC8766B299D1610E29CAE5D10DB3A5ACDE005434A66F3D73D47ACAE2D041E9` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13/cases.trx` | `A76A4F30E579D69B77D6E1A3B3B9F8C65BF546EE83F94F9991938B007A245FD6` |
+| Retained r6 through r12 TRXs | All seven matched the [opening hashes](#approved-m2ctest-r13). |
+| 49 fixed inputs including four locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `684E8E778EC9E051CF3FF09B9F4A8DC3146B95BA2B87A28F7899F7120C5CCE6B` |
+| Progress without the approval insertion in memory | `18A1FF4AE580D78AEF4834B6E908AE3F421FB1866507543AA4BB4AE01D669044` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both paths had unstaged changes. Nothing was staged or untracked. All five tests remained tracked. All nine product paths and the r11 review results directory remained absent.
+
+There were no discrepancies, retries, production changes, renderer execution, gateway generation, AWS actions, commits, pushes or deployments. The [r11 review approval](#approved-m2ctest-review-r11) still has no recorded outcome. BUILD awaits passing independent review. Effective permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r12
+
+**Passed the expected-failure checks.** The three [ApiDishWritePermissions rows](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L451-L475) reproduced the [r10 review finding](#m2ctest-review-r10) and verified the correction for [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647). Before correction the checker accepted omission of both save actions. The [API branch of CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L606-L608) now accepts either `dynamodb:PutItem` or `dynamodb:UpdateItem` alone on the exact Dishes table ARN. Omitting both produces `Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.`
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L494) grants `dynamodb:PutItem` on Dishes. Each row preserved Dishes description, point read, batch read and scan access, both report grants and unrelated writes. Worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r12) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 14:26:13.5685460–14:26:14.1123585 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6–r11 TRXs and absent paths matched. |
+| 14:27:13.6402061–14:27:14.2058544 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r12` and the replacement hash. |
+| 14:27:41.9585303–14:27:42.4748034 | Author handoff | 0. Inventory, retained evidence, approval text and both progress hashes matched. |
+| 14:27:53–14:27:54 | First patch | Added three controls and the fixture grant. |
+| 14:28:00–14:28:01 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 14:28:07–14:28:21 | First nonincremental build | 0. Four projects in 13.16 s, zero warnings and zero errors. |
+| 14:28:23–14:28:26 | Controls before correction | 1. Of 23 controls, 22 passed. Only the Dishes omission row failed at `LambdaManifestTests.cs:472` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 14:28:33 | Second patch | Required either save action on the exact Dishes table ARN. |
+| 14:28:36–14:28:43 | Second nonincremental build | 0. Four projects in 6.52 s, zero warnings and zero errors. |
+| 14:28:47–14:28:51 | Controls after correction | 0. All 23 passed, including the exact omission diagnostic. |
+| 14:28:57–14:29:01 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 14:29:05–14:29:06 | r12 directory check | 0. Absent. |
+| 14:29:06–14:29:13 | Full suite with fresh TRX | 1. 593 total, 387 passed, 206 failed and zero skipped. Test duration 3 s. |
+| 14:29:22.6535368–14:29:23.0030779 | Git checks, test whitespace scan and hashes | 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. No trailing whitespace in the five tests. |
+| 14:29:38.3017852–14:29:50 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent observations matched r11, including 48 truncated ID prefixes per TRX. |
+| 14:29:54.3105637–14:29:54.9409162 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 14:30:34.3636953–14:30:35.0449867 | Coordinator close before recording results | 0. Inventory, test hash, all seven TRX hashes and both progress hashes matched the author's closing values. |
+
+The 387 passes comprise 361 earlier tests, 23 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger once. Outcomes, first diagnostics, relevant assertion frames and available names matched [r11](#m2ctest-r11). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. There were no missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `86202F742B57C2E25DC6AB9F5FC43872857A29AFBB1A40C359165B5CFE831486` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/cases.trx` | `36BCA7F477F6B00AB03D2083ED3F10BEFFD722FC8D92B9965B232A64120CC177` |
+| Retained r6 through r11 TRXs | All six matched the [opening hashes](#approved-m2ctest-r12). |
+| 49 fixed inputs including four locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `802D0D904443463AF73D4CF9B98F48FC33A448FBFF000D55C8C3FC82778D5D6C` |
+| Progress without the approval insertion in memory | `D6CC19BAEF2A1E7AC9BF3FE2ED5F9486E542FF09AC4CA573DDECBA4163899F12` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both paths had unstaged changes. Nothing was staged or untracked. All five tests remained tracked and all nine product paths remained absent.
+
+There were no discrepancies, retries, production changes, renderer execution, gateway generation, AWS actions, commits, pushes or deployments. BUILD awaits passing independent review. Effective permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r10
+
+**Correction required for [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647).** The API role test accepts a policy with no permission to save a dish. Anonymous [POST /dishes](build-plan/api-contract.md#L110) accepts `DishWrite` and returns 201 Dish. [DATA-REPO-DISHES](acceptance-ledger.md#L286) maps Dishes by `id`. [IDishRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L59) saves the row.
+
+The [positive control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L431-L439) calls `CheckGrants` with the [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L451-L490) and both report grants. Dishes receives `BatchGetItem`, `Scan`, `DescribeTable` and `GetItem`. The [allowlist](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L523) permits both save actions. The [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L543-L591) requires batch and scan access on Dishes but accepts omission of both save actions. The reviewer found this by source inspection. The actual API role manifest is absent and effective permissions remain unverified.
+
+The reviewer recommended a separate test correction requiring `dynamodb:PutItem` or `dynamodb:UpdateItem` on the exact Dishes table ARN. Check each option alone and omission of both while preserving the other permissions.
+
+**Confirmed by inspection.** The [r11 control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L431-L449) removes only [the Tables delete grant](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L473). It retains the required reads, save, query, report grants, unrelated writes and Locations and Waiters deletion. The [API assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L577-L578) requires `Missing dynamodb:DeleteItem on Tables.` for this omission. The other 19 controls and worker and sender assertions remain in place.
+
+| UTC on 2026-12-16 | Local check | Result |
+|---|---|---|
+| 14:16:23.3393331–14:16:23.8810325 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and six retained TRXs matched the [approved baseline](#approved-m2ctest-review-r10). |
+| 14:17:08.7205463–14:17:09.3031799 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r10` and the replacement hash. |
+| 14:17:40.0590199–14:17:40.7073248 | Reviewer handoff | Exit 0. Inventory, retained evidence and both progress hashes matched. |
+| 14:17:48.2550738–14:17:48.3158609 | Approval and scope read | Exit 0. The entry matched the relayed approval. |
+| 14:18:00.7438660–14:18:01.0928464 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. No trailing whitespace in the five tests. The tool truncated the middle of the progress diff. The reviewer verified both progress hashes and the approval entry separately. |
+| 14:18:13.4028395–14:18:13.8377424 | Contract, plan, ledger, repository and Lambda test reads | Exit 0. Inspection stopped on the missing Dishes save assertion. |
+| 14:18:25.3684747–14:18:25.9410244 | Reviewer close | Exit 0. All baseline checks matched. |
+| 14:19:01.1430691–14:19:01.7520929 | Coordinator close before recording results | Exit 0. Inventory, retained evidence and both progress hashes matched the reviewer's closing values. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and the r6 through r11 TRXs matched their [opening SHA-256 values](#approved-m2ctest-review-r10). The progress SHA-256 from handoff through coordinator close was `953BC1B2DAF3E5B85755B73191227352114B1E9D5805DB02078566F82830C05C`. Removing the approval insertion in memory restored `37097D5AAAB793529E5273007F3FAB2985DF1DDD8C233E530FD68463CAB99790`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. Nothing was staged or untracked. All five tests remained tracked. The nine product paths and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r10/` remained absent.
+
+Zero tests ran. No restore, build, download, TRX generation, renderer execution, gateway generation, AWS action or retry occurred. The remaining inspection, 20 controls, isolated registration preflight, full suite and independent comparison of 209 IDs remain pending. BUILD awaits passing independent review. Effective permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r11
+
+**Passed the expected-failure checks.** The new [ApiTableDeletePermission control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L431-L449) reproduced the [r9 review finding](#m2ctest-review-r9). The checker accepted the complete synthetic policy and continued to accept it after removal of only the Tables delete grant. After the [API assertion changed](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L577-L578), the complete policy passed and the omission produced `Missing dynamodb:DeleteItem on Tables.`
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L473) includes `dynamodb:DeleteItem` on the exact Tables ARN. The control preserved Tables save, description, point read and index query access, both report grants, Waiters and Locations deletion and unrelated writes. The worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r11) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 14:04:41.5113878–14:04:42.0502568 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6–r10 TRXs and absent paths matched. |
+| 14:05:45.1464544–14:05:45.7563189 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r11` and the replacement hash. |
+| 14:06:08.5794544–14:06:09.1757024 | Author handoff | 0. Inventory, retained evidence, approval text and both progress hashes matched. |
+| 14:06:18 | First patch | Added `ApiTableDeletePermission` and the fixture grant. |
+| 14:06:23–14:06:25 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 14:06:29–14:06:38 | First nonincremental build | 0. Four projects in 8.40 s, zero warnings and zero errors. |
+| 14:06:43–14:06:46 | Controls before correction | 1. Of 20 controls, 19 passed. Only `ApiTableDeletePermission` failed at `LambdaManifestTests.cs:447` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 14:06:59 | Second patch | Required `dynamodb:DeleteItem` on the exact Tables ARN in the API branch of `CheckGrants`. |
+| 14:07:02–14:07:08 | Second nonincremental build | 0. Four projects in 5.40 s, zero warnings and zero errors. |
+| 14:07:13–14:07:17 | Controls after correction | 0. All 20 passed, including the exact omission diagnostic. |
+| 14:07:22–14:07:25 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 14:07:36.8088578 | r11 directory check | 0. Absent. |
+| 14:07:36–14:07:42 | Full suite with fresh TRX | 1. 590 total, 384 passed, 206 failed and zero skipped. Test duration 2 s. |
+| 14:07:52.0049647–14:07:52.3656953 | Git checks, test whitespace scan and hashes | 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. No trailing whitespace. All unchanged hashes matched. |
+| 14:08:07.8444444–14:08:21 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent observations matched r10, including 48 truncated ID prefixes per TRX. No discrepancies. |
+| 14:08:27.7307156–14:08:28.2983494 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 14:09:06.5864155–14:09:07.1942201 | Coordinator close before recording results | 0. Inventory, test hash, all six TRX hashes and both progress hashes matched the author's closing values. |
+
+The 384 passes comprise 361 earlier tests, 20 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger once. Outcomes, first diagnostics, relevant assertion frames and available names matched [r10](#m2ctest-r10). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. There were no missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `B739AC9A364D27C7E857247F35F08E875EB385A6BFCFD0962CAEA80859A9C642` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/cases.trx` | `093D820FDEB5005E1C1FAA3639F0F6C8DB6514CD8CFB5D0490985CFDA42FDCFC` |
+| Retained r6–r10 TRXs | All five matched their [opening SHA-256 values](#approved-m2ctest-r11). |
+| 49 fixed inputs including four unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `85796AAD593B22D70DEB3392FC6B9908F719C5FDA483296B5E4204BEC8A00CE7` |
+| Progress with the approval insertion removed in memory | `C25BDFD1A074E4CF9917F6CE872E97E61CF64813553C3C316BA1E467E054380F` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both edits were unstaged. Nothing was staged or untracked. All five tests remained tracked. The nine product paths stayed absent. The builds reported four `bin/Debug/net10.0/` assemblies. No product, plan, ledger or lock edits, renderer execution, gateway generation, AWS action, retry, commit, push or deployment occurred.
+
+Independent review requires a separate proposal and approval before BUILD. Unreached assertions, effective permissions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r9
+
+**Correction required for [API-GW-FUNCTION-API-ROLE](acceptance-ledger.md#L647).** The API role test accepts a policy that cannot delete a row in Tables. A Cognito-authenticated waiter can use [DELETE /tables/{id}](build-plan/api-contract.md#L89) and receive 200 with a Message. [DATA-REPO-TABLES](acceptance-ledger.md#L287) maps Tables by `id`. [ITableRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L68) deletes by that key.
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L431-L469) supplies Tables save, description, point read and index query access. The [positive control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L406-L423) adds both report grants. That policy satisfies `CheckGrants` without `dynamodb:DeleteItem` on Tables. The [allowlist](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L503-L504) permits deletion. The [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L543-L568) requires deletion only on Waiters and Locations. The reviewer found this by source inspection. The actual API role manifest is absent and effective permissions remain unverified.
+
+The reviewer recommended a separate test correction requiring `dynamodb:DeleteItem` on the exact Tables table ARN. Check omission of that grant alone while preserving the other permissions.
+
+**Confirmed by inspection.** The [three r10 controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L406-L429) and [API assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L553-L555) accept either save action alone on the exact Tables ARN. Omitting both requires `Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.` The controls preserve unrelated permissions. The other 16 controls and worker and sender assertions remain in place.
+
+| UTC on 2026-12-16 | Local check | Result |
+|---|---|---|
+| 13:48:13.9880534–13:48:14.5116340 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and five retained TRXs matched the [approved baseline](#approved-m2ctest-review-r9). |
+| 13:49:04.8900896–13:49:05.5024065 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r9` and the replacement hash. |
+| 13:49:22.9444812–13:49:23.4969696 | Reviewer handoff | Exit 0. Inventory, retained evidence and both progress hashes matched. |
+| 13:49:28.5118003–13:49:28.5796635 | Approval and scope read | Exit 0. The entry matched the relayed approval. |
+| 13:49:36.6780513–13:49:37.0174051 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. All five test hashes matched. No trailing whitespace in the tests. |
+| 13:49:44.7150222–13:49:45.0081213 | Contract, plan, ledger, repository and Lambda test reads | Exit 0. Inspection stopped on the missing Tables delete assertion. |
+| 13:49:49.3976860–13:49:49.9674581 | Reviewer close | Exit 0. All opening inputs and absence checks matched. |
+| 13:50:15.2112413–13:50:15.8133126 | Coordinator close before recording results | Exit 0. Inventory, retained evidence and both progress hashes matched the reviewer's closing values. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and the r6 through r10 TRXs matched their [opening SHA-256 values](#approved-m2ctest-review-r9). The progress SHA-256 from handoff through coordinator close was `DCD68027054193DAB7CEB64A1522031D62202187B76534A678D18DE1BB0DC0F2`. Removing the approval insertion in memory restored `FB421E67675C07281014A43F8AFA1EAF95527A01C789C9AF411C424C56173F11`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. Nothing was staged or untracked. All five tests remained tracked. The nine product paths and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r9/` remained absent.
+
+Zero tests ran. No restore, build, download, TRX generation, AWS action or retry occurred. The remaining inspection, 19 controls, isolated registration preflight, full suite and independent comparison of 209 IDs remain pending. BUILD awaits passing independent review. Effective permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r10
+
+**Passed the expected-failure checks.** The [three new controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L406-L429) showed that the original checker accepted a synthetic policy without either save grant on Tables. After the [API assertion changed](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L553-L555), each alternative alone passed on the exact Tables ARN. Omitting both produced `Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.`
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L452) includes the Tables PutItem grant. Each row used fresh grants and preserved table description, point reads, index queries, both report grants and unrelated writes. Worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r10) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 13:35:39.6851708–13:35:40.2140679 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6–r9 TRXs and absent paths matched. |
+| 13:36:39.6082876–13:36:40.2191668 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r10` and the replacement hash. |
+| 13:37:10.3433545–13:37:10.9441366 | Author handoff | 0. Inventory, retained evidence, approval text and both progress hashes matched. |
+| 13:37:22–13:37:23 | First patch | Added three `ApiTableWritePermissions` controls and the fixture grant. |
+| 13:37:28–13:37:30 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 13:37:32–13:37:47 | First nonincremental build | 0. Four projects in 13.51 s, zero warnings and zero errors. |
+| 13:37:51–13:37:55 | Controls before correction | 1. Both individual save alternatives passed. Of 19 controls, 18 passed and only the omission row failed at `LambdaManifestTests.cs:426` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 13:38:07–13:38:08 | Second patch | Required either save permission on the exact Tables ARN in the API branch of `CheckGrants`. |
+| 13:38:10–13:38:17 | Second nonincremental build | 0. Four projects in 5.98 s, zero warnings and zero errors. |
+| 13:38:19–13:38:23 | Controls after correction | 0. All 19 passed, including both alternatives and the exact omission diagnostic. |
+| 13:38:26–13:38:30 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 13:38:34.3547076 | r10 directory check | 0. Absent. |
+| 13:38:38–13:38:43 | Full suite with fresh TRX | 1. 589 total, 383 passed, 206 failed and zero skipped. Test duration 2 s. |
+| 13:38:56.8962405–13:38:57.2732772 | Git checks, test whitespace scan and hashes | 0. Both Git checks emitted LF-to-CRLF notices for both edited paths. No trailing whitespace. All unchanged hashes matched. |
+| 13:39:10.9884460–13:39:26 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent observations matched r9, including 48 truncated ID prefixes per TRX. No discrepancies. |
+| 13:39:32.4544269–13:39:33.0005145 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 13:40:07.6366620–13:40:08.2331273 | Coordinator close before recording results | 0. Inventory, test hash, all five TRX hashes and both progress hashes matched the author's closing values. |
+
+The 383 passes comprise 361 earlier tests, 19 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger once. Outcomes, first diagnostics, relevant assertion frames and available names matched [r9](#m2ctest-r9). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. There were no missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `CF747746A4612E59680ECEF0890AEC855E109D389BE90A1BB7D273A7A195CAB0` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/cases.trx` | `242A642694A7BC3218A863FDC08C0A71FF00EF67081D698154198A1620DE5948` |
+| Retained r6–r9 TRXs | All four matched their [opening SHA-256 values](#approved-m2ctest-r10). |
+| 49 fixed inputs including four unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `D5727F2A3D802D38DF317A2BD85F0C892FAFA3EA3664C01AB8BE02056F0AEDB2` |
+| Progress with the approval insertion removed in memory | `EE39FA4955F39386BA60642647CCA82AB8606663692BC5D093A68F27361C72CA` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md`. Both edits were unstaged. Nothing was staged or untracked. All five tests remained tracked and all nine product paths absent. The build produced the four projects’ ignored .NET outputs. The run generated the r10 TRX. No retries, product, ledger, plan or lock edits, renderer execution, gateway generation, AWS actions, commits, pushes or deployments occurred.
+
+Independent M2c.TEST-REVIEW r9 needs a separate proposal and approval before BUILD. Effective permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r8
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The API role test accepts a policy that cannot save a row in Tables. Anonymous [POST /tables](build-plan/api-contract.md#L84) creates a table and returns 201. [DATA-REPO-TABLES](acceptance-ledger.md#L287) maps `tablesTable` to Tables. [ITableRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L67) saves the row by `id`.
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L406-L443) supplies table description, point read and index query access for Tables. Adding the two report grants completes an accepted policy with neither `dynamodb:PutItem` nor `dynamodb:UpdateItem` on Tables. [CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L476) permits both actions. Its [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L496-L539) never requires either on Tables. The reviewer found this by source inspection. The actual API role manifest is absent and effective permissions remain unverified.
+
+The reviewer recommended a separate test correction requiring either save grant on the exact Tables table ARN. Cover each alternative alone and omission of both while preserving unrelated grants.
+
+**Confirmed by inspection.** The [r9 control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L387-L404) checks a complete policy, removes only the Locations deletion grant and requires `Missing dynamodb:DeleteItem on Locations.` The [assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L525-L526) uses the exact Locations table ARN. Locations save, scan, description and point read, Waiters deletion, both report grants and unrelated writes remain intact. The preceding 15 controls and worker and sender assertions remain in place.
+
+| UTC on 2026-12-16 | Check | Result |
+|---|---|---|
+| 13:23:10.2548923–13:23:10.8158559 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and four retained TRXs matched the [approved baseline](#approved-m2ctest-review-r8). |
+| 13:23:59.1494524–13:23:59.7163717 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r8` and the replacement hash. |
+| 13:24:20.1066364–13:24:20.7466068 | Reviewer handoff | Exit 0. Inventory, retained evidence and both progress hashes matched. |
+| 13:24:24.6936488–13:24:24.7844955 | Recorded approval and scope read | Exit 0. |
+| 13:24:36.4080857–13:24:36.7444876 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Both Git commands issued LF-to-CRLF notices for both edited paths. All five test hashes matched. No trailing whitespace in the tests. |
+| 13:24:44.6635676–13:24:44.9343091 | Contract, plan, ledger, repository and Lambda test reads | Exit 0. Inspection stopped on the missing Tables save assertion. |
+| 13:24:53.4790666–13:24:54.5283180 | Reviewer close | Exit 0. All opening values and absence checks matched. |
+| 13:25:24.1117144–13:25:24.6601848 | Coordinator close before recording results | Exit 0. Inventory, retained evidence and both progress hashes matched the reviewer's closing values. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and the r6 through r9 TRXs matched their [opening SHA-256 values](#approved-m2ctest-review-r8). The progress SHA-256 from handoff through coordinator close was `62887C7F3AA38AE16D91D845926A32A060C6BD31F13BEB7E0FBA40E415D7AEAE`. Removing the approval insertion in memory restored `AF19A2759875DEA5D743B9DAE471970F03FD2CC078AA920C53CDA66C7FDEA51E`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. Nothing was staged or untracked. All five tests remained tracked. The nine product paths and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r8/` remained absent.
+
+Zero tests ran. No restore, build, download, TRX generation, AWS action or retry occurred. The remaining inspection, 16 controls, isolated registration preflight, full replay and independent comparison of 209 IDs remain pending. BUILD awaits passing independent review. Unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r9
+
+**Passed the expected-failure checks.** The [new control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L387-L404) accepted the complete synthetic policy and then removed only `dynamodb:DeleteItem` on Locations. The original checker accepted that omission. The [corrected API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L525-L526) now requires the exact Locations table ARN and reports `Missing dynamodb:DeleteItem on Locations.`
+
+The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L426) includes the grant. The incomplete policy retained Locations save, scan, description and point read, Waiters deletion, both report grants and unrelated writes. Worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r9) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 13:12:42.4019342–13:12:43.1334076 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6–r8 TRXs and absent paths matched. |
+| 13:13:39.4707014–13:13:40.0155230 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r9` and the replacement hash. |
+| 13:14:01.8195763–13:14:02.3031393 | Author handoff | 0. Inventory, retained evidence and both progress hashes matched. |
+| 13:14:11–13:14:12 | First patch | Added `ApiLocationDeletePermission` and the fixture grant. |
+| 13:14:20–13:14:22 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 13:14:24–13:14:33 | First nonincremental build | 0. Four projects in 8.53 s, zero warnings and zero errors. |
+| 13:14:36–13:14:42 | Controls before correction | 1. Fifteen passed. Only `ApiLocationDeletePermission` failed at `LambdaManifestTests.cs:402` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 13:14:51 | Second patch | Required the exact Locations deletion grant in the API branch of `CheckGrants`. |
+| 13:14:55–13:14:58 | Second nonincremental build | 0. Four projects in 2.94 s, zero warnings and zero errors. |
+| 13:15:02–13:15:04 | Controls after correction | 0. All 16 passed, including the exact omission diagnostic. |
+| 13:15:11–13:15:14 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 13:15:19.1549017 | r9 directory check | 0. Absent. |
+| 13:15:19–13:15:22 | Full suite with fresh TRX | 1. 586 total, 380 passed, 206 failed and zero skipped. Test duration 1 s. |
+| 13:15:39.4450551–13:15:40.3394061 | Git checks, test whitespace scan and hashes | 0. Both Git commands issued LF-to-CRLF notices for both edited paths. No trailing whitespace. All unchanged hashes matched. |
+| 13:15:56.6887143–13:16:19 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent observations matched r8, including 48 truncated ID prefixes per TRX. Zero discrepancies. |
+| 13:16:26.5045074–13:16:27.1578262 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 13:17:03.1227153–13:17:03.7732352 | Coordinator close before recording results | 0. Inventory, test hash, all four TRX hashes and both progress hashes matched the author's closing values. |
+
+The 380 passes comprise 361 earlier tests, 16 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger once. Outcomes, first diagnostics, relevant assertion frames and available names matched [r8](#m2ctest-r8). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. There were no missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` still stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `D78BDBAD3893493E4101CABA7E2C0737BDFDB275B0B2A4DAD57DBDA6D18FD69B` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx` | `393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+| 49 fixed inputs including four unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `19797848A536F62E6F0243F3FD3FA06E7D397CE47D6A9B37D808442465F2AAED` |
+| Progress with the approval insertion removed in memory | `B7F6C3F46AB5F05B7F8F9796130F2D1629E3A8769B6238DAF50DF5B888501A01` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both paths remained unstaged. Nothing was staged or untracked. The five tests remained tracked and the nine product paths absent. The builds reported four projects' ignored `bin/Debug/net10.0/` outputs.
+
+No retry, renderer execution, gateway generation, AWS call, independent review, commit, push or deployment occurred. BUILD awaits separately approved independent review. The actual API permissions, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r7
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The API role test accepts a policy that cannot delete a location. A Cognito account can call [DELETE /locations/{id}](build-plan/api-contract.md#L82). [ILocationRepository.DeleteAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L52) deletes the record by `id`.
+
+The [checker](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L457-L458) permits `dynamodb:DeleteItem` on mapped tables. The [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L487-L517) requires that grant only on Waiters. The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L387-L423) supplies Locations scan, save, description and point read. Adding the two report grants completes an accepted policy with no delete grant on Locations. The reviewer found this by source inspection. The actual API role manifest is absent and its permissions remain unverified.
+
+The reviewer recommended a separate test correction requiring `dynamodb:DeleteItem` on the exact Locations table ARN and a control that removes only that grant from a complete policy.
+
+**Confirmed by inspection.** The [r8 controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L362-L385) exercise PutItem alone, UpdateItem alone and omission of both while preserving the other grants. The [save assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L502-L504) checks the exact Locations table ARN and reports `Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.` The earlier 12 controls and the worker and sender checks remain in place.
+
+| UTC on 2026-12-16 | Check | Result |
+|---|---|---|
+| 12:59:25.2992743–12:59:25.8717465 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and all three retained TRXs matched the [approved baseline](#approved-m2ctest-review-r7). |
+| 13:00:19.1339167–13:00:19.6570607 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r7` and the replacement hash. |
+| 13:00:42.6866533–13:00:43.2105980 | Reviewer handoff | Exit 0. Inventory, retained evidence and both progress hashes matched. |
+| 13:00:53.1463976–13:00:53.4714255 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Both Git commands issued LF-to-CRLF notices for both edited paths. All five test hashes matched. No trailing whitespace in the tests. |
+| 13:01:03.4780798–13:01:03.7803652 | Contract, ledger, repository and test reads | Exit 0. Inspection stopped on the missing Locations delete assertion. |
+| 13:01:09.2841797–13:01:09.8385575 | Reviewer close | Exit 0. All opening values and absence checks matched. |
+| 13:01:38.8423632–13:01:39.3817344 | Coordinator close before recording results | Exit 0. Inventory, retained evidence and both progress hashes matched the reviewer’s closing values. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and the retained r6, r7 and r8 TRXs matched their [opening SHA-256 values](#approved-m2ctest-review-r7). The progress SHA-256 from handoff through coordinator close was `FC660931F962430BA950E036B223C565CB68CA3C9873246B097C45865F92F144`. Removing the approval insertion in memory restored `1F8576CDC8974F2D4B33B2E6ECE53E3120F224D926EE15C050B4BC0C29E2E79B`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. Nothing was staged or untracked. All five tests remained tracked. The nine product paths and `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r7/` remained absent.
+
+Zero tests ran. No restore, build, download, generation, AWS action or retry occurred. The remaining inspection, 15 controls, isolated registration preflight, full replay and independent comparison of 209 IDs remain pending. BUILD awaits passing independent review. Unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r8
+
+**Passed the expected-failure checks.** The [three new controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L362-L385) exercised each save permission separately and the omission of both on the exact Locations table ARN. The checker initially accepted the read-only policy. The [API assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L502-L504) now rejects it with exactly `Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.` PutItem alone and UpdateItem alone passed in both runs. All 12 earlier controls passed in both runs.
+
+Each synthetic policy retained the Locations scan, description and point read, both report grants, Waiters rights and unrelated writes. The [shared fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L406) now includes the Locations PutItem grant. Worker and sender checks stayed unchanged. The author ran the [approved commands](#approved-m2ctest-r8) once in order.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 12:46:11.4354163–12:46:11.9191071 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6 and r7 TRXs and absent paths matched. |
+| 12:47:04.9737380–12:47:05.4938738 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r8` and the replacement hash. |
+| 12:47:27.5704295–12:47:28.0915376 | Author handoff | 0. Inventory, retained TRXs and both progress hashes matched. |
+| 12:47:38 | First patch | Added `ApiLocationWritePermissions` and the fixture grant. |
+| 12:47:44–12:47:46 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 12:47:51–12:48:00 | First nonincremental build | 0. Four projects in 8.53 s, zero warnings and zero errors. |
+| 12:48:04–12:48:07 | Controls before correction | 1. Fourteen passed. Only the row omitting both writes failed at `LambdaManifestTests.cs:382` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 12:48:17–12:48:18 | Second patch | Required either save permission on the exact Locations table ARN in the API branch of `CheckGrants`. |
+| 12:48:24–12:48:29 | Second nonincremental build | 0. Four projects in 3.71 s, zero warnings and zero errors. |
+| 12:48:35–12:48:38 | Controls after correction | 0. All 15 passed, including the exact omission diagnostic. |
+| 12:48:48–12:48:52 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 12:48:59.0388056 | r8 directory check | 0. Absent. |
+| 12:49:06–12:49:12 | Full suite with fresh TRX | 1. 585 total, 379 passed, 206 failed and zero skipped. Test duration 2 s. |
+| 12:49:28.6715229–12:49:28.9844771 | Git checks, test whitespace scan and hashes | 0. Both Git commands issued LF-to-CRLF notices for both edited paths. No trailing whitespace. All unchanged test hashes matched. |
+| 12:49:45.6913360–12:50:20 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent observations matched r7, including all 48 truncated prefixes in each TRX. Zero discrepancies. |
+| 12:50:26.0970115–12:50:26.6393475 | Author close | 0. Inventory, retained evidence, new TRX and both progress hashes matched. |
+| 12:50:39.9409852–12:50:40.4594114 | Coordinator close before recording results | 0. Inventory, test hash, all three TRX hashes and both progress hashes matched the author's closing values. |
+
+The 379 passes comprise 361 earlier tests, 15 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger. Each outcome, first diagnostic, relevant assertion frame and available name matched [r7](#m2ctest-r7). The [r1 case groups by ID](#m2ctest-r1) apply unchanged. No missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` still stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only synthetic policies reached the corrected assertion.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `048CD81001361D45B0BDADE05DBF197D63F8268CD5B88CF3D2CB7B0EDCB4651D` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx` | `85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+| 49 fixed inputs including four unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `35A0B1CA3129D7E414E43BA57D2BD7BDE0958C48F30CE2ADA6449F06E40A3649` |
+| Progress with the approval insertion removed in memory | `BA1CDB7291D3D59CFDFE477E8A3F8E5D0D77B05A563C0A5D96BC5E983BE9DF0C` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both paths remained unstaged. Nothing was staged or untracked. The five tests remained tracked and the nine product paths absent. The builds emitted `APIHandler.dll`, `ReportsHandler.dll`, `ReportSender.dll` and `Restaurant.Tests.dll` under their respective ignored `bin/Debug/net10.0/` directories.
+
+No retry, renderer execution, gateway generation, AWS call, independent review, commit, push or deployment occurred. BUILD awaits separately approved independent review. The actual API role, unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r6
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The API role test accepts read-only access to Locations. [`POST /locations`](build-plan/api-contract.md#L77) creates a location and [`ILocationRepository.SaveAsync`](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L48-L53) saves it. The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L362-L397) supplies `Scan`, `DescribeTable` and `GetItem` on Locations without either `PutItem` or `UpdateItem`. [`CheckGrants`](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L430-L432) permits both writes, but its [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L460-L488) requires neither on the Locations table ARN. The positive case in [`ApiCatalogScanPermissions`](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L295-L315) illustrates the gap. The real API role manifest is absent and its permissions remain unverified.
+
+The reviewer recommended a separate test correction requiring `dynamodb:PutItem` or `dynamodb:UpdateItem` on the exact Locations table ARN. Exercise each valid alternative and the omission of both. Retain the scan, description, point read and unrelated grants.
+
+**Confirmed by inspection.** The [Waiters delete control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L343-L360) checks the initial synthetic policy and removes only the exact Waiters delete grant. It retains the save, description, read, index query, both report grants and Cognito group removal. The control and [API assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L474-L475) use exactly `Missing dynamodb:DeleteItem on Waiters.` The three save controls and eight catalog and report controls retain their intended diagnostics and valid alternatives. Worker and sender assertions remained unchanged.
+
+| UTC on 2026-12-16 | Check | Result |
+|---|---|---|
+| 12:35:45.2039997–12:35:45.7411352 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and both retained TRXs matched the [approved baseline](#approved-m2ctest-review-r6). |
+| 12:36:36.2365604–12:36:36.7471927 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r6` and the replacement hash. |
+| 12:36:55.6652884–12:36:56.1486746 | Reviewer handoff | Exit 0. Inventory, retained TRXs and both progress hashes matched. |
+| 12:37:04.7978632–12:37:05.1131489 | `git @g diff --check`, scoped Git diff, `Select-String` whitespace scan and `Get-FileHash` | Exit 0. Both Git commands issued LF-to-CRLF notices for both edited paths. All five test hashes matched and the scan found no trailing whitespace. |
+| 12:37:13.5357665–12:37:14.2374458 | `Get-Content` and `Select-String` on the role tests, storage contracts, API contract, platform and ledger | Exit 0. The reviewer confirmed the Waiters delete correction. |
+| 12:37:23.0450044–12:37:23.4181858 | Contract and role comparison | Exit 0. Inspection stopped on the missing Locations save assertion. |
+| 12:37:27.4479368–12:37:27.9519500 | Reviewer close | Exit 0. Inventory and both progress hashes matched. |
+| 12:38:03.6551902–12:38:04.1980626 | Coordinator close before recording results | Exit 0. Inventory, retained r6 and r7 TRXs and both progress hashes matched. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and both retained TRXs matched their [opening SHA-256 values](#approved-m2ctest-review-r6). The progress SHA-256 from handoff through coordinator close was `840CBC8C415A1483136EA61DEF0F72D81F98C063A31A6364E1C4D3807B1981F8`. Removing the approval insertion in memory restored `4C1EBABFC89E8042E595D64E96536220F1BC6D721D312EE34A003BCBE246B88D`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. No staged or untracked paths appeared. All five tests remained tracked. The nine product paths and the review results directory remained absent.
+
+Zero tests ran. There was no restore, build, download or generation. The remaining inspection, 12 controls, isolated registration preflight, full replay and independent comparison of 209 IDs remain pending. BUILD awaits passing independent review. Unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r7
+
+**Passed the expected-failure checks.** The [new control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L343-L360) accepted a complete synthetic policy and removed only `dynamodb:DeleteItem` on the exact Waiters table ARN. It retained the Waiters save, description, read and index query, both report grants and Cognito group removal. Before correction the checker accepted the omission. After the [API assertion](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L473-L474), the omission produced exactly `Missing dynamodb:DeleteItem on Waiters.` The three save controls and eight catalog and report controls passed in both runs. Worker and sender assertions stayed unchanged.
+
+The author ran the [approved commands](#approved-m2ctest-r7) once in order, with fresh synthetic grants and the existing local fixtures.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 12:19:34.8355796–12:19:35.3659311 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes, retained r6 TRX and absent paths matched. |
+| 12:20:28.0982838–12:20:28.6786781 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r7` and the replacement hash. |
+| 12:21:02.9263483–12:21:03.4778720 | Author handoff | 0. Inventory, retained r6 TRX and both progress hashes matched. |
+| 12:21:13–12:21:14 | First patch | Added the default grant and `ApiWaiterDeletePermission`. |
+| 12:21:20–12:21:22 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 12:21:26–12:21:39 | First nonincremental build | 0. Four projects, zero warnings and zero errors. |
+| 12:21:44–12:21:47 | Controls before correction | 1. Eleven passed. Only `ApiWaiterDeletePermission` failed at `LambdaManifestTests.cs:358` with `Assert.ThrowsAny() Failure: No exception was thrown`. |
+| 12:21:58 | Second patch | Required the exact action and table ARN in the API branch of `CheckGrants`. |
+| 12:22:01–12:22:09 | Second nonincremental build | 0. Four projects, zero warnings and zero errors. |
+| 12:22:12–12:22:16 | Controls after correction | 0. All 12 passed, including the exact omission diagnostic. |
+| 12:22:19–12:22:23 | Isolated `API-GW-PREFLIGHT-REGISTER` | 1. `OPTIONS /register expected 200, received 404.` at `GatewayCorsTests.cs:62`. |
+| 12:22:28.9461626 | r7 directory check | 0. Absent. |
+| 12:22:34–12:22:42 | Full suite with fresh TRX | 1. 582 total, 376 passed, 206 failed and zero skipped. Test duration 2 s. |
+| 12:22:50.7516783–12:22:51.0847579 | Git checks, test whitespace scan and hashes | Both Git commands exited 0 with LF-to-CRLF notices for the two edited paths. No trailing whitespace. All unchanged test hashes matched. |
+| 12:23:09.5389264–12:23:49 | Ledger and TRX reads, hashes and comparison | Reads exited 0. All 209 permanent IDs matched r6. All 48 truncated prefixes in each TRX matched. Zero discrepancies. |
+| 12:23:53.3135743–12:23:53.8503016 | Author close | 0. Inventory and progress hashes matched. Fresh TRX present. |
+| 12:24:25.4158394–12:24:25.9845669 | Coordinator close before recording results | 0. Inventory, test hash, both TRX hashes and both progress hashes matched the author's closing values. |
+
+The 376 passes comprise 361 earlier tests, 12 controls and `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. Every permanent ID matched the ledger. Each outcome, first diagnostic and relevant assertion frame matched [r6](#m2ctest-r6) and its [case groups by ID](#m2ctest-r1). No missing, duplicate, extra, ambiguous or mismatched results.
+
+| First failure | Cases |
+|---|---:|
+| Missing renderer | 137 |
+| Preflight 404 instead of 200 | 51 |
+| Missing origin header | 4 |
+| Missing Lambda configuration | 7 |
+| Missing role manifest | 3 |
+| Missing Linux target | 3 |
+| Missing Swagger directory | 1 |
+
+`API-GW-FUNCTION-API-ROLE` still stopped at `LambdaManifestTests.cs:21` because `service/dnapp/lambdas/api-handler/deployment_resources.json` is absent. Only the synthetic policy reached the corrected permission check.
+
+| Closing input or output | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `1C0C35B096992ED5FFF506F4951BAE2D2DC875430214DB9BA8853A5BDA218C2B` |
+| New ignored `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx` | `E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+| 49 fixed inputs including four unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `33DBD0BE6C96F46C5B229822B925B7B86975B5A88D54222735871F93AEFEDDED` |
+| Progress with the approval insertion removed in memory | `84D96DC8C7990D017D57EFC092464CC598310A028DD780729DB05B5B5E057E89` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The author edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The coordinator edited only `docs/build-progress.md` for approval and results. Both paths remained unstaged. Nothing was staged or untracked. The five tests remained tracked and the nine product paths absent. The builds emitted `APIHandler.dll`, `ReportsHandler.dll`, `ReportSender.dll` and `Restaurant.Tests.dll` under their respective ignored `bin/Debug/net10.0/` directories.
+
+No retry, renderer execution, gateway generation, AWS call, independent review, commit, push or deployment occurred. The developer will initiate M2c.TEST-REVIEW r6. BUILD awaits passing independent review.
+
+### M2c.TEST-REVIEW r5
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The API role test accepts a policy without `dynamodb:DeleteItem` on Waiters. [`DELETE /waiters`](build-plan/api-contract.md#L92) removes the assignment, and [`IWaiterRepository.DeleteAsync`](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L77) deletes by `userId`. The [positive fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L343-L377) includes the Waiters save and Cognito group removal but lacks the table delete grant. [CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L410-L412) permits the action, yet its [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L430-L466) never requires it. The actual API role manifest is absent. Its permissions remain unverified.
+
+A separate test proposal should require `dynamodb:DeleteItem` on the exact Waiters table ARN. A control should omit only that permission and retain the save, reads, index queries and Cognito group removal.
+
+**Confirmed by inspection.** The [three Waiters save controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L318-L341) accept either `PutItem` or `UpdateItem` on the exact table ARN. Omitting both leaves `DescribeTable`, `GetItem` and the index `Query` intact. The [API check](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L451-L453) and omission control use the exact diagnostic `Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.` The four catalog and four report controls preserve their diagnostics and valid alternatives. Worker and sender checks remained unchanged.
+
+| UTC on 2026-12-16 | Check | Result |
+|---|---|---|
+| 11:44:46.1297250–11:44:46.6059975 | Coordinator baseline | Exit 0. HEAD, paths, input hashes and retained r6 TRX matched the [approved baseline](#approved-m2ctest-review-r5). |
+| 11:45:33.2788913–11:45:33.9119694 | Coordinator handoff | Exit 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST-REVIEW r5` and the replacement hash. |
+| 11:46:06.3551931–11:46:06.9046095 | Reviewer handoff | Exit 0. Inventory and both progress hashes matched. |
+| 11:46:13.7097854–11:46:14.1861635 | Git whitespace and scoped diff checks, test whitespace scan and hashes | Both Git commands exited 0 with LF-to-CRLF notices for both edited files. No trailing whitespace in the five tests. All five hashes matched. |
+| 11:46:22.7096001–11:46:23.0174592 | `Get-Content` and `Select-String` on the role tests, storage contracts, API contract, platform and ledger | Exit 0. The reviewer stopped on the missing Waiters delete assertion. |
+| 11:46:28.5577041–11:46:29.0453084 | Reviewer close | Exit 0. Inventory and both progress hashes matched. |
+| 11:46:57.5440100–11:46:58.0446085 | Coordinator close before results | Exit 0. Inventory, retained r6 evidence and both progress hashes matched. |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file manifest including all four locks, `LambdaManifestTests.cs` and the retained r6 TRX matched their [opening SHA-256 values](#approved-m2ctest-review-r5). The progress SHA-256 from handoff through coordinator close was `05C7AD8164FA725BF6F2FAD6DD9693CFA0539A5F117569C637859590C54E9A09`. Removing the approval insertion in memory restored `147FC8D70D04D244D752C0264CF4BE3EC969B043E4A30E6EBEC01F5477677058`.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged edit to `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained unchanged. No staged or untracked paths appeared. All five tests remained tracked and the nine product paths absent.
+
+Zero tests ran. There was no restore, build, download, generation or new review results directory. The remaining inspection, 11 controls, isolated registration preflight, full replay and independent comparison of 209 IDs remain pending. BUILD awaits passing review. Unreached assertions, live AWS and browser verification and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST r6
+
+**Passed the expected-failure comparison.** The [approved filtered replay](#approved-m2ctest-r6) matched the [r4 outcomes](#m2ctest-r4) and the [r1 first observations by ID](#m2ctest-r1) for all 209 permanent cases. This evidence comes from r6. The [r5 comparison](#m2ctest-r5) remains stopped.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 10:57:55.1255596–10:57:55.9731977 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, all hashes and absent paths matched. |
+| 10:58:41.9456603–10:58:42.7839210 | Coordinator handoff | 0. Removing only the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r6` and the replacement hash. |
+| 10:59:07.0589627–10:59:07.8303641 | Author handoff | 0. Both progress hashes and the inventory matched. The results directory was absent. |
+| 10:59:17.9045393–10:59:34 | Historical inputs | 0. The unique r1 section contained one details block and eight labeled groups with closed fences. All 209 distinct IDs matched the ledger exactly. The r4 record confirmed agreement with r1. |
+| 10:59:41–10:59:44 | Filtered `dotnet test` with `--no-build` | 1 as expected. One run took 216 ms with 209 total, three passed, 206 failed, zero skipped and no warnings. |
+| 10:59:59.7108255–11:00:25 | TRX read, hash and comparison | 0. All results matched their definitions. All 48 truncated ID prefixes agreed with the full IDs in their diagnostics. No missing, duplicate, extra, ambiguous or mismatched results. |
+| 11:00:33.8125264–11:00:33.9502421 | Git whitespace and path diff checks | Both exited 0. Git gave LF-to-CRLF notices for both previously edited paths. |
+| 11:00:36.7486082–11:00:37.4820479 | Author close | 0. The inventory and hashes matched. The declared results directory was present. |
+| 11:01:09.3871315–11:01:10.1483185 | Coordinator close before recording results | 0. The inventory, both progress hashes and the retained TRX hash matched. |
+
+`API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500` passed. For each of the 206 failures, the first diagnostic and assertion frame matched the corresponding ID in the [r1 groups](#m2ctest-r1).
+
+| First observation | Cases | Assertion |
+|---|---:|---|
+| Missing `service/scripts/render-gateway.py` | 137 | `GatewayRendererTests.cs:117` |
+| OPTIONS returned 404 instead of 200 on each expected path, including `/register` | 51 | `GatewayCorsTests.cs:62` |
+| Missing origin header on catalog, CSV, PDF and Excel responses | 4 | `GatewayCorsTests.cs:89` |
+| Missing `lambda_config.json` for the three CONFIG and ENV pairs and the worker mapping | 7 | `LambdaManifestTests.cs:21` |
+| Missing role manifests, including `service/dnapp/lambdas/api-handler/deployment_resources.json` for `API-GW-FUNCTION-API-ROLE` | 3 | `LambdaManifestTests.cs:21` |
+| Missing `linux-x64` target in each of `APIHandler.csproj`, `ReportsHandler.csproj` and `ReportSender.csproj` | 3 | `LambdaManifestTests.cs:189` |
+| Missing `service/swagger-ui/` | 1 | `SwaggerUiTests.cs:11` |
+
+| Closing input or output | SHA-256 |
+|---|---|
+| 49 fixed inputs including unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| 109 existing binary files | `C32A66F9DF8C8BFE2B20431CFCA73EC155BE7124B56E0FA11F5E22E6C46612AE` |
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `E5059F601B508C642BA4BE3864C3B4CB4203BC1FB8567DD5E5FC40C6B9D5D8D2` |
+| Progress from handoff through coordinator close | `C3274E2EA32B16DA517D55D4133471A94554D292EAA416661E2E3A4A15646E26` |
+| Progress with the approval insertion removed in memory | `3878958C107243FCBA2589CAD91F35FE85AE9A12BC3863D6BF0B0711B352A580` |
+| Retained `service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx` | `599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The coordinator edited only `docs/build-progress.md` for approval and results. The earlier unstaged `LambdaManifestTests.cs` edit remained unchanged. Nothing was staged or untracked. The five tests remained tracked and all nine product paths absent. The only generated file was the ignored TRX. `restaurant_tests` made no source edits.
+
+No retries, restore, rebuild, downloads, reruns of earlier tests or controls, renderer execution, cloud calls, review, commit, push or deployment occurred. The actual API role, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. The developer will initiate M2c.TEST-REVIEW r5 separately. BUILD awaits passing independent review.
+
+### M2c.TEST r5
+
+**Stopped during the comparison by case ID.** Both [approved patches](#approved-m2ctest-r5) and all test runs produced the expected results. After the closing inventory, the author's in-memory extraction of the [r1 case table](#m2ctest-r1) for the [r4 comparison](#m2ctest-r4) used a negative substring length. The combined PowerShell command exited 1. The author stopped without a retry. The full suite totals matched, but exact agreement on all 209 permanent IDs and their first failures remains unverified.
+
+`restaurant_tests` edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs`. The [Waiters controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L318-L341) used fresh synthetic grants for `000000000000` in `us-west-2`. Each retained DescribeTable, GetItem and the index Query. The r4 checker accepted the policy without a Waiters write. After the API-only correction, PutItem and UpdateItem on the Waiters table each passed independently. Omitting both produced exactly `Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.` All eight earlier catalog and report controls passed in both runs. The worker and sender assertions stayed unchanged. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 10:33:30.6189931 | Coordinator baseline | 0. HEAD, two unstaged paths, tracked tests, hashes and absent paths matched. |
+| 10:34:25.0043645–10:34:25.0500559 | Coordinator handoff | 0. The inventory matched. Removing the exact approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r5` and the replacement hash. |
+| 10:34:43.4807209–10:34:43.9733466 | Author handoff | 0. The inventory and both progress hashes matched. |
+| 10:34:55–10:34:56 | First patch | Added the default Waiters grant and three supplementary controls. |
+| 10:35:02–10:35:03 | Locked restore | 0. All projects up to date. |
+| 10:35:08–10:35:20 | First nonincremental build | 0. Four assemblies in 10.73 s, zero warnings and zero errors. |
+| 10:35:22–10:35:25 | Controls against r4 | 1. Ten passed in 1.1140 s. Only the Waiters omission failed with `Assert.ThrowsAny() Failure: No exception was thrown` at `LambdaManifestTests.cs:338`. |
+| 10:35:30–10:35:31 | Second patch | Added the Waiters write requirement to the API branch of `CheckGrants`. |
+| 10:35:37–10:35:46 | Second nonincremental build | 0. Four assemblies in 9.00 s, zero warnings and zero errors. |
+| 10:35:49–10:35:52 | Controls after correction | 0. All 11 passed in 1.1347 s. |
+| 10:35:55–10:35:58 | `API-GW-PREFLIGHT-REGISTER` alone | 1. `OPTIONS /register` returned 404 instead of 200 at `GatewayCorsTests.cs:62`, 145 ms. |
+| 10:36:01–10:36:06 | Detailed full suite | 1. 581 total, 375 passed, 206 failed and zero skipped in 2.8292 s. |
+| 10:36:22–10:36:37 | Git diff, whitespace and hash checks | 0. Git gave LF-to-CRLF notices for both edited paths. No trailing whitespace matched. |
+| 10:36:44.1093850–10:36:44.5860975 | Author close | The inventory and both progress hashes matched. The subsequent substring operation failed in the same PowerShell command, which exited 1. |
+| 10:37:14.2139215–10:37:14.2982097 | Coordinator close before recording results | 0. The inventory and both progress hashes matched the author's closing values. |
+
+The full run passed `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN` and `API-GW-PROXY-500`. The author identified 203 distinct diagnostics covering the missing renderer, preflight 404s, missing origin headers, configurations, roles and Swagger directory, plus three missing `linux-x64` targets for API, sender and worker. `API-GW-FUNCTION-API-ROLE` still stopped at the absent `service/dnapp/lambdas/api-handler/deployment_resources.json`. The author reported holding the full console output in memory under `full` at the stop. Its availability in a later session is unconfirmed.
+
+| Closing input | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `E5059F601B508C642BA4BE3864C3B4CB4203BC1FB8567DD5E5FC40C6B9D5D8D2` |
+| 49 fixed inputs including unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `BED8D19F6292389D357052BB3F70641F3ED9E615B8BB62C876EBDEB20C830EB6` |
+| Progress with only the approval insertion removed in memory | `1E6C9206891214554EB12A5B0A8BACE0228F16215C8994DD7537E22988C505D2` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. Only the two declared paths had unstaged edits. No paths were staged or untracked. All five tests remained tracked and the nine product paths absent. No retry, reviewer request, renderer execution, cloud calls, commit, push or deployment. The developer will initiate independent review. BUILD, actual API role verification, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r4
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The API role test accepts a policy that cannot save a waiter assignment. The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L318-L351) gives Waiters `DescribeTable`, `GetItem` and an index `Query`. The [positive catalog control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L302-L310) adds only Reports and ReportsHistory grants. [CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L384) allows `PutItem` and `UpdateItem`, but its [API branch](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L420-L437) requires neither on Waiters.
+
+The [platform contract](build-plan/platform.md#L150-L154) requires waiter assignment to write Waiters by Cognito `sub`. [DATA-REPO-WAITERS](acceptance-ledger.md#L288) and [IWaiterRepository.SaveAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L76) confirm the write. The next test proposal should cover a valid Waiters write and an isolated omission that retains reads and index queries. The actual API role remains unverified because its manifest is absent.
+
+**Confirmed by inspection.** The [Locations control](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L295-L315) removes only the Locations scan and retains `GetItem`. The [API scan checks](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L415-L419) require the exact diagnostic `Missing dynamodb:Scan on Locations.` Dishes and Orders retain independent checks. The four [report controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L276) and API assertions preserve both ReportsHistory write alternatives and the [r2 diagnostics](#approved-m2ctest-r2). Worker and sender assertions stayed unchanged.
+
+| UTC on 2026-12-16 | Local observation |
+|---|---|
+| 10:22:49.3362668 | The coordinator verified the [approved baseline](#approved-m2ctest-review-r4). |
+| 10:23:34.4701639–10:23:34.5388135 | The coordinator verified that removing only the approval insertion in memory restored the opening progress hash, then relayed `APPROVE M2c.TEST-REVIEW r4` and the replacement hash. |
+| 10:23:56.7572985–10:23:56.8113284 | The reviewer verified the handoff inventory and reproduced the opening progress hash in memory. |
+| 10:24:04.2096639–10:24:04.4866458 | `git @g diff --check` and the scoped diff exited 0 with LF-to-CRLF notices for both edited paths. `Select-String` found no trailing whitespace. All five test hashes matched. |
+| 10:24:12.4488724–10:24:20.2773234 | The reviewer read the role tests, storage contracts, platform requirements and ledger with `Get-Content` and stopped on the Waiters finding. |
+| 10:24:26.2439956–10:24:26.3220256 | The reviewer's closing inventory and in-memory approval check matched. |
+| 10:24:57.2607597–10:24:57.2980147 | The coordinator confirmed the same inventory and both progress hashes before recording results. |
+
+All inventory, read and hash commands exited 0. HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The SHA-256 of the 52 ordered files including all four service locks remained `ACDE888C664831EE9FF1F4DE6FAAC12AA375585A95BAC7A683FD4A09C6BFA7D0`. The SHA-256 of `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained `862F2FDCE2893CEAABACE9EE36707FB88E01A385E5F8011B21E823120641FEA6`. The progress SHA-256 from handoff through coordinator close was `350EBDFCAA9A1C21A49F149D76877A13B2D864CBB692C03B667CAAC178A44F3D`.
+
+Only the two original paths had unstaged edits. No paths were staged or untracked. All five tests remained tracked and the nine product paths absent. The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+Zero tests ran. The finding stopped the review before restore, build, the eight controls, `API-GW-PREFLIGHT-REGISTER` and the full suite. Remaining inspection, discovery and independent replay of all 209 permanent IDs, actual API role verification, BUILD, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. No downloads, generation, retries, cloud actions, commit, push or deployment.
+
+### M2c.TEST r4
+
+**Passed the expected-failure checks.** The new [Locations case](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L299) removed only `dynamodb:Scan` from the Locations table ARN and [confirmed GetItem remained](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L307-L308). The r3 checker accepted this incomplete policy. After the [API scan loop correction](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L415-L419), the same case observed exactly `Missing dynamodb:Scan on Locations.` All eight controls passed.
+
+`restaurant_tests` edited only `service/tests/Restaurant.Tests/LambdaManifestTests.cs` in the two [approved patches](#approved-m2ctest-r4). Each row used fresh synthetic grants for `000000000000` in `us-west-2`. The complete policy passed. The Dishes and Orders omissions still produced their own diagnostics. All four report controls passed in both runs. The worker and sender assertions stayed unchanged. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 09:55:25.2457659 | Coordinator baseline | 0. HEAD, status, tracked tests, hashes and absent paths matched the proposal. |
+| 09:56:17.8688414–09:56:25.9071714 | Coordinator handoff | 0. The inventory matched. The first in-memory comparison also removed a pre-existing blank line. Retaining that line and removing only the insertion restored the opening hash. The coordinator relayed `APPROVE M2c.TEST r4` and the replacement progress hash. |
+| 09:56:53.5956612–09:56:53.6429165 | Author handoff | 0. The inventory matched. Removing the approval insertion in memory restored the opening progress hash. |
+| 09:56:59 | First patch | Added the supplementary Locations omission and the retained GetItem assertion. |
+| 09:57:06–09:57:08 | Locked restore | 0. All projects up to date. No downloads reported. |
+| 09:57:13–09:57:28 | First nonincremental build | 0. Four assemblies in 15.06 s, zero warnings and zero errors. |
+| 09:57:31–09:57:35 | Controls against r3 | 1. Seven passed in 1.2202 s. Only Locations failed with `Assert.ThrowsAny() Failure: No exception was thrown` at `LambdaManifestTests.cs:313`. |
+| 09:57:41–09:57:42 | Second patch | Added Locations to the API table scan checks. |
+| 09:57:47–09:57:54 | Second nonincremental build | 0. Four assemblies in 6.28 s, zero warnings and zero errors. |
+| 09:57:59–09:58:03 | Controls after correction | 0. Eight passed in 2.2620 s. |
+| 09:58:06–09:58:10 | `API-GW-PREFLIGHT-REGISTER` alone | 1. One failure in 186 ms. `OPTIONS /register` returned 404 instead of 200 at `GatewayCorsTests.cs:62`. |
+| 09:58:13–09:58:19 | Detailed full suite | 1. 578 total, 372 passed, 206 failed and zero skipped in 4.1989 s. |
+| 09:58:46–09:59:01 | Git diff, whitespace and hash checks | 0. Git gave LF-to-CRLF notices for both edited paths. No trailing whitespace matched. |
+| 09:59:08.5842169 | Author close | 0. Only the test target changed after handoff. |
+| 09:59:36.9237251 | Coordinator close before recording results | 0. The closing inventory matched the author's results. |
+
+All 209 distinct permanent IDs matched the [r3 outcomes](#m2ctest-r3) and [first observations by ID](#m2ctest-r1). The 361 earlier tests, `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN`, `API-GW-PROXY-500` and eight supplementary controls passed. Failures comprised 137 missing-renderer cases, all 51 preflight 404s, four missing origin headers (catalog, CSV, PDF and Excel), seven missing configurations, three missing role manifests, three missing Linux targets and one missing Swagger directory. `API-GW-FUNCTION-API-ROLE` still stopped at the absent `service/dnapp/lambdas/api-handler/deployment_resources.json`.
+
+| Closing input | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `862F2FDCE2893CEAABACE9EE36707FB88E01A385E5F8011B21E823120641FEA6` |
+| 49 fixed inputs including unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `324824A0B982F03FBEE5C3CDA9611EFA7A505DFD36350A62EEE0BF94CB4F4FED` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. Only the two declared paths had unstaged edits. There were no staged or untracked paths. All five tests were tracked and the nine product paths remained absent. Both builds reported four `bin/Debug/net10.0/` assemblies. The test results matched the proposal. No test retries, renderer execution, cloud calls, commit, push or deployment. The developer will initiate independent review. BUILD, actual role verification, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending.
+
+### M2c.TEST-REVIEW r3
+
+**Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The [API branch of CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L412-L424) accepts `GetItem` alone as the read permission for Locations. Removing only the [Locations scan](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L333) leaves the [point read](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L343) and all other required grants intact. The sender's explicit scan assertion covers only its own role.
+
+The public [GET /locations](build-plan/api-contract.md#L78) lists locations without an ID. [DATA-REPO-LOCATIONS](acceptance-ledger.md#L285) requires paged listing through [ILocationRepository.ScanAsync](../service/dnapp/lambdas/api-handler/Storage/RepositoryContracts.cs#L53). [Locations](plans/M2b.md#L29) has no secondary index. The test author should propose requiring `dynamodb:Scan` on Locations for the API role and checking its omission independently with `GetItem` retained.
+
+**Confirmed by inspection.** The three [catalog controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L295) use fresh grants and verify each selected removal. The API checker requires separate Dishes and Orders scans with the [exact omission diagnostics](#approved-m2ctest-r3). The four [report controls](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L276) still cover both valid ReportsHistory writes and both omissions with the [r2 diagnostics](#approved-m2ctest-r2). Worker and sender assertions stayed unchanged.
+
+| UTC on 2026-12-16 | Local observation |
+|---|---|
+| 08:49:32.2084264 | The coordinator verified the [approved baseline](#approved-m2ctest-review-r3). |
+| 08:50:19.8012861 | The coordinator verified that only the approval insertion changed and relayed `APPROVE M2c.TEST-REVIEW r3` and the replacement progress hash. |
+| 08:50:46.4440754 | The reviewer verified the handoff inventory. |
+| 08:50:59.2882278 | Removing the approval insertion in memory reproduced the opening progress hash. |
+| 08:51:06.7243482 | Both Git diff commands exited 0 with LF-to-CRLF notices for both edited paths. No trailing whitespace matched. All five test hashes matched. |
+| 08:51:25.6103549 | The reviewer confirmed the missing Locations assertion and stopped inspection. |
+| 08:51:31.5523667 | The reviewer's closing inventory matched the handoff. |
+| 08:51:58.6460849 | The coordinator confirmed the same inventory and progress hash before recording results. |
+
+All inventory, read and hash commands exited 0. HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. The 52-file SHA-256 including all four service locks remained `D7B72E1ABEE9D1C2180BDE65F2746F9150E6DBA1A7176780141DC1697CC22E10`. The SHA-256 of `service/tests/Restaurant.Tests/LambdaManifestTests.cs` remained `AFBC916A11B649F71F15CDB34EEAB1061B8380CD923655D82647EE8BC3577546`. The progress SHA-256 from handoff through coordinator close was `2A1B5FB9556535BE562D5D5FB8E02EA8943A1D5E440C893C1950333FAF17EF27`.
+
+Only the two original paths had unstaged edits. No paths were staged or untracked. All five tests were tracked and the nine product paths remained absent. The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+Zero tests ran. The finding stopped the review before restore, build, the seven controls, `API-GW-PREFLIGHT-REGISTER` and the full suite. Remaining inspection, discovery and replay of all 209 permanent IDs, the real API role, BUILD, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. No downloads, generation, retries, cloud actions, commit, push or deployment.
+
+### M2c.TEST r3
+
+**Passed the expected-failure checks.** The new controls reproduced the [r2 review finding](#m2ctest-review-r2) independently for each table. After the correction, the API role checker rejected each incomplete policy with the expected message. All seven controls passed.
+
+`restaurant_tests` edited [LambdaManifestTests.cs](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L295) in two patches. The first added three `ApiCatalogScanPermissions` rows and [both fixture grants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L331-L332). The second required both table scans in the [API branch of CheckGrants](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L412-L416). Worker and sender checks stayed unchanged. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+| UTC on 2026-12-16 | Local check | Exit and observation |
+|---|---|---|
+| 08:38:33.4492894 | Coordinator baseline | 0. HEAD, status, tracked tests, hashes and absent paths matched the [approved inventory](#approved-m2ctest-r3). |
+| 08:39:21.0583660 | Coordinator handoff | 0. Removing the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.TEST r3` and the replacement progress hash. |
+| 08:39:40.4570761–08:39:40.5727647 | Author handoff | 0. All inputs matched. Removing the insertion in memory restored the opening hash. |
+| 08:39:59–08:40:01 | Locked restore | 0. All four projects were up to date. No downloads reported. |
+| 08:40:04–08:40:11 | First nonincremental build | 0. Four projects in 6.28 s. Zero warnings or errors. |
+| 08:40:14–08:40:16 | Controls against r2 | 1. Five passed and two failed in 0.8447 s. Both omission rows reported `Assert.ThrowsAny() Failure: No exception was thrown` at `LambdaManifestTests.cs:310`. |
+| 08:40:24–08:40:29 | Second nonincremental build | 0. Four projects in 3.73 s. Zero warnings or errors. |
+| 08:40:31–08:40:33 | Controls after correction | 0. Seven passed in 0.7605 s. |
+| 08:40:37–08:40:39 | `API-GW-PREFLIGHT-REGISTER` alone | 1. One failure in 81 ms. `OPTIONS /register` returned 404 instead of 200 at `GatewayCorsTests.cs:62`. |
+| 08:40:42–08:40:45 | Detailed full suite | 1. 577 total, 371 passed, 206 failed and zero skipped in 1.9311 s. |
+| 08:41:23–08:41:38 | Git diff, whitespace and hash checks | 0. Both Git commands emitted LF-to-CRLF notices for both edited files. No trailing whitespace matched in the five tests. |
+| 08:41:46.2275745 | Author close | 0. Only the test target changed after handoff. |
+| 08:42:19.3921204 | Coordinator close before recording results | 0. The closing inventory matched the author's results. |
+
+**Inventory order.** At handoff the author computed the 49-file digest before collecting the separate target hash and tracked-test listing. The proposal listed those two checks first. All three checks matched before any edit. At close the author used the proposed order. The coordinator used the proposed order at baseline, handoff and close.
+
+Each new control used fresh grants for synthetic account `000000000000` in `us-west-2`. Both omission rows retained ordinary table reads, Dishes batch access, Orders index queries, the Reports scan and ReportsHistory PutItem. The four [report controls](#m2ctest-r2) passed in both focused runs.
+
+| Omitted scan | r2 checker | r3 checker |
+|---|---|---|
+| None | Accepted | Accepted |
+| Dishes only | Accepted | Rejected with `Missing dynamodb:Scan on Dishes.` |
+| Orders only | Accepted | Rejected with `Missing dynamodb:Scan on Orders.` |
+
+The author matched all 209 permanent case outcomes and first failures to the [r1 results by ID](#m2ctest-r1) and [r2 replay](#m2ctest-r2). The 361 earlier tests, `API-GW-PROXY-404`, `API-GW-PROXY-DOMAIN`, `API-GW-PROXY-500` and seven supplementary controls passed. Failures comprised 137 missing-renderer checks, 51 preflight 404s, four missing origin headers, seven missing function configuration checks, three missing role manifests, three missing Linux targets and one missing Swagger directory. `API-GW-FUNCTION-API-ROLE` still stopped at the absent `service/dnapp/lambdas/api-handler/deployment_resources.json`.
+
+| Closing input | SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/LambdaManifestTests.cs` | `AFBC916A11B649F71F15CDB34EEAB1061B8380CD923655D82647EE8BC3577546` |
+| 49 fixed inputs including unchanged locks | `60E4475F56D7645439EF241E060A8D7C90D2AE1586B3DA1F44A1FBE3CBA563DD` |
+| Progress from handoff through coordinator close | `1917AF0C5ECFE3DB1A88E110554D9DB508E0DA9CC1D313E30A6C39E6ABCF338C` |
+
+HEAD remained `c731e59c809865ce5c13f5f9b512e5df50085826`. Only the two declared paths had unstaged edits. There were zero staged or untracked paths. All nine product paths remained absent. The builds reported four `bin/Debug/net10.0` assemblies. No retries, interruptions, renderer execution, cloud calls, commit, push or deployment. Independent review, the real role, unreached assertions, BUILD, live AWS and browser evidence and the M7b and M7d cross-year checks remain pending.
+
 ### M2c.TEST-REVIEW r2
 
 **Correction required for [`API-GW-FUNCTION-API-ROLE`](acceptance-ledger.md#L647).** The [API role checker](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L389-L406) accepts `GetItem` as the only table read on both Dishes and Orders. The [fixture](../service/tests/Restaurant.Tests/LambdaManifestTests.cs#L295-L327) with either valid report save grants `GetItem` on all tables, `BatchGetItem` on Dishes, index queries and scans on Locations and Reports. It can pass without `dynamodb:Scan` on Dishes or Orders.
@@ -8138,4 +10269,4 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2c.TEST r3 | `API-GW-FUNCTION-API-ROLE` can pass without `dynamodb:Scan` on Dishes or Orders. | Remaining inspection, replay and BUILD are pending. The real API role manifest is absent. M7b and M7d retain live cross-year checks. | On developer request, `restaurant_tests` proposes checks for both table scans and independent omission cases. A separate independent review must pass before BUILD. |
+| M2c.TEST-REVIEW r12 | `API-GW-FUNCTION-API-ROLE` accepts a policy without permission to save reservations. The actual API role manifest is absent. Review r11 has no recorded outcome. | BUILD awaits passing review. Remaining inspection and replay, effective permissions, unreached assertions, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. | On developer request, `restaurant_tests` can propose M2c.TEST r14 to check each save action alone and omission of both on the exact Reservations table ARN. |

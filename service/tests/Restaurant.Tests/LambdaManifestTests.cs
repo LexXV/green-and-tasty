@@ -292,6 +292,210 @@ public class LambdaManifestTests
         }
     }
 
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("Dishes", "Missing dynamodb:Scan on Dishes.")]
+    [InlineData("Orders", "Missing dynamodb:Scan on Orders.")]
+    [InlineData("Locations", "Missing dynamodb:Scan on Locations.")]
+    public void ApiCatalogScanPermissions(string? omittedTable, string? expectedError)
+    {
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        if (omittedTable != null)
+            Assert.True(grants.Remove(("dynamodb:Scan", TableArn + omittedTable)));
+        if (omittedTable == "Locations")
+            Assert.Contains(("dynamodb:GetItem", TableArn + "Locations"), grants);
+        var api = Functions.Single(f => f.Key == "API");
+        if (expectedError == null) CheckGrants(api, grants);
+        else
+        {
+            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+            Assert.Equal(expectedError, error.Message);
+        }
+    }
+
+    [Theory]
+    [InlineData("PutItem", null)]
+    [InlineData("UpdateItem", null)]
+    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.")]
+    public void ApiWaiterWritePermissions(string? save, string? expectedError)
+    {
+        const string waiters = TableArn + "Waiters";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        Assert.True(grants.Remove(("dynamodb:PutItem", waiters)));
+        Assert.DoesNotContain(("dynamodb:UpdateItem", waiters), grants);
+        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, waiters)));
+        Assert.Contains(("dynamodb:DescribeTable", waiters), grants);
+        Assert.Contains(("dynamodb:GetItem", waiters), grants);
+        Assert.Contains(("dynamodb:Query", waiters + "/index/*"), grants);
+        var api = Functions.Single(f => f.Key == "API");
+        if (expectedError == null) CheckGrants(api, grants);
+        else
+        {
+            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+            Assert.Equal(expectedError, error.Message);
+        }
+    }
+
+    [Fact]
+    public void ApiWaiterDeletePermission()
+    {
+        const string waiters = TableArn + "Waiters";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        var api = Functions.Single(f => f.Key == "API");
+        CheckGrants(api, grants);
+        Assert.True(grants.Remove(("dynamodb:DeleteItem", waiters)));
+        Assert.Contains(("dynamodb:PutItem", waiters), grants);
+        Assert.Contains(("dynamodb:DescribeTable", waiters), grants);
+        Assert.Contains(("dynamodb:GetItem", waiters), grants);
+        Assert.Contains(("dynamodb:Query", waiters + "/index/*"), grants);
+        Assert.Contains(("cognito-idp:AdminRemoveUserFromGroup", PoolArn), grants);
+        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+        Assert.Equal("Missing dynamodb:DeleteItem on Waiters.", error.Message);
+    }
+
+    [Theory]
+    [InlineData("PutItem", null)]
+    [InlineData("UpdateItem", null)]
+    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.")]
+    public void ApiLocationWritePermissions(string? save, string? expectedError)
+    {
+        const string locations = TableArn + "Locations";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        Assert.True(grants.Remove(("dynamodb:PutItem", locations)));
+        Assert.DoesNotContain(("dynamodb:UpdateItem", locations), grants);
+        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, locations)));
+        Assert.Contains(("dynamodb:Scan", locations), grants);
+        Assert.Contains(("dynamodb:DescribeTable", locations), grants);
+        Assert.Contains(("dynamodb:GetItem", locations), grants);
+        var api = Functions.Single(f => f.Key == "API");
+        if (expectedError == null) CheckGrants(api, grants);
+        else
+        {
+            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+            Assert.Equal(expectedError, error.Message);
+        }
+    }
+
+    [Fact]
+    public void ApiLocationDeletePermission()
+    {
+        const string locations = TableArn + "Locations";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        var api = Functions.Single(f => f.Key == "API");
+        CheckGrants(api, grants);
+        Assert.True(grants.Remove(("dynamodb:DeleteItem", locations)));
+        Assert.Contains(("dynamodb:PutItem", locations), grants);
+        Assert.Contains(("dynamodb:Scan", locations), grants);
+        Assert.Contains(("dynamodb:DescribeTable", locations), grants);
+        Assert.Contains(("dynamodb:GetItem", locations), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
+        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+        Assert.Equal("Missing dynamodb:DeleteItem on Locations.", error.Message);
+    }
+
+    [Theory]
+    [InlineData("PutItem", null)]
+    [InlineData("UpdateItem", null)]
+    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.")]
+    public void ApiTableWritePermissions(string? save, string? expectedError)
+    {
+        const string tables = TableArn + "Tables";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        Assert.True(grants.Remove(("dynamodb:PutItem", tables)));
+        Assert.DoesNotContain(("dynamodb:UpdateItem", tables), grants);
+        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, tables)));
+        Assert.Contains(("dynamodb:DescribeTable", tables), grants);
+        Assert.Contains(("dynamodb:GetItem", tables), grants);
+        Assert.Contains(("dynamodb:Query", tables + "/index/*"), grants);
+        var api = Functions.Single(f => f.Key == "API");
+        if (expectedError == null) CheckGrants(api, grants);
+        else
+        {
+            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+            Assert.Equal(expectedError, error.Message);
+        }
+    }
+
+    [Fact]
+    public void ApiTableDeletePermission()
+    {
+        const string tables = TableArn + "Tables";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        var api = Functions.Single(f => f.Key == "API");
+        CheckGrants(api, grants);
+        Assert.True(grants.Remove(("dynamodb:DeleteItem", tables)));
+        Assert.Contains(("dynamodb:PutItem", tables), grants);
+        Assert.Contains(("dynamodb:DescribeTable", tables), grants);
+        Assert.Contains(("dynamodb:GetItem", tables), grants);
+        Assert.Contains(("dynamodb:Query", tables + "/index/*"), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Locations"), grants);
+        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+        Assert.Equal("Missing dynamodb:DeleteItem on Tables.", error.Message);
+    }
+
+    [Theory]
+    [InlineData("PutItem", null)]
+    [InlineData("UpdateItem", null)]
+    [InlineData(null, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.")]
+    public void ApiDishWritePermissions(string? save, string? expectedError)
+    {
+        const string dishes = TableArn + "Dishes";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        Assert.True(grants.Remove(("dynamodb:PutItem", dishes)));
+        Assert.DoesNotContain(("dynamodb:UpdateItem", dishes), grants);
+        if (save != null) Assert.True(grants.Add(("dynamodb:" + save, dishes)));
+        Assert.Contains(("dynamodb:DescribeTable", dishes), grants);
+        Assert.Contains(("dynamodb:GetItem", dishes), grants);
+        Assert.Contains(("dynamodb:BatchGetItem", dishes), grants);
+        Assert.Contains(("dynamodb:Scan", dishes), grants);
+        var api = Functions.Single(f => f.Key == "API");
+        if (expectedError == null) CheckGrants(api, grants);
+        else
+        {
+            var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+            Assert.Equal(expectedError, error.Message);
+        }
+    }
+
+    [Fact]
+    public void ApiDishDeletePermission()
+    {
+        const string dishes = TableArn + "Dishes";
+        var grants = ApiGrantFixture();
+        grants.Add(("dynamodb:Scan", TableArn + "Reports"));
+        grants.Add(("dynamodb:PutItem", TableArn + "ReportsHistory"));
+        var api = Functions.Single(f => f.Key == "API");
+        CheckGrants(api, grants);
+        Assert.True(grants.Remove(("dynamodb:DeleteItem", dishes)));
+        Assert.Contains(("dynamodb:PutItem", dishes), grants);
+        Assert.Contains(("dynamodb:DescribeTable", dishes), grants);
+        Assert.Contains(("dynamodb:GetItem", dishes), grants);
+        Assert.Contains(("dynamodb:BatchGetItem", dishes), grants);
+        Assert.Contains(("dynamodb:Scan", dishes), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Locations"), grants);
+        Assert.Contains(("dynamodb:DeleteItem", TableArn + "Tables"), grants);
+        var error = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckGrants(api, grants));
+        Assert.Equal("Missing dynamodb:DeleteItem on Dishes.", error.Message);
+    }
+
     private static HashSet<(string Action, string Resource)> ApiGrantFixture()
     {
         const string log = "arn:aws:logs:" + AccountRegion + "log-group:/aws/lambda/api-handler";
@@ -308,7 +512,17 @@ public class LambdaManifestTests
             ("s3:GetObject", ProfileObjects), ("s3:PutObject", ProfileObjects),
             ("sqs:GetQueueUrl", QueueArn), ("sqs:SendMessage", QueueArn),
             ("dynamodb:BatchGetItem", TableArn + "Dishes"),
+            ("dynamodb:Scan", TableArn + "Dishes"),
+            ("dynamodb:PutItem", TableArn + "Dishes"),
+            ("dynamodb:DeleteItem", TableArn + "Dishes"),
+            ("dynamodb:Scan", TableArn + "Orders"),
             ("dynamodb:Scan", TableArn + "Locations"),
+            ("dynamodb:PutItem", TableArn + "Locations"),
+            ("dynamodb:DeleteItem", TableArn + "Locations"),
+            ("dynamodb:PutItem", TableArn + "Tables"),
+            ("dynamodb:DeleteItem", TableArn + "Tables"),
+            ("dynamodb:PutItem", TableArn + "Waiters"),
+            ("dynamodb:DeleteItem", TableArn + "Waiters"),
             ("dynamodb:PutItem", TableArn + "Orders"),
             ("dynamodb:UpdateItem", TableArn + "GroupReservations"),
             ("dynamodb:UpdateItem", TableArn + "GuestSessions"),
@@ -387,11 +601,36 @@ public class LambdaManifestTests
                 Assert.Contains(("sqs:GetQueueUrl", QueueArn), grants);
                 Assert.Contains(("sqs:SendMessage", QueueArn), grants);
                 Assert.Contains(("dynamodb:BatchGetItem", TableArn + "Dishes"), grants);
+                foreach (var table in new[] { "Dishes", "Orders", "Locations" })
+                {
+                    var scansTable = grants.Contains(("dynamodb:Scan", TableArn + table));
+                    Assert.True(scansTable, $"Missing dynamodb:Scan on {table}.");
+                }
                 var scansReports = grants.Contains(("dynamodb:Scan", TableArn + "Reports"));
                 Assert.True(scansReports, "Missing dynamodb:Scan on Reports.");
                 var savesHistory = grants.Contains(("dynamodb:PutItem", TableArn + "ReportsHistory")) ||
                                    grants.Contains(("dynamodb:UpdateItem", TableArn + "ReportsHistory"));
                 Assert.True(savesHistory, "Missing dynamodb:PutItem or dynamodb:UpdateItem on ReportsHistory.");
+                var savesWaiter = grants.Contains(("dynamodb:PutItem", TableArn + "Waiters")) ||
+                                  grants.Contains(("dynamodb:UpdateItem", TableArn + "Waiters"));
+                Assert.True(savesWaiter, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.");
+                var deletesWaiter = grants.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"));
+                Assert.True(deletesWaiter, "Missing dynamodb:DeleteItem on Waiters.");
+                var savesLocation = grants.Contains(("dynamodb:PutItem", TableArn + "Locations")) ||
+                                    grants.Contains(("dynamodb:UpdateItem", TableArn + "Locations"));
+                Assert.True(savesLocation, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.");
+                var deletesLocation = grants.Contains(("dynamodb:DeleteItem", TableArn + "Locations"));
+                Assert.True(deletesLocation, "Missing dynamodb:DeleteItem on Locations.");
+                var savesTable = grants.Contains(("dynamodb:PutItem", TableArn + "Tables")) ||
+                                 grants.Contains(("dynamodb:UpdateItem", TableArn + "Tables"));
+                Assert.True(savesTable, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.");
+                var deletesTable = grants.Contains(("dynamodb:DeleteItem", TableArn + "Tables"));
+                Assert.True(deletesTable, "Missing dynamodb:DeleteItem on Tables.");
+                var savesDish = grants.Contains(("dynamodb:PutItem", TableArn + "Dishes")) ||
+                                grants.Contains(("dynamodb:UpdateItem", TableArn + "Dishes"));
+                Assert.True(savesDish, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.");
+                var deletesDish = grants.Contains(("dynamodb:DeleteItem", TableArn + "Dishes"));
+                Assert.True(deletesDish, "Missing dynamodb:DeleteItem on Dishes.");
                 foreach (var table in tables)
                     Assert.Contains(grants, g => g.Resource == table &&
                         g.Action is "dynamodb:GetItem" or "dynamodb:Scan" or "dynamodb:Query");
