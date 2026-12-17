@@ -48,24 +48,89 @@ public class GatewayCorsTests
         return routes;
     }
 
-    private static async Task CheckPreflight(string id, string path)
+    private static async Task CheckPreflight(string id, string path,
+        Func<APIGatewayProxyRequest, APIGatewayProxyResponse>? fixture = null)
     {
-        var routes = RecordAllProducts();
         var methods = GatewayOperation.Products.Where(row => row.PublicPath == path).Select(row => row.Method).ToArray();
-        var request = RecordingRoutes.Request("OPTIONS", ConcretePath(path));
-        request.Headers["Origin"] = Origin;
-        request.Headers["Access-Control-Request-Method"] = methods[0];
-        request.Headers["Access-Control-Request-Headers"] = "Authorization, Content-Type";
+        var probes = new List<(RecordingRoutes Routes, APIGatewayProxyRequest Request, APIGatewayProxyResponse Response)>();
+        foreach (var requestedMethod in methods)
+        {
+            var routes = RecordAllProducts();
+            var request = RecordingRoutes.Request("OPTIONS", ConcretePath(path));
+            request.Headers["Origin"] = Origin;
+            request.Headers["Access-Control-Request-Method"] = requestedMethod;
+            request.Headers["Access-Control-Request-Headers"] = "Authorization, Content-Type";
+            // A conforming FunctionHandler can complete OPTIONS before it calls dispatch.
+            var response = fixture is null
+                ? await RecordingRoutes.Invoke(routes.CreateFunction(), request)
+                : fixture(request);
+            probes.Add((routes, request, response));
+        }
 
-        var response = await RecordingRoutes.Invoke(routes.CreateFunction(), request);
-        Assert.Empty(routes.Calls);
-        Assert.True(response.StatusCode == 200, $"{id} OPTIONS {request.Path} expected 200, received {response.StatusCode}.");
-        CheckOrigin(id, response);
-        var headers = Tokens(response, "Access-Control-Allow-Headers");
-        Assert.Contains("Authorization", headers, StringComparer.OrdinalIgnoreCase);
-        Assert.Contains("Content-Type", headers, StringComparer.OrdinalIgnoreCase);
-        var allowed = Tokens(response, "Access-Control-Allow-Methods");
-        foreach (var method in methods) Assert.Contains(method, allowed);
+        Assert.NotEmpty(probes);
+        foreach (var (routes, request, response) in probes)
+        {
+            Assert.Empty(routes.Calls);
+            Assert.True(response.StatusCode == 200, $"{id} OPTIONS {request.Path} expected 200, received {response.StatusCode}.");
+            CheckOrigin(id, response);
+            var headers = Tokens(response, "Access-Control-Allow-Headers");
+            Assert.Contains("Authorization", headers, StringComparer.OrdinalIgnoreCase);
+            Assert.Contains("Content-Type", headers, StringComparer.OrdinalIgnoreCase);
+            var allowed = Tokens(response, "Access-Control-Allow-Methods");
+            foreach (var method in methods) Assert.Contains(method, allowed);
+        }
+    }
+
+    private static APIGatewayProxyResponse PreflightFixture(int status, string methods) => new()
+    {
+        StatusCode = status,
+        Headers = new Dictionary<string, string>
+        {
+            ["Access-Control-Allow-Origin"] = "*",
+            ["Access-Control-Allow-Headers"] = "Authorization, Content-Type",
+            ["Access-Control-Allow-Methods"] = methods
+        }
+    };
+
+    [Fact]
+    public async Task R18PreflightValid()
+    {
+        var seen = new HashSet<(string Path, string Method)>();
+        var requests = new HashSet<APIGatewayProxyRequest>(ReferenceEqualityComparer.Instance);
+        foreach (var path in GatewayOperation.Paths)
+        {
+            await CheckPreflight("probe", path, request =>
+            {
+                Assert.True(requests.Add(request), "Request reused across preflights.");
+                Assert.Equal("OPTIONS", request.HttpMethod);
+                Assert.Equal(ConcretePath(path), request.Path);
+                Assert.False(request.Headers.ContainsKey("Authorization"));
+                Assert.Equal(Origin, request.Headers["Origin"]);
+                Assert.Equal("Authorization, Content-Type", request.Headers["Access-Control-Request-Headers"]);
+                Assert.True(seen.Add((path, request.Headers["Access-Control-Request-Method"])), "Duplicate preflight.");
+                return PreflightFixture(200, "POST, GET, DELETE, PUT, PATCH");
+            });
+        }
+        Assert.Equal(69, seen.Count);
+        Assert.Equal(12, seen.GroupBy(pair => pair.Path).Count(group => group.Count() > 1));
+        foreach (var row in GatewayOperation.Products) Assert.Contains((row.PublicPath, row.Method), seen);
+        foreach (var method in new[] { "POST", "GET", "DELETE", "PUT" }) Assert.Contains(("/reservations", method), seen);
+        Assert.Contains(("/reservations/{reservationId}/status", "PATCH"), seen);
+    }
+
+    [Fact]
+    public async Task R18PreflightRejects()
+    {
+        var requested = new List<string>();
+        var error = await Assert.ThrowsAnyAsync<Xunit.Sdk.XunitException>(() =>
+            CheckPreflight("probe", "/reservations", request =>
+            {
+                var method = request.Headers["Access-Control-Request-Method"];
+                requested.Add(method);
+                return PreflightFixture(method == "GET" ? 403 : 200, "POST, GET, DELETE, PUT");
+            }));
+        Assert.Contains("probe OPTIONS /reservations expected 200, received 403.", error.Message);
+        Assert.Equal(new[] { "DELETE", "GET", "POST", "PUT" }, requested.Order(StringComparer.Ordinal));
     }
 
     private static IEnumerable<string> HeaderValues(APIGatewayProxyResponse response, string name)
@@ -89,10 +154,13 @@ public class GatewayCorsTests
         Assert.True(origins is ["*"], $"{id} expected Access-Control-Allow-Origin *, received [{string.Join(", ", origins)}].");
     }
 
-    private static void CheckContent(APIGatewayProxyResponse response, int status, string media)
+    private static MediaTypeHeaderValue CheckContent(APIGatewayProxyResponse response, int status, string media)
     {
         Assert.Equal(status, response.StatusCode);
-        Assert.Equal(media, MediaTypeHeaderValue.Parse(Assert.Single(HeaderValues(response, "Content-Type"))).MediaType);
+        var raw = Assert.Single(HeaderValues(response, "Content-Type"));
+        Assert.True(MediaTypeHeaderValue.TryParse(raw, out var type), "Invalid Content-Type.");
+        Assert.Equal(media, type!.MediaType);
+        return type!;
     }
 
     // Product fixtures deliberately supply no CORS headers. Only the Lambda
@@ -181,15 +249,79 @@ public class GatewayCorsTests
         Assert.Equal("C", call.Request.RequestContext.Authorizer.Claims["sub"]);
         Assert.Equal(format, call.Request.QueryStringParameters["format"]);
         Assert.Equal("L", call.Request.QueryStringParameters["locationId"]);
-        CheckContent(response, 200, media);
-        var disposition = ContentDispositionHeaderValue.Parse(Assert.Single(HeaderValues(response, "Content-Disposition")));
-        Assert.Equal("attachment", disposition.DispositionType);
-        Assert.Equal(filename, disposition.FileName?.Trim('"'));
+        CheckDownloadMetadata(response, filename, media);
         Assert.Equal(binary, response.IsBase64Encoded);
         if (binary) Assert.Equal(bytes, Convert.FromBase64String(response.Body));
         else Assert.Equal(csv, response.Body);
         CheckOrigin(id, response);
         Assert.Contains("Content-Disposition", Tokens(response, "Access-Control-Expose-Headers"),
             StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static void CheckDownloadMetadata(APIGatewayProxyResponse response, string filename, string media)
+    {
+        var type = CheckContent(response, 200, media);
+        var charsets = type.Parameters.Where(p => p.Name.Equals("charset", StringComparison.OrdinalIgnoreCase));
+        if (charsets.Any())
+        {
+            var charset = Assert.Single(charsets).Value?.Trim('"');
+            if (media == "text/csv") Assert.Equal("utf-8", charset, ignoreCase: true);
+        }
+
+        var raw = Assert.Single(HeaderValues(response, "Content-Disposition"));
+        Assert.True(ContentDispositionHeaderValue.TryParse(raw, out var disposition), "Invalid Content-Disposition.");
+        Assert.Equal("attachment", disposition!.DispositionType);
+        Assert.Single(disposition.Parameters, p => p.Name.Equals("filename", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal(filename, disposition.FileName?.Trim('"'));
+        var extended = disposition.Parameters.Where(p => p.Name.Equals("filename*", StringComparison.OrdinalIgnoreCase));
+        if (extended.Any())
+        {
+            var value = Assert.Single(extended).Value;
+            Assert.Matches(@"^[^']+'[A-Za-z0-9-]*'(?:[A-Za-z0-9!#$&+.^_|~-]|%[0-9a-fA-F]{2})+$", value ?? "");
+            Assert.Equal(filename, disposition.FileNameStar);
+        }
+    }
+
+    private static void DownloadFixture(string extension, string media, string typeSuffix, string dispositionSuffix)
+    {
+        var filename = $"report_2030-12-01-2030-12-07.{extension}";
+        var file = Success(media + typeSuffix, "Café");
+        file.Headers["Content-Disposition"] = $"attachment; filename=\"{filename}\"{dispositionSuffix}";
+        CheckDownloadMetadata(file, filename, media);
+    }
+
+    private static readonly (string Extension, string Media)[] MediaFixtures =
+    [
+        ("csv", "text/csv"), ("pdf", "application/pdf"), ("xls", "application/vnd.ms-excel")
+    ];
+
+    [Fact]
+    public void R18DownloadValid()
+    {
+        foreach (var (extension, media) in MediaFixtures)
+        {
+            DownloadFixture(extension, media, "", "");
+            DownloadFixture(extension, media, "", $"; filename*=UTF-8''report%5F2030-12-01-2030-12-07.{extension}");
+        }
+        DownloadFixture("csv", "text/csv", "; charset=utf-8", "");
+        DownloadFixture("csv", "text/csv", "; charset=\"UTF-8\"", "");
+    }
+
+    [Fact]
+    public void R18DownloadRejects()
+    {
+        foreach (var suffix in new[] { "; charset=utf-16", "; charset=utf-8; CHARSET=utf-16" })
+            Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => DownloadFixture("csv", "text/csv", suffix, ""));
+
+        foreach (var (extension, media) in MediaFixtures)
+        {
+            var match = $"; filename*=UTF-8''report_2030-12-01-2030-12-07.{extension}";
+            foreach (var suffix in new[]
+            {
+                "; filename*=UTF-8''other", "; filename*=UTF-8''%ZZ", "; filename*=oops",
+                match + "; FILENAME*=UTF-8''other", "; FILENAME=other"
+            })
+                Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => DownloadFixture(extension, media, "", suffix));
+        }
     }
 }

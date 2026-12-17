@@ -122,6 +122,11 @@ public class GatewayContractTests
     public async Task PreservesEachSourceOperation(string id)
     {
         var rendered = await GatewayFixture.Render(id);
+        CheckRoute(rendered, id);
+    }
+
+    private static void CheckRoute(JsonObject rendered, string id)
+    {
         var row = GatewayOperation.Products.Single(r => id == "API-GW-ROUTE-" + r.Suffix);
         var entry = Assert.Single(RouteRegistry.Operations, r => r.Method == row.Method && r.Template == row.Template);
         Assert.Equal(row.Access, entry.Gateway);
@@ -154,6 +159,19 @@ public class GatewayContractTests
         var scheme = components["securitySchemes"]!["cognito_authorizer"]!.AsObject();
         scheme.Remove("x-amazon-apigateway-authtype");
         scheme.Remove("x-amazon-apigateway-authorizer");
+        // Only components reached by validated OPTIONS declarations may be new.
+        // Never remove a public entry from the comparison, even when OPTIONS uses it.
+        var used = new HashSet<(string Section, string Name)>();
+        foreach (var path in GatewayOperation.Paths)
+            CheckOptions(rendered, path, used);
+        foreach (var (section, name) in used)
+        {
+            var existing = original["components"]![section]?.AsObject();
+            if (existing?.ContainsKey(name) == true) continue;
+            var entries = components[section]!.AsObject();
+            entries.Remove(name);
+            if (existing is null && entries.Count == 0) components.Remove(section);
+        }
         Assert.True(JsonNode.DeepEquals(original["components"], components),
             "Gateway must preserve public components and all referenced schemas.");
     }
@@ -164,10 +182,198 @@ public class GatewayContractTests
     {
         var gateway = await GatewayFixture.Render(id);
         var path = GatewayOperation.Paths.Single(p => id == "API-GW-OPTIONS-" + GatewayOperation.PathId(p));
-        var options = PathItem(gateway, path)["options"]!.AsObject();
+        CheckOptions(gateway, path);
+    }
+
+    private static void CheckOptions(JsonObject gateway, string path,
+        HashSet<(string Section, string Name)>? used = null)
+    {
+        var item = PathItem(gateway, path);
+        var options = item["options"]!.AsObject();
         CheckSecurity(options, GatewayAccess.NONE);
-        Assert.NotNull(options["responses"]!["200"]);
+        CheckEffectivePathParameters(gateway, path, item, options);
+        CheckOptionsResponse(gateway, options["responses"]!["200"]);
+        CheckRenderedReferences(gateway, options, used);
         CheckProxy(options);
+    }
+
+    private static void CheckEffectivePathParameters(JsonObject gateway, string path, JsonObject item, JsonObject options)
+    {
+        // Operation-level parameters override the same (in, name) on the Path Item.
+        var effective = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
+        foreach (var scope in new[] { item, options })
+        {
+            if (!scope.TryGetPropertyValue("parameters", out var parameters)) continue;
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in Assert.IsType<JsonArray>(parameters))
+            {
+                var parameter = Resolve(gateway, entry);
+                if ((string?)parameter["in"] != "path") continue;
+                var name = parameter["name"]!.GetValue<string>();
+                Assert.True(names.Add(name), $"Duplicate path parameter {name} on {path}.");
+                effective[name] = parameter;
+            }
+        }
+
+        var expected = Regex.Matches(path, @"\{([^}]+)\}").Select(m => m.Groups[1].Value);
+        Assert.Equal(expected.Order(StringComparer.Ordinal), effective.Keys.Order(StringComparer.Ordinal));
+        foreach (var (name, parameter) in effective)
+        {
+            var schema = Resolve(gateway, parameter["schema"]);
+            Assert.True((bool?)parameter["required"] == true && (string?)schema["type"] == "string",
+                $"Expected required string path parameter {name} on {path}.");
+        }
+    }
+
+    private static JsonObject Resolve(JsonObject gateway, JsonNode? node,
+        HashSet<(string Section, string Name)>? used = null)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var item = Assert.IsType<JsonObject>(node);
+        while (item.TryGetPropertyValue("$ref", out var reference))
+        {
+            Assert.Single(item);
+            Assert.True(reference?.GetValueKind() == System.Text.Json.JsonValueKind.String);
+            var pointer = Uri.UnescapeDataString(reference!.GetValue<string>());
+            Assert.StartsWith("#/", pointer);
+            Assert.True(seen.Add(pointer), $"Cyclic OPTIONS reference {pointer}.");
+            var parts = pointer[2..].Split('/');
+            JsonNode? target = gateway;
+            for (var i = 0; i < parts.Length; i++)
+            {
+                Assert.DoesNotMatch("~(?![01])", parts[i]);
+                var key = parts[i] = parts[i].Replace("~1", "/").Replace("~0", "~");
+                target = target switch
+                {
+                    JsonObject obj => obj[key],
+                    JsonArray array when int.TryParse(key, out var index) && index >= 0 && index < array.Count
+                        => array[index],
+                    _ => null
+                };
+                Assert.True(target != null, $"Missing rendered reference {pointer}.");
+            }
+            item = Assert.IsType<JsonObject>(target);
+            if (parts is ["components", var section, var name, ..]) used?.Add((section, name));
+        }
+        return item;
+    }
+
+    private static void CheckRenderedReferences(JsonObject gateway, JsonObject options,
+        HashSet<(string Section, string Name)>? used)
+    {
+        // A recursive schema can revisit a resolved object. Resolve rejects bare reference cycles.
+        var visited = new HashSet<JsonObject>(ReferenceEqualityComparer.Instance);
+        void Visit(JsonNode? node)
+        {
+            if (node is JsonArray array)
+                foreach (var child in array) Visit(child);
+            if (node is not JsonObject obj) return;
+            var resolved = obj.ContainsKey("$ref") ? Resolve(gateway, obj, used) : obj;
+            if (!visited.Add(resolved)) return;
+            foreach (var child in resolved) Visit(child.Value);
+        }
+        Visit(options);
+    }
+
+    private static void CheckOptionsResponse(JsonObject gateway, JsonNode? response)
+    {
+        var item = Resolve(gateway, response);
+        Assert.True(item["description"]?.GetValueKind() == System.Text.Json.JsonValueKind.String,
+            "Expected an OPTIONS response with a string description.");
+        foreach (var (name, value) in item)
+        {
+            if (name == "description" || name.StartsWith("x-", StringComparison.Ordinal)) continue;
+            Assert.Contains(name, new[] { "headers", "content", "links" });
+            Assert.IsType<JsonObject>(value);
+        }
+    }
+
+    private static JsonObject ResponseFixture() => JsonNode.Parse("""
+        {
+          "components": { "responses": {
+            "ok": { "$ref": "#/components/responses/a~1b~0c" },
+            "a/b~c": { "description": "OK" },
+            "bad": false,
+            "loop": { "$ref": "#/components/responses/loop" }
+          }}
+        }
+        """)!.AsObject();
+
+    [Fact]
+    public void R18ResponseValid()
+    {
+        CheckOptionsResponse(new JsonObject(), new JsonObject { ["description"] = "Preflight" });
+        CheckOptionsResponse(ResponseFixture(), new JsonObject { ["$ref"] = "#/components/responses/ok" });
+    }
+
+    [Fact]
+    public void R18ResponseRejects()
+    {
+        void Reject(JsonNode? response) =>
+            Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckOptionsResponse(ResponseFixture(), response));
+        Reject(true);
+        Reject(null);
+        Reject(new JsonObject());
+        Reject(new JsonObject { ["description"] = 200 });
+        Reject(new JsonObject { ["description"] = "wrong target", ["type"] = "string" });
+        foreach (var target in new[] { "missing", "bad", "loop" })
+            Reject(new JsonObject { ["$ref"] = "#/components/responses/" + target });
+        Reject(new JsonObject { ["$ref"] = "other.json#/components/responses/ok" });
+    }
+
+    // Exercise both Pairs branches before a renderer is available.
+    private static JsonObject InventoryFixture(bool rendered, bool referenced)
+    {
+        var document = PublicDocument();
+        if (rendered)
+        {
+            foreach (var path in GatewayOperation.Paths)
+            {
+                var item = PathItem(document, path);
+                item.Add("options", new JsonObject());
+                foreach (var method in new[] { "get", "post", "put", "patch", "delete", "options" })
+                    if (item[method] is JsonObject operation)
+                        operation[Integration] = new JsonObject
+                        {
+                            ["type"] = "aws_proxy", ["httpMethod"] = "POST", ["uri"] = InvokeUri
+                        };
+            }
+        }
+        if (referenced)
+        {
+            document["x-original"] = document["paths"]!["/register"]!.DeepClone();
+            document["paths"]!["/register"] = new JsonObject { ["$ref"] = "#/x-original" };
+        }
+        return document;
+    }
+
+    [Fact]
+    public void R18InventoryValid()
+    {
+        foreach (var rendered in new[] { false, true })
+        foreach (var referenced in new[] { false, true })
+        {
+            var document = InventoryFixture(rendered, referenced);
+            PathItem(document, "/register")["x-note"] = "metadata";
+            Assert.Equal(rendered ? 120 : 69, Pairs(document, rendered).Count());
+        }
+    }
+
+    [Fact]
+    public void R18InventoryRejects()
+    {
+        foreach (var rendered in new[] { false, true })
+        foreach (var referenced in new[] { false, true })
+        {
+            var document = InventoryFixture(rendered, referenced);
+            PathItem(document, "/register").Add("x-amazon-apigateway-any-method", new JsonObject
+            {
+                ["security"] = new JsonArray(),
+                [Integration] = new JsonObject { ["type"] = "mock" }
+            });
+            var failure = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => { _ = Pairs(document, rendered).ToArray(); });
+            Assert.Contains("Undeclared ANY method on /register.", failure.Message);
+        }
     }
 
     private static IEnumerable<string> Pairs(JsonObject document, bool rendered)
@@ -177,7 +383,10 @@ public class GatewayContractTests
         foreach (var path in GatewayOperation.Paths)
         foreach (var (name, value) in PathItem(document, path))
         {
-            if (name is "summary" or "description" or "parameters" or "servers" || name.StartsWith("x-")) continue;
+            Assert.False(name.Equals("x-amazon-apigateway-any-method", StringComparison.OrdinalIgnoreCase),
+                $"Undeclared ANY method on {path}.");
+            if (name is "summary" or "description" or "parameters" or "servers" ||
+                name.StartsWith("x-", StringComparison.Ordinal)) continue;
             Assert.Contains(name, new[] { "get", "post", "put", "patch", "delete", "options" });
             if (rendered) CheckProxy(value!.AsObject());
             yield return $"{name.ToUpperInvariant()} {path}";
@@ -188,6 +397,11 @@ public class GatewayContractTests
     public async Task ExactInventory()
     {
         var gateway = await GatewayFixture.Render("API-GW-SET");
+        CheckInventory(gateway);
+    }
+
+    private static void CheckInventory(JsonObject gateway)
+    {
         var rows = GatewayOperation.Products;
         var products = rows.Select(row => $"{row.Method} {row.PublicPath}").ToArray();
         Assert.Equal(69, products.Distinct().Count());
@@ -212,6 +426,61 @@ public class GatewayContractTests
             CheckSecurity(PathItem(gateway, path)["options"]!.AsObject(), GatewayAccess.NONE);
         new ApiContractTests().ResolvesAllReferencesAndChecksAllPublicSchemas();
         CheckComponents(original, gateway);
+    }
+
+    // Exercise the same OPTIONS, SET and ROUTE assertions before the renderer exists.
+    private static void CheckOptionsFixture(Action<JsonObject, JsonObject> configure)
+    {
+        const string path = "/locations/{id}/tables/all";
+        var gateway = InventoryFixture(rendered: true, referenced: false);
+        foreach (var template in GatewayOperation.Paths)
+        {
+            var options = PathItem(gateway, template)["options"]!.AsObject();
+            options["security"] = new JsonArray();
+            options["responses"] = JsonNode.Parse("""{"200":{"description":"Preflight"}}""");
+        }
+        configure(gateway, PathItem(gateway, path)["options"]!.AsObject());
+        CheckOptions(gateway, path);
+        CheckInventory(gateway);
+        var row = GatewayOperation.Products.Single(r => r.Method == "GET" && r.PublicPath == path);
+        CheckRoute(gateway, "API-GW-ROUTE-" + row.Suffix);
+    }
+
+    [Fact]
+    public void R19ReferencedResponseValid() => CheckOptionsFixture((gateway, options) =>
+    {
+        gateway["components"]!["responses"]!["Preflight"] = new JsonObject { ["description"] = "Preflight" };
+        options["responses"]!["200"] = new JsonObject { ["$ref"] = "#/components/responses/Preflight" };
+    });
+
+    [Fact]
+    public void R19NestedReferenceRejects()
+    {
+        var failure = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckOptionsFixture((_, options) =>
+        {
+            options["responses"]!["200"]!["content"] = JsonNode.Parse("""
+                {"application/json":{"schema":{"$ref":"#/components/schemas/Missing"}}}
+                """);
+        }));
+        Assert.Contains("#/components/schemas/Missing", failure.Message);
+    }
+
+    [Fact]
+    public void R19ParameterOverrideValid() => CheckOptionsFixture((_, options) =>
+    {
+        options["parameters"] = JsonNode.Parse("""[{"$ref":"#/components/parameters/IdPath"}]""");
+    });
+
+    [Fact]
+    public void R19ParameterOverrideRejects()
+    {
+        var failure = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => CheckOptionsFixture((_, options) =>
+        {
+            options["parameters"] = JsonNode.Parse("""
+                [{"name":"id","in":"path","required":false,"schema":{"type":"integer"}}]
+                """);
+        }));
+        Assert.Contains("Expected required string path parameter id", failure.Message);
     }
 
     [Fact(DisplayName = "API-GW-STAGE")]
@@ -245,8 +514,14 @@ public class GatewayContractTests
     }
 
     [Fact(DisplayName = "API-GW-POLICY")]
-    public async Task EntireApiIsRestrictedToTesters() =>
-        GatewayRendererTests.CheckPolicy(await GatewayFixture.Render("API-GW-POLICY"), GatewayFixture.Tester);
+    public async Task EntireApiIsRestrictedToTesters()
+    {
+        const string id = "API-GW-POLICY";
+        GatewayRendererTests.CheckPolicy(await GatewayFixture.Render(id), GatewayFixture.Tester);
+        var inputs = new[] { GatewayFixture.Tester, "2001:0db8:0000:0000:0000:0000:0000:0000/64" };
+        var multiple = await GatewayFixture.Render(id, System.Text.Json.JsonSerializer.Serialize(inputs));
+        GatewayRendererTests.CheckPolicy(multiple, inputs);
+    }
 
     [Fact(DisplayName = "API-GW-BINARY")]
     public async Task BinaryDownloadsExcludeCsv()

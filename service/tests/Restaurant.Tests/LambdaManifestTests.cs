@@ -262,7 +262,7 @@ public partial class LambdaManifestTests
             var resources = Values(statement["Resource"]!);
             Assert.NotEmpty(actions);
             Assert.NotEmpty(resources);
-            var target = function.Key == "API" && statement.AsObject().ContainsKey("Condition") ? conditional : grants;
+            var target = statement.AsObject().ContainsKey("Condition") ? conditional : grants;
             foreach (var action in actions)
             foreach (var resource in resources)
             {
@@ -276,7 +276,131 @@ public partial class LambdaManifestTests
             }
         }
         if (function.Key == "API") CheckApiGrants(grants, role, conditional, directGroupLookup);
-        else CheckGrants(function, grants);
+        else CheckServiceRole(function, role, grants, conditional);
+    }
+
+    private const string MailIdentity = "arn:aws:ses:${region}:${account_id}:identity/${email_from}";
+
+    private static string FixtureLog(string key) =>
+        "arn:aws:logs:" + AccountRegion + "log-group:/aws/lambda/" +
+        (key == "WORKER" ? "reports-handler" : "report-sender");
+
+    private static TestPolicy ServicePolicy(string key)
+    {
+        var p = new TestPolicy();
+        p.Role["custom_policies"] = new JsonArray(key + "-policy");
+        var log = FixtureLog(key);
+        p.Add("logs:CreateLogGroup", log);
+        p.Add("logs:CreateLogStream", log + ":log-stream:*");
+        p.Add("logs:PutLogEvents", log + ":log-stream:*");
+        if (key == "WORKER")
+        {
+            p.Table("Reports", "DescribeTable GetItem PutItem");
+            p.Add("sqs:ReceiveMessage", Queue);
+            p.Add("sqs:DeleteMessage", Queue);
+            p.Add("sqs:GetQueueAttributes", Queue);
+        }
+        else
+        {
+            p.Table("Reports", "DescribeTable GetItem Scan");
+            p.Table("Locations", "DescribeTable GetItem Scan");
+            p.Add("cognito-idp:ListUsersInGroup", Pool);
+            p.Add("ses:SendRawEmail", MailIdentity);
+        }
+        return p;
+    }
+
+    private static void InspectServicePolicy(string key, TestPolicy p)
+    {
+        JsonObject Read(Lambda f)
+        {
+            if (f.Key == "API") return CorrectedPolicy().Read(f);
+            var source = f.Key == key ? p : ServicePolicy(f.Key);
+            return new JsonObject
+            {
+                [f.Role] = source.Role.DeepClone(),
+                [f.Key + "-policy"] = new JsonObject
+                {
+                    ["resource_type"] = "iam_policy",
+                    ["policy_content"] = new JsonObject
+                    {
+                        ["Version"] = "2012-10-17", ["Statement"] = source.Statements.DeepClone()
+                    }
+                }
+            };
+        }
+
+        CheckRole(key, Functions.Single(f => f.Key == key), Read);
+    }
+
+    private static JsonObject OtherPrincipal() => new()
+    {
+        ["StringEquals"] = new JsonObject { ["aws:PrincipalArn"] = "arn:aws:iam::111111111111:role/other" }
+    };
+
+    [Fact]
+    public void R18WorkerValid() => ValidServiceRoles("WORKER");
+
+    [Fact]
+    public void R18WorkerRejects() => InvalidServiceRoles("WORKER", "sqs:ReceiveMessage", Queue);
+
+    [Fact]
+    public void R18SenderValid() => ValidServiceRoles("SENDER");
+
+    [Fact]
+    public void R18SenderRejects() => InvalidServiceRoles("SENDER", "ses:SendRawEmail", MailIdentity);
+
+    private static void ValidServiceRoles(string key)
+    {
+        InspectServicePolicy(key, ServicePolicy(key));
+        var p = ServicePolicy(key);
+        p.Role.Add("predefined_policies", new JsonArray());
+        p.Role.Add("allowed_accounts", new JsonArray());
+        p.Role.Add("trusted_relationships", new JsonObject());
+        var log = FixtureLog(key);
+        p.Grant("logs:CreateLogGroup", log)["Resource"] = log + ":*";
+        foreach (var action in new[] { "logs:CreateLogStream", "logs:PutLogEvents" })
+            p.Grant(action, log + ":log-stream:*")["Resource"] = log + ":*";
+        if (key == "WORKER")
+            p.Grant("dynamodb:PutItem", Db + "Reports")["Action"] = "dynamodb:UpdateItem";
+        InspectServicePolicy(key, p);
+    }
+
+    private static void InvalidServiceRoles(string key, string action, string arn)
+    {
+        void Reject(Action<TestPolicy> change, string expected)
+        {
+            var p = ServicePolicy(key);
+            InspectServicePolicy(key, p);
+            change(p);
+            var failure = Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => InspectServicePolicy(key, p));
+            Assert.Equal(expected, failure.Message);
+        }
+
+        Reject(p => p.Role.Add("predefined_policies", new JsonArray("AmazonSQSFullAccess")),
+            "Unexpected role attachment predefined_policies.");
+        Reject(p => p.Role.Add("allowed_accounts", new JsonArray("111111111111")),
+            "Unexpected role trust allowed_accounts.");
+        Reject(p => p.Role.Add("trusted_relationships", new JsonObject { ["Service"] = "ec2.amazonaws.com" }),
+            "Unexpected role trust trusted_relationships.");
+
+        Reject(p => p.Remove(action, arn), $"Missing {action} on {arn}.");
+        var unverified = $"Unverified condition for {action} on {arn}.";
+        Reject(p => p.Grant(action, arn).Add("Condition", OtherPrincipal()), unverified);
+        Reject(p =>
+        {
+            var copy = p.Grant(action, arn).DeepClone().AsObject();
+            copy.Add("Condition", OtherPrincipal());
+            p.Statements.Add(copy);
+        }, unverified);
+
+        var log = FixtureLog(key);
+        var streams = log + ":log-stream:*";
+        Reject(p => p.Grant("logs:CreateLogGroup", log)["Resource"] = streams,
+            $"Missing logs:CreateLogGroup on {log}.\nUnexpected logs:CreateLogGroup on {streams}.");
+        foreach (var write in new[] { "logs:CreateLogStream", "logs:PutLogEvents" })
+            Reject(p => p.Grant(write, streams)["Resource"] = log,
+                $"Missing {write} on {streams}.\nUnexpected {write} on {log}.");
     }
 
     [Theory]
@@ -580,8 +704,6 @@ public partial class LambdaManifestTests
         HashSet<(string Action, string Resource)> conditional, bool directGroupLookup)
     {
         var missing = new SortedSet<string>(StringComparer.Ordinal);
-        var excessive = new SortedSet<string>(StringComparer.Ordinal);
-        var unverified = new SortedSet<string>(StringComparer.Ordinal);
         var allowed = new HashSet<(string Action, string Resource)>();
 
         void Require(string diagnostic, params (string Action, string Resource)[] choices)
@@ -642,6 +764,15 @@ public partial class LambdaManifestTests
             Require($"Missing {action} on {logGroup}:log-stream:*.",
                 (action, logGroup + ":log-stream:*"), (action, logGroup + ":*"));
 
+        ReportRoleFindings(role, grants, conditional, allowed, missing);
+    }
+
+    private static void ReportRoleFindings(JsonObject? role,
+        HashSet<(string Action, string Resource)> grants, HashSet<(string Action, string Resource)> conditional,
+        HashSet<(string Action, string Resource)> allowed, SortedSet<string> missing)
+    {
+        var excessive = new SortedSet<string>(StringComparer.Ordinal);
+        var unverified = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var pair in grants)
             if (!allowed.Contains(pair)) excessive.Add($"Unexpected {pair.Action} on {pair.Resource}.");
         foreach (var pair in conditional)
@@ -665,56 +796,52 @@ public partial class LambdaManifestTests
 
     private static void CheckGrants(Lambda function, HashSet<(string Action, string Resource)> grants)
     {
-        if (function.Key == "API")
+        Assert.Equal("API", function.Key);
+        CheckApiGrants(grants, null, [], directGroupLookup: false);
+    }
+
+    private static void CheckServiceRole(Lambda function, JsonObject role,
+        HashSet<(string Action, string Resource)> grants, HashSet<(string Action, string Resource)> conditional)
+    {
+        var missing = new SortedSet<string>(StringComparer.Ordinal);
+        var allowed = new HashSet<(string Action, string Resource)>();
+
+        void Require(string action, string target, params (string Action, string Resource)[] alternatives)
         {
-            CheckApiGrants(grants, null, [], directGroupLookup: false);
-            return;
+            var choices = alternatives.Append((action, target)).ToArray();
+            allowed.UnionWith(choices);
+            if (!grants.Overlaps(choices) && !conditional.Overlaps(choices))
+                missing.Add($"Missing {action} on {target}.");
         }
 
         var log = "arn:aws:logs:" + AccountRegion + "log-group:/aws/lambda/" + function.Name;
-        string[] mapped = function.Key switch
-        {
-            "WORKER" => ["Reports"], "SENDER" => ["Reports", "Locations"], _ => Tables.Values.ToArray()
-        };
-        var tables = mapped.Select(name => TableArn + name).ToHashSet();
-        var logTargets = new[] { log, log + ":*", log + ":log-stream:*" };
-        Assert.Contains(grants, g => g.Action == "logs:CreateLogGroup" && logTargets.Contains(g.Resource));
+        Require("logs:CreateLogGroup", log, ("logs:CreateLogGroup", log + ":*"));
         foreach (var action in new[] { "logs:CreateLogStream", "logs:PutLogEvents" })
-            Assert.Contains(grants, g => g.Action == action && logTargets[1..].Contains(g.Resource));
-        foreach (var table in tables) Assert.Contains(("dynamodb:DescribeTable", table), grants);
-        foreach (var (action, resource) in grants)
+            Require(action, log + ":log-stream:*", (action, log + ":*"));
+
+        string[] tables = function.Key == "WORKER" ? ["Reports"] : ["Reports", "Locations"];
+        foreach (var table in tables)
         {
-            var permitted = action switch
-            {
-                "logs:CreateLogGroup" or "logs:CreateLogStream" or "logs:PutLogEvents" => logTargets.Contains(resource),
-                "dynamodb:DescribeTable" or "dynamodb:GetItem" or "dynamodb:BatchGetItem" => tables.Contains(resource),
-                "dynamodb:Scan" or "dynamodb:Query" => tables.Contains(resource),
-                "dynamodb:UpdateItem" or "dynamodb:PutItem" => function.Key != "SENDER" && tables.Contains(resource),
-                "sqs:GetQueueAttributes" => function.Key != "SENDER" && resource == QueueArn,
-                "sqs:ReceiveMessage" or "sqs:DeleteMessage" => function.Key == "WORKER" && resource == QueueArn,
-                "ses:SendRawEmail" => function.Key == "SENDER" && resource == SenderArn,
-                "cognito-idp:ListUsersInGroup" => function.Key != "WORKER" && resource == PoolArn,
-                _ => false
-            };
-            Assert.True(permitted, $"{function.Role} unexpected {action} on {resource}.");
+            var arn = TableArn + table;
+            Require("dynamodb:DescribeTable", arn);
+            Require("dynamodb:GetItem", arn);
+            allowed.Add(("dynamodb:BatchGetItem", arn));
+            allowed.Add(("dynamodb:Query", arn));
+            if (function.Key == "SENDER") Require("dynamodb:Scan", arn);
+            else allowed.Add(("dynamodb:Scan", arn));
         }
-        switch (function.Key)
+
+        if (function.Key == "WORKER")
         {
-            case "WORKER":
-                foreach (var action in new[] { "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes" })
-                    Assert.Contains((action, QueueArn), grants);
-                Assert.Contains(("dynamodb:GetItem", TableArn + "Reports"), grants);
-                Assert.Contains(grants, g => g.Action is "dynamodb:PutItem" or "dynamodb:UpdateItem");
-                break;
-            case "SENDER":
-                foreach (var table in tables)
-                {
-                    Assert.Contains(("dynamodb:Scan", table), grants);
-                    Assert.Contains(("dynamodb:GetItem", table), grants);
-                }
-                Assert.Contains(("cognito-idp:ListUsersInGroup", PoolArn), grants);
-                Assert.Contains(("ses:SendRawEmail", SenderArn), grants);
-                break;
+            foreach (var action in new[] { "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes" })
+                Require(action, QueueArn);
+            Require("dynamodb:PutItem", TableArn + "Reports", ("dynamodb:UpdateItem", TableArn + "Reports"));
         }
+        else
+        {
+            Require("cognito-idp:ListUsersInGroup", PoolArn);
+            Require("ses:SendRawEmail", SenderArn);
+        }
+        ReportRoleFindings(role, grants, conditional, allowed, missing);
     }
 }
