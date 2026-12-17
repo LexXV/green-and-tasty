@@ -7,7 +7,7 @@ using Amazon.Lambda.SQSEvents;
 
 namespace Restaurant.Tests;
 
-public class LambdaManifestTests
+public partial class LambdaManifestTests
 {
     private sealed record Lambda(string Key, string Name, string Assembly, Type Function, Type[] Arguments, Type Result)
     {
@@ -230,16 +230,16 @@ public class LambdaManifestTests
     private const string PoolArn = "arn:aws:cognito-idp:" + AccountRegion + "userpool/${pool_id}";
     private const string QueueArn = "arn:aws:sqs:" + AccountRegion + "${reports_queue_name}";
     private const string SenderArn = "arn:aws:ses:" + AccountRegion + "identity/${email_from}";
-    private const string CatalogObjects = "arn:aws:s3:::${imagesBucketName}/*";
-    private const string ProfileObjects = "arn:aws:s3:::${profileImagesBucketName}/*";
 
     private static string[] Values(JsonNode node) => node is JsonArray array
         ? array.Select(n => n!.GetValue<string>()).ToArray() : [node.GetValue<string>()];
 
-    private static void CheckRole(string id, Lambda function)
+    private static void CheckRole(string id, Lambda function, Func<Lambda, JsonObject>? fixture = null,
+        bool directGroupLookup = false)
     {
         const string filename = "deployment_resources.json";
-        var manifest = function.Read(id, filename);
+        JsonObject Read(Lambda f) => fixture?.Invoke(f) ?? f.Read(id, filename);
+        var manifest = Read(function);
         var role = manifest[function.Role]!.AsObject();
         Assert.Equal("iam_role", (string?)role["resource_type"]);
         Assert.Equal("lambda", (string?)role["principal_service"]);
@@ -247,12 +247,13 @@ public class LambdaManifestTests
         Assert.False(string.IsNullOrWhiteSpace(policyName));
         Assert.Equal(new[] { function.Role, policyName }.Order(), manifest.Select(pair => pair.Key).Order());
         foreach (var other in Functions.Where(f => f != function))
-            Assert.False(other.Read(id, filename).ContainsKey(policyName), $"{id} shared policy name {policyName}.");
+            Assert.False(Read(other).ContainsKey(policyName), $"{id} shared policy name {policyName}.");
         var policy = manifest[policyName]!;
         Assert.Equal("iam_policy", (string?)policy["resource_type"]);
         var content = policy["policy_content"]!;
         Assert.Equal("2012-10-17", (string?)content["Version"]);
         var grants = new HashSet<(string Action, string Resource)>();
+        var conditional = new HashSet<(string Action, string Resource)>();
         foreach (var statement in content["Statement"]!.AsArray())
         {
             Assert.Equal("Allow", (string?)statement!["Effect"]);
@@ -261,16 +262,21 @@ public class LambdaManifestTests
             var resources = Values(statement["Resource"]!);
             Assert.NotEmpty(actions);
             Assert.NotEmpty(resources);
+            var target = function.Key == "API" && statement.AsObject().ContainsKey("Condition") ? conditional : grants;
             foreach (var action in actions)
             foreach (var resource in resources)
             {
-                Assert.DoesNotContain("*", action);
-                Assert.NotEqual("*", resource);
+                if (function.Key != "API")
+                {
+                    Assert.DoesNotContain("*", action);
+                    Assert.NotEqual("*", resource);
+                }
                 Resolve(resource);
-                grants.Add((action, resource));
+                target.Add((action, resource));
             }
         }
-        CheckGrants(function, grants);
+        if (function.Key == "API") CheckApiGrants(grants, role, conditional, directGroupLookup);
+        else CheckGrants(function, grants);
     }
 
     [Theory]
@@ -508,8 +514,10 @@ public class LambdaManifestTests
             ("cognito-idp:AdminAddUserToGroup", PoolArn),
             ("cognito-idp:AdminRemoveUserFromGroup", PoolArn),
             ("cognito-idp:ListUsers", PoolArn),
-            ("s3:GetObject", CatalogObjects), ("s3:PutObject", CatalogObjects),
-            ("s3:GetObject", ProfileObjects), ("s3:PutObject", ProfileObjects),
+            ("cognito-idp:AdminUpdateUserAttributes", PoolArn),
+            ("cognito-idp:AdminListGroupsForUser", PoolArn),
+            ("s3:PutObject", DishImages), ("s3:PutObject", LocationImages),
+            ("s3:GetObject", PrivateImages), ("s3:PutObject", PrivateImages),
             ("sqs:GetQueueUrl", QueueArn), ("sqs:SendMessage", QueueArn),
             ("dynamodb:BatchGetItem", TableArn + "Dishes"),
             ("dynamodb:Scan", TableArn + "Dishes"),
@@ -526,13 +534,20 @@ public class LambdaManifestTests
             ("dynamodb:PutItem", TableArn + "Orders"),
             ("dynamodb:UpdateItem", TableArn + "GroupReservations"),
             ("dynamodb:UpdateItem", TableArn + "GuestSessions"),
+            ("dynamodb:DeleteItem", TableArn + "GuestSessions"),
+            ("dynamodb:PutItem", TableArn + "Reservations"),
+            ("dynamodb:Query", TableArn + "Feedback"),
+            ("dynamodb:PutItem", TableArn + "Feedback"),
+            ("dynamodb:PutItem", TableArn + "ProfileImages"),
+            ("dynamodb:PutItem", TableArn + "Notifications"),
             ("dynamodb:Query", TableArn + "ReportsHistory/index/UserIdIndex")
         };
         // Keep ordinary reads in both omission cases so only the missing operation can fail.
         foreach (var table in Tables.Values)
         {
             grants.Add(("dynamodb:DescribeTable", TableArn + table));
-            grants.Add(("dynamodb:GetItem", TableArn + table));
+            if (table is not ("Feedback" or "Reports" or "ReportsHistory"))
+                grants.Add(("dynamodb:GetItem", TableArn + table));
         }
         foreach (var table in new[] { "Tables", "Waiters", "Reservations", "Orders",
                      "GroupReservations", "GuestSessions", "Feedback", "Notifications" })
@@ -540,23 +555,128 @@ public class LambdaManifestTests
         return grants;
     }
 
+    // The local API policy contract is independent of both the storage manifest and the fixtures.
+    private static readonly (string Table, string[] Operations, string[] Indexes)[] ApiAccess =
+    [
+        ("Locations", ["GetItem", "Scan", "DeleteItem"], []),
+        ("Dishes", ["GetItem", "Scan", "BatchGetItem", "DeleteItem"], []),
+        ("Tables", ["GetItem", "DeleteItem"], ["locationId-tableNumber-index"]),
+        ("Waiters", ["GetItem", "DeleteItem"], ["locationId-index"]),
+        ("Reservations", ["GetItem"], ["GSI_ByTableId", "GSI_WaiterId", "GSI_UserId"]),
+        ("Orders", ["GetItem", "Scan", "PutItem"], ["GSI_CustomerId", "GSI_ReservationId"]),
+        ("GroupReservations", ["GetItem"], ["reservationToken", "reservationId"]),
+        ("GuestSessions", ["GetItem", "DeleteItem"], ["groupReservationId", "guestSessionTokenHash"]),
+        ("Feedback", ["Query"], ["locationId-createdAt-index"]),
+        ("ProfileImages", ["GetItem"], []),
+        ("Notifications", ["GetItem"], ["UserIdIndex"]),
+        ("Reports", ["Scan"], []),
+        ("ReportsHistory", [], ["UserIdIndex"])
+    ];
+
+    private const string CatalogImageRoot = "arn:aws:s3:::${imagesBucketName}/assets/img/";
+    private const string ProfileImageRoot = "arn:aws:s3:::${profileImagesBucketName}/profile-img/";
+
+    private static void CheckApiGrants(HashSet<(string Action, string Resource)> grants, JsonObject? role,
+        HashSet<(string Action, string Resource)> conditional, bool directGroupLookup)
+    {
+        var missing = new SortedSet<string>(StringComparer.Ordinal);
+        var excessive = new SortedSet<string>(StringComparer.Ordinal);
+        var unverified = new SortedSet<string>(StringComparer.Ordinal);
+        var allowed = new HashSet<(string Action, string Resource)>();
+
+        void Require(string diagnostic, params (string Action, string Resource)[] choices)
+        {
+            allowed.UnionWith(choices);
+            // A conditional declaration alone leaves the result unverified.
+            if (!grants.Overlaps(choices) && !conditional.Overlaps(choices)) missing.Add(diagnostic);
+        }
+
+        void Exact(string action, string arn) => Require($"Missing {action} on {arn}.", (action, arn));
+
+        foreach (var (table, operations, indexes) in ApiAccess)
+        {
+            var arn = TableArn + table;
+            Require($"Missing dynamodb:DescribeTable on {table}.", ("dynamodb:DescribeTable", arn));
+            foreach (var operation in operations)
+                Require($"Missing dynamodb:{operation} on {table}.", ("dynamodb:" + operation, arn));
+
+            // Orders already requires PutItem. The worker owns aggregate writes to Reports.
+            if (table is not ("Orders" or "Reports"))
+                Require($"Missing dynamodb:PutItem or dynamodb:UpdateItem on {table}.",
+                    ("dynamodb:PutItem", arn), ("dynamodb:UpdateItem", arn));
+            foreach (var index in indexes)
+                Require($"Missing dynamodb:Query on {table}/index/{index}.",
+                    ("dynamodb:Query", arn + "/index/" + index), ("dynamodb:Query", arn + "/index/*"));
+        }
+        // The order and group writes authorize the transaction's operations. M5e checks atomicity.
+        allowed.Add(("dynamodb:UpdateItem", TableArn + "Orders"));
+
+        foreach (var operation in new[] { "AdminConfirmSignUp", "AdminAddUserToGroup", "AdminRemoveUserFromGroup",
+                     "ListUsers", "AdminUpdateUserAttributes" })
+            Exact("cognito-idp:" + operation, PoolArn);
+        allowed.Add(("cognito-idp:AdminGetUser", PoolArn));
+        var byUser = ("cognito-idp:AdminListGroupsForUser", PoolArn);
+        var byGroup = ("cognito-idp:ListUsersInGroup", PoolArn);
+        // Only synthetic controls select direct Cognito lookup. M6c owns the actual identity choice.
+        if (directGroupLookup)
+            Require($"Missing cognito-idp:AdminListGroupsForUser or cognito-idp:ListUsersInGroup on {PoolArn}.",
+                byUser, byGroup);
+        else
+        {
+            allowed.Add(byUser);
+            allowed.Add(byGroup);
+        }
+
+        Exact("s3:PutObject", CatalogImageRoot + "dishes/*");
+        Exact("s3:PutObject", CatalogImageRoot + "locations/*");
+        foreach (var action in new[] { "s3:GetObject", "s3:PutObject" })
+            Require($"Missing {action} on {ProfileImageRoot}*.",
+                (action, ProfileImageRoot + "*"), (action, ProfileImageRoot + "user_*"));
+        Exact("sqs:GetQueueUrl", QueueArn);
+        Exact("sqs:SendMessage", QueueArn);
+
+        const string logGroup = "arn:aws:logs:" + AccountRegion + "log-group:/aws/lambda/api-handler";
+        Require($"Missing logs:CreateLogGroup on {logGroup}.",
+            ("logs:CreateLogGroup", logGroup), ("logs:CreateLogGroup", logGroup + ":*"));
+        foreach (var action in new[] { "logs:CreateLogStream", "logs:PutLogEvents" })
+            Require($"Missing {action} on {logGroup}:log-stream:*.",
+                (action, logGroup + ":log-stream:*"), (action, logGroup + ":*"));
+
+        foreach (var pair in grants)
+            if (!allowed.Contains(pair)) excessive.Add($"Unexpected {pair.Action} on {pair.Resource}.");
+        foreach (var pair in conditional)
+            unverified.Add($"Unverified condition for {pair.Action} on {pair.Resource}.");
+        if (role != null)
+        {
+            foreach (var key in new[] { "predefined_policies", "allowed_accounts", "trusted_relationships" })
+            {
+                if (!role.TryGetPropertyValue(key, out var value)) continue;
+                if (key == "trusted_relationships" ? value is JsonObject { Count: 0 } : value is JsonArray { Count: 0 })
+                    continue;
+                excessive.Add(key == "predefined_policies"
+                    ? "Unexpected role attachment predefined_policies."
+                    : $"Unexpected role trust {key}.");
+            }
+        }
+
+        var findings = missing.Concat(excessive).Concat(unverified).ToArray();
+        if (findings.Length != 0) throw new Xunit.Sdk.XunitException(string.Join("\n", findings));
+    }
+
     private static void CheckGrants(Lambda function, HashSet<(string Action, string Resource)> grants)
     {
+        if (function.Key == "API")
+        {
+            CheckApiGrants(grants, null, [], directGroupLookup: false);
+            return;
+        }
+
         var log = "arn:aws:logs:" + AccountRegion + "log-group:/aws/lambda/" + function.Name;
         string[] mapped = function.Key switch
         {
             "WORKER" => ["Reports"], "SENDER" => ["Reports", "Locations"], _ => Tables.Values.ToArray()
         };
         var tables = mapped.Select(name => TableArn + name).ToHashSet();
-        var indexes = new HashSet<string>();
-        if (function.Key == "API")
-        {
-            foreach (var (name, table) in GatewayFixture.ReadObject(Path.Combine(GatewayFixture.Service, "deployment_resources.json")))
-            {
-                if (table!["global_indexes"] is not JsonArray list) continue;
-                foreach (var index in list) indexes.Add(TableArn + name + "/index/" + (string?)index!["name"]);
-            }
-        }
         var logTargets = new[] { log, log + ":*", log + ":log-stream:*" };
         Assert.Contains(grants, g => g.Action == "logs:CreateLogGroup" && logTargets.Contains(g.Resource));
         foreach (var action in new[] { "logs:CreateLogStream", "logs:PutLogEvents" })
@@ -568,82 +688,18 @@ public class LambdaManifestTests
             {
                 "logs:CreateLogGroup" or "logs:CreateLogStream" or "logs:PutLogEvents" => logTargets.Contains(resource),
                 "dynamodb:DescribeTable" or "dynamodb:GetItem" or "dynamodb:BatchGetItem" => tables.Contains(resource),
-                "dynamodb:Scan" or "dynamodb:Query" => tables.Contains(resource) || indexes.Contains(resource) ||
-                    indexes.Any(index => index[..(index.LastIndexOf('/') + 1)] + "*" == resource),
+                "dynamodb:Scan" or "dynamodb:Query" => tables.Contains(resource),
                 "dynamodb:UpdateItem" or "dynamodb:PutItem" => function.Key != "SENDER" && tables.Contains(resource),
-                "dynamodb:DeleteItem" or "dynamodb:ConditionCheckItem" or "dynamodb:TransactWriteItems" =>
-                    function.Key == "API" && tables.Contains(resource),
-                "sqs:GetQueueUrl" or "sqs:SendMessage" => function.Key == "API" && resource == QueueArn,
                 "sqs:GetQueueAttributes" => function.Key != "SENDER" && resource == QueueArn,
                 "sqs:ReceiveMessage" or "sqs:DeleteMessage" => function.Key == "WORKER" && resource == QueueArn,
                 "ses:SendRawEmail" => function.Key == "SENDER" && resource == SenderArn,
-                "s3:GetObject" or "s3:PutObject" or "s3:DeleteObject" =>
-                    function.Key == "API" && resource is CatalogObjects or ProfileObjects,
                 "cognito-idp:ListUsersInGroup" => function.Key != "WORKER" && resource == PoolArn,
-                "cognito-idp:AdminConfirmSignUp" or "cognito-idp:AdminAddUserToGroup" or
-                "cognito-idp:AdminRemoveUserFromGroup" or "cognito-idp:AdminGetUser" or "cognito-idp:ListUsers" or
-                "cognito-idp:AdminUpdateUserAttributes" or "cognito-idp:AdminListGroupsForUser" =>
-                    function.Key == "API" && resource == PoolArn,
                 _ => false
             };
             Assert.True(permitted, $"{function.Role} unexpected {action} on {resource}.");
         }
         switch (function.Key)
         {
-            case "API":
-                foreach (var action in new[] { "AdminConfirmSignUp", "AdminAddUserToGroup", "AdminRemoveUserFromGroup", "ListUsers" })
-                    Assert.Contains(("cognito-idp:" + action, PoolArn), grants);
-                foreach (var bucket in new[] { CatalogObjects, ProfileObjects })
-                {
-                    Assert.Contains(("s3:GetObject", bucket), grants);
-                    Assert.Contains(("s3:PutObject", bucket), grants);
-                }
-                Assert.Contains(("sqs:GetQueueUrl", QueueArn), grants);
-                Assert.Contains(("sqs:SendMessage", QueueArn), grants);
-                Assert.Contains(("dynamodb:BatchGetItem", TableArn + "Dishes"), grants);
-                foreach (var table in new[] { "Dishes", "Orders", "Locations" })
-                {
-                    var scansTable = grants.Contains(("dynamodb:Scan", TableArn + table));
-                    Assert.True(scansTable, $"Missing dynamodb:Scan on {table}.");
-                }
-                var scansReports = grants.Contains(("dynamodb:Scan", TableArn + "Reports"));
-                Assert.True(scansReports, "Missing dynamodb:Scan on Reports.");
-                var savesHistory = grants.Contains(("dynamodb:PutItem", TableArn + "ReportsHistory")) ||
-                                   grants.Contains(("dynamodb:UpdateItem", TableArn + "ReportsHistory"));
-                Assert.True(savesHistory, "Missing dynamodb:PutItem or dynamodb:UpdateItem on ReportsHistory.");
-                var savesWaiter = grants.Contains(("dynamodb:PutItem", TableArn + "Waiters")) ||
-                                  grants.Contains(("dynamodb:UpdateItem", TableArn + "Waiters"));
-                Assert.True(savesWaiter, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Waiters.");
-                var deletesWaiter = grants.Contains(("dynamodb:DeleteItem", TableArn + "Waiters"));
-                Assert.True(deletesWaiter, "Missing dynamodb:DeleteItem on Waiters.");
-                var savesLocation = grants.Contains(("dynamodb:PutItem", TableArn + "Locations")) ||
-                                    grants.Contains(("dynamodb:UpdateItem", TableArn + "Locations"));
-                Assert.True(savesLocation, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Locations.");
-                var deletesLocation = grants.Contains(("dynamodb:DeleteItem", TableArn + "Locations"));
-                Assert.True(deletesLocation, "Missing dynamodb:DeleteItem on Locations.");
-                var savesTable = grants.Contains(("dynamodb:PutItem", TableArn + "Tables")) ||
-                                 grants.Contains(("dynamodb:UpdateItem", TableArn + "Tables"));
-                Assert.True(savesTable, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Tables.");
-                var deletesTable = grants.Contains(("dynamodb:DeleteItem", TableArn + "Tables"));
-                Assert.True(deletesTable, "Missing dynamodb:DeleteItem on Tables.");
-                var savesDish = grants.Contains(("dynamodb:PutItem", TableArn + "Dishes")) ||
-                                grants.Contains(("dynamodb:UpdateItem", TableArn + "Dishes"));
-                Assert.True(savesDish, "Missing dynamodb:PutItem or dynamodb:UpdateItem on Dishes.");
-                var deletesDish = grants.Contains(("dynamodb:DeleteItem", TableArn + "Dishes"));
-                Assert.True(deletesDish, "Missing dynamodb:DeleteItem on Dishes.");
-                foreach (var table in tables)
-                    Assert.Contains(grants, g => g.Resource == table &&
-                        g.Action is "dynamodb:GetItem" or "dynamodb:Scan" or "dynamodb:Query");
-                foreach (var index in indexes)
-                    Assert.Contains(grants, g => g.Action == "dynamodb:Query" &&
-                        (g.Resource == index || g.Resource == index[..(index.LastIndexOf('/') + 1)] + "*"));
-                // Check the individual writes needed inside a transaction as well
-                // as the table targets. The transaction spans order and group state.
-                Assert.Contains(("dynamodb:PutItem", TableArn + "Orders"), grants);
-                foreach (var table in new[] { "Orders", "GroupReservations", "GuestSessions" })
-                    Assert.Contains(grants, g => g.Resource == TableArn + table &&
-                        g.Action is "dynamodb:UpdateItem" or "dynamodb:PutItem");
-                break;
             case "WORKER":
                 foreach (var action in new[] { "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes" })
                     Assert.Contains((action, QueueArn), grants);
