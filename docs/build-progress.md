@@ -126,6 +126,8 @@
 - [M2c.BUILD r13](#m2cbuild-r13) passed. The closing inventory matched the [r11 test evidence](#m2cbuild-r11) and [r12 comparison](#m2cbuild-r12). All [209 local results](acceptance-ledger.md#m2c--gateway-and-functions) are recorded. The next step is a separate independent M2c.REVIEW proposal from `restaurant_reviewer` on developer request.
 - [M2c.REVIEW r1](#m2creview-r1) stopped before replay. The reviewer's XPath query found no path parameters in either API document, leaving the comparison unresolved. [BUILD r13](#m2cbuild-r13) remains the last passing step. On developer request, `restaurant_reviewer` can propose M2c.REVIEW r2 to verify the extraction, finish inspection and replay only if clear.
 - [M2c.REVIEW r2](#m2creview-r2) passed offline with no findings. The reviewer resolved all 109 r1 discrepancies and verified 773 passes including all 209 M2c cases. On developer request, `restaurant_planner` can propose M2d.PLAN r1 for shared Terraform resources and outputs.
+- [M2d.PLAN r1](#m2dplan-r1) passed. The [plan](plans/M2d.md) and [40 definitions](acceptance-ledger.md#m2d--shared-resources-and-outputs) are ready for independent review. On developer request, `restaurant_reviewer` can propose M2d.PLAN-REVIEW r1.
+- [M2d.PLAN-REVIEW r1](#m2dplan-review-r1) passed offline with no findings across all 40 cases. On developer request, `restaurant_tests` can propose M2d.TEST r1 for separate approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -279,6 +281,196 @@
 | M2c / BUILD / r13 | restaurant_builder / 2026-12-18T13:43:39.8649652Z / APPROVE M2c.BUILD r13 | passed | [TEST-REVIEW r16](#m2ctest-review-r16), [BUILD r11](#m2cbuild-r11) and [BUILD r12](#m2cbuild-r12) | [Approved scope](#approved-m2cbuild-r13) | [Closing inventory passed](#m2cbuild-r13). The coordinator updated this log and 209 local results in docs/acceptance-ledger.md. |
 | M2c / M2c.REVIEW / r1 | restaurant_reviewer / 2026-12-18T14:03:54.9799989Z / APPROVE M2c.REVIEW r1 | blocked | BUILD r13 passed | [Approved M2c.REVIEW r1](#approved-m2creview-r1) | [Parameter extraction unresolved](#m2creview-r1). The coordinator edited only `docs/build-progress.md`. No reviewer changes, new reports or ledger edits. |
 | M2c / M2c.REVIEW / r2 | restaurant_reviewer / 2026-12-18T14:12:46.3494281Z / APPROVE M2c.REVIEW r2 | passed | BUILD r13 passed | [Approved M2c.REVIEW r2](#approved-m2creview-r2) | [Independent review passed](#m2creview-r2). Only the coordinator edited `docs/build-progress.md`. The reviewer produced ignored outputs and no source changes. |
+| M2d / PLAN / r1 | restaurant_planner / 2026-12-18T15:08:21.1951037Z / APPROVE M2d.PLAN r1 | passed | [M1c.2 r1](#m1c2-r1) and [M2c.REVIEW r2](#m2creview-r2) passed | [Proposal](#approved-m2dplan-r1) | [Checks passed](#m2dplan-r1). Added `docs/plans/M2d.md`. Edited `docs/acceptance-ledger.md` and `docs/build-progress.md`. |
+| M2d / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-18T15:22:16Z / APPROVE M2d.PLAN-REVIEW r1 | passed | [M2d.PLAN r1](#m2dplan-r1) passed | [Proposal](#approved-m2dplan-review-r1) | [No findings](#m2dplan-review-r1). Only the coordinator edited `docs/build-progress.md`. |
+
+### Approved M2d.PLAN-REVIEW r1
+
+The developer approved `APPROVE M2d.PLAN-REVIEW r1` for `restaurant_reviewer` only. The reviewer will independently check the [plan](plans/M2d.md) and [40 case definitions](acceptance-ledger.md#m2d--shared-resources-and-outputs) offline before TEST. M1c.2 r1 and M2c.REVIEW r2 passed before M2d.PLAN r1.
+
+At `2026-12-18T15:21:34Z` the coordinator matched the approved baseline on `main` tracking `origin/main` at `2bc7d66c1dc8dbedbf6a23b0b77832335a8294d3`. Git showed unstaged edits to `docs/acceptance-ledger.md` and `docs/build-progress.md`, the untracked `docs/plans/M2d.md` and no staged paths.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 fixed inputs in the PLAN manifest order | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `58D69719402F75CFD11E33A49F1573408C31127F7E47CB2BEC369BBE9FD99F1D` |
+
+#### Scope and progress edits
+
+- Compare the approved proposal and actual files against the six guides, roadmap, M2c plan, foundation scaffold, renderer and service manifests. Check dependencies, intended files, commands and omissions.
+- Expect 446 unique ledger IDs, 406 unchanged earlier cases and exactly 40 approved eight-column rows. Check each source, actor, inputs, outcome, rejection, effect, procedure and approval link. Expect 40 pending local results, three local-only cases and 37 pending deployed results.
+- Trace each resource to one owner and all eight outputs, fixed names and private inputs to their consumers. Check backend and provider restrictions, Cognito, four buckets, sole Swagger ownership, private CloudFront origin, root and both invitation fallbacks.
+- Check queue encryption, redrive, worker mapping and partial failures. Check Friday UTC scheduling, disabled default, explicit mock enablement, trust and invocation restricted to the unqualified sender. Keep delivery evidence separate.
+- Compare exact handler and environment casing, IAM scopes, `dev` aliases, `develop` stage, 41/28 access split, 51 preflights, tester CIDRs, CORS, 13 table keys and 14 GSIs. Check for unintended HTTP or business changes.
+- Assess whether the proposed Python and Terraform mock checks can detect missing or swapped bindings, zero outputs and the absent account restriction. Check fixture resets for `synthetic` / `000000000000` in `us-west-2`. Keep setup failures pending. Preserve D8/D9 and separate M8–M9 approvals and evidence.
+
+Expect an empty reviewer source diff. The coordinator alone uses `apply_patch` twice on `docs/build-progress.md`. Record approval, UTC time, baseline and the proposal before relaying the exact approval and replacement log hash. At close record evidence, actual paths, status, handoff and open work. Preserve prior attempts. No additions or deletions of files.
+
+```diff
++| M2d / PLAN-REVIEW / r1 | restaurant_reviewer / <UTC> / APPROVE M2d.PLAN-REVIEW r1 | active | M2d.PLAN r1 passed | [Proposal](#approved-m2dplan-review-r1) | Pending |
++### Approved M2d.PLAN-REVIEW r1
++<Proposal, baseline, commands and expected effects>
+```
+
+```diff
++### M2d.PLAN-REVIEW r1
++<Observed status, UTC, inventory, case coverage, findings and actual paths>
++<Current handoff and open work updated for the observed outcome>
+```
+
+#### Approved PLAN-REVIEW checks
+
+Repeat the following inventory at opening, handoff and close from the repository root. Use owner-context Git. Only the coordinator's declared approval entry may change the handoff hash.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch
+$files = @('AGENTS.md','.codex/agents/restaurant-planner.toml','.agents/skills/propose-diff/SKILL.md','.agents/skills/restaurant-contract/SKILL.md','.agents/skills/restaurant-platform-proof/SKILL.md','docs/build-plan/README.md','docs/build-plan/scaffold.md','docs/build-plan/api-contract.md','docs/build-plan/experience.md','docs/build-plan/platform.md','docs/build-plan/acceptance.md','docs/plans/M2c.md','foundation/backend.tf','foundation/providers.tf','foundation/variables.tf','foundation/.terraform.lock.hcl','service/deployment_resources.json','service/scripts/render-gateway.py')
+foreach ($fn in 'api-handler','reports-handler','report-sender') {
+  $files += "service/dnapp/lambdas/$fn/lambda_config.json","service/dnapp/lambdas/$fn/deployment_resources.json"
+}
+$manifest = ($files | ForEach-Object {"$((Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash)  $_`n"}) -join ''
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($manifest))).Replace('-','')
+Get-FileHash -Algorithm SHA256 -LiteralPath .codex/agents/restaurant-reviewer.toml,docs/plans/M2d.md,docs/acceptance-ledger.md,docs/build-progress.md | Format-List Path,Hash
+```
+
+After handoff, inspect these inputs in memory. Compare IDs, case contents, anchors and source requirements directly.
+
+```powershell
+git diff --check
+git diff -- docs/acceptance-ledger.md docs/build-progress.md
+Get-Content -Encoding UTF8 -LiteralPath $files
+Get-Content -Encoding UTF8 -LiteralPath .codex/agents/restaurant-reviewer.toml,docs/plans/M2d.md
+Select-String -Encoding UTF8 -Path docs/build-progress.md -Pattern 'M2d|M1c\.2 r1|M2c\.REVIEW r2|D8|D9'
+
+$rows = Get-Content -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md |
+  Where-Object { $_ -match '^\| `[A-Z]+-' }
+$rows.Count
+$rows | ForEach-Object { ($_ -split '`')[1] } | Group-Object |
+  Where-Object { $_.Count -ne 1 }
+
+$cases = $rows | Where-Object { $_ -match '^\| `CLOUD-TF-' }
+$cases.Count
+$cases
+$cases | Where-Object { ($_ -split '\|').Count -ne 10 }
+Select-String -Encoding UTF8 -Path docs/plans/M2d.md -Pattern '[ \t]+$'
+```
+
+Return findings in chat with affected IDs, file and line references, expected and observed details, command outcomes and closing hashes. Expect clean whitespace and unchanged review inputs. No tests, Terraform execution, renderers, downloads, generated files, caches, AWS calls, commits, pushes or deployment. Stop on changed inputs, extra paths, changed commands, interruption or unexpected results. Findings require a separate planner fix proposal and recheck approval. A pass permits a separate M2d.TEST proposal.
+
+### Approved M2d.PLAN r1
+
+The developer approved `APPROVE M2d.PLAN r1` for `restaurant_planner` only. M1c.2 r1 passed backend-free validation. M2c.REVIEW r2 verified 773 passes including all 209 M2c cases. The foundation has zero resources and outputs. The provider sets the region and still needs the account restriction.
+
+The coordinator verified clean `main` tracking `origin/main` at `2bc7d66c1dc8dbedbf6a23b0b77832335a8294d3`. At `2026-12-18T15:08:15.7940946Z` the plan was absent and all three hashes matched.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 fixed inputs in the order below | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| `docs/acceptance-ledger.md` | `81F28D8D05AE4BE1C9B641DBC457896514BC22D9FF3254F7BDF9E8D35FA99113` |
+| `docs/build-progress.md` | `816622979B7473958BBCC4532956AC4DD8966F61DA8CEDE5625AE9CBE318DAB3` |
+
+Use `apply_patch` for the following three paths. No deletions.
+
+- The planner adds `docs/plans/M2d.md` with dependencies, test and implementation targets, ownership and producer-to-consumer bindings, synthetic fixtures, expected failures, verification commands and deployment prerequisites.
+- The planner edits `docs/acceptance-ledger.md` after `API-GW-SWAGGER`. Preserve the 406 earlier cases. Append 40 permanent eight-column definitions with source, owner, actor, inputs, expected configuration or rejection, procedure, pending local evidence, applicable deployment evidence or local-only reason and approval link.
+- The coordinator edits `docs/build-progress.md` before handoff to record approval, UTC time, baseline, proposal, hunks and commands. At close record actual paths, counts, hashes, checks, discrepancies, handoff and open work. Preserve prior attempts and deferred work.
+
+Use the prefix `CLOUD-TF-` with these suffixes.
+
+| Count | Permanent suffixes |
+|---:|---|
+| 5 | `FORMAT`, `INIT`, `VALIDATE`, `BACKEND`, `PROVIDER` |
+| 2 | `POOL`, `CLIENT` |
+| 6 | `BUCKETS`, `CATALOG-DISHES`, `CATALOG-LOCATIONS`, `PROFILE`, `SWAGGER`, `FRONTEND` |
+| 5 | `OAC`, `CDN`, `ROOT`, `FALLBACK-403`, `FALLBACK-404` |
+| 4 | `QUEUE`, `DLQ`, `REDRIVE`, `MAPPING` |
+| 5 | `SCHEDULE`, `SCHEDULE-OFF`, `SCHEDULE-ON`, `TARGET`, `INVOKE` |
+| 8 | `OUT-POOL`, `OUT-CLIENT`, `OUT-CATALOG`, `OUT-PROFILE`, `OUT-SWAGGER`, `OUT-FRONTEND`, `OUT-CDN-DOMAIN`, `OUT-CDN-ID` |
+| 5 | `OWNERSHIP`, `GATEWAY`, `API`, `WORKER`, `SENDER` |
+
+Representative hunks assume successful closing checks.
+
+```diff
++## M2d — shared resources and outputs
++| `CLOUD-TF-FALLBACK-403` · Hosting and assets | M2d.TEST | Mock CloudFront, anonymous invite request, origin 403 | Serve /index.html with HTTP 200. No origin write. | shared.tftest.hcl | Pending | Pending · M8e deep link | [PLAN r1](build-progress.md#approved-m2dplan-r1) |
++| `CLOUD-TF-SCHEDULE-OFF` · Scheduled email | M2d.TEST | Mock Scheduler, omit weekly_reports_enabled | DISABLED by default. No invocation or mail. | shared.tftest.hcl | Pending | Pending · M8b setup | [PLAN r1](build-progress.md#approved-m2dplan-r1) |
+
++| M2d / PLAN / r1 | restaurant_planner / <UTC> / APPROVE M2d.PLAN r1 | active | M1c.2 r1 and M2c.REVIEW r2 passed | [Proposal](#approved-m2dplan-r1) | Pending |
++### Approved M2d.PLAN r1
++<Baseline, approved scope, hunks, commands and expected effects>
++- M2d.PLAN r1 passed. The plan and 40 definitions are ready for independent review.
++### M2d.PLAN r1
++<Actual paths, UTC times, counts, hashes, results and discrepancies>
++| M2d / PLAN-REVIEW | Independent review pending. | Local and deployed observations remain pending. | On request, restaurant_reviewer proposes M2d.PLAN-REVIEW r1. |
+```
+
+#### Scope to document for later steps
+
+Under `foundation/` describe future edits to `providers.tf` and `variables.tf` and additions of `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf`. Retain `backend.tf` and `.terraform.lock.hcl`.
+
+- Keep the encrypted partial S3 backend with lockfile, required region and account strings, `allowed_account_ids = [var.account_id]`, Terraform 1.10–1.x and locked AWS 5.100.0. Account bootstrap owns state. Syndicate bootstrap owns its private artifact bucket.
+- Define `restaurant-backend-user-pool` and secretless `restaurant-backend-api-client` with the specified self-registration, password, recovery, deletion, auth-flow, revocation and token/session settings. The application and loader own groups and memberships.
+- Specify four unique AES256 buckets. Allow public catalog reads only for the two image prefixes without an IP condition. Block public profile and frontend access. Terraform alone owns the public Swagger website bucket with `index.html` and `error.html`. The publisher owns objects. Use regional REST origin, SigV4 OAC and distribution-scoped `AWS:SourceArn`, HTTPS redirect, compression, GET/HEAD caching, no cookies or queries, default certificate, `PriceClass_100`, root document and both SPA fallbacks.
+- Define the encrypted standard `restaurant-reports-queue` with 1,024-byte limit, zero delay and wait, four-day retention, 600-second visibility and redrive after three receives to its encrypted 14-day `-dlq`. Syndicate owns the worker mapping with batch 10, window 0 and `ReportBatchItemFailures`.
+- Specify `weekly-reports-schedule` in the default group, `cron(0 8 ? * FRI *)` UTC, flexible window off, three retries and 3,600-second maximum age. Boolean `weekly_reports_enabled` defaults false. Check true only synthetically. `event-bridge-role` trusts Scheduler. Attached `event-bridge-policy` permits invocation only on the same unqualified `report-sender` ARN used by the target.
+- Trace exactly `pool_id`, `client_id`, `catalog_bucket`, `profile_bucket`, `swagger_bucket`, `frontend_bucket`, `cloudfront_distribution_domain_name` and `cloudfront_distribution_id` to consumers. Trace fixed names and private account, region, profile, bucket, CIDR and SES bindings separately. Preserve the three exact M2c handler strings, case-sensitive environment and IAM bindings, `dev` aliases, `develop` stage, 41/28 access split, 51 preflights, tester policy, CORS and Syndicate ownership of 13 tables and 14 GSIs. No new HTTP operations, stored application keys or emitted business effects.
+
+Describe future `foundation/tests/shared.tftest.hcl` with mock AWS provider and `command = plan`, plus `foundation/tests/test_bindings.py` for source and manifest checks. Reset synthetic inputs per case. Use `synthetic` / `000000000000`, `us-west-2`, `us-west-2_example`, `192.0.2.10/32`, controlled `.invalid` addresses and fixed Friday 08:00 UTC where relevant. No credentials. Before BUILD expect zero of eight outputs and an absent provider account restriction. Tool and provider setup failures remain pending.
+
+The following future Git Bash commands require separate approvals. Initialization may obtain the locked provider in the temporary directory.
+
+```bash
+python3.11 -B -m unittest discover -s foundation/tests -p 'test_bindings.py'
+(
+  TF_DATA_DIR="$(mktemp -d)"
+  export TF_DATA_DIR
+  terraform -chdir=foundation fmt -check -recursive
+  terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly
+  terraform -chdir=foundation validate
+  terraform -chdir=foundation test -filter=tests/shared.tftest.hcl
+)
+```
+
+M8 retains separate identity checks, state bootstrap, saved plan, independent review, exact-plan application, deployment and publication. M9 retains real access, partial failures, redrive, manual mail and Friday delivery evidence. D8/D9 deployment inputs and the controlled inbox remain open. No contract change.
+
+#### Approved PLAN checks
+
+From the repository root repeat this inventory at opening, handoff and close. Use owner-context Git. Only the coordinator's declared progress entry and relayed replacement hash may change at handoff.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch
+Test-Path -LiteralPath docs/plans/M2d.md
+$files = @('AGENTS.md','.codex/agents/restaurant-planner.toml','.agents/skills/propose-diff/SKILL.md','.agents/skills/restaurant-contract/SKILL.md','.agents/skills/restaurant-platform-proof/SKILL.md','docs/build-plan/README.md','docs/build-plan/scaffold.md','docs/build-plan/api-contract.md','docs/build-plan/experience.md','docs/build-plan/platform.md','docs/build-plan/acceptance.md','docs/plans/M2c.md','foundation/backend.tf','foundation/providers.tf','foundation/variables.tf','foundation/.terraform.lock.hcl','service/deployment_resources.json','service/scripts/render-gateway.py')
+foreach ($fn in 'api-handler','reports-handler','report-sender') {
+  $files += "service/dnapp/lambdas/$fn/lambda_config.json","service/dnapp/lambdas/$fn/deployment_resources.json"
+}
+$manifest = ($files | ForEach-Object {"$((Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash)  $_`n"}) -join ''
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($manifest))).Replace('-','')
+Get-FileHash -LiteralPath docs/build-progress.md,docs/acceptance-ledger.md
+```
+
+At close also run the following checks.
+
+```powershell
+Get-FileHash -LiteralPath docs/plans/M2d.md
+Get-Content -Encoding UTF8 -LiteralPath docs/plans/M2d.md
+$rows = Get-Content -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md |
+  Where-Object { $_ -match '^\| `[A-Z]+-' }
+$rows.Count
+$rows | Where-Object { $_ -match '^\| `CLOUD-TF-' }
+$rows | ForEach-Object { ($_ -split '`')[1] } | Group-Object |
+  Where-Object { $_.Count -ne 1 }
+Select-String -Path docs/plans/M2d.md -Pattern '[ \t]+$'
+git diff --check
+git diff -- docs/acceptance-ledger.md docs/build-progress.md
+```
+
+Expect 446 unique ledger IDs with exactly the proposed 40 new rows, eight columns each, valid source and approval links, unchanged prior cases, clean whitespace and only the three declared paths. Stop on changed inputs, extra paths, interruption or unexpected results. PLAN runs no tests, Terraform, generators, downloads or cloud actions. No commit, push or deployment. The next separate proposal would be M2d.PLAN-REVIEW r1 from `restaurant_reviewer` on developer request.
 
 ### Approved M2c.REVIEW r2
 
@@ -8571,6 +8763,58 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2d.PLAN-REVIEW r1
+
+**Passed offline with no findings.** The independent reviewer matched the [plan](plans/M2d.md) and [40 case definitions](acceptance-ledger.md#m2d--shared-resources-and-outputs) to the approved scope and build guides. The reviewer changed zero paths. The coordinator edited only `docs/build-progress.md` for the [approval](#approved-m2dplan-review-r1) and this result. The source diff was empty.
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 15:21:34–15:22:21 | Coordinator opening inventory, approval and handoff | The baseline matched. The coordinator recorded approval at 15:22:16 and relayed the exact approval and updated progress hash to the same reviewer. |
+| 15:22:42 | Reviewer handoff inventory | HEAD, status, manifest and all four individual hashes matched. |
+| By 15:22:57 | Git whitespace and document diff checks | Both exited 0 with LF-to-CRLF notices for the two tracked documents. The ledger appended 69 lines after `API-GW-SWAGGER`. All 406 earlier cases were unchanged. |
+| 15:23:05–15:23:27 | Read the inputs and locate prerequisite and decision records | Both file reads and the progress search exited 0. The approved scope and prior results matched the supplied files. |
+| 15:23:37 | Ledger counts, duplicates, row widths and plan whitespace | Exited 0. Found 446 unique IDs, 40 M2d rows and zero duplicates, malformed rows or trailing whitespace matches. |
+| By 15:24:16 | Compare the plan, cases, links and contracts in memory | The IDs and order matched the approved list. All 40 eight-column rows linked to approval. The plan assigns three scaffold checks, eight Python checks and 29 mock Terraform checks. |
+| 15:24:26 and 15:25:04 | Reviewer and coordinator closing inventories | All inventory commands exited 0. HEAD, path status and hashes matched the handoff. |
+
+The following case suffixes use the `CLOUD-TF-` prefix. Line numbers refer to the unchanged ledger and plan at review close.
+
+| Ledger lines | Case suffixes | Evidence in the plan |
+|---|---|---|
+| 668–672 | FORMAT, INIT, VALIDATE, BACKEND, PROVIDER | Lines 22–39 and 99–113 distinguish setup failures from the expected zero outputs and absent account restriction. The partial S3 backend, required strings and locked AWS 5.100.0 match the scaffold. |
+| 678–685 | POOL, CLIENT, BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, PROFILE, SWAGGER, FRONTEND | Lines 41–56 separate public image prefixes, private profiles and browser assets, and Terraform ownership of the Swagger bucket. |
+| 691–695 | OAC, CDN, ROOT, FALLBACK-403, FALLBACK-404 | Lines 56–58 cover signed, distribution-scoped origin access, the root and separate 403 and 404 fallbacks. M8e retains live shell and anonymous origin checks. |
+| 701–704 | QUEUE, DLQ, REDRIVE, MAPPING | Lines 62–64 agree with the worker mapping. Partial failure and disposable redrive checks remain separate. |
+| 705–709 | SCHEDULE, SCHEDULE-OFF, SCHEDULE-ON, TARGET, INVOKE | Lines 33, 66 and 115 specify the disabled default, synthetic enablement, Friday UTC policy and invocation of the unqualified sender. |
+| 715–722 | OUT-POOL, OUT-CLIENT, OUT-CATALOG, OUT-PROFILE, OUT-SWAGGER, OUT-FRONTEND, OUT-CDN-DOMAIN, OUT-CDN-ID | Lines 22 and 70–83 trace eight outputs to consumers. Distinct mock values and an exact inventory expose missing, extra or swapped bindings. |
+| 723–727 | OWNERSHIP, GATEWAY, API, WORKER, SENDER | Lines 83–95 agree with the renderer and manifests on three handlers, 27/2/5 environment entries, IAM scopes, `dev`, `develop`, 41/28 access, 51 preflights, tester policy, CORS, 13 table keys and 14 GSIs. No new HTTP or business behavior. |
+
+At close, `main` tracked `origin/main` at `2bc7d66c1dc8dbedbf6a23b0b77832335a8294d3`. Git listed the two unstaged document edits and untracked plan from the opening inventory, with no staged or extra paths. The 24-file manifest, reviewer definition, plan and ledger retained their [opening SHA-256 values](#approved-m2dplan-review-r1). The progress hash from handoff through review close was `CE6CBCEDF13A4F1E0577FD317A73DBE42DDF0748D928026A5676228C7FC9B0FD`.
+
+No tests, Terraform, renderers, downloads or remote actions ran. The review generated no files. All 40 local observations remain pending. Three cases apply only locally and 37 have pending deployed observations. D8 and D9 remain open. Effective permissions, live routing, worker delivery and inbox evidence stay with their owning steps. On developer request, `restaurant_tests` can propose M2d.TEST r1 separately.
+
+### M2d.PLAN r1
+
+**Passed the documentation checks.** The planner added [`docs/plans/M2d.md`](plans/M2d.md) and appended [40 definitions](acceptance-ledger.md#m2d--shared-resources-and-outputs) to `docs/acceptance-ledger.md`. The coordinator edited only `docs/build-progress.md` for the [approval](#approved-m2dplan-r1) and this result.
+
+| UTC on 2026-12-18 | Check or action | Observed result |
+|---|---|---|
+| 15:08:15.7940946 | Coordinator opening inventory | Clean `main` at `2bc7d66c1dc8dbedbf6a23b0b77832335a8294d3`. The plan was absent. All opening hashes matched. |
+| 15:08:21.1951037–15:09:31.8990588 | Approval and coordinator handoff | Only the approval entry changed. The 24 inputs and ledger retained their opening hashes. The coordinator relayed the exact approval and replacement progress hash to the same planner. |
+| 15:09:56 | Planner handoff | HEAD, sole unstaged edit, absent plan, manifest and both document hashes matched. |
+| By 15:11:20 and 15:13:02 | Planner edits | Added the plan, then appended the case definitions after `API-GW-SWAGGER`. |
+| 15:13:11.1266908–15:13:43.8059633 | Closing inventory, planner and coordinator readback, links and diff | HEAD, the 24 inputs and handoff log hash matched. Git listed the two unstaged document edits and the untracked plan. No staged or extra paths. All checks exited 0. |
+
+| Document at handoff or readback | SHA-256 |
+|---|---|
+| `docs/build-progress.md` after approval and before this result | `FF1F8FAD20211153C7C579BE49FD3E02E90F30B00FE42DC5A0E4B4CFD7680A55` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+
+The ledger has 446 unique IDs. The 406 earlier cases are unchanged. Each of the 40 new eight-column rows matched the approved ID list and linked to the approval. The source and plan links resolve. All 40 local observations remain pending. Three checks apply only locally and 37 have pending deployment evidence. The plan has no trailing whitespace. `git diff --check` passed. Git issued LF-to-CRLF notices for both tracked documents. No discrepancies were found.
+
+No tests, Terraform commands, installations, downloads, generation or cloud actions ran. The next separate step is an independent M2d.PLAN-REVIEW r1 proposal from `restaurant_reviewer` on developer request.
+
 ### M2c.REVIEW r2
 
 **Passed offline with no findings.** The independent reviewer resolved all 109 discrepancies from r1 and matched every [M2c case ID](acceptance-ledger.md#m2c--gateway-and-functions) to one fresh passing result. All commands exited 0.
@@ -12516,5 +12760,6 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | On developer request, `restaurant_planner` can propose [M2d.PLAN r1](build-plan/README.md#m2-dispatch-data-and-deployment-declarations) for shared resources and outputs. A separate approval is required. |
+| M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | [M2d.PLAN r1](#m2dplan-r1) passed. Keep the outstanding evidence with its owning slices. |
+| M2d / TEST | [PLAN-REVIEW r1](#m2dplan-review-r1) passed. The [40 cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) await local checks. | Expect missing outputs and account restriction before BUILD. Keep setup failures pending. D8, D9 and 37 deployed observations remain open. | On developer request, `restaurant_tests` proposes M2d.TEST r1 for separate approval. Independent TEST-REVIEW precedes BUILD. |
 | M2c / deferred work | Grouped Python traceback formats, broader JavaScript flow analysis, browser emulation and additional speculative fixtures. | Additional defensive tests exceed the specified local observations. Existing fault, Swagger and acceptance coverage remains in force. These items do not block BUILD. | Retain for a separate proposal if concrete evidence or an approved requirement warrants it. |
