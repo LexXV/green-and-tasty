@@ -17,6 +17,7 @@
           "Amazon.Lambda.Core": "2.1.0"
         }
       }
-    }
+    },
+    "net10.0/linux-x64": {}
   }
 }

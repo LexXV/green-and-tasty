@@ -1,0 +1,35 @@
+{
+  "reports-handler-role": {
+    "resource_type": "iam_role",
+    "principal_service": "lambda",
+    "custom_policies": ["reports-handler-policy"]
+  },
+  "reports-handler-policy": {
+    "resource_type": "iam_policy",
+    "policy_content": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/reports-handler"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/reports-handler:log-stream:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+          "Resource": "arn:aws:sqs:${region}:${account_id}:${reports_queue_name}"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:PutItem"],
+          "Resource": "arn:aws:dynamodb:${region}:${account_id}:table/Reports"
+        }
+      ]
+    }
+  }
+}

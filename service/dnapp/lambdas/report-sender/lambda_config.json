@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "resource_type": "lambda",
+  "name": "report-sender",
+  "func_name": "ReportSender::ReportSender.Function::FunctionHandler",
+  "iam_role_name": "report-sender-role",
+  "runtime": "dotnet10",
+  "memory": 128,
+  "timeout": 100,
+  "ephemeral_storage": 512,
+  "lambda_path": "lambdas/report-sender",
+  "publish_version": true,
+  "alias": "${lambdas_alias_name}",
+  "env_variables": {
+    "ReportTableName": "Reports",
+    "LocationTableName": "Locations",
+    "Region": "${region}",
+    "CognitoUserPoolId": "${pool_id}",
+    "EmailFrom": "${email_from}"
+  },
+  "dependencies": [],
+  "event_sources": []
+}

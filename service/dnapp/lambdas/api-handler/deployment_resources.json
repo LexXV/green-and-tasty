@@ -1,0 +1,128 @@
+{
+  "api-handler-role": {
+    "resource_type": "iam_role",
+    "principal_service": "lambda",
+    "custom_policies": ["api-handler-policy"]
+  },
+  "api-handler-policy": {
+    "resource_type": "iam_policy",
+    "policy_content": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/api-handler"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/api-handler:log-stream:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "cognito-idp:AdminConfirmSignUp",
+            "cognito-idp:AdminAddUserToGroup",
+            "cognito-idp:AdminRemoveUserFromGroup",
+            "cognito-idp:ListUsers",
+            "cognito-idp:AdminUpdateUserAttributes"
+          ],
+          "Resource": "arn:aws:cognito-idp:${region}:${account_id}:userpool/${pool_id}"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem"],
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Locations",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Dishes",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Tables",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Waiters",
+            "arn:aws:dynamodb:${region}:${account_id}:table/GuestSessions"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": "dynamodb:BatchGetItem",
+          "Resource": "arn:aws:dynamodb:${region}:${account_id}:table/Dishes"
+        },
+        {
+          "Effect": "Allow",
+          "Action": "dynamodb:Scan",
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Locations",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Dishes",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Orders"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:PutItem"],
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Reservations",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Orders",
+            "arn:aws:dynamodb:${region}:${account_id}:table/ProfileImages",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Notifications"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:UpdateItem"],
+          "Resource": "arn:aws:dynamodb:${region}:${account_id}:table/GroupReservations"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:PutItem"],
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Feedback",
+            "arn:aws:dynamodb:${region}:${account_id}:table/ReportsHistory"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:Scan"],
+          "Resource": "arn:aws:dynamodb:${region}:${account_id}:table/Reports"
+        },
+        {
+          "Effect": "Allow",
+          "Action": "dynamodb:Query",
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Feedback",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Tables/index/locationId-tableNumber-index",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Waiters/index/locationId-index",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Reservations/index/GSI_ByTableId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Reservations/index/GSI_WaiterId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Reservations/index/GSI_UserId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Orders/index/GSI_CustomerId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Orders/index/GSI_ReservationId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/GroupReservations/index/reservationToken",
+            "arn:aws:dynamodb:${region}:${account_id}:table/GroupReservations/index/reservationId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/GuestSessions/index/groupReservationId",
+            "arn:aws:dynamodb:${region}:${account_id}:table/GuestSessions/index/guestSessionTokenHash",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Feedback/index/locationId-createdAt-index",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Notifications/index/UserIdIndex",
+            "arn:aws:dynamodb:${region}:${account_id}:table/ReportsHistory/index/UserIdIndex"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": "s3:PutObject",
+          "Resource": [
+            "arn:aws:s3:::${imagesBucketName}/assets/img/dishes/*",
+            "arn:aws:s3:::${imagesBucketName}/assets/img/locations/*"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject"],
+          "Resource": "arn:aws:s3:::${profileImagesBucketName}/profile-img/user_*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["sqs:GetQueueUrl", "sqs:SendMessage"],
+          "Resource": "arn:aws:sqs:${region}:${account_id}:${reports_queue_name}"
+        }
+      ]
+    }
+  }
+}

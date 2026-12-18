@@ -110,6 +110,22 @@
 - [M2c.TEST-REVIEW r15](#m2ctest-review-r15) traced all 209 IDs. Full inspection found three blocking groups and two additional gaps. Replay was skipped. On developer request, `restaurant_tests` can propose M2c.TEST r19 for the consolidated corrections. BUILD awaits passing independent re-review.
 - [M2c.TEST r19](#m2ctest-r19) corrected the confirmed r15 defects. All 203 controls passed and all 209 permanent observations matched r18. [REVIEW-01](#review-01) applies to M2c and subsequent milestones. Next is a separate M2c.TEST-REVIEW r16 proposal from `restaurant_reviewer` limited to the reported corrections and directly introduced regressions. BUILD requires independent acceptance and separate developer approval.
 - [M2c.TEST-REVIEW r16](#m2ctest-review-r16) passed. The independent reviewer approved the corrected tests under [REVIEW-01](#review-01). All 203 controls passed and the independent replay matched all 209 permanent observations. The next step is a separate M2c.BUILD r1 proposal from `restaurant_builder` for developer approval.
+- [M2c.BUILD r1](#m2cbuild-r1) stopped at handoff. The builder obtained a different combined hash for 15 retained TRXs. The coordinator's opening, handoff and closing inventories matched the approved hash. No implementation or checks ran beyond the handoff inventory. On developer request, `restaurant_builder` can propose M2c.BUILD r2 to reconcile the inventory before implementation. Preserve [REVIEW-01](#review-01) and the approved tests.
+- [M2c.BUILD r2](#m2cbuild-r2) is blocked. All 15 ordered TRX paths and hashes matched. The developer directed the coordinator to interrupt the builder during tool preparation. Download dispatch and completion remain unknown. The two ignored scratch directories remain, with no files. [TEST-REVIEW r16](#m2ctest-review-r16) is the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r3 from the observed state.
+- [M2c.BUILD r3](#m2cbuild-r3) stopped after tool verification and partial implementation. The sender lock gained the Linux entry before any builder restore. The writer is unknown. Preserve the partial files, both scratch directories and [TEST-REVIEW r16](#m2ctest-review-r16). On developer request, `restaurant_builder` can propose M2c.BUILD r4 from the recorded state.
+- [M2c.BUILD r4](#m2cbuild-r4) stopped after the builder verified the handoff. The coordinator interrupted the unresponsive builder. The first restore's launch and exit status are unknown. All 12 service paths, four locks and both retained scratch trees matched at close. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r5 after reconciling the observed state.
+- [M2c.BUILD r5](#m2cbuild-r5) stopped at builder handoff. PowerShell rejected the generated comparison command before execution. No restore was requested. The coordinator verified the unchanged service inventory and 15 ordered reports. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r6.
+- [M2c.BUILD r6](#m2cbuild-r6) is blocked. The parser, builder handoff and SDK checks passed. The coordinator interrupted the builder when the API restore watch expired without launch evidence or a result. The four locks and assets remained unchanged. The new r6 scratch held empty `locks/` and `python/` directories. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r7 after reconciling the observed state.
+- [M2c.BUILD r7](#m2cbuild-r7) stopped at the Swagger metadata check. All three project restores exited 0 with independent launch and exit evidence. The API and worker locks now include the Linux target and match both validated candidates. The locked solution restore, build and tests remain pending. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r8 from the retained state.
+
+- [M2c.BUILD r8](#m2cbuild-r8) stopped before handoff. The coordinator's inventory passed a null file entry to the path helper for the empty r2 scratch tree. No builder command ran. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r9 with explicit empty file arrays.
+- [M2c.BUILD r9](#m2cbuild-r9) stopped at builder handoff. The coordinator verified both empty scratch trees. The builder read an r7 timestamp as a path using the r3 table layout. No production files changed. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose M2c.BUILD r10 with separate handling of the two tables.
+- [M2c.BUILD r10](#m2cbuild-r10) is blocked. The API role and five Swagger files are present. The developer requested interruption while shell permission for the render and jq check was pending. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. A separate proposal and approval are required before continuing with the gateway and .NET checks.
+- [M2c.BUILD r11](#m2cbuild-r11) is blocked during evidence comparison. The gateway check, locked restore, build, 773 tests and whitespace check passed. A truncated tool response interrupted the comparison with the approved cases. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose comparing the saved r11 outputs locally and completing the closing checks.
+- [M2c.BUILD r12](#m2cbuild-r12) verified the saved r11 results for all 209 local cases and the rendered gateway. The builder stopped during closing inventory because its size check used the gateway length for the API lock. The lock hash matched. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. On developer request, `restaurant_builder` can propose completing the inventory with file-specific size checks under a fresh approval.
+- [M2c.BUILD r13](#m2cbuild-r13) passed. The closing inventory matched the [r11 test evidence](#m2cbuild-r11) and [r12 comparison](#m2cbuild-r12). All [209 local results](acceptance-ledger.md#m2c--gateway-and-functions) are recorded. The next step is a separate independent M2c.REVIEW proposal from `restaurant_reviewer` on developer request.
+- [M2c.REVIEW r1](#m2creview-r1) stopped before replay. The reviewer's XPath query found no path parameters in either API document, leaving the comparison unresolved. [BUILD r13](#m2cbuild-r13) remains the last passing step. On developer request, `restaurant_reviewer` can propose M2c.REVIEW r2 to verify the extraction, finish inspection and replay only if clear.
+- [M2c.REVIEW r2](#m2creview-r2) passed offline with no findings. The reviewer resolved all 109 r1 discrepancies and verified 773 passes including all 209 M2c cases. On developer request, `restaurant_planner` can propose M2d.PLAN r1 for shared Terraform resources and outputs.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -248,6 +264,863 @@
 | M2c / TEST-REVIEW / r15 | restaurant_reviewer / 2026-12-17T15:02:32.8200286Z / APPROVE M2c.TEST-REVIEW r15 | blocked | M2c.TEST r18 passed the expected-failure checks. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r15) | Only the coordinator edited `docs/build-progress.md`. The reviewer [reported three blockers and two additional gaps](#m2ctest-review-r15) after full inspection. No replay or new outputs. |
 | M2c / TEST / r19 | restaurant_tests / 2026-12-17T16:43:47.2250397Z / APPROVE M2c.TEST r19 | passed (expected failures) | Review r15 reported five groups. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-r19) | The author edited three test files and generated two ignored TRXs. The coordinator edited `docs/build-progress.md`. [Results](#m2ctest-r19) include 203 passing controls, 209 permanent observations matching r18 and deferred work under REVIEW-01. |
 | M2c / TEST-REVIEW / r16 | restaurant_reviewer / 2026-12-17T17:17:19.9897310Z / APPROVE M2c.TEST-REVIEW r16 | passed | M2c.TEST r19 passed the expected-failure checks. All opening inputs matched. | [Proposal and baseline](#approved-m2ctest-review-r16) | The coordinator edited only `docs/build-progress.md`. The reviewer made no source edits and generated one ignored TRX. [Independent approval](#m2ctest-review-r16) followed inspection and a replay matching 203 controls and 209 permanent observations. |
+| M2c / BUILD / r1 | restaurant_builder / 2026-12-17T18:31:37.0534637Z / APPROVE M2c.BUILD r1 | stopped at handoff | Independent TEST-REVIEW r16 passed. Opening inventory matched. | [Proposal and baseline](#approved-m2cbuild-r1) | [Retained TRX hash discrepancy](#m2cbuild-r1). The coordinator edited only `docs/build-progress.md`. The builder changed zero paths. |
+| M2c / BUILD / r2 | restaurant_builder / 2026-12-17T18:41:04.7387961Z / APPROVE M2c.BUILD r2 | blocked | Independent TEST-REVIEW r16 passed. All 15 ordered reports matched at opening and handoff. | [Proposal and baseline](#approved-m2cbuild-r2) | [Interrupted during tool preparation](#m2cbuild-r2). Two ignored scratch directories, no production changes. The coordinator edited only `docs/build-progress.md`. |
+| M2c / BUILD / r3 | restaurant_builder / 2026-12-18T08:50:28.8903671Z / APPROVE M2c.BUILD r3 | blocked | Independent TEST-REVIEW r16 passed. All 15 ordered reports matched. | [Proposal and baseline](#approved-m2cbuild-r3) | [Sender lock changed before restore](#m2cbuild-r3). Six additions, five builder edits, one lock edit of unknown origin and coordinator progress edits. No local cases ran. |
+| M2c / BUILD / r4 | restaurant_builder / 2026-12-18T09:22:29.1182608Z / APPROVE M2c.BUILD r4 | blocked | Independent TEST-REVIEW r16 passed. Both handoffs matched, including the 15 ordered reports. | [Proposal and baseline](#approved-m2cbuild-r4) | [Interrupted after handoff](#m2cbuild-r4). The coordinator edited only `docs/build-progress.md`. No observed service changes or new test results. |
+| M2c / BUILD / r5 | restaurant_builder / 2026-12-18T09:44:39.8181003Z / APPROVE M2c.BUILD r5 | blocked | Independent TEST-REVIEW r16 passed. Coordinator opening and handoff matched. | [Proposal and baseline](#approved-m2cbuild-r5) | [Builder handoff parser error](#m2cbuild-r5). Only the coordinator edited `docs/build-progress.md`. No restore request or product changes. |
+| M2c / BUILD / r6 | restaurant_builder / 2026-12-18T09:56:32.3649277Z / APPROVE M2c.BUILD r6 | blocked | Independent TEST-REVIEW r16 passed. Opening and both handoffs matched. | [Proposal and baseline](#approved-m2cbuild-r6) | [API restore watch expired](#m2cbuild-r6). The coordinator edited `docs/build-progress.md`. New ignored r6 scratch directories contained no files. No product or ledger changes observed. |
+| M2c / BUILD / r7 | restaurant_builder / 2026-12-18T10:10:08.9322500Z / APPROVE M2c.BUILD r7 | blocked | Independent TEST-REVIEW r16 passed. Opening and both handoffs matched. | [Proposal and baseline](#approved-m2cbuild-r7) | [Swagger metadata check exited 1](#m2cbuild-r7). The builder updated the API and worker locks. The coordinator edited `docs/build-progress.md`. No ledger changes or new test results. |
+| M2c / BUILD / r8 | restaurant_builder / coordinator opening 2026-12-18T10:45:05.2020611Z / APPROVE M2c.BUILD r8 | blocked | Independent TEST-REVIEW r16 passed. Opening inventory incomplete. | [Approved scope](#approved-m2cbuild-r8) | [Coordinator stopped before handoff](#m2cbuild-r8). Only the coordinator edited `docs/build-progress.md` to record the attempt. |
+| M2c / BUILD / r9 | restaurant_builder / 2026-12-18T10:57:09.0689068Z / APPROVE M2c.BUILD r9 | blocked | Independent TEST-REVIEW r16 passed. Coordinator opening and handoff matched. | [Approved scope](#approved-m2cbuild-r9) | [Builder handoff exited 1](#m2cbuild-r9). The coordinator edited only `docs/build-progress.md`. Zero builder changes or new test results. |
+| M2c / BUILD / r10 | restaurant_builder / 2026-12-18T12:03:57.4296723Z / APPROVE M2c.BUILD r10 | blocked | [Independent TEST-REVIEW r16](#m2ctest-review-r16) passed under [REVIEW-01](#review-01). | [Approved scope](#approved-m2cbuild-r10) | [Six additions and interrupted render request](#m2cbuild-r10). The coordinator edited only this file. |
+| M2c / BUILD / r11 | restaurant_builder / 2026-12-18T13:10:14.9451058Z / APPROVE M2c.BUILD r11 | blocked | [TEST-REVIEW r16](#m2ctest-review-r16) passed. [BUILD r10](#m2cbuild-r10) supplied the API role and Swagger site. | [Approved scope](#approved-m2cbuild-r11) | [Passing commands and incomplete comparison](#m2cbuild-r11). The coordinator edited only this file. |
+| M2c / BUILD / r12 | restaurant_builder / 2026-12-18T13:30:25.6936716Z / APPROVE M2c.BUILD r12 | blocked | [TEST-REVIEW r16](#m2ctest-review-r16) and [saved BUILD r11 evidence](#m2cbuild-r11) | [Approved scope](#approved-m2cbuild-r12) | [Comparison passed and closing inventory stopped](#m2cbuild-r12). The coordinator edited only this file. |
+| M2c / BUILD / r13 | restaurant_builder / 2026-12-18T13:43:39.8649652Z / APPROVE M2c.BUILD r13 | passed | [TEST-REVIEW r16](#m2ctest-review-r16), [BUILD r11](#m2cbuild-r11) and [BUILD r12](#m2cbuild-r12) | [Approved scope](#approved-m2cbuild-r13) | [Closing inventory passed](#m2cbuild-r13). The coordinator updated this log and 209 local results in docs/acceptance-ledger.md. |
+| M2c / M2c.REVIEW / r1 | restaurant_reviewer / 2026-12-18T14:03:54.9799989Z / APPROVE M2c.REVIEW r1 | blocked | BUILD r13 passed | [Approved M2c.REVIEW r1](#approved-m2creview-r1) | [Parameter extraction unresolved](#m2creview-r1). The coordinator edited only `docs/build-progress.md`. No reviewer changes, new reports or ledger edits. |
+| M2c / M2c.REVIEW / r2 | restaurant_reviewer / 2026-12-18T14:12:46.3494281Z / APPROVE M2c.REVIEW r2 | passed | BUILD r13 passed | [Approved M2c.REVIEW r2](#approved-m2creview-r2) | [Independent review passed](#m2creview-r2). Only the coordinator edited `docs/build-progress.md`. The reviewer produced ignored outputs and no source changes. |
+
+### Approved M2c.REVIEW r2
+
+The developer approved `APPROVE M2c.REVIEW r2` for `restaurant_reviewer` only. [TEST-REVIEW r16](#m2ctest-review-r16) and [BUILD r13](#m2cbuild-r13) passed. Resolve the [r1 extraction ambiguity](#m2creview-r1), finish independent inspection and replay once offline only if clear. The expected reviewer source diff is empty.
+
+The coordinator verified the opening inventory from `2026-12-18T14:11:58.0502049Z` to `2026-12-18T14:11:58.5861881Z`. Branch `main` tracked `origin/main` at `203312717eccdd23f067b094747284c1eb0d851b`. The ten unstaged edits and twelve untracked files matched the [r1 inventory](#approved-m2creview-r1). Nothing was staged. The r2 results directory was absent. The local NuGet source was present.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` (1,419,991 bytes) | `423FBDE313C73DA9813EF21EAE5C08033769AB1C1D8318143210284CDDE34419` |
+| `docs/acceptance-ledger.md` (188,283 bytes) | `81F28D8D05AE4BE1C9B641DBC457896514BC22D9FF3254F7BDF9E8D35FA99113` |
+| 48 service files including four locks | `62D8DC15D1D568ABF4C9742D5DC6FFA1A5997A92AB755FC2DF87CDE83F4CF752` |
+| 15 review inputs | `03CA74E739ECB8811DC3671A187E5CA8C39AB6E173873A826E773CFEBCBA1341` |
+| Eight cached tools and package files | `D4458497EE7F4CF897BFD700492F0F76A1C5A7EF2C681D38B5219ECD86F8DE77` |
+| Gateway and two retained reports | `6BABF455A4B00F8617F3C5BE752C5F0636B3DFFF288CC63CDA418077DE12C4F5` |
+
+Use [r13 ordinal hashing](#approved-m2cbuild-r13) and [r1 manifest membership, inventory, read commands and inspection scope](#approved-m2creview-r1). Set `$out = 'service/tests/Restaurant.Tests/TestResults/M2c.REVIEW-r2'`. Recheck at handoff and close. Check each exit. Reverse only the approval insertion in memory to verify the opening length and hash. Relay the exact approval and handoff length and hash.
+
+Replace the JSON-to-XML XPath comparison. From the root pipe an ASCII-only PowerShell here-string to `& .\service\obj\M2c.BUILD-r3\python\tools\python3.11.exe -I -B -S -`. Read UTF-8 JSON with the standard library in memory and reject duplicate members. First verify positive and negative controls for inherited, operation-level and referenced parameters, a query parameter, duplicate names within a scope, wrong case and missing or optional path declarations. Resolve local references, reject unresolved or cyclic ones and combine scopes by exact `(name, in)` with operation overrides.
+
+Inspect raw arrays and effective `id` for `GET /users/{id}/profile-image` in both documents and `id` plus `dishId` for the mapped DELETE. Compare all product operations with the eight contract tables and placeholders. Allow only the two documented location mappings. Check required string path parameters, exact query declarations and gateway OPTIONS separately. Print counts per document, sample locations and the first precise discrepancy. Failed controls, zero extraction on templated routes, ambiguity or mismatches must return nonzero and stop before replay.
+
+Compare implementation, new files, six tests and retained evidence with the [M2c plan](plans/M2c.md) and [209 cases](acceptance-ledger.md#m2c--gateway-and-functions). Apply [REVIEW-01](#review-01). Expect 69 operations across 51 paths, 41 Cognito, 28 NONE, 51 OPTIONS and 120 POST proxies to `api-handler:dev`. Check stage `develop`, pool, schemas, CIDR rejection without output mutation, CORS, 69 preflight probes with no product calls, proxy errors and attachment bytes. Check all three handlers, Linux targets and locks, 27/2/5 bindings, 13 tables, 14 indexes, scoped IAM, ownership, aliases, invoke declaration, worker mapping and Swagger UI 4.5.0. Use the plan's isolated fixtures and fixed clock. Report blockers with case, requirement, path, line, observed behavior and correction.
+
+Only if clear, run the [r1 Git Bash render and jq block](#approved-m2creview-r1) unchanged with cached tools, synthetic account `000000000000` in `us-west-2`, pool `us-west-2_example` and `192.0.2.10/32`. Require jq true and unchanged gateway bytes. Run once from the root.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --results-directory $out --logger 'trx;LogFileName=full.trx'
+Get-FileHash -LiteralPath "$out/full.trx" -Algorithm SHA256
+git @g check-ignore -- service/restaurant_oas_v3.json "$out/full.trx"
+```
+
+Require four clean builds and 773 passes with zero failures, skips or warnings. Allow recorded Git line-ending and VSTest temporary-directory notices. Use [r12 identity matching](#approved-m2cbuild-r12) against the fresh TRX, with r11 for comparison and r16 for identity only. Account for 361 earlier tests, 203 controls and 209 unique observations, including 161 full and 48 shortened names. Reject ambiguous matches and record results by ID.
+
+Allow only identical regeneration of the ignored gateway, four projects' bin and obj outputs, local CLI, test and Python caches, temporary fixtures with normal cleanup and fresh `$out/full.trx`. Only the coordinator edits this log for approval and results. Preserve r1, historical unknowns, deferred work and the ledger. Record UTC times, actual paths, exits, extraction evidence, findings, replay results, hashes, pending checks and next owner. Verify the final progress edit, status and whitespace.
+
+Stop on drift, extra paths, missing input, changed command, permission failure, interruption, ambiguous evidence or unexpected outcome. No retries, fixes, downloads, installs, manual cleanup, browser, AWS, delivery, publishing, commit, push or deployment. Effective permission stays with M8c.
+
+### Approved M2c.REVIEW r1
+
+The developer approved `APPROVE M2c.REVIEW r1` for `restaurant_reviewer` only. [TEST-REVIEW r16](#m2ctest-review-r16) passed. [BUILD r13](#m2cbuild-r13) passed with [r11 execution](#m2cbuild-r11) and [r12 comparison](#m2cbuild-r12). Inspect the implementation, tests, ledger and evidence independently. Run one offline replay only if inspection finds no blocker. Expect an empty reviewer source diff.
+
+The coordinator verified the opening inventory from `2026-12-18T14:03:04.6901438Z` to `2026-12-18T14:03:05.1734698Z`. Branch `main` tracked `origin/main` at `203312717eccdd23f067b094747284c1eb0d851b`. Nothing was staged. The ten unstaged edits and twelve untracked files matched the [r11 inventory](#approved-m2cbuild-r11) plus the coordinator's ledger edit. The review results directory was absent. The local package directory was present.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` (1,409,139 bytes) | `56C910931D35E585963FD9A86421672012FB06D93BB681C966FBFB57DE1E3454` |
+| `docs/acceptance-ledger.md` (188,283 bytes) | `81F28D8D05AE4BE1C9B641DBC457896514BC22D9FF3254F7BDF9E8D35FA99113` |
+| 48 service files including four locks | `62D8DC15D1D568ABF4C9742D5DC6FFA1A5997A92AB755FC2DF87CDE83F4CF752` |
+| 15 review inputs | `03CA74E739ECB8811DC3671A187E5CA8C39AB6E173873A826E773CFEBCBA1341` |
+| Eight cached tool and package files | `D4458497EE7F4CF897BFD700492F0F76A1C5A7EF2C681D38B5219ECD86F8DE77` |
+| Gateway and two retained reports from the [r13 opening table](#approved-m2cbuild-r13) | `6BABF455A4B00F8617F3C5BE752C5F0636B3DFFF288CC63CDA418077DE12C4F5` |
+
+Use [r13 ordinal manifest hashing](#approved-m2cbuild-r13). The 15 inputs are `AGENTS.md`, `.gitignore`, `global.json`, `.codex/agents/restaurant-reviewer.toml`, the propose-diff, restaurant-contract and restaurant-platform-proof skills, README, api-contract, platform, acceptance and experience under `docs/build-plan/` and the M2a, M2b and M2c plans. Under `service/obj/M2c.BUILD-r3/` include `jq.exe`, `python/tools/{python3.11,python3.11.exe,python311.dll}` and `package/{package.json,swagger-ui.css,swagger-ui-bundle.js,swagger-ui-standalone-preset.js}`.
+
+Repeat Git inventory and hashes at handoff and close. Reverse only the approval insertion in memory to verify the opening progress hash. Relay the exact approval and revised progress hash. Check each exit and inspect new files directly. Use Get-Item, Get-ChildItem, Get-FileHash with SHA-256, Get-Content with UTF8, Select-String, .NET SHA-256, ordinal maps, XML DOM and duplicate-aware JSON reads in memory.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+$service = git @g ls-files --cached --others --exclude-standard -- service
+git @g diff --check
+git @g diff -- service docs/acceptance-ledger.md docs/build-progress.md
+$out = 'service/tests/Restaurant.Tests/TestResults/M2c.REVIEW-r1'
+Test-Path -LiteralPath $out
+Test-Path -LiteralPath 'C:\Users\Admin\.nuget\packages' -PathType Container
+```
+
+Compare approved BUILD changes and six M2c test files with the [plan](plans/M2c.md), packet and [209 cases](acceptance-ledger.md#m2c--gateway-and-functions). Check the eight HTTP tables against the registry, public definition and rendered gateway with only the two documented location mappings. Check casing, parameters, duplicates, access, stage develop, pool, CIDRs including refusal without output mutation, error CORS and binary media. Require 69 operations across 51 paths, 41 Cognito, 28 NONE, 51 public OPTIONS and 120 POST proxy integrations to `api-handler:dev`.
+
+Trace 69 preflight probes before dispatch with zero product calls, proxy success and errors, attachment headers and CSV, PDF and XLS bytes. Use fresh synthetic fixtures and recording dependencies with `2030-01-07T10:00:00Z` where applicable. Expect no business writes, messages or mail. Check three handlers, Linux targets, package pins, locks, 27/2/5 environment bindings, 13 tables, 14 indexes, scoped IAM, aliases, invoke permission and the worker mapping with batch 10, window 0 and partial failures. Trace ownership and Swagger UI 4.5.0 asset identity, pages and relative URL.
+
+Apply [REVIEW-01](#review-01). Consolidate demonstrated blockers with case, requirement, path and line, observed behavior and correction. Defer speculative additions. If clear, run the following block once from the root with `C:\Program Files\Git\bin\bash.exe --noprofile --norc -c`. Use the synthetic account only, with no AWS profile or real credentials.
+
+```bash
+export PATH="$PWD/service/obj/M2c.BUILD-r3/python/tools:$PWD/service/obj/M2c.BUILD-r3:/usr/bin:$PATH"
+cd service &&
+AWS_REGION=us-west-2 TF_VAR_account_id=000000000000 POOL_ID=us-west-2_example \
+TEST_CIDRS='["192.0.2.10/32"]' python3.11 scripts/render-gateway.py &&
+jq -e '.info.title == "restaurant-backend-api" and (.paths | length) == 51' restaurant_oas_v3.json
+```
+
+Require jq true and unchanged gateway bytes. Run once from the repository root using the existing package source.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --results-directory $out --logger 'trx;LogFileName=full.trx'
+Get-FileHash -LiteralPath "$out/full.trx" -Algorithm SHA256
+git @g check-ignore -- service/restaurant_oas_v3.json "$out/full.trx"
+```
+
+Require zero exits, four clean builds and 773 passes with zero failures, skips or warnings. Allow known Git line-ending and VSTest temporary-directory notices. Use the [r12 comparison](#approved-m2cbuild-r12) with the fresh report for review outcomes, r11 for comparison and r16 for identity only. Resolve 161 full and 48 shortened names by source and execution identity, independent of order. Require 361 earlier tests, 203 controls and one pass for each of 209 unique IDs covering 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT, seven document, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER.
+
+Allow identical regeneration of the ignored gateway, four-project bin and obj outputs, local CLI, test and Python caches, isolated temporary fixtures with normal cleanup and fresh `$out/full.trx`. Preserve source, locks, retained evidence, ledger, past attempts and deferred work. Only the coordinator edits this log for approval and results. Report UTC times, paths, exits, warnings, hashes, case evidence, findings, pending checks and next owner. Verify the final progress edit, status and whitespace.
+
+Stop on drift, extra paths, missing input, changed command, permission failure, interruption, ambiguous evidence or unexpected outcome. No fixes, retries, downloads, installations, manual cleanup, browser, AWS, effective permission, redrive, delivery, publishing, commit, push or deployment actions. M7b, M7d, M7e and deployed evidence remain separate.
+
+### Approved M2c.BUILD r13
+
+The developer approved `APPROVE M2c.BUILD r13` for `restaurant_builder` only. Finish the interrupted closing inventory offline. Use the passing r11 executions, the r16 identity reference and the completed r12 comparison. The coordinator verified the baseline from `2026-12-18T13:42:59.4764587Z` to `2026-12-18T13:43:00.0133253Z`. Branch `main` tracked `origin/main` at `203312717eccdd23f067b094747284c1eb0d851b`. The nine unstaged edits and twelve untracked files matched the [r11 inventory](#approved-m2cbuild-r11). Nothing was staged.
+
+| Exact path | Opening bytes | Opening SHA-256 |
+|---|---:|---|
+| `docs/build-progress.md` | 1397910 | `4B785927F9304989535C64AFA1E3076BEAEC39A1306812A598C61C9962425650` |
+| `docs/acceptance-ledger.md` | 178669 | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| `service/restaurant_oas_v3.json` | 212290 | `F012B3D5CA1F551FF38CEF51B9E9FF2AC51B12E75417C0F4660DDC653E817081` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r11/full.trx` | 1108918 | `BFAC376194623D17A9B21D189559322B014F4472C65F0AA4A15E3DCDD9CFA1C6` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r16/cases.trx` | 1506494 | `91AFC6A8FF529C9FDFC6E7A67FF2DEEFFE52C934650710155CD5E305F81AE994` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | 1541 | `3D0BEDCE6275729BBF366639D94C9718699391162C5F5443A26949065201B435` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | 954 | `2F0BAF76D10D57EEB757CA15FBCC97AF4E022AD46AFE405F164AA860AD5D1A4D` |
+| `service/dnapp/lambdas/report-sender/packages.lock.json` | 701 | `F8B8124D4A6109D7DCB21E50DE8108C6939A0AE1A028B675536BAA45C1051E5C` |
+| `service/tests/Restaurant.Tests/packages.lock.json` | 9132 | `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E` |
+
+Retain [r11 manifest membership and hashing](#approved-m2cbuild-r11) and the [r12 manifest digests](#approved-m2cbuild-r12) for the 48 service files, 13 instruction, configuration and contract files and four cached tools. Sort repository-relative paths with forward slashes using `[Array]::Sort` and ordinal comparison. Compute SHA-256 over UTF-8 records of uppercase file SHA-256, two spaces, path and LF using `[Security.Cryptography.SHA256]::Create()`.
+
+Check the opening and closing inventories from the root with ordinary workspace permissions. Check each Git exit immediately. Populate ordinal dictionaries for lengths and hashes from the exact paths above. Only the coordinator's approval insertion may change the progress file before handoff. Relay the exact approval and new progress length and SHA-256. The builder checks those values at handoff and close.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+$service = git @g ls-files --cached --others --exclude-standard -- service
+foreach ($path in $bytes.Keys) {
+    $file = Get-Item -LiteralPath $path
+    if ($file.Length -ne $bytes[$path]) { throw "Size changed $path" }
+    $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+    if ($hash -cne $expectedHashes[$path]) { throw "Hash changed $path" }
+}
+```
+
+Read the saved results with `Get-Content -Encoding UTF8 -LiteralPath docs/build-progress.md`. Confirm 773 passes across 361 earlier tests, 203 controls and 209 unique permanent observations. Confirm the r12 comparison covered 69 operations on 51 paths, 41 Cognito, 28 NONE, 51 OPTIONS and 120 proxy integrations for the synthetic account `000000000000` in `us-west-2`. Stop on the first change, missing input, unexpected path, failed command, permission issue, discrepancy or interruption. No retry.
+
+The builder adds, edits and deletes no files. No downloads, installs, generated outputs, render, restore, build, tests, repeated case comparison, cleanup, review, browser or cloud activity, commit, push or deployment.
+
+The coordinator edits `docs/build-progress.md` at approval and outcome. Preserve earlier attempts and update the handoff, session attempts, approved scope, checks and open work. Record UTC times, actual paths, exits, warnings, hashes, case evidence, discrepancies and status under `### M2c.BUILD r13`. Only on verified success, edit `docs/acceptance-ledger.md` to mark 209 local M2c.TEST results passed and append the r13 evidence link. Preserve definitions, prior links and deployed fields.
+
+```diff
+-... | GatewayCorsTests.cs | Pending | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) |
++... | GatewayCorsTests.cs | Passed | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) · [BUILD r13](build-progress.md#m2cbuild-r13) |
+```
+
+Verify the document changes in memory. Run `git @g diff --check` and `git @g status --short --branch --untracked-files=all`. Expect only the ledger as a newly dirty path on success. Leave the ledger pending if closing verification fails. Keep historical unknowns, deferred work, M7b, M7d, M7e, effective permissions, browser and AWS checks separate. Independent M2c.REVIEW requires a separate proposal and approval.
+
+### Approved M2c.BUILD r12
+
+The developer approved `APPROVE M2c.BUILD r12` for `restaurant_builder` only. Complete the interrupted r11 evidence comparison and closing inventory offline. The coordinator verified the baseline from `2026-12-18T13:29:34.1118882Z` to `2026-12-18T13:29:34.7251472Z`. Branch `main` tracked `origin/main` at `203312717eccdd23f067b094747284c1eb0d851b`. Nothing was staged. The nine unstaged and twelve untracked files matched the [r11 inventory](#approved-m2cbuild-r11). The only expected change before the builder starts is this approval insertion. Relay the exact approval and new progress hash.
+
+| Input | Opening SHA-256 |
+|---|---|
+| docs/build-progress.md | `1A025C840DAD400171364B44D8FF64F4DC074D0988C7B1BC2824B3AE4D2FF4D1` |
+| docs/acceptance-ledger.md | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| 48 service files | `62D8DC15D1D568ABF4C9742D5DC6FFA1A5997A92AB755FC2DF87CDE83F4CF752` |
+| 13 instruction, configuration and contract files | `D4FBD1E91810693B7C58A4F7B50AA490289D91546E3522D4FBE732A4C4EFF5CD` |
+| Four cached tools | `40E4DA7D5664EA8340C9F1A5C6FABCB6703E9ED3DC1846CEC175CF26ED8574C9` |
+| service/restaurant_oas_v3.json (212,290 bytes) | `F012B3D5CA1F551FF38CEF51B9E9FF2AC51B12E75417C0F4660DDC653E817081` |
+| service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r11/full.trx (1,108,918 bytes) | `BFAC376194623D17A9B21D189559322B014F4472C65F0AA4A15E3DCDD9CFA1C6` |
+| service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r16/cases.trx (identity reference) | `91AFC6A8FF529C9FDFC6E7A67FF2DEEFFE52C934650710155CD5E305F81AE994` |
+| service/dnapp/lambdas/api-handler/packages.lock.json | `3D0BEDCE6275729BBF366639D94C9718699391162C5F5443A26949065201B435` |
+| service/dnapp/lambdas/reports-handler/packages.lock.json | `2F0BAF76D10D57EEB757CA15FBCC97AF4E022AD46AFE405F164AA860AD5D1A4D` |
+| service/dnapp/lambdas/report-sender/packages.lock.json | `F8B8124D4A6109D7DCB21E50DE8108C6939A0AE1A028B675536BAA45C1051E5C` |
+| service/tests/Restaurant.Tests/packages.lock.json | `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E` |
+
+Use ordinary workspace permissions from the root. Check each exit. Use `Get-Item -LiteralPath` and `Get-FileHash -LiteralPath … -Algorithm SHA256` for the table inputs. Retain the [r11 manifest membership and ordinal UTF-8 hashing procedure](#approved-m2cbuild-r11). Check the three saved evidence files before comparison. Repeat the inventory and hashes at close, before any ledger edit.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+$service = git @g ls-files --cached --others --exclude-standard -- service
+
+$t = 'service/tests/Restaurant.Tests'
+$r11 = [xml](Get-Content -Raw -Encoding UTF8 -LiteralPath "$t/TestResults/M2c.BUILD-r11/full.trx")
+$r16 = [xml](Get-Content -Raw -Encoding UTF8 -LiteralPath "$t/TestResults/M2c.TEST-REVIEW-r16/cases.trx")
+$ledger = Get-Content -Encoding UTF8 -LiteralPath 'docs/acceptance-ledger.md'
+$http = Get-Content -Encoding UTF8 -LiteralPath 'docs/build-plan/api-contract.md'
+$registry = Get-Content -Encoding UTF8 -LiteralPath 'service/dnapp/lambdas/api-handler/RouteRegistry.cs'
+$public = Get-Content -Raw -Encoding UTF8 -LiteralPath 'service/openapi.json'
+$gateway = Get-Content -Raw -Encoding UTF8 -LiteralPath 'service/restaurant_oas_v3.json'
+```
+
+Perform one comparison in PowerShell memory. Emit only UTC times, counts, hashes, case-group references and the first specific discrepancy. Keep report bodies inside PowerShell.
+
+1. Read GatewayContractTests.cs, GatewayCorsTests.cs, GatewayRendererTests.cs, LambdaManifestTests.cs, ApiRolePermissionTests.cs and SwaggerUiTests.cs under `$t` with `Get-Content -Encoding UTF8 -LiteralPath`. Build ordinal maps from the eight HTTP tables, first-column M2c.TEST ledger IDs, source methods, facts, inline data and generated rows. Derive ROUTE IDs from handler templates and OPTIONS and PREFLIGHT IDs from public paths. Apply only the two approved location mappings.
+2. Within each TRX join UnitTest.id and Execution.id to one result by testId and executionId. Check class, method, display name, outcome and counters. Across runs match testId, class, method and exact display name. Use only r16 first diagnostics and approved source rows to identify shortened IDs. Require the exact 50-character prefix, closing quote and `···` for 19 ROUTE, 14 OPTIONS and 15 PREFLIGHT names, alongside 161 full IDs. Never assign collisions by order or counts. Ignore runner echoes. Only r11 supplies BUILD outcomes.
+3. Require 773 definitions, executions and passes, zero failures, skips or warnings, 361 earlier tests, 203 controls and one pass per 209 permanent observations. Check 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT across 69 methods returning 200 before dispatch, seven document checks, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER. Trace CORS, error, download, CIDR rejection, handler, environment, role, Linux, partial batch and pinned asset assertions.
+4. Parse both JSON documents with the .NET JSON dictionary reader and XML DOM. Preserve case and reject duplicate members before indexing. Compare contract, registry, public and saved gateway method, path and access sets. Require 69 operations on 51 paths, 41 Cognito and 28 NONE, 51 additional unauthenticated OPTIONS with 200 and 120 aws_proxy POST integrations targeting api-handler:dev. Check path parameters, stage develop, title, header authorizer and pool, whole-API tester policy, PDF and Excel binary types and both gateway error CORS headers. Use synthetic account `000000000000`, region `us-west-2`, pool `us-west-2_example` and tester `192.0.2.10/32`.
+
+Stop on changed input, extra path, lock change, missing, duplicate, ambiguous or mismatched evidence, permission failure, unexpected result or interruption. No retry. The builder makes no edits, additions or deletions. No downloads, installs, generated files, render, restore, build, tests, cleanup, review, cloud or browser actions, commit, push or deployment.
+
+The coordinator edits docs/build-progress.md for this approval and the result under `### M2c.BUILD r13
+
+**Passed offline.** The builder completed the closing inventory. Every input to the [r12 comparison](#m2cbuild-r12) retained its approved hash. The [r11 executions](#m2cbuild-r11) supply the BUILD outcomes. The [r16 report](#m2ctest-review-r16) supplies identity evidence only.
+
+| UTC on 2026-12-18 | Exit | Observation |
+|---|---:|---|
+| 13:42:59.4764587–13:43:00.0133253 | 0 | The coordinator verified the [opening inventory](#approved-m2cbuild-r13), all three manifests and nine individual lengths and hashes. |
+| 13:43:39.8649652–13:43:40.0950017 | 0 | The coordinator recorded the approval. The progress file measured 1,403,369 bytes with SHA-256 `C8CA6296788FBFED0B354A31DB0C36A3FF23DDDF74A7F9E940A4E62E01231B5D`. |
+| 13:43:56.3684204–13:43:56.6550975 | 0 | The builder verified the handoff length and hash and read the approval and retained results. |
+| 13:44:38.2593169–13:44:38.8316926 | 0 | All three Git commands, three manifest comparisons and nine exact-path length and hash checks passed. |
+
+HEAD remained `203312717eccdd23f067b094747284c1eb0d851b` on `main` tracking `origin/main`. At builder close, Git showed the same nine unstaged edits and twelve untracked files with nothing staged. All 48 service files, 13 instruction, configuration and contract files and four cached tools matched their [manifest hashes](#approved-m2cbuild-r12). The ledger, both TRX reports, gateway and four locks matched the [r13 opening table](#approved-m2cbuild-r13). The gateway was 212,290 bytes and the API lock was 1,541 bytes. The progress file matched the handoff.
+
+All 773 r11 tests passed with zero failures, skips or warnings. The r12 comparison accounted for 361 earlier tests, 203 controls and 209 permanent observations with 161 full and 48 shortened names. Each [M2c case ID](acceptance-ledger.md#m2c--gateway-and-functions) matched one source case and one r11 pass. The `API-GW-*` groups covered 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT across 69 methods, seven document checks, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER. The synthetic gateway matched 69 operations across 51 paths, 41 Cognito, 28 NONE, 51 additional OPTIONS and 120 proxy integrations.
+
+The builder reported zero warnings, discrepancies, retries or file changes. No tests or case comparison ran again. The coordinator edited only `docs/build-progress.md` and `docs/acceptance-ledger.md`. At `2026-12-18T13:45:40.6836334Z`, the coordinator verified the 209 local result changes and evidence links in memory. Definitions, prior links and deployed fields were preserved. The updated ledger SHA-256 is `81F28D8D05AE4BE1C9B641DBC457896514BC22D9FF3254F7BDF9E8D35FA99113`. Independent review remains pending. No browser, cloud, commit, push or deployment action occurred.
+
+### M2c.BUILD r12`. Retain all attempts. Record actual paths, times, exits, warnings, hashes, case evidence, closing inventory, discrepancies and open work. On complete verified success only, edit the 209 local results and evidence links in docs/acceptance-ledger.md, preserving definitions, previous links and deployed fields.
+
+```diff
+-... | GatewayCorsTests.cs | Pending | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) |
++... | GatewayCorsTests.cs | Passed | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) · [BUILD r12](build-progress.md#m2cbuild-r12) |
+```
+
+Verify the document changes in memory and run `git @g diff --check` and `git @g status --short --branch --untracked-files=all`. If blocked, leave the ledger pending. If successful, the next separate proposal is independent M2c.REVIEW. Preserve unresolved historical outcomes, deferred fixtures and later M7b, M7d, M7e, effective-permission, AWS and browser checks.
+
+### Approved M2c.BUILD r11
+
+The developer approved `APPROVE M2c.BUILD r11` for `restaurant_builder` only. The coordinator checked the baseline from `2026-12-18T13:10:07.7108609Z` to `2026-12-18T13:10:08.1940044Z`. The branch was `main` at `203312717eccdd23f067b094747284c1eb0d851b`. Nothing was staged. The nine unstaged files were this log, three Lambda project files, their three locks and the API's Function.cs and RouteDispatcher.cs. The twelve untracked files were lambda_config.json and deployment_resources.json in each Lambda directory, service/scripts/render-gateway.py and the five Swagger files listed under [r10](#m2cbuild-r10).
+
+| Opening input | SHA-256 |
+|---|---|
+| docs/build-progress.md | `864E19756921DF86B64B5D93F2AE46AA6E6DD78F7D7C56DFADE1901A3B4365FF` |
+| 48 service files | `62D8DC15D1D568ABF4C9742D5DC6FFA1A5997A92AB755FC2DF87CDE83F4CF752` |
+| 13 instructions, configuration and contract files | `D4FBD1E91810693B7C58A4F7B50AA490289D91546E3522D4FBE732A4C4EFF5CD` |
+| Four cached tools | `40E4DA7D5664EA8340C9F1A5C6FABCB6703E9ED3DC1846CEC175CF26ED8574C9` |
+
+For each manifest, sort repository-relative paths with forward slashes in ordinal order. Hash UTF-8 records of uppercase file SHA-256, two spaces, path and LF. Use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` for `rev-parse HEAD`, `status --short --branch --untracked-files=all` and `ls-files --cached --others --exclude-standard -- service`. Use `Get-FileHash` for current files. The 13 files are AGENTS.md, .gitignore, global.json, the builder definition, the propose-diff, restaurant-contract and restaurant-platform-proof skills, README, api-contract, platform and acceptance under docs/build-plan, docs/plans/M2c.md and docs/acceptance-ledger.md. The cached files under service/obj/M2c.BUILD-r3 are jq.exe and python/tools/{python3.11,python3.11.exe,python311.dll}.
+
+The builder uses this handoff and checks that the gateway output and r11 results directory are absent with `Test-Path`. Use direct reads, excluding historical reports and progress tables. Run once from the repository root with ordinary workspace permissions using `C:\Program Files\Git\bin\bash.exe --noprofile --norc -c` for this block.
+
+```bash
+export PATH="$PWD/service/obj/M2c.BUILD-r3/python/tools:$PWD/service/obj/M2c.BUILD-r3:/usr/bin:$PATH"
+cd service &&
+AWS_REGION=us-west-2 TF_VAR_account_id=000000000000 POOL_ID=us-west-2_example \
+TEST_CIDRS='["192.0.2.10/32"]' python3.11 scripts/render-gateway.py &&
+jq -e '.info.title == "restaurant-backend-api" and (.paths | length) == 51' restaurant_oas_v3.json
+```
+
+Check each result before continuing. Run these commands separately at the root, retaining the test process PATH and project variable for each test.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+$tests = 'service/tests/Restaurant.Tests/Restaurant.Tests.csproj'
+dotnet test $tests --no-build --filter 'FullyQualifiedName~LambdaManifestTests.Api|FullyQualifiedName~.R18|FullyQualifiedName~.R19'
+dotnet test $tests --no-build --filter 'CaseId=API-GW-PREFLIGHT-REGISTER'
+dotnet test $tests --no-build --results-directory service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r11 --logger 'trx;LogFileName=full.trx'
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks diff --check
+```
+
+Reuse cached dependencies. Locked restore may contact configured NuGet sources for metadata or missing locked packages. Generate ignored service/restaurant_oas_v3.json, normal bin/ and obj/ outputs for four projects, Python bytecode caches, isolated temporary renderer fixtures with normal cleanup and the fresh full.trx above. Preserve implementation, tests, dependencies and all four locks. Omit individual restores, installations, new tool trees and manual deletions.
+
+Require jq true, a clean build, 203 passing controls, registration preflight 200 before dispatch and 773 passes with zero failures or skips. Read the fresh TRX with `Get-Content -Raw` and reconcile definitions and executions against approved source and IDs, resolving shortened names by method and source rows. Require 361 earlier tests, 203 controls and 209 permanent observations. Check 69 routes split 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights across 69 probes, seven document checks, ten CIDR cases, seven proxy cases, twelve function checks, worker mapping and Swagger.
+
+Recheck service and tool manifests, Git inventory and four lock hashes at close. Stop on changed input, extra path, lock change, failed or interrupted command, permission blockage or discrepancy. The coordinator records approval and results in docs/build-progress.md, preserving earlier attempts and reporting paths, UTC times, exits, warnings, counts and case evidence. Only on verified success, edit the 209 M2c local results and evidence in docs/acceptance-ledger.md as shown below. Preserve definitions and deployed fields.
+
+```diff
+-... | GatewayCorsTests.cs | Pending | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) |
++... | GatewayCorsTests.cs | Passed | Pending · browser preflight | [PLAN r1](build-progress.md#approved-m2cplan-r1) · [BUILD r11](build-progress.md#m2cbuild-r11) |
+```
+
+Unresolved observations stay pending. No retry, independent review, cloud or browser verification, commit, push or deployment is included.
+
+### Approved M2c.BUILD r10
+
+The developer approved `APPROVE M2c.BUILD r10` for `restaurant_builder` only. The coordinator checked the baseline once on `main` at `203312717eccdd23f067b094747284c1eb0d851b` with nine unstaged edits, six untracked files and no staged changes. All three Lambda locks include linux-x64. SHA-256 prefixes for the API, worker, sender and test locks are `3D0BEDCE6275`, `2F0BAF76D10D`, `F8B8124D4A61` and `00432D970FCA` respectively.
+
+For r10 and subsequent local steps, use current Git state and direct reads of relevant files. The builder uses the coordinator's baseline and checks its write targets. Never use progress tables as command inputs. Exclude historical scratch and reports unless consumed by the step. Define each step independently. Preserve implementation, approved tests, decisions, evidence, product acceptance, independent review and separate approvals.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` with Lambda trust for `api-handler-role` and only `api-handler-policy`. Scope logging, five pool operations, 13 table descriptions and per-table operations, 14 named index queries, Dishes batch reads, Orders PutItem, GroupReservations UpdateItem, catalog uploads under the dishes and locations image prefixes, profile reads and writes under `profile-img/user_*`, and queue lookup and send. Reports stays read-only.
+- Add `service/swagger-ui/index.html` and `error.html`. Identify `swagger-ui-dist@4.5.0` and use local assets, `#swagger-ui`, `./openapi.json`, both presets and `StandaloneLayout`. Exclude deployment URLs and the gateway document. Check the cached `dist.json` nested integrity and tarball, archive SHA-512 and package identity. Copy `swagger-ui.css`, `swagger-ui-bundle.js` and `swagger-ui-standalone-preset.js` from `service/obj/M2c.BUILD-r3/package/` with `Copy-Item -LiteralPath … -Destination …` and compare SHA-256.
+- Generate ignored `service/restaurant_oas_v3.json`, normal project `obj/` and `bin/` outputs, temporary renderer fixtures and the fresh full report below. Reuse cached dependencies. Preserve all four locks. No individual project restores, installations, new scratch tree or deletions.
+- The coordinator records approval and results here, including actual paths, warnings and pending work. On verified success, change only the 209 M2c local results from Pending to Passed and append the BUILD evidence link in `docs/acceptance-ledger.md`. Preserve deployed fields and case definitions.
+
+Run from the repository root in Git Bash. Check each exit before continuing.
+
+```bash
+export PATH="$PWD/service/obj/M2c.BUILD-r3/python/tools:$PWD/service/obj/M2c.BUILD-r3:$PATH"
+(
+  cd service &&
+  AWS_REGION=us-west-2 TF_VAR_account_id=000000000000 POOL_ID=us-west-2_example \
+  TEST_CIDRS='["192.0.2.10/32"]' python3.11 scripts/render-gateway.py &&
+  jq -e '.info.title == "restaurant-backend-api" and (.paths | length) == 51' restaurant_oas_v3.json
+)
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+tests=service/tests/Restaurant.Tests/Restaurant.Tests.csproj
+dotnet test "$tests" --no-build --filter 'FullyQualifiedName~LambdaManifestTests.Api|FullyQualifiedName~.R18|FullyQualifiedName~.R19'
+dotnet test "$tests" --no-build --filter 'CaseId=API-GW-PREFLIGHT-REGISTER'
+dotnet test "$tests" --no-build --results-directory service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r10 --logger 'trx;LogFileName=full.trx'
+git diff --check
+```
+
+Expect jq true, one locked solution restore, unchanged locks, a clean nonincremental build, 203 passing controls, registration preflight 200 before dispatch and 773 passes with zero failures or skips. Reconcile 361 earlier tests, 203 controls and 209 permanent observations from current approved tests and fresh results, including shortened names. Check 69 operations split 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights across 69 probes, CIDR validation, CORS, downloads, functions, worker mapping and Swagger. Leave unresolved observations pending. Stop on changed inputs, unexpected paths, failed or interrupted commands, lock changes or discrepancies. No retry, independent review, cloud action, commit, push or deployment is included.
+
+### Approved M2c.BUILD r9
+
+The developer approved `APPROVE M2c.BUILD r9` for `restaurant_builder` only. The coordinator verified the opening inventory from `2026-12-18T10:57:02.5433640Z` to `2026-12-18T10:57:09.0689068Z`. Preserve [TEST-REVIEW r16](#m2ctest-review-r16), [REVIEW-01](#review-01), the [M2c plan](plans/M2c.md), 203 controls and 209 permanent observations.
+
+#### R9 opening and handoff
+
+HEAD on main was `203312717eccdd23f067b094747284c1eb0d851b`. The opening progress SHA-256 was `F21E4310A6E29DDB3F8DD9636DEF433B8E2EC8867D643229C4AE11427CBE14CC`. The [14 service files and 53 tracked inputs](#r7-actual-changes), [plan, ledger, 44 fixed, 51 excluding two locks, six untracked files and r3 scratch](#opening-inventory-and-handoff) matched. Git found nine unstaged files including this log, six untracked and zero staged paths. All four locks and assets matched their hashes and UTC writes. Each Lambda lock diff added only the Linux target. All four assets had zero log entries. Preserve both validated candidates, three r7 restore event sequences with exit 0 and all previous attempts. The r3 sender writer and r4 and r6 restore outcomes remain unknown. The API role file, Swagger directory, render, r9 scratch and BUILD results directories were absent.
+
+Use the [r1 Git checks](#approved-m2cbuild-r1), [r6 parser protocol](#r6-opening-and-handoff) and [r2 ordinal comparisons](#opening-inventory-and-ordered-comparison) at opening, both handoffs and both closes. Parse each saved PowerShell body separately and record its SHA-256 before dispatching it unchanged. At each inventory both parties must reject reparse points, enumerate real roots with forced recursion, form separate typed directory and file arrays with `@(foreach (... in $entries) { ... })`, sort ordinally and compare exact names and counts. Iterate only actual files when hashing. Reject extras and missing names.
+
+| Scratch | Relative directories | Files |
+|---|---|---|
+| r2 | Only python | 0 |
+| r3 | 160 ordinal paths with LF including final LF, 6,869 UTF-8 bytes, SHA-256 `2BE0708524DE13EAD6B325AAE477D3E409299304730FE6536D97C31C09417286` | 1,802 matching the r4 inventory |
+| r6 | Only locks and python | 0 |
+| r7 | Only events, locks and python | Eight matching the r7 inventory, comprising API, worker and sender intents and JSONL files plus API and worker lock candidates |
+
+Remove only this section in memory to reproduce the opening progress digest. Use original lines 588–602 for the 15 independent expected rows. Relay the exact approval, replacement progress digest and 15 observed rows separately. Require ordinal path and row equality at each position, 1,989 bytes and SHA-256 `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. After full replay require and hash the one new r9 report separately, excluding only that exact path in memory.
+
+#### R9 production changes and checks
+
+Use [r8 archive and nested metadata checks](#r8-approved-baseline-and-checks) and [r8 production scope](#r8-proposed-changes-and-verification) with `service/obj/M2c.BUILD-r9` and `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r9/cases.trx`. Require SDK 10.0.404, all five retained hashes, jq checksum, both Swagger 4.5.0 identities, separate dist.integrity and dist.tarball checks, 1,773 safe Python and 22 Swagger members. Use the [r4 tar and copy commands](#serial-lock-verification-and-production-changes) with fresh python and events directories. Compare all 1,775 Python files including aliases. Verify Python 3.11.9 and jq-1.8.1. No fresh tool or Swagger downloads.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` with Lambda trust and scoped API role and policy per LambdaManifestTests.cs lines 682–768. Leave aggregate writes to the worker.
+- Add `service/swagger-ui/index.html` with local CSS, both scripts, both presets, StandaloneLayout and `./openapi.json`. Add English `service/swagger-ui/error.html` linking to `./index.html`. Use apply_patch for these three authored files.
+- Copy `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` from the r3 package to `service/swagger-ui/` with Copy-Item. Compare all five pairs by SHA-256.
+
+Run the [r1 render, jq, build and test commands](#commands-and-expected-results) once using r9 paths. Use synthetic account `000000000000`, region `us-west-2`, pool `us-west-2_example`, tester `192.0.2.10/32`, alias `dev`, stage `develop`, recording dependencies and fixed UTC fixtures. Omit the three project restores. Use [r7 restore observation](#r7-restore-observation) for the locked solution restore alone. Create only fresh solution.intent and solution.jsonl markers, use one elevated request, an independent coordinator watch and the 60-second launch limit. Recheck locks, assets, retained candidates and events. No lock writes or new candidates.
+
+Require jq true, clean restore and build, 203 focused passes, anonymous OPTIONS /register returning 200 before dispatch, absent output directory before full replay and 773 passes without failures or skips. Match all r16 identities including 48 shortened names, 361 earlier tests and 209 permanent cases. Require 69 operations, 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and the remaining plan observations.
+
+Allow only pinned NuGet dependencies, runtime packs, metadata and caches, ignored r9 tools, bytecode and events, ignored `service/restaurant_oas_v3.json`, four projects' obj and bin/Debug/net10.0 outputs, temporary fixtures, runner files and the declared TRX. The coordinator records approval, handoff, actual paths, times, hashes, warnings, results, discrepancies and open work here. Update only observed local M2c results and evidence in `docs/acceptance-ledger.md` after builder close. Keep all definitions, remote and unreached results and earlier attempts intact.
+
+Stop on drift, extra paths, unsafe inputs, concurrent changes, permission failure, timeout, interruption, scope or command change or unexpected results. Preserve partial evidence. No deletions, persistent installation, lifecycle scripts, changes to tests, contracts, public OpenAPI, registry, table manifest, business logic or Terraform, AWS actions, sends, fixes, retries, review, commit, push or deployment.
+
+### Approved M2c.BUILD r8
+
+The developer approved `APPROVE M2c.BUILD r8` for `restaurant_builder` only. This entry records the approved proposal after the stop. The coordinator did not relay approval. Preserve [TEST-REVIEW r16](#m2ctest-review-r16), [REVIEW-01](#review-01), the [M2c plan](plans/M2c.md), all 203 controls and 209 permanent observations. The previous replay had 567 passes and 206 expected pre-implementation failures.
+
+#### R8 approved baseline and checks
+
+Use the [r1 inventory](#approved-m2cbuild-r1), [r6 parser protocol](#r6-opening-and-handoff) and [r2 ordinal comparison](#opening-inventory-and-ordered-comparison) at opening, both handoffs and both closes. Parse each saved PowerShell body separately and record its SHA-256 before dispatching it unchanged. Check HEAD `203312717eccdd23f067b094747284c1eb0d851b`, nine unstaged and six untracked files, nothing staged, the [14 existing service changes](#r7-actual-changes), plan, ledger, lock and asset hashes and UTC writes, retained scratch, candidates, events and absent destinations. Preserve all prior inputs. The opening progress SHA-256 was `87080CC419FD31C864D558841810F1FF7BCFB8EE296D1B9BE8B8F1650A2D8D4B`.
+
+After a successful opening, insert only the approval section, verify the opening digest by removing the insertion in memory and relay the exact approval, replacement digest and 15 observed rows separately. Use original lines 547–561. Require ordinal path and row equality, 1,989 bytes and `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. After replay require and hash the sole new r8 report separately before excluding its exact path in memory.
+
+The builder's proposal inspection found the two fields under `dist` in the retained metadata. Both nested values matched. Under r8, run `dotnet --version` once for SDK 10.0.404. Verify [r3 archive provenance and all five hashes](#handoff-and-tool-preparation), jq checksum, identity of both documents as `swagger-ui-dist@4.5.0` and each field separately, with the following in-memory change. Compute `$integrity` from the tarball SHA-512.
+
+```diff
+- if ($pkg.name -cne 'swagger-ui-dist' -or $pkg.version -cne '4.5.0' -or $dist.integrity -cne $integrity -or $dist.tarball -cne 'https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-4.5.0.tgz') { throw 'metadata' }
++ if ($meta.name -cne 'swagger-ui-dist') { throw 'metadata name' }
++ if ($meta.version -cne '4.5.0') { throw 'metadata version' }
++ if ($pkg.name -cne 'swagger-ui-dist') { throw 'package name' }
++ if ($pkg.version -cne '4.5.0') { throw 'package version' }
++ if ($meta.dist.integrity -cne $integrity) { throw 'dist.integrity' }
++ if ($meta.dist.tarball -cne 'https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-4.5.0.tgz') { throw 'dist.tarball' }
+```
+
+Use the [r4 archive listing, extraction and copy commands](#serial-lock-verification-and-production-changes) with `$w = 'service/obj/M2c.BUILD-r8'` and `New-Item -ItemType Directory -Path $w,"$w/python","$w/events"`. Require 1,773 safe Python and 22 Swagger members. Compare all 1,775 Python files including aliases to r3. Verify process-local Python 3.11.9 and jq-1.8.1. No fresh tool or Swagger downloads.
+
+#### R8 proposed changes and verification
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` via apply_patch. Declare Lambda trust, api-handler-role and api-handler-policy with scoped log access, five Cognito operations, 13 tables, 14 explicit GSI queries, Dishes batch reads, underlying Orders and GroupReservations writes, catalog puts, profile reads and puts, queue lookup and send per LambdaManifestTests.cs lines 682–768. Use planned resource placeholders. Leave Reports aggregate writes with the worker.
+- Add `service/swagger-ui/index.html` and `service/swagger-ui/error.html` via apply_patch. Identify swagger-ui-dist@4.5.0, load local CSS and both scripts, initialize `SwaggerUIBundle({url:"./openapi.json",dom_id:"#swagger-ui",presets:[SwaggerUIBundle.presets.apis,SwaggerUIStandalonePreset],layout:"StandaloneLayout"})` and link the English error page to `./index.html`. Embed no deployment URL.
+- Add `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` using `Copy-Item -LiteralPath "$r3/package/$name" -Destination "service/swagger-ui/$name"` once each. Compare each source and destination SHA-256.
+
+Run the [r1 Git Bash render, jq and PowerShell commands](#commands-and-expected-results) once using M2c.BUILD-r8 in PATH and results. Omit all three individual restores. Apply the [r7 restore observation procedure](#r7-restore-observation) to the locked solution restore alone, with fresh r8 solution intent and event files, one elevated call, the independent coordinator watch and the 60-second launch limit. Recheck all locks, assets, retained candidates and events. Allow no lock writes or new candidates.
+
+Use synthetic account `000000000000`, region `us-west-2`, pool `us-west-2_example`, tester `192.0.2.10/32`, alias `dev`, stage `develop`, recording dependencies and fixed UTC fixtures. Require jq true, clean restore and build, 203 focused passes, unauthenticated OPTIONS /register returning 200 before dispatch, absent results directory and 773 passes without failures or skips. Match all r16 identities, including 48 shortened names, 361 earlier tests and 209 permanent cases. Require 69 operations, 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and all remaining plan observations.
+
+Allow only pinned NuGet dependencies, runtime packs, metadata and caches, ignored r8 tools, bytecode and events, ignored `service/restaurant_oas_v3.json`, four projects' obj and bin/Debug/net10.0 outputs, temporary fixtures, runner files and `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r8/cases.trx`. Only the coordinator records the approval, handoff, actual changes, times, hashes, warnings, results and open work here. Update only observed local M2c results and evidence in `docs/acceptance-ledger.md` after builder close. Retain all definitions and previous attempts.
+
+Stop on drift, extra paths, unsafe input, concurrency, permission failure, timeout, interruption, scope or command change or unexpected result. Preserve partial evidence. No deletions, persistent installation, lifecycle scripts, test, contract, public OpenAPI, registry, table manifest, business or Terraform changes, live credentials, sends, AWS actions, fixes, retries, independent review, commit, push or deployment.
+
+### Approved M2c.BUILD r7
+
+The developer approved `APPROVE M2c.BUILD r7` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) accepted TEST r19 under [REVIEW-01](#review-01). Preserve the [M2c plan](plans/M2c.md), 203 controls and 209 permanent observations. The last full replay had 567 passes and 206 expected pre-implementation failures. Read-only reconciliation found no visible late restore effects. The r4 and r6 restore outcomes and r3 sender lock writer remain unknown.
+
+#### R7 opening and handoff
+
+The coordinator opening ran on main from `2026-12-18T10:10:03.7936347Z` to `2026-12-18T10:10:08.9322500Z` and exited 0. HEAD was `203312717eccdd23f067b094747284c1eb0d851b`. Nothing was staged. Seven unstaged and six untracked files comprised this log and the [12 partial service files](#files-at-close). All 12 hashes and UTC writes matched. The opening progress SHA-256 was `FAC36C1888D8958425357EC030978F8EC656465BFB68F87E97C65ADA5E8E6F4C`.
+
+The [r4 inventory](#opening-inventory-and-handoff) matched for the plan, ledger, 53 tracked, 44 fixed, 51 excluding API and worker locks, six untracked, 1,802 r3 scratch files and 15 TRXs. The [four locks](#serial-lock-verification-and-production-changes), [assets and UTC writes](#m2cbuild-r4) and [five downloads](#handoff-and-tool-preparation) matched. Only the sender lock and assets have a Linux target. The r2 scratch held only empty `python/`, r6 only empty `locks/` and `python/`. No reparse points, candidates, API role, Swagger directory, render, r4/r5/r7 scratch or r1 through r7 BUILD results directories were present.
+
+Adopt [r6 opening and handoff](#r6-opening-and-handoff) with r7 destinations and this baseline. Include r6 scratch at every inventory. Preserve the separate parser call, SHA-256 and exact saved PowerShell source for every dispatch. Removing only this insertion in memory must reproduce the opening digest. Compare the [15 ordered rows](#opening-inventory-and-ordered-comparison) from verified original lines 491–505 by position at opening, both handoffs and both closes. Require 1,989 bytes and `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. Relay the exact approval, replacement progress hash and 15 observed rows separately. After replay separately require and hash the sole new `M2c.BUILD-r7/cases.trx` before excluding its exact path in memory.
+
+#### R7 restore observation
+
+Use the [r5 restore commands and two-handle write procedure](#r5-restore-procedure) with `$w = 'service/obj/M2c.BUILD-r7'`. Require SDK 10.0.404 separately. Create `$w`, `locks/`, `python/` and `events/` once. Run the isolated API and worker restores and locked sender restore serially. Run the locked solution restore after render and jq. For each of api, worker, sender and solution follow these steps.
+
+1. Preparse the hidden ProcessStartInfo wrapper. Announce command, digest, name and UTC intent. Start the coordinator's 60-second watch on receipt. Create a fresh `$w/events/<name>.intent` containing UTC time using `[IO.File]::Open` with CreateNew. Refuse launch at age 60 seconds or later, including a late grant.
+2. Submit exactly one elevated NuGet call with specific justification and no persistent permission rule. Start the tool promise before yielding the invocation timestamp, relay it while pending and resume the same cell. Record client invocation separately from permission and server acknowledgment. Leave submission unconfirmed if blocked before yield.
+3. On wrapper entry append UTC `entered` to `$w/events/<name>.jsonl` using AppendAllText. Recheck all real locks and assets, candidates, prior events and intent age immediately before launch. Disable shell execution, use no new window and hide the window. After Process.Start record `started`, PID and process UTC start. After waiting record `exited`, UTC finish and exit. Forward output and exit. Record wrapper failure stage and error where possible. Exclude credentials and environment contents.
+4. The coordinator independently reads events using Test-Path and Get-Content with literal paths and UTF-8. Require PID and UTC start or actual process output or result to establish launch. Use 10-second yields, polls at most 15 seconds apart, pending status by 30 seconds and 30-second running updates. At 60 seconds without launch or result, stop and interrupt an unresponsive builder. Reconcile again at close. Preserve markers and unknowns. No automatic resubmission or assumption of cancellation.
+
+```js
+const pending = tools.exec_command(request)
+text({ event: "exec_command invoked", name, utc: new Date().toISOString() })
+await yield_control()
+text(await pending)
+```
+
+Compare all lock and asset hashes and UTC writes before and after each restore, including after permission. Allow only the corresponding candidate and project obj outputs during individual restores, plus declared events and NuGet caches. Verify both candidates, original pins, versions, content hashes and resolved Linux packages before writing either adjacent lock. Use the r5 exclusive recheck, write, flush and verification procedure. Edit only `service/dnapp/lambdas/api-handler/packages.lock.json` and `service/dnapp/lambdas/reports-handler/packages.lock.json` from validated candidates. Preserve sender and test lock bytes. Locked solution restore must leave all four locks unchanged. The only permitted change in each edited lock follows.
+
+```diff
+-    }
++    },
++    "net10.0/linux-x64": {}
+   }
+ }
+```
+
+#### R7 production changes and evidence
+
+Keep the 12 partial service files intact. Recheck r3 signed archive provenance, five hashes, jq checksum, Swagger metadata, SHA-512, package identity and safe paths. Use the [r4 archive listing, Python extraction and alias and jq copy commands](#serial-lock-verification-and-production-changes) with r7 destination, omitting directory creation already done. Compare every Python file to r3. Verify alias bytes and process-local resolution of Python 3.11.9 and jq-1.8.1. No fresh tool or Swagger downloads.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` via apply_patch with Lambda trust, api-handler-role and api-handler-policy, scoped logs, five pool operations, 13 table descriptions and per-table operations, all 14 explicit index queries, Dishes batch reads, underlying order and group writes, catalog puts, profile reads and puts, queue lookup and send per LambdaManifestTests.cs lines 682–768. Use planned account, region and resource placeholders.
+- Add `service/swagger-ui/index.html` and `service/swagger-ui/error.html` via apply_patch. Identify swagger-ui-dist@4.5.0, load local CSS and both scripts, initialize `SwaggerUIBundle({url:"./openapi.json",dom_id:"#swagger-ui",presets:[SwaggerUIBundle.presets.apis,SwaggerUIStandalonePreset],layout:"StandaloneLayout"})` and link the English error page back to `./index.html`. Embed no deployment URL.
+- Add `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` via `Copy-Item -LiteralPath "$r3/package/$name" -Destination "service/swagger-ui/$name"` once each. Compare source and destination SHA-256.
+
+Run the [r1 Git Bash render, jq and PowerShell commands](#commands-and-expected-results) from locked solution restore through whitespace once, substituting M2c.BUILD-r7 in PATH and results. The three individual restores above replace their r1 counterparts. Use synthetic account `000000000000`, `us-west-2`, `us-west-2_example`, `192.0.2.10/32`, alias dev, stage develop, fresh fixtures, recording dependencies and fixed UTC clock. Require jq true, clean locked restore, nonincremental build with zero warnings or errors, 203 focused passes, unauthenticated OPTIONS /register returning 200 before dispatch, absent results directory before full replay and 773 passes with zero failures or skips. Match r16 by test ID and ordinal display name, including 48 shortened names, 361 earlier tests and 209 permanent IDs. Verify 69 routes, 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and all remaining plan observations.
+
+Allow only pinned NuGet dependency, runtime pack and metadata fetches and caches, r7 scratch including candidates, events and bytecode, ignored `service/restaurant_oas_v3.json`, four projects' obj and bin/Debug/net10.0 outputs, temporary fixtures, runner files and `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r7/cases.trx`. Syndicate retains backend bindings and Terraform retains shared infrastructure and the private browser origin.
+
+Only the coordinator inserts approval and records actual paths, times, handoffs, parser and restore evidence, hashes, warnings, exits, case results and open work after close. Update only observed local M2c result and evidence cells in `docs/acceptance-ledger.md` after builder close. Preserve definitions, unreached and deployed results, previous attempts, unresolved review r11, deferred work, effective permissions, live AWS and browser evidence, M7b/M7d cross-year checks and M7e feature successes.
+
+Stop on drift, concurrency, extra paths, unsafe input, permission failure, timeout, interruption, command or scope change or unexpected result. Preserve partial outputs. No deletions, persistent installation, lifecycle scripts, test, contract, public OpenAPI, registry, table manifest, Terraform or business changes, live credentials, stored records, sends, AWS effects, fixes, retries, independent review, commit, push or deployment.
+
+### Approved M2c.BUILD r6
+
+The developer approved `APPROVE M2c.BUILD r6` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) accepted TEST r19 under [REVIEW-01](#review-01). Retain the [M2c plan](plans/M2c.md), 209 permanent observations, 203 controls and all previous attempts. The pre-implementation replay had 567 passes and 206 expected failures. The r3 sender lock writer and r4 restore dispatch remain unknown. The [r5 parser failure](#m2cbuild-r5) ran no script statements.
+
+#### R6 opening and handoff
+
+The coordinator opening ran from `2026-12-18T09:56:27.3455606Z` to `2026-12-18T09:56:32.3649277Z` and exited 0. HEAD on main was `203312717eccdd23f067b094747284c1eb0d851b`. Nothing was staged. Seven unstaged and six untracked files comprised this log and the [12 partial service files](#files-at-close). The opening progress SHA-256 was `66EFAFA8F21991884F0B1BC940F69C6DCBD147FCD0EE328EEC85AC4F53ED6FFB`. The [r4 inventory](#opening-inventory-and-handoff) matched for the plan, ledger, 53 tracked, 44 fixed, 51 excluding API and worker locks, six untracked, 1,802 r3 scratch files and 15 TRXs. The [four locks](#serial-lock-verification-and-production-changes), [resolved assets](#m2cbuild-r4) and [five downloads](#handoff-and-tool-preparation) matched. Only the sender lock and assets have a Linux target. The r2 scratch held only empty `python/`. Neither tree had reparse points. The API role, Swagger directory, render, r4–r6 scratch and r2–r6 BUILD results directories were absent.
+
+Build each PowerShell body once from literal text and concatenation. No JavaScript replacement strings, regular expression insertion, TRX source interpolation or generated scripts. Before each dispatch, including both handoffs and closes, pass the saved source to a separate read-only parser call as one single-quoted literal using `"'" + source.split("'").join("''") + "'"`. Record SHA-256 and parser result. Report line, column and message on error. Dispatch the unchanged saved source only after exit 0 and zero errors. Never execute the parser AST. Stop on any parse, transport or source mismatch.
+
+```powershell
+$tokens = $errors = $null
+$null = [System.Management.Automation.Language.Parser]::ParseInput(
+    $source, [ref]$tokens, [ref]$errors)
+$sha = [Security.Cryptography.SHA256]::Create()
+[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($source))).Replace('-','')
+$sha.Dispose()
+if ($errors.Count) {
+    $errors | ForEach-Object { $_.Extent.StartLineNumber; $_.Extent.StartColumnNumber; $_.Message }
+    exit 1
+}
+```
+
+Use the [r1 inventory](#approved-m2cbuild-r1) and [r2 ordinal protocol](#opening-inventory-and-ordered-comparison) at coordinator opening, both handoffs and both closes. Include `git @g ls-files --others --exclude-standard`, `git @g diff -- service/dnapp/lambdas/report-sender/packages.lock.json`, forced recursive scratch inventories, locks, assets, UTC writes, in-memory JSON/XML checks, destination checks and `git @g check-ignore -- service/obj/M2c.BUILD-r6/ service/restaurant_oas_v3.json service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r6/cases.trx`. Removing only this insertion in memory must reproduce the opening digest. Read the expected rows from original lines 438–452 of the verified text. Relay exact approval, replacement digest and all 15 observed rows separately as data. The builder checks every path and row independently against the approved array and compares its emitted rows to the coordinator array by position before writing. Require 1,989 bytes and SHA-256 `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. Exclude nothing at opening or handoff. After replay separately require and hash the one new r6 TRX, excluding only that exact path in memory. Report both inventories and the first difference on disagreement.
+
+#### R6 restores and production changes
+
+Adopt the [r5 restore procedure](#r5-restore-procedure) with `$w = 'service/obj/M2c.BUILD-r6'` and no other command changes. Require SDK 10.0.404 separately. After parse validation announce each restore with UTC intent immediately before one elevated NuGet submission. The coordinator starts the 60-second watch on receipt. Record submission, permission state, actual launch with PID and UTC start, output, finish and exit independently. Use the specified hidden ProcessStartInfo, 10-second yields, polls at most 15 seconds apart, a pending report by 30 seconds and 30-second running updates. Interrupt an unresponsive builder without launch evidence or a result by 60 seconds. Preserve unknown outcomes without inferring cancellation. No resubmission.
+
+Check four real lock and asset hashes and UTC writes before and after each restore, including after permission before launch. Permit only the respective candidate and project obj outputs for individual restores. Validate both isolated candidates for unchanged pins, versions, content hashes and resolved Linux packages before editing either `service/dnapp/lambdas/api-handler/packages.lock.json` or `service/dnapp/lambdas/reports-handler/packages.lock.json`. Use the exclusive two-handle recheck and write procedure in r5. Preserve sender and test locks. Stop on any concurrent change. The only permitted change in each edited lock follows.
+
+```diff
+-    }
++    },
++    "net10.0/linux-x64": {}
+   }
+ }
+```
+
+Keep all 12 partial service files intact. Recheck r3 signed archive provenance, five hashes, jq checksum, Swagger metadata, SHA-512, package identity and safe paths. Use the [r4 archive listing, Python extraction and alias and jq copy commands](#serial-lock-verification-and-production-changes) with r6 destination, omitting directory creation already done above. Match every Python file to r3 and verify alias bytes and process-local resolution of Python 3.11.9 and jq-1.8.1. No fresh tool or Swagger downloads.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` via apply_patch with Lambda trust, api-handler-role and api-handler-policy, account and region placeholders, scoped logging, five pool operations, 13 table descriptions and per-table operations, all 14 explicit index queries, Dishes batch reads, underlying order and group writes, catalog puts, profile reads and puts, queue lookup and send per LambdaManifestTests.cs lines 682–768.
+- Add `service/swagger-ui/index.html` and `error.html` via apply_patch. Identify swagger-ui-dist@4.5.0, load local CSS and both scripts, initialize `SwaggerUIBundle({url:"./openapi.json",dom_id:"#swagger-ui",presets:[SwaggerUIBundle.presets.apis,SwaggerUIStandalonePreset],layout:"StandaloneLayout"})` and provide an English error page linking to `./index.html`. Embed no deployment URL.
+- Add `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` using `Copy-Item -LiteralPath "$r3/package/$name" -Destination "service/swagger-ui/$name"` once per file. Compare each source and destination SHA-256.
+
+Run the [r1 Git Bash render, jq and PowerShell commands](#commands-and-expected-results) from locked solution restore through whitespace once, substituting M2c.BUILD-r6 in PATH and results. The three project restores above replace the original three. Keep the synthetic fixtures, recording dependencies, dev alias, develop stage and fixed UTC clock. Require jq true, clean locked restore with unchanged locks, clean nonincremental build, 203 focused passes, registration 200 before dispatch, absent results directory before full replay, and 773 passes with zero failures or skips. Match all r16 identities by testId and ordinal display name, including 48 shortened names, 361 earlier tests and 209 permanent IDs. Require 69 operations, 41 Cognito, 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and the remaining plan observations.
+
+Allow only NuGet pinned dependency, runtime pack and metadata fetches and caches, r6 scratch and bytecode, ignored service/restaurant_oas_v3.json, four projects' obj and bin/Debug/net10.0 outputs, temporary fixtures, runner files and `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r6/cases.trx`.
+
+Only the coordinator inserts this approval and records actual paths, times, handoffs, parser and launch observations, hashes, warnings, exits, case evidence and open work after close. Update only observed local M2c results and evidence in `docs/acceptance-ledger.md` after builder close. Retain definitions, deployed and unreached results, historical review r11, deferred work and later checks. Stop on drift, extra paths, unsafe input, concurrency, permission failure, timeouts, interruptions, changed scope or command, or unexpected results. Preserve evidence. No deletions, test edits, contract, public OpenAPI, registry, table manifest, Terraform or business changes, persistent installation, lifecycle scripts, AWS or browser actions, fixes, retries, review, commit, push or deployment.
+
+### Approved M2c.BUILD r5
+
+The developer approved `APPROVE M2c.BUILD r5` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) passed for TEST r19 under [REVIEW-01](#review-01). Preserve the [M2c plan](plans/M2c.md), 209 permanent observations, 203 controls, previous attempts and [r4 uncertainty](#m2cbuild-r4).
+
+#### Opening inventory and r5 handoff
+
+The coordinator checked the opening inventory from `2026-12-18T09:44:34.0826112Z` to `2026-12-18T09:44:39.8181003Z`. Exit 0. HEAD was `203312717eccdd23f067b094747284c1eb0d851b`. The seven unstaged and six untracked files comprised this log and the [12 partial service paths](#files-at-close). Nothing was staged. The whitespace check passed with the existing LF-to-CRLF notices on progress, Function.cs and RouteDispatcher.cs.
+
+Progress before this insertion had SHA-256 `99EA3F80AF96B2FDE7DBE85DD3A285820A2D506153C0E052DB5140536A347041`. All other [r4 input hashes](#opening-inventory-and-handoff) matched, including the plan, ledger, 53 tracked, 44 fixed, 51 excluding API and worker locks, six untracked, 1,802 r3 scratch files and 15 TRXs. The [four locks](#serial-lock-verification-and-production-changes) and [resolved assets](#m2cbuild-r4) matched by hash and last write. Only the sender already had a Linux target. Its lock writer remains unknown. Preserve r2 with only empty `python/` and r3 with its five verified downloads. No API role, Swagger directory, rendered gateway, r4 or r5 scratch or r2 through r5 BUILD results existed.
+
+Repeat the [r1 inventory](#approved-m2cbuild-r1), untracked and forced scratch inventories, locks, assets, destination and ignore checks and [r2 ordinal comparisons](#opening-inventory-and-ordered-comparison) at both handoffs and closes. Removing only this insertion in memory must reproduce the opening progress digest. Relay the exact approval, replacement digest and all 15 observed rows. The builder compares each position against both lists before writing. Exclude no TRXs at handoff. At close after replay hash the sole additional r5 TRX separately and exclude only its exact path in memory. Report both inventories and first discrepancy on mismatch.
+
+#### R5 restore procedure
+
+Run once from the repository root. Report SDK 10.0.404 separately. Before each restore including the solution, send the coordinator the command and UTC intent. Start a 60-second watch on receipt. Submit one elevated tool call per restore with a specific NuGet justification and no persistent permission rule. Record UTC submission, visible permission state, launch and completion separately. Use an in-memory PowerShell ProcessStartInfo for dotnet.exe with shell execution disabled, no new window and hidden window style. After permission, recheck all four real locks and assets before launch. Report PID and UTC start, output, finish and exit. Use 10-second command yields, polls at most 15 seconds apart and pending status by 30 seconds. Without launch evidence or a result by 60 seconds, stop the wait and interrupt an unresponsive builder. Record unknowns without inferring cancellation. Report a confirmed running process every 30 seconds through exit.
+
+```powershell
+dotnet --version
+$r3 = 'service/obj/M2c.BUILD-r3'
+$w = 'service/obj/M2c.BUILD-r5'
+New-Item -ItemType Directory -Path $w,"$w/locks","$w/python"
+$apiLock = [IO.Path]::GetFullPath("$w/locks/api.packages.lock.json")
+$workerLock = [IO.Path]::GetFullPath("$w/locks/worker.packages.lock.json")
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --disable-parallel --lock-file-path "$apiLock"
+dotnet restore service/dnapp/lambdas/reports-handler/ReportsHandler.csproj --force-evaluate --disable-parallel --lock-file-path "$workerLock"
+dotnet restore service/dnapp/lambdas/report-sender/ReportSender.csproj --locked-mode --force --disable-parallel
+```
+
+Check all four real locks and assets before and after each restore. Permit each project's obj outputs and named candidate only during individual restores. Require unchanged pins, versions, content hashes, resolved Linux packages and only `"net10.0/linux-x64": {}` added under dependencies. After validating both candidates, open both adjacent API and worker `packages.lock.json` files exclusively with Open, ReadWrite and None. Rehash through both handles before either write and recheck sender and test locks. Rewind, write the candidate bytes, set length, flush, verify and close. Record hashes and differences. Preserve any concurrent change or interrupted partial result. Stop even on an expected external Linux addition. Locked solution restore may update all four obj trees with unchanged locks.
+
+#### R5 production changes and evidence
+
+Keep the existing 12 service paths intact. Recheck the [r3 archive provenance](#handoff-and-tool-preparation), all five hashes, jq checksum, Swagger metadata, SHA-512 and package identity. Reject unsafe paths and reparse points. Use the [r4 archive listing, extraction and copy commands](#serial-lock-verification-and-production-changes) with r5 as destination, omitting directory creation already done above. Compare each Python file to r3. Verify both aliases and jq bytes and resolve Python 3.11.9 and jq-1.8.1 on process PATH only.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` via apply_patch with Lambda trust, api-handler-role and api-handler-policy, scoped logging, five pool actions, 13 table descriptions and per-table operations, 14 explicit index queries, Dishes batch reads, underlying order and group writes, catalog puts, profile gets and puts, queue lookup and send per LambdaManifestTests.cs and the plan.
+- Add `service/swagger-ui/index.html` and `error.html` via apply_patch with swagger-ui-dist@4.5.0, local CSS and scripts, both presets, StandaloneLayout, #swagger-ui, ./openapi.json and an English error page linking back. Embed no deployment URL.
+- Copy `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` using `Copy-Item -LiteralPath "$r3/package/$name" -Destination "service/swagger-ui/$name"`. Compare source and destination SHA-256.
+
+Run the [r1 Git Bash render and jq block and PowerShell checks](#commands-and-expected-results) from locked solution restore through whitespace once with M2c.BUILD-r5 in PATH and results. Retain the r1 synthetic fixtures, fixed clock and recording dependencies. Require exits 0, jq true, a clean build, 203 focused passes, registration 200 before dispatch, absent output directory before full replay, and 773 passes without failures or skips. Match all r16 identities including 48 shortened names, 361 earlier tests, 203 controls and 209 permanent IDs. Require 69 routes, 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and the remaining plan observations.
+
+Allow only pinned NuGet dependency, runtime pack and metadata downloads, caches, r5 scratch and bytecode, ignored service/restaurant_oas_v3.json, four projects' obj and bin/Debug/net10.0 outputs, temporary fixtures, runner files and `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r5/cases.trx`. No persistent installation or lifecycle scripts.
+
+Only the coordinator inserts this approval and records actual paths, times, handoff, results, warnings, hashes, case evidence, discrepancies and open work after close. Update only observed local M2c results and evidence in `docs/acceptance-ledger.md` after builder close. Retain definitions, deployed and unreached results, historical r11, deferred work and later checks. Stop on drift, concurrent writes, unexpected paths, unsafe content, permission failure, timeouts, interruption, scope or command changes or unexpected results. Preserve partial outputs. No deletions, tests or contract edits, public OpenAPI, registry, table manifest, Terraform or business changes, cloud or browser actions, fixes, retries, review, commit, push or deployment.
+
+### Approved M2c.BUILD r4
+
+The developer approved `APPROVE M2c.BUILD r4` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) passed for TEST r19 under [REVIEW-01](#review-01). Keep the [M2c plan](plans/M2c.md), 209 permanent observations, 203 controls and all previous attempts. The pre-implementation replay had 567 passes and 206 expected failures.
+
+#### Opening inventory and handoff
+
+The coordinator checked the baseline from `2026-12-18T09:22:24.4310039Z` to `2026-12-18T09:22:29.1182608Z`. Exit 0. HEAD on main was `203312717eccdd23f067b094747284c1eb0d851b`. The seven unstaged and six untracked files included this log and all [12 service paths at r3 close](#files-at-close), each at the recorded hash. Nothing was staged. Git gave LF-to-CRLF notices for this log, Function.cs and RouteDispatcher.cs.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` before this insertion | `0B785987D7D39C47A7582CF5A590462ADCB549D0A6BA50D4731927BE33805FA6` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| 53 inputs in r1 Git order | `319CEBF2C134A3D81023AD7E689DCC70771453A39A76B0545EFDC0B755D515EB` |
+| 44 fixed r1 inputs | `F2C9990136DE88C3C05DA1E13C114DDA04F09CFDF577F74F9EF18A10C2B1B777` |
+| 51 tracked inputs excluding API and worker locks | `CE38AB0EE5FAFA71E40551B73252158EDC15C18E4166D499A57469F8B21E8A22` |
+| Six prior untracked paths in Git order | `CC5152EC2971F0280EFFA7DC44FC94F037942B32120323C5A28AABBB7381539B` |
+| 1,802 r3 scratch files in ordinal path order | `E68FCD1D345978A9313CB81B7EFEB3CDB940BDA42E6A544BBC7F974E2C5D3571` |
+| 15 retained TRXs, 1,989 bytes | `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` |
+
+The r2 scratch contained only empty `python/`. The five r3 downloads matched. Both trees were free of reparse points. The API role, Swagger directory, gateway output, r4 scratch and r2 through r4 BUILD results directories were absent. Git ignores the r4 scratch, render and TRX.
+
+Adopt the [r1 inventory commands and encoding](#approved-m2cbuild-r1) and [r2 literal array and ordinal protocol](#opening-inventory-and-ordered-comparison). Include `git @g ls-files --others --exclude-standard` and recursive forced scratch inventories. Repeat at both handoffs and both closes. Remove only this approval section in memory to reproduce the opening progress digest. Relay the exact approval, replacement hash and 15 observed rows. The builder compares every position against both inventories before writing. Exclude nothing at opening or handoff. After replay separately require and hash the one new `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r4/cases.trx`. Exclude only that exact path in memory. Report both inventories and first difference on mismatch.
+
+#### Serial lock verification and production changes
+
+Keep the 12 partial service files, test lock and both older scratch trees unchanged. The sender lock gained only `"net10.0/linux-x64": {}` during r3. Its writer remains unknown. Preserve its bytes and verify resolved assets. Opening hashes for the four `packages.lock.json` files follow.
+
+| Project | SHA-256 |
+|---|---|
+| API | `EF8978D83DE948C5D01100A0764EBD07EC0BB808298348A6802B37046C1695FF` |
+| Worker | `C4FF7ADAC5164733AF75072E87608367E4981BFB1CFD922263E07C3A9767977B` |
+| Sender | `F8B8124D4A6109D7DCB21E50DE8108C6939A0AE1A028B675536BAA45C1051E5C` |
+| Tests | `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E` |
+
+Run once in order after handoff. Require SDK 10.0.404. Record all four lock hashes, UTC last-write times and corresponding `obj/project.assets.json` metadata before and after each restore. Generate only the empty Linux entry above in each applicable API and worker lock during its own restore. Stop on any other lock change. Preserve it without adopting or resetting it. Check direct pins, content hashes, Linux keys and resolved assets. Timestamps alone cannot identify the writer.
+
+```powershell
+dotnet --version
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate
+dotnet restore service/dnapp/lambdas/reports-handler/ReportsHandler.csproj --force-evaluate
+dotnet restore service/dnapp/lambdas/report-sender/ReportSender.csproj --locked-mode --force
+```
+
+Recheck [r3 archive provenance](#m2cbuild-r3), five hashes, jq checksum, Swagger integrity, safe paths and package identity. Use the [r3 permission, timing and interruption rules](#approved-m2cbuild-r3) for necessary NuGet access. Allow pinned package, runtime and metadata fetches. No tool or Swagger downloads, persistent installation or lifecycle scripts.
+
+```powershell
+$r3 = 'service/obj/M2c.BUILD-r3'
+$w = 'service/obj/M2c.BUILD-r4'
+tar.exe -tf "$r3/python.3.11.9.nupkg"
+tar.exe -tf "$r3/swagger.tgz"
+New-Item -ItemType Directory -Path $w,"$w/python"
+tar.exe -xf "$r3/python.3.11.9.nupkg" -C "$w/python"
+Copy-Item -LiteralPath "$w/python/tools/python.exe" -Destination "$w/python/tools/python3.11.exe"
+Copy-Item -LiteralPath "$w/python/tools/python.exe" -Destination "$w/python/tools/python3.11"
+Copy-Item -LiteralPath "$r3/jq.exe" -Destination "$w/jq.exe"
+```
+
+Compare every r4 Python file by relative path and hash to r3 before use. Verify aliases, jq and process-local resolution of Python 3.11.9 and jq-1.8.1. Use `apply_patch` for the first three additions below. No deletions.
+
+- Add `service/dnapp/lambdas/api-handler/deployment_resources.json` with Lambda trust, `api-handler-role` and `api-handler-policy`. Scope log and stream access, five pool actions, 13 table descriptions and per-table operations, 14 explicit index queries, Dishes batch reads, underlying order and group writes, catalog puts, profile gets and puts, queue lookup and send per `LambdaManifestTests.cs` and the plan. Use account and region placeholders.
+- Add `service/swagger-ui/index.html` identifying swagger-ui-dist@4.5.0, loading local CSS and scripts, both presets, StandaloneLayout and `./openapi.json` in `#swagger-ui`. Add English `error.html` linking back. Embed no deployment URL.
+- Copy `swagger-ui.css`, `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js`, `LICENSE` and `NOTICE` using `Copy-Item -LiteralPath "$r3/package/<name>" -Destination "service/swagger-ui/<name>"`. Compare each source and destination SHA-256. No separate JS license files shipped.
+
+#### Local checks and coordinator scope
+
+Run the [r1 Git Bash render and jq block](#commands-and-expected-results) and the PowerShell commands from locked solution restore through the whitespace check once, substituting `M2c.BUILD-r4` in process PATH and results. Retain the r1 synthetic account, region, pool, CIDR, dev alias, develop stage, fixed clock and recording stubs. Allow r4 scratch and bytecode, ignored render, four projects' obj and Debug build outputs, NuGet caches, temporary fixtures, runner files and one r4 TRX.
+
+Expect zero exits, jq true, clean build, 203 focused passes, registration 200 before dispatch, absent output directory before full replay and 773 passes without failures or skips. Match all r16 identities, including 48 shortened names, 361 earlier tests and 209 permanent IDs. Check 69 routes, 41 Cognito and 28 NONE, 51 OPTIONS, 120 integrations, 51 preflights covering 69 requests without dispatch and the remaining [plan observations](plans/M2c.md#scope-and-evidence).
+
+Only the coordinator inserts this approval and records handoff, results, times, paths, warnings, hashes, case evidence, discrepancies and open work after close. Update only observed local M2c results and evidence in `docs/acceptance-ledger.md` after builder close. Retain definitions, deployed and unreached results, historical r11, deferred work and prior attempts. Stop on drift, extra paths, unsafe inputs, interruptions, permission failures, timeouts, command or scope changes and unexpected results. Preserve partial outputs. No test, contract, public OpenAPI, registry, table manifest, Terraform, business, cloud or browser edits. No fixes, retries, review, commit, push or deployment.
+
+### Approved M2c.BUILD r3
+
+The developer approved `APPROVE M2c.BUILD r3` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) independently passed TEST r19 under [REVIEW-01](#review-01). Preserve the [M2c plan](plans/M2c.md), 209 permanent observations, 203 controls and all previous attempts. The last full replay recorded 567 passes and 206 expected pre-implementation failures.
+
+#### Opening inventory and recovery
+
+The coordinator checked the baseline from `2026-12-18T08:50:28.0578696Z` to `2026-12-18T08:50:28.8903671Z`. HEAD was `203312717eccdd23f067b094747284c1eb0d851b`. Only `docs/build-progress.md` had unstaged changes. Nothing was staged or untracked. The Git checks passed with the existing LF-to-CRLF notice for progress.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `0EDA1958FC2013F67D1BFC30F582764B0B0D99F29C730B7B229611143E7FC9E5` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| `docs/plans/M2c.md` | `3EBEDD2213FE6429C17C439FBB969F74BA06D1688971C10240DB73716F44146C` |
+| 53 inputs in r1 Git order | `14537797641DE2D98D0FEB7FF6E35205FB2924BD3324903380EC019969B60439` |
+| 44 fixed inputs | `F2C9990136DE88C3C05DA1E13C114DDA04F09CFDF577F74F9EF18A10C2B1B777` |
+| 15 retained TRXs, 1,989 bytes | `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` |
+
+Both proposal inventories and the opening check matched each of the [15 literal r2 rows](#approved-m2cbuild-r2) in order. All 11 r3 destinations were absent. Git ignores the proposed scratch directory, render and TRX. The r2 results directory was absent. The only entry under ignored `service/obj/M2c.BUILD-r2/` was the empty `python/` directory. Dispatch and completion of the r2 download remain unknown. Preserve this state, reuse nothing and stop on change.
+
+Adopt the [r1 inventory commands](#approved-m2cbuild-r1) and the [r2 literal array, ordinal checks, handoff and closing protocol](#approved-m2cbuild-r2) with `M2c.BUILD-r3` as the new output name. Also run `Get-ChildItem -LiteralPath service/obj/M2c.BUILD-r2 -Force -Recurse` at opening, handoff and close. Exclude no TRXs at opening or handoff. Removing this insertion alone in memory must restore the opening progress digest. Relay the exact approval, replacement progress hash and 15 observed rows. The builder independently compares all positions against both inventories before creating scratch. At both closes after full replay, require and hash the one additional `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r3/cases.trx` separately. Exclude only that exact path in memory. Report both inventories and the first difference on mismatch.
+
+#### Implementation and bounded tool preparation
+
+Incorporate the [r1 production scope](#production-scope) and [r2 sample hunks](#production-changes-and-checks-after-agreement). Use `apply_patch` for authored files. Add the renderer, six Lambda configuration and role files, Swagger pages, pinned local assets and shipped notices. Edit the API entry point and dispatcher and the three Lambda projects. Regenerate the three adjacent locks for Linux while preserving direct pins and the test lock. No deletions.
+
+Use the [r1 tool and asset URL table and validation commands](#temporary-tools-and-assets) and [r1 check commands and output groups](#commands-and-expected-results) with `M2c.BUILD-r3` in working, PATH and output references. PowerShell resolved curl, tar and dotnet. Python 3.11 and jq were unavailable by the required names. Create new ignored `service/obj/M2c.BUILD-r3/` and `python/`. Replace the download invocation with this command once per destination and URL in table order.
+
+```powershell
+curl.exe --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 120 --retry 0 --output <destination> --write-out 'HTTP %{http_code} bytes %{size_download} seconds %{time_total}' <URL>
+```
+
+Request `require_escalated` directly for each of the five individual network commands with a file and source justification and no persistent permission rule. Request necessary network access for NuGet verification and restores at invocation. Record UTC submission, observable permission state, launch evidence, exit, size and hashes separately. Use short tool yields and 15-second polls. Report pending status by 30 seconds. If no launch or result is observable within 60 seconds of a permission request, end that wait, report unknown dispatch and stop. This safeguard depends on the tool returning control. Curl limits a running transfer to 120 seconds. Preserve partial files. No repeat request, fallback or automatic retry.
+
+Verify signed Python 3.11.9, jq 1.8.1 release SHA-256, npm metadata and tarball SHA-512, safe paths and package identity before use. Verify extracted copies, process-local interpreter aliases and versions. Record provenance only after comparison. No machine installation, persistent PATH changes or lifecycle scripts.
+
+#### Checks and coordinator scope
+
+Run the synthetic Git Bash render and jq check, three project restores, locked solution restore, nonincremental build, focused controls, isolated registration, absent-results check and full TRX replay once. Expect zero exits, jq true, zero warnings and errors, registration 200 before dispatch and 773 passes with zero failures or skips. Match all r16 identities including 48 shortened names, 361 earlier tests, 203 controls and 209 M2c IDs. Preserve the approved fixtures, fixed clock and recording stubs. Keep the synthetic account `000000000000`, region `us-west-2`, pool `us-west-2_example`, CIDR `192.0.2.10/32` and alias `dev`.
+
+Apply the [r1 limits](#coordinator-and-limits). The coordinator alone inserts this approval and records the result, handoff, actual paths, times, exits, warnings, hashes, case evidence and open work after close. Update only observed local M2c result and evidence cells in `docs/acceptance-ledger.md` after builder close. Retain definitions, deployed results, pending observations, historical r11, deferred work and prior attempts. Stop on drift, unsafe inputs, extra paths, permission failure, timeouts, interruption, scope or command changes or unexpected results. No test edits, contract, public definition, registry, table manifest, Terraform or cloud changes. No fixes, retries, review, commit, push or deployment.
+
+### Approved M2c.BUILD r2
+
+The developer approved `APPROVE M2c.BUILD r2` for `restaurant_builder` only. Preserve [TEST-REVIEW r16](#m2ctest-review-r16), [REVIEW-01](#review-01), the [M2c plan](plans/M2c.md), all 209 permanent cases, 203 controls and earlier attempts. The last full run had 567 passes and 206 expected pre-implementation failures.
+
+#### Opening inventory and ordered comparison
+
+The coordinator checked the working tree from `2026-12-17T18:41:04.0621790Z` to `2026-12-17T18:41:04.7387961Z`. HEAD was `203312717eccdd23f067b094747284c1eb0d851b`. Only `docs/build-progress.md` had unstaged changes. Nothing was staged or untracked. The renderer, rendered output, six function metadata paths, Swagger directory and r2 scratch and results directories were absent. The render, scratch and results paths are ignored. The Git checks exited 0 with the existing progress LF-to-CRLF notice.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `E2F8851CC6749EA10452968A7681CDAD248A16D480D0FA728DD1B7274029F8E2` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| 53 inputs in r1 Git order | `14537797641DE2D98D0FEB7FF6E35205FB2924BD3324903380EC019969B60439` |
+| 44 fixed inputs excluding eight edited service files and ledger | `F2C9990136DE88C3C05DA1E13C114DDA04F09CFDF577F74F9EF18A10C2B1B777` |
+| 15 retained TRXs, 1,989 bytes | `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` |
+
+Both proposal inventories and the coordinator opening matched these rows. The [r1 discrepancy](#m2cbuild-r1) has no recorded builder rows to establish its cause. Use the following literal ordered array for `$expected`, one line per entry without line terminators.
+
+```text
+91AFC6A8FF529C9FDFC6E7A67FF2DEEFFE52C934650710155CD5E305F81AE994  service/tests/Restaurant.Tests/TestResults/M2c.TEST-REVIEW-r16/cases.trx
+242A642694A7BC3218A863FDC08C0A71FF00EF67081D698154198A1620DE5948  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r10/cases.trx
+093D820FDEB5005E1C1FAA3639F0F6C8DB6514CD8CFB5D0490985CFDA42FDCFC  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r11/cases.trx
+36BCA7F477F6B00AB03D2083ED3F10BEFFD722FC8D92B9965B232A64120CC177  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r12/cases.trx
+A76A4F30E579D69B77D6E1A3B3B9F8C65BF546EE83F94F9991938B007A245FD6  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r13/cases.trx
+D3A859A54544B6C3BCB3528CAF9D4F5C788143D1FAF1F3221B4EB2FF93C39E53  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r16/cases.trx
+9F808B6BD53D1BC27871F67CF70B09FB8149B3BF543FE51BF038AAABBFF65E40  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r16/initial.trx
+ACC643FB6A2E481695587AA5128D124187B9F298E7F864D837B53D487F04CF0E  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r18/cases.trx
+B73AFD2BE8BC89EA810E23F248AF5E035A884F111DCFD955EF0EFD0566BADFF6  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r18/initial.trx
+76FDB9704F23C4DFFD12608DDE0521CDB10A77E7FCDD2CA959F0245229353EC7  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r19/cases.trx
+769E1F1195B313863A3B6923967D310B33FE7B0ED41BD13C48747A1BE3646279  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r19/initial.trx
+599F632716DAFFA9AC1CC1B1EB4DB5364785D9A72068E154B10D4E2EE78E15CE  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r6/cases.trx
+E447B93A71F7ACEBF87615E4BC4ACFBF7AD3771537E135BC80FC108D9104EB6E  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r7/cases.trx
+85D6F3C7D9542BC5DE9B2E8C63ADBE2096B01590A336F971945033D6C368320A  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r8/cases.trx
+393ADBE2DABD600FEE975AE2CFFB714FCAFB1F70D5792C118D837C59687773B3  service/tests/Restaurant.Tests/TestResults/M2c.TEST-r9/cases.trx
+```
+
+Use the [r1 Git and input inventory commands](#approved-m2cbuild-r1) with r2 paths. Repeat after inserting this approval. Removing only this insertion in memory must restore the opening progress digest. Relay the exact approval, replacement progress hash and ordered observed rows. At builder handoff independently read every file and also require 15 coordinator rows and ordinal equality between each observed row and the coordinator row at the same position.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$root = (Get-Location).Path + '\'
+$dir = 'service/tests/Restaurant.Tests/TestResults'
+[string[]]$paths = @(Get-ChildItem -LiteralPath $dir -Filter '*.trx' -Recurse -File -Force |
+    ForEach-Object { $_.FullName.Substring($root.Length).Replace('\','/') })
+[Array]::Sort($paths,[StringComparer]::Ordinal)
+if ($paths.Length -ne 15 -or $expected.Length -ne 15) { throw 'TRX inventory count mismatch' }
+[string[]]$rows = @(foreach ($path in $paths) {
+    (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToUpperInvariant() + '  ' + $path
+})
+$rows
+for ($i=0; $i -lt 15; $i++) {
+    if (-not [string]::Equals($paths[$i],$expected[$i].Substring(66),[StringComparison]::Ordinal) -or
+        -not [string]::Equals($rows[$i],$expected[$i],[StringComparison]::Ordinal)) {
+        throw "Row $($i+1) expected $($expected[$i]) observed $($rows[$i])"
+    }
+}
+$bytes = [Text.Encoding]::UTF8.GetBytes(($rows -join "`n") + "`n")
+$sha = [Security.Cryptography.SHA256]::Create()
+$digest = [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','')
+$sha.Dispose()
+if ($bytes.Length -ne 1989 -or $digest -cne '15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7') {
+    throw "TRX encoding or digest mismatch $($bytes.Length) $digest"
+}
+```
+
+Stop before downloads, scratch creation or implementation on any missing, extra, duplicate, reordered, unreadable or changed entry, serialization discrepancy, aggregate mismatch, input drift or interruption. Report both inventories and the first difference. No exclusions at opening or handoff. At builder and coordinator close repeat the comparison. After a full replay require exactly one additional path, `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r2/cases.trx`. Check its hash separately and remove only that exact ordinal path in memory. On earlier stop record actual outputs and preserve them.
+
+#### Production changes and checks after agreement
+
+Incorporate the [r1 production scope](#production-scope), [tools and downloads](#temporary-tools-and-assets), [exact commands and expected results](#commands-and-expected-results) and [coordinator limits](#coordinator-and-limits) in full. Replace `M2c.BUILD-r1` with `M2c.BUILD-r2` in working, PATH and output references. Only the opening baseline and TRX protocol change as above.
+
+Use `apply_patch` for authored files. Add the renderer, six Lambda configuration and role files and local Swagger pages and pinned assets with shipped notices. Edit the API entry point and dispatcher and all three Lambda projects. Regenerate the three adjacent Lambda locks with the Linux graph. Preserve direct pins, test lock, tests, contracts, public OpenAPI, registry and table manifest. No deletions.
+
+Representative changes to `Function.cs`, `RouteDispatcher.cs` and the three project files follow.
+
+```diff
+-    public Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
++    public async Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
+     {
+-        return dispatch(request, context);
++        var response = RouteDispatcher.Preflight(request) ?? await dispatch(request, context);
++        return WithCors(response);
+     }
+
++    internal static APIGatewayProxyResponse? Preflight(APIGatewayProxyRequest request)
++    {
++        if (!string.Equals(request.HttpMethod, "OPTIONS", StringComparison.OrdinalIgnoreCase)) return null;
++        // Match supported registry methods for this path and return the preflight or 404.
++    }
+
+     <TargetFramework>net10.0</TargetFramework>
++    <RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>
+```
+
+Use process-local tools in ignored `service/obj/M2c.BUILD-r2/`. Run the declared downloads, validation, synthetic render, jq, restores, build and test commands once. Expect zero exits, jq true, zero warnings and errors, registration 200 and 773 passes with zero failures or skips. Match 361 earlier tests, 203 controls and 209 permanent IDs against r16 including 48 shortened names.
+
+Only the coordinator inserts this approval and records closing evidence, UTC times, comparisons, actual paths, exits, warnings, results, open work and next action in this file. After builder close update only observed local M2c results and evidence in `docs/acceptance-ledger.md`. Preserve unresolved review r11, deferred work and pending observations. Stop for unexpected results, interruption, unsafe inputs, extra paths or scope changes. No fixes, retries, independent review, cloud actions, commit, push or deployment under this approval.
+
+### Approved M2c.BUILD r1
+
+The developer approved `APPROVE M2c.BUILD r1` for `restaurant_builder` only. [TEST-REVIEW r16](#m2ctest-review-r16) independently approved [TEST r19](#m2ctest-r19) under [REVIEW-01](#review-01). Follow the [M2c plan](plans/M2c.md) with all [209 permanent cases](acceptance-ledger.md#m2c--gateway-and-functions) and 203 controls unchanged. The last full run had 567 passes and 206 expected pre-implementation failures.
+
+#### Opening inventory
+
+The coordinator checked the baseline from `2026-12-17T18:31:36.3189990Z` to `2026-12-17T18:31:37.0534637Z`. HEAD on main was `203312717eccdd23f067b094747284c1eb0d851b`. There were no staged, unstaged or untracked paths. The renderer, rendered output, six function metadata files, Swagger directory, scratch directory and results directory were absent. The render, scratch and results paths are ignored.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `2E51A7113370AAE46047262EC32DDBFED79BCA1408D019DB2D3F7299C5D1B68A` |
+| `docs/acceptance-ledger.md` | `0870351C9FF594D1D78FFE36E8CD5467FE887EF29670400F60349BAC93D60E22` |
+| 53 inputs in Git order | `14537797641DE2D98D0FEB7FF6E35205FB2924BD3324903380EC019969B60439` |
+| 44 fixed inputs excluding eight edited service files and ledger | `F2C9990136DE88C3C05DA1E13C114DDA04F09CFDF577F74F9EF18A10C2B1B777` |
+| 15 retained TRXs in ordinal path order | `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` |
+
+Repeat at handoff and close from the repository root. Hash UTF-8 rows of uppercase SHA-256, two spaces, repository-relative path and LF. Use `Get-FileHash -Algorithm SHA256`, .NET SHA-256, `Test-Path`, `Get-Content -Encoding UTF8`, `Select-String`, `Get-ChildItem`, scoped Git diffs, ignore checks and in-memory XML and JSON comparisons. Removing this insertion in memory must restore the opening progress hash. Relay the exact approval and replacement hash and keep it through builder close.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @g rev-parse HEAD
+git @g status --porcelain=v1 --untracked-files=all
+git @g ls-files -- .gitignore AGENTS.md .codex/agents/restaurant-builder.toml .agents/skills/propose-diff/SKILL.md .agents/skills/restaurant-contract/SKILL.md .agents/skills/restaurant-platform-proof/SKILL.md global.json "docs/build-plan/*.md" "docs/plans/*.md" docs/acceptance-ledger.md service
+git @g diff --check
+```
+
+#### Production scope
+
+Use `apply_patch` for authored files. No deletions.
+
+- Add `service/scripts/render-gateway.py`. Preserve the public definition, security, guest casing and two location mappings. Reject duplicates and invalid tester inputs before writing, including either /0. Canonicalize IPv4 and IPv6 with prefixes. Keep absent and sentinel outputs unchanged on refusal. Require 69 operations, 41 Cognito and 28 NONE, 51 public OPTIONS with required string path parameters, 120 POST proxy integrations to `api-handler:dev`, stage `develop`, pool authorizer with Authorization identity source, whole-API tester policy, PDF/XLS binary media and 4XX/5XX CORS.
+- Edit `service/dnapp/lambdas/api-handler/Function.cs` and `RouteDispatcher.cs`. Make FunctionHandler async and use registry-based Preflight before dispatch. Preserve unknown-path 404, domain and generic errors. Apply one origin header and expose attachments without changing body, encoding, filename, MIME or status.
+- Add `lambda_config.json` and `deployment_resources.json` beside each of `service/dnapp/lambdas/api-handler/APIHandler.csproj`, `service/dnapp/lambdas/reports-handler/ReportsHandler.csproj` and `service/dnapp/lambdas/report-sender/ReportSender.csproj`. Use the planned handlers, 27/2/5 bindings, dotnet10, 128 MB, 100 seconds, 512 MB, published versions and alias placeholder. Set API-only 30-day log retention. Only the worker gets the queue trigger, batch 10, window 0 and ReportBatchItemFailures.
+- Scope each Lambda trust, policy and logs separately. Include API pool operations, 13 tables, 14 indexes, batch reads, underlying transaction writes, image prefixes and queue lookup/send. Give the worker queue receive/delete/attributes and Reports reads/writes. Give the sender Reports/Locations reads/scans, group listing and regional SES identity access.
+- Edit those three projects to include `linux-x64` in RuntimeIdentifiers. Regenerate the three adjacent `packages.lock.json` files with the Linux graph. Preserve package pins and test lock.
+- Add `service/swagger-ui/index.html` and `error.html`. Identify swagger-ui-dist@4.5.0 in a comment. Load the local assets before initializing #swagger-ui with ./openapi.json, both presets and StandaloneLayout. Copy `swagger-ui.css`, `swagger-ui-bundle.js` and `swagger-ui-standalone-preset.js` unchanged into that directory. Retain LICENSE, NOTICE, swagger-ui-bundle.js.LICENSE.txt and swagger-ui-standalone-preset.js.LICENSE.txt where shipped.
+
+#### Temporary tools and assets
+
+PowerShell did not resolve python3.11 or jq. Use ignored process-local Windows tools only. Use `curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --output <destination> <URL>` once per file under $w.
+
+| File | URL |
+|---|---|
+| python.3.11.9.nupkg | `https://api.nuget.org/v3-flatcontainer/python/3.11.9/python.3.11.9.nupkg` |
+| jq.exe | `https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-windows-amd64.exe` |
+| sha256sum.txt | `https://github.com/jqlang/jq/releases/download/jq-1.8.1/sha256sum.txt` |
+| dist.json | `https://registry.npmjs.org/swagger-ui-dist/4.5.0` |
+| swagger.tgz | `https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-4.5.0.tgz` |
+
+```powershell
+$w = 'service/obj/M2c.BUILD-r1'
+New-Item -ItemType Directory -Path $w,"$w/python"
+# Download the five files above and check integrity before extraction.
+dotnet --version
+dotnet nuget verify --all "$w/python.3.11.9.nupkg"
+tar.exe -xf "$w/python.3.11.9.nupkg" -C "$w/python"
+tar.exe -tf "$w/swagger.tgz"
+tar.exe -xf "$w/swagger.tgz" -C $w
+```
+
+Require SDK 10.0.404, valid NuGet signature, matching jq SHA-256, npm metadata and tarball SHA-512 integrity, safe paths and matching package name/version. Use `Copy-Item -LiteralPath ... -Destination ...` for approved assets and two identical copies of python/tools/python.exe named python3.11.exe and python3.11 alongside it. Prepend both absolute tool directories to process PATH. Check ProcessStartInfo("python3.11","--version"), jq.exe --version and source/destination hashes. Record package and asset hashes. No machine installation, persistent PATH change or package lifecycle scripts.
+
+#### Commands and expected results
+
+Run once through `C:/Program Files/Git/bin/bash.exe --noprofile --norc -s` with LF input from the repository root.
+
+```bash
+set -euo pipefail
+export PATH="$PWD/service/obj/M2c.BUILD-r1/python/tools:$PWD/service/obj/M2c.BUILD-r1:$PATH"
+cd service
+AWS_REGION=us-west-2 TF_VAR_account_id=000000000000 POOL_ID=us-west-2_example \
+TEST_CIDRS='["192.0.2.10/32"]' python3.11 scripts/render-gateway.py
+jq -e '.info.title == "restaurant-backend-api" and (.paths | length) == 51' restaurant_oas_v3.json
+```
+
+From the root with temporary tools available, run each command once.
+
+```powershell
+$project = 'service/tests/Restaurant.Tests/Restaurant.Tests.csproj'
+$out = 'service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r1'
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate
+dotnet restore service/dnapp/lambdas/reports-handler/ReportsHandler.csproj --force-evaluate
+dotnet restore service/dnapp/lambdas/report-sender/ReportSender.csproj --force-evaluate
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test $project --no-build --filter "FullyQualifiedName~.R19|FullyQualifiedName~.R18|FullyQualifiedName~LambdaManifestTests.Api" --logger "console;verbosity=detailed"
+dotnet test $project --no-build --filter "CaseId=API-GW-PREFLIGHT-REGISTER"
+Test-Path -LiteralPath $out
+dotnet test $project --no-build --logger "trx;LogFileName=cases.trx" --results-directory $out
+Get-FileHash -LiteralPath "$out/cases.trx" -Algorithm SHA256
+git @g check-ignore -- "$out/cases.trx" service/restaurant_oas_v3.json
+git @g diff --check
+```
+
+Expect exits 0, jq true, absent results directory before full replay, zero build warnings or errors, registration 200 and 773 passes with zero failures or skips. Compare testId and display name ordinally to r16 using its diagnostics and three proxy passes to identify 48 shortened names. Require 361 earlier tests, 203 controls and 209 distinct IDs covering 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT with 69 requests and no dispatch, seven configuration, ten CIDR, seven PROXY, twelve FUNCTION, one mapping and one Swagger. Retain fresh synthetic fixtures, recording dependencies and the fixed clock.
+
+Allow pinned NuGet/runtime downloads and caches, ignored tool archives and extractions, Python caches, service/restaurant_oas_v3.json, four projects' obj/ and bin/Debug/net10.0/, temporary renderer fixtures, runner files and the declared TRX.
+
+#### Coordinator and limits
+
+Only the coordinator edits this file for approval and then results. Record the handoff, attempt, actual paths, UTC times, hashes, exits, warnings, results by ID, gaps and open work. After builder close edit `docs/acceptance-ledger.md` only for observed M2c local results and evidence. Preserve definitions, deployed results, earlier attempts and unresolved review r11. Leave unavailable and unreached checks pending.
+
+Apply [REVIEW-01](#review-01). Retain grouped Python tracebacks, broader JavaScript analysis, browser emulation and speculative fixtures as deferred work. Preserve later effective permissions, aliases, processing/redrive, Swagger runtime and publication, browser/AWS evidence, M7b/M7d cross-year checks and M7e feature successes. Record local asset provenance only after comparison. No test, contract, public OpenAPI, registry, table manifest, Terraform, business or cloud changes. Stop on changed inputs, extra paths, scope or command changes, unsafe inputs, interruption or unexpected results. No fixes, retries, review, commit, push or deployment under this approval.
+
 
 ### Approved M2c.TEST-REVIEW r16
 
@@ -7698,6 +8571,437 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2c.REVIEW r2
+
+**Passed offline with no findings.** The independent reviewer resolved all 109 discrepancies from r1 and matched every [M2c case ID](acceptance-ledger.md#m2c--gateway-and-functions) to one fresh passing result. All commands exited 0.
+
+| UTC on 2026-12-18 | Exit | Observation |
+|---|---:|---|
+| 14:11:58.0502049–14:11:58.5861881 | 0 | The coordinator matched the [opening inventory](#approved-m2creview-r2), both document hashes, four manifests, absent results directory and local package source. |
+| 14:12:46.3494281–14:12:46.3848998 | 0 | The coordinator recorded the approval. Removing the 6,021 inserted bytes in memory reproduced the opening hash. The handoff file measured 1,426,012 bytes with SHA-256 `C772D6F9187201A1E5E0C04088602CD52CDCB8B7BA5F53F25477DD904981279B`. |
+| 14:13:29.5654916–14:13:30.1445246 | 0 | The independent reviewer verified the handoff. |
+| 14:13:37.9091501–14:13:38.2789304 | 0 | The reviewer read the contract inputs. |
+| 14:14:20.8426347–14:14:20.9630953 | 0 | The Python reader passed four positive and ten negative controls. The eight HTTP tables matched 69 operations across 51 paths, 41 Cognito and 28 NONE operations and 51 gateway OPTIONS. |
+| 14:14:38.9207181–14:16:07.3255805 | 0 | The reviewer compared the diff, new files, six tests, 209 ledger results and retained evidence with the plan. No blocker was found. Git printed the four known LF-to-CRLF notices. |
+| 14:16:23.4507494–14:16:23.8254834 | 0 | The offline render ran once with the approved synthetic bindings. jq returned true. The gateway retained SHA-256 `F012B3D5CA1F551FF38CEF51B9E9FF2AC51B12E75417C0F4660DDC653E817081`. |
+| 14:16:29.0474647–14:16:31.7328669 | 0 | Locked restore from the local NuGet source succeeded for all four projects. |
+| 14:16:37.3542567–14:16:55.2476767 | 0 | The nonincremental build completed for all four projects with zero warnings and zero errors. |
+| 14:17:01.4698600–14:17:26.4758993 | 0 | xUnit reported 773 passed, zero failed and zero skipped in 22 seconds. VSTest printed the known `VSTEST_ARTIFACTS_DIRECTORY` notice. |
+| 14:17:40.3935946–14:17:40.6984339 | 0 | Git confirmed both ignore rules. The fresh `service/tests/Restaurant.Tests/TestResults/M2c.REVIEW-r2/full.trx` measured 1,108,918 bytes with SHA-256 `9A820DA3BC0B1BB5E187DFF86DD86129600219F8DEB5797CB16CB067B4A0C19C`. |
+| 14:18:43.9308725–14:18:44.5703368 | 0 | All 773 test definitions and executions matched by identity. The reviewer used BUILD r11 for comparison and TEST-REVIEW r16 for identity only. |
+| 14:18:55.1247479–14:18:55.8289902 | 0 | The closing inventory, approval reversal, report, four locks and whitespace checks passed. The log retained its handoff hash. All four manifests and the ledger retained their opening hashes. |
+
+Both `service/openapi.json` and `service/restaurant_oas_v3.json` declare path-level references to `IdPath` for `GET /users/{id}/profile-image` and to `IdPath` and `DishIdPath` for `DELETE /locations/{id}/dishes/{dishId}`. The [r1 XPath query](#m2creview-r1) looked for an inline `in` member and missed the references. Each document has 39 templated product operations with 43 effective path parameters and 23 query parameters across the product routes. The gateway also has 31 templated OPTIONS with 35 path parameters. These 39 + 39 + 31 operations account for all 109 r1 discrepancies.
+
+The registry matched all 69 product operations and 26 body bindings. The gateway retained all 78 schemas and added 51 OPTIONS. All 120 POST proxies target `api-handler:dev`. Stage, pool, CIDRs, policy, CORS, download handling, three handler declarations, package pins, Linux targets and the 27/2/5 environment entries matched. The reviewer checked 13 tables, 14 indexes, scoped roles and the worker mapping. All three Swagger assets matched the cached `swagger-ui-dist@4.5.0` package.
+
+Of the 773 fresh passes, 361 covered earlier tests and 203 covered controls. Each of the 209 `API-GW-*` IDs matched once. The reviewer resolved 161 full names and 48 shortened names (19 ROUTE, 14 OPTIONS and 15 PREFLIGHT). The passes covered 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT across 69 method probes before product dispatch, seven document checks, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER. No local M2c observation remains pending.
+
+The coordinator edited only `docs/build-progress.md` for approval and results. The reviewer made no source, lock or ledger edits. The ignored gateway was regenerated identically. Each Lambda had four files under `bin/` and 22 under `obj/`. The test project had 109 and 23 respectively. The r2 results directory contained only `full.trx`. Git issued the known line-ending notices for both documents and the API's `Function.cs` and `RouteDispatcher.cs`. No retries, fixes, downloads, browser, AWS, commit, push or deployment actions occurred. Effective alias permission remains with M8c. Deployed behavior, redrive, delivery and later business cases require separate evidence.
+
+### M2c.REVIEW r1
+
+**Blocked before replay.** During the [approved independent review](#approved-m2creview-r1), the reviewer could not establish whether the two API documents declared the required path parameters. The 109 count discrepancies came from a comparison that extracted zero path parameters from both documents. This evidence establishes no product defect.
+
+| UTC on 2026-12-18 | Exit | Observation |
+|---|---:|---|
+| 14:03:04.6901438–14:03:05.1734698 | 0 | The coordinator matched the opening Git inventory, both documents, four manifests, absent results directory and local package source. |
+| 14:03:54.9799989–14:04:05.4966742 | 0 | The coordinator recorded the approval. Removing the exact insertion in memory reproduced the opening length and SHA-256. The handoff file measured 1,416,468 bytes with SHA-256 `B3F4A6C728DF2BC8FEE6CCFE2095FC9A55869EDA6FD1DEEA47581BCC48F6FE7E`. |
+| 14:04:25.3204597–14:04:25.9818696 | 0 | The reviewer verified HEAD, ten unstaged edits, twelve untracked files, zero staged files, both document hashes, all four manifests and both directory checks. |
+| 14:04:34.8311407–14:05:36.2928207 | 0 | The reviewer inspected the diff, new production files, six tests, packet, ledger and retained evidence. All three Swagger assets matched the cached 4.5.0 package. Git reported LF-to-CRLF notices for both documents and the API's Function.cs and RouteDispatcher.cs. |
+| 14:05:58.6958382–14:06:00.0905382 | 0 | The eight HTTP tables yielded 69 registry matches and 51 public paths. Both JSON reads found 51 paths without duplicate-member diagnostics. The saved gateway had the expected stage, pool, CIDR policy, binary media and error headers. |
+| 14:06:27.2657398–14:06:28.8305176 | 0 | The comparison counted 41 Cognito and 28 NONE operations in each document, 51 gateway OPTIONS, 120 qualified proxy integrations, 13 tables, 14 indexes and 27/2/5 environment entries. The schema comparison returned true. The path parameter comparison failed despite the zero process exit. |
+
+The reviewer used `parameters/item[in='path']` on path items and operations in the .NET JSON-to-XML representations of `service/openapi.json` and `service/restaurant_oas_v3.json`. The first discrepancy was `GET /users/{id}/profile-image` in the public definition. The console excerpt omitted part of the list. The reviewer stopped on ambiguous evidence under the approved stop conditions.
+
+The coordinator edited only `docs/build-progress.md` for approval and results. The reviewer changed no files and generated no outputs. The render, jq, restore, build, tests and reviewer closing inventory did not run. No retry or external action occurred. All 209 independent observations remain pending. The [BUILD r13 evidence](#m2cbuild-r13) and [ledger](acceptance-ledger.md#m2c--gateway-and-functions) remain in place. Effective alias permission stays with M8c.
+
+### M2c.BUILD r13
+
+**Passed offline.** The builder completed the closing inventory. Every input to the [r12 comparison](#m2cbuild-r12) retained its approved hash. The [r11 executions](#m2cbuild-r11) supply the BUILD outcomes. The [r16 report](#m2ctest-review-r16) supplies identity evidence only.
+
+| UTC on 2026-12-18 | Exit | Observation |
+|---|---:|---|
+| 13:42:59.4764587–13:43:00.0133253 | 0 | The coordinator verified the [opening inventory](#approved-m2cbuild-r13), all three manifests and nine individual lengths and hashes. |
+| 13:43:39.8649652–13:43:40.0950017 | 0 | The coordinator recorded the approval. The progress file measured 1,403,369 bytes with SHA-256 `C8CA6296788FBFED0B354A31DB0C36A3FF23DDDF74A7F9E940A4E62E01231B5D`. |
+| 13:43:56.3684204–13:43:56.6550975 | 0 | The builder verified the handoff length and hash and read the approval and retained results. |
+| 13:44:38.2593169–13:44:38.8316926 | 0 | All three Git commands, three manifest comparisons and nine exact-path length and hash checks passed. |
+
+HEAD remained `203312717eccdd23f067b094747284c1eb0d851b` on `main` tracking `origin/main`. At builder close, Git showed the same nine unstaged edits and twelve untracked files with nothing staged. All 48 service files, 13 instruction, configuration and contract files and four cached tools matched their [manifest hashes](#approved-m2cbuild-r12). The ledger, both TRX reports, gateway and four locks matched the [r13 opening table](#approved-m2cbuild-r13). The gateway was 212,290 bytes and the API lock was 1,541 bytes. The progress file matched the handoff.
+
+All 773 r11 tests passed with zero failures, skips or warnings. The r12 comparison accounted for 361 earlier tests, 203 controls and 209 permanent observations with 161 full and 48 shortened names. Each [M2c case ID](acceptance-ledger.md#m2c--gateway-and-functions) matched one source case and one r11 pass. The `API-GW-*` groups covered 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT across 69 methods, seven document checks, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER. The synthetic gateway matched 69 operations across 51 paths, 41 Cognito, 28 NONE, 51 additional OPTIONS and 120 proxy integrations.
+
+The builder reported zero warnings, discrepancies, retries or file changes. No tests or case comparison ran again. The coordinator edited only `docs/build-progress.md` and `docs/acceptance-ledger.md`. At `2026-12-18T13:45:40.6836334Z`, the coordinator verified the 209 local result changes and evidence links in memory. Definitions, prior links and deployed fields were preserved. The updated ledger SHA-256 is `81F28D8D05AE4BE1C9B641DBC457896514BC22D9FF3254F7BDF9E8D35FA99113`. Independent review remains pending. No browser, cloud, commit, push or deployment action occurred.
+
+### M2c.BUILD r12
+
+**Blocked during closing inventory.** The builder matched every local M2c case to a passing [r11 execution](#m2cbuild-r11) and verified the gateway. The closing PowerShell size check applied the 212,290-byte gateway length to every JSON file. It stopped on the 1,541-byte API lock. Both the size and SHA-256 of that lock matched the opening inventory.
+
+| UTC on 2026-12-18 | Exit | Observation |
+|---|---:|---|
+| 13:29:34.1118882–13:29:34.7251472 | 0 | Coordinator opening Git inventory, file sizes, manifests and individual hashes matched the [approved scope](#approved-m2cbuild-r12). |
+| 13:30:25.6936716–13:30:25.8403119 | 0 | The coordinator recorded the approval. The progress SHA-256 became `E2F151454A07741DF85886528808596AD76E30CF387450BCF9CCB0594555D5BF`. |
+| 13:30:44.5968822–13:30:44.8098607 | 0 | The builder matched the progress hash and the gateway, r11 and r16 hashes. The gateway and r11 sizes matched. |
+| 13:30:53.3760295–13:30:53.5220824 | 0 | The builder read the approval and scope. |
+| 13:33:24.8541925–13:33:28.6705766 | 0 | One in-memory PowerShell comparison passed. No missing, duplicate, ambiguous or mismatched identities remained. |
+| From 13:33:58.0967335 | 1 | Git and all three manifests matched. The first error at line 72 was `Size changed service/dnapp/lambdas/api-handler/packages.lock.json`. The command printed no closing timestamp. |
+
+The r16 identity reference had 773 paired definitions and executions, 567 passes and 206 failures. Only r11 supplied BUILD outcomes. Its 773 paired definitions and executions all passed, comprising 361 earlier tests, 203 controls and 209 permanent observations. Both reports had zero skips and warnings. Test IDs, classes, methods and display names matched across runs. All 161 full and 48 shortened permanent names resolved, including 19 shortened ROUTE, 14 OPTIONS and 15 PREFLIGHT names.
+
+Each [M2c ledger ID](acceptance-ledger.md#m2c--gateway-and-functions) matched one source case and one r11 pass. The `API-GW-*` groups covered 69 ROUTE, 51 OPTIONS, 51 PREFLIGHT across 69 source methods, seven document checks, ten CIDR, seven PROXY, twelve FUNCTION, one WORKER-MAPPING and one SWAGGER. The registry, public definition and rendered gateway matched the contract with both location mappings, 69 operations on 51 paths, 41 Cognito and 28 NONE. The render had 51 additional OPTIONS and 120 proxy integrations. SET, STAGE, AUTHORIZER, POLICY, BINARY, 4XX and 5XX matched.
+
+At close all three Git commands exited 0. HEAD remained `203312717eccdd23f067b094747284c1eb0d851b` on `main` tracking `origin/main`, with nine unstaged edits, twelve untracked files and nothing staged. The 48 service files including all four locks, 13 instruction, configuration and contract files and four tools matched their approved manifest hashes. The API lock SHA-256 was `3D0BEDCE6275729BBF366639D94C9718699391162C5F5443A26949065201B435`. The builder stopped before the individual worker, sender and test lock checks and the direct closing hashes of the ledger, progress file and three saved evidence files. The builder reported no warnings.
+
+The builder authored and generated no files and made no retries. The coordinator edited only `docs/build-progress.md` for approval and results. All 209 local results in `docs/acceptance-ledger.md` remain pending. No new render, restore, build, test run, independent BUILD review, browser or cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r11
+
+**Blocked during comparison of the passing test report with the approved cases.** The builder stopped at the first processing error. All build and test commands exited 0. No command was retried.
+
+| Check on 2026-12-18 (UTC) | Exit | Observation |
+|---|---:|---|
+| Coordinator baseline and approval | 0 | All opening values matched the [approved scope](#approved-m2cbuild-r11). The progress SHA-256 after the approval insertion was `D5C7E3465FDF1F14A9997422F74CFEBF91CBF623FAD16EF71288A8A0E2E9855E`. |
+| Output targets, 13:11:21 | 0 | The rendered gateway and r11 results directory were absent. |
+| Git Bash render and jq, 13:11:30 | 0 | Using ordinary workspace permissions, the synthetic us-west-2 fixture rendered on the first attempt. jq printed `true` for the expected title and 51 paths. |
+| Locked solution restore, 13:11:40–13:11:43 | 0 | NuGet restored the API, worker and tests. The sender was up to date. |
+| Nonincremental build, 13:11:47–13:12:06 | 0 | Four projects built in 18.68 seconds with zero warnings and zero errors. |
+| Focused controls, 13:12:14–13:12:18 | 0 | 203 of 203 passed. |
+| Registration preflight, 13:12:23–13:12:26 | 0 | `API-GW-PREFLIGHT-REGISTER` passed, 1 of 1. |
+| Full suite, 13:12:34–13:13:07 | 0 | 773 passed, zero failed and zero skipped. Test duration was 31 seconds. |
+| Whitespace, 13:13:12 | 0 | Git issued LF-to-CRLF notices for docs/build-progress.md and the API's Function.cs and RouteDispatcher.cs. |
+| Report read, from 13:13:24 | 0 | The TRX contained 773 definitions, 773 executions and 773 passes. The report counters showed zero warnings. |
+
+All three test invocations reported an unset `VSTEST_ARTIFACTS_DIRECTORY` and used a private temporary directory. The builder generated normal restore and build outputs under the four projects' obj/ and bin/ directories and reported these two ignored files.
+
+| Output | SHA-256 |
+|---|---|
+| `service/restaurant_oas_v3.json` | `F012B3D5CA1F551FF38CEF51B9E9FF2AC51B12E75417C0F4660DDC653E817081` |
+| `service/tests/Restaurant.Tests/TestResults/M2c.BUILD-r11/full.trx` (1,108,918 bytes) | `BFAC376194623D17A9B21D189559322B014F4472C65F0AA4A15E3DCDD9CFA1C6` |
+
+Method counts matched 69 routes, 51 OPTIONS, 51 preflights, seven document checks, ten CIDR checks, seven proxy responses, twelve function checks, worker mapping and Swagger. Some distinct TRX IDs shared shortened names. The tool truncated the PowerShell JSON output during transfer. The builder's in-memory JavaScript parser raised a `SyntaxError` at offset 523986 in the 1,048,306-character response. The PowerShell read itself exited 0.
+
+The builder stopped before completing the comparison of source rows, case IDs, executions and rendered gateway, and before the closing Git, service, tool and lock checks. The builder authored no files. The coordinator edited only `docs/build-progress.md` for approval and results. All 209 local observations remain pending in `docs/acceptance-ledger.md`. No independent BUILD review, cloud or browser verification, commit, push or deployment occurred.
+
+### M2c.BUILD r10
+
+**Blocked at the Git Bash permission request for the gateway render and jq check.** The developer saw no prompt and directed the coordinator to interrupt the builder and record r10 as blocked. The request closed with “aborted by user after 2090.1s”. The tool returned no shell output or exit code. Execution of Python and jq is unconfirmed.
+
+On 2026-12-18 at 12:04:50 UTC the builder confirmed the write targets and verified the cached Swagger UI 4.5.0 package identity, metadata and archive integrity. At 12:05:49.2738115 UTC the three copied assets matched their source SHA-256 values. The builder added these six files.
+
+- `service/dnapp/lambdas/api-handler/deployment_resources.json`
+- `service/swagger-ui/index.html`
+- `service/swagger-ui/error.html`
+- `service/swagger-ui/swagger-ui.css`
+- `service/swagger-ui/swagger-ui-bundle.js`
+- `service/swagger-ui/swagger-ui-standalone-preset.js`
+
+Git showed the six additions alongside the original six untracked files and nine unstaged edits. Nothing was staged. The coordinator edited only `docs/build-progress.md` for approval and results. At 12:41:01 UTC the gateway output `service/restaurant_oas_v3.json` and r10 `full.trx` were absent. All four service locks and `docs/acceptance-ledger.md` matched their opening SHA-256 values.
+
+The builder did not issue a restore, build, test, whitespace check or retry. All 209 local observations remain pending. No independent BUILD review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r9
+
+**Blocked at builder handoff.** The coordinator's opening inventory and handoff both exited 0. The explicit empty arrays worked for r2 and r6. After the approval insertion, the coordinator repeated the checks from `2026-12-18T10:58:08.9695939Z` to `2026-12-18T10:58:17.9315079Z`. The progress SHA-256 was `13CD1FF4008E428097A3B9A1D0D7ECEEC3D66ED659161DFD3B697AC1006B9AB4`. Removing only the approval insertion in memory restored the opening digest. The coordinator relayed `APPROVE M2c.BUILD r9`, the replacement digest and the 15 observed rows.
+
+The builder's progress comparison ran from `2026-12-18T10:59:00.3564854Z` to `2026-12-18T10:59:00.6097522Z` and exited 0. Both digests matched. Each relayed row matched the original lines 588–602 by position.
+
+The builder started its file inventory at `2026-12-18T11:00:50.4908644Z`. PowerShell exited 1 after 0.7035797 seconds of tool time. No finish timestamp printed. HEAD, branch and progress matched. Git listed nine unstaged and six untracked files. The builder used the four-column [r3 layout](#files-at-close) for the three-column [r7 lock rows](#r7-actual-changes) at original lines 8281 and 8283. It passed a time beginning with `10:16` to `Get-FileHash` as a path. `Resolve-Path` raised `DriveNotFoundException` for drive `10` at `Microsoft.PowerShell.Utility.psm1:106:36`. The builder stopped before independently checking the retained scratch trees and reading the TRX files.
+
+The coordinator's stop inventory ran from `2026-12-18T11:01:08.2984511Z` to `2026-12-18T11:01:14.0868905Z` and exited 0. The handoff progress hash, HEAD, Git inventory, all [opening inputs](#r9-opening-and-handoff), four lock and asset hashes and UTC writes, retained directories, files, candidates and events matched. The 15 ordered reports matched all 1,989 bytes and the approved digest. The API role file, Swagger directory, render, r9 scratch and BUILD results remained absent. Git's whitespace check passed with LF-to-CRLF notices for the progress log, Function.cs and RouteDispatcher.cs.
+
+| Saved PowerShell body | Parser exit | SHA-256 |
+|---|---:|---|
+| Coordinator input references | 0 | `9F569EFE649163D0935BD253388BE5920C19E39A41BBED689414F98696B43BC7` |
+| Coordinator opening | 0 | `9C55874D9EF10B6F08CA20443A8906D6387006E9240EBDDD721B8772C3CCE3B8` |
+| Coordinator approval section digest | 0 | `55959F5513D9B835A6AE3F9BE6836E4B89E2377A3A37954874AD304C49DF0AFD` |
+| Coordinator handoff | 0 | `F6515DF824B024498FB561A646788B9E73B5C6E8E60277319DB6D2C39C77A588` |
+| Builder progress comparison | 0 | `B84552F0F4CD68962F5045F9FE6E43F3E215B49CAE195C61724A599B6F184568` |
+| Coordinator ledger context | 0 | `D687C6979DF4063B828C8C3F215F4D9B367939A6006F70CC56F06A2E2DAD80AA` |
+| Builder file inventory | 0 | `CEB1955BC83FF0788599D8393D3CB56FE12B441A15B09374C51D5DCF48E32CBC` |
+| Coordinator stop inventory | 0 | `90891302296A798B6E5F0E50273C74A3C71048FF2BA721AFB807A65066244247` |
+
+The coordinator edited only `docs/build-progress.md` for approval and results. The builder wrote no files. No SDK or archive checks, extraction, product edits, render, restore, build, tests or retry occurred. All 209 local observations remain pending in the unchanged ledger. No review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r8
+
+**Blocked during the coordinator's opening inventory.** At `2026-12-18T10:45:05.2020611Z` the coordinator began the read-only check. PowerShell exited 1 after 1.5595644 seconds of tool time. No finish timestamp printed. At line 18, column 30, `ForEach-Object` raised `InvokeMethodOnNull` on `$_.FullName.Substring($root.Length)`. The r2 scratch tree has an empty python directory. Its file filter returned no entries. The helper received null and attempted to read a file path. The syntax check had passed.
+
+Before the failure, HEAD, branch, dirty paths, progress, plan and ledger matched the proposal. The 53 tracked inputs yielded `6C14254A31BF148DFD34632A80CF7FEB03C2974F2619A9CEB60A05DB94794F2C`. The [44 fixed, 51 excluding two locks and six untracked inputs](#opening-inventory-and-handoff) matched. All 14 service files, four lock and four asset hashes and UTC writes matched the [r3](#files-at-close), [r4](#m2cbuild-r4) and [r7](#r7-actual-changes) evidence. The three Lambda lock diffs each contained only the added Linux target. All four resolved assets had zero log entries. The remaining scratch, event and ordered report comparisons were unreached during opening.
+
+At `2026-12-18T10:45:43.6646649Z` through `2026-12-18T10:45:43.8975547Z` the stop inventory exited 0. HEAD, nine unstaged and six untracked files, zero staged files, progress and ledger digests remained unchanged. The API role file, Swagger directory, render, r8 scratch and r8 results directory were absent. This check did not repeat the failed inventory.
+
+| Coordinator PowerShell body | Parser exit | SHA-256 |
+|---|---:|---|
+| Input references | 0 | `194DBB4C0C2822AEA45875631D21CD2BBF2E04AB1986992C6BFC2D9B6434861E` |
+| Opening inventory | 0 | `127E24CFE73D88ABD40B85365EBEAFF35D714DF8BADEDEE00FA91FBAD4F15F1E` |
+| Progress references | 0 | `5C88076DF24598A2B5035C692A688BA0CC301A443FF5780950B3E84ACC379953` |
+| Progress context | 0 | `8EC142F113897F49386ECB55FF0D82889BB872B35458EC906F31A3BC6285502F` |
+| Stop inventory | 0 | `2C2E3F1F6589F35D676A3DF20A2F44E2F8E3F65F4DF48A370F4C004B7F54A002` |
+
+The only edit was the coordinator's final record in `docs/build-progress.md`. No handoff, builder execution, archive checks, restore, build, tests or retry occurred. All 209 local observations remain pending in the unchanged ledger. No review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r7
+
+**Blocked at Swagger metadata verification.** The builder completed all three project restores and updated the two approved locks. At `2026-12-18T10:16:31.1343662Z` the archive check began. It exited 1 with `metadata` at PowerShell line 26 after 0.3933743 seconds of tool time. No exact finish stamp was printed. The builder stopped without a retry.
+
+```powershell
+if($pkg.name -cne 'swagger-ui-dist' -or $pkg.version -cne '4.5.0' -or $dist.integrity -cne $integrity -or $dist.tarball -cne 'https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-4.5.0.tgz'){throw 'metadata'}
+```
+
+All [five retained hashes](#handoff-and-tool-preparation) and the jq checksum matched. The output showed `swagger-ui-dist`, `4.5.0` and `sha512-s00bemwjowAeGGCPxj4BmZrTbeKc9ig/99UEuJUVsaDXovIALD5/Hj0tmDCBGT3tgZQ9O7LrBdPmUlyhcudsLQ==`, matching the r3 archive integrity value. The builder read `$pkg` from `package/package.json` and `$dist` from `dist.json`. The guard accessed integrity and tarball at the root of the metadata document. Neither field value was printed. The combined check does not identify which comparison failed.
+
+#### R7 verification timeline
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 10:10:03.7936347–10:10:08.9322500 | Coordinator opening | Exit 0. [Approved baseline](#r7-opening-and-handoff) matched. |
+| 10:11:09.0365029–10:11:15.1163727 | Coordinator handoff | Exit 0. Only the approval insertion changed. Relayed `APPROVE M2c.BUILD r7`, the replacement progress hash and 15 observed rows. |
+| 10:12:09.5060238–10:12:09.7145982 | Builder progress comparison | Exit 0. Both hashes matched. |
+| 10:12:37.1795767–10:12:41.8356000 | Builder handoff | Exit 0. All inputs matched, including every report against both lists by position. |
+| 10:12:52.6154869–10:12:52.7974062 | SDK | Exit 0. Version 10.0.404. |
+| 10:12:59.4256378–10:12:59.4817098 | Scratch creation | Exit 0. New r7 tree with events, locks and python directories. |
+| 10:15:44.7235413–10:15:45.0707544 | Candidate and Linux verification | Exit 0. Pins and content hashes matched for 5 API, 3 worker and 2 sender packages. Linux runtime and host packs 10.0.15. Zero asset log entries. |
+| 10:16:03.8109043–10:16:04.4322488 | Exclusive writes | Exit 0. Both locks matched the validated candidates. |
+| 10:16:31.1343662 | Archive check | Exit 1 as recorded above. |
+| 10:16:53.8466435–10:17:00.1120323 | Builder close | Exit 0. Inventory and whitespace checks passed. |
+| 10:17:27.6195913–10:17:32.6406720 | Coordinator close before results edit | Exit 0. Confirmed both lock diffs, events, hashes and paths. |
+
+#### R7 restore evidence
+
+All times below are UTC on 2026-12-18. Each intent creation exited 0. Each client invocation yielded separately. The coordinator read the event files independently during each watch and again at close. Each launch and exit occurred within the watch. The exact permission prompt and grant times, separate server acknowledgment times and NuGet console text were unavailable. The observed launches and exit codes apply only to r7.
+
+| Project | Announced intent | Intent file | Client invocation | Wrapper entry | PID | Process start | Finish | Exit |
+|---|---|---|---|---|---:|---|---|---:|
+| API | 10:13:42 | 10:13:49.2038010 | 10:13:53.176 | 10:14:06.9541171 | 6436 | 10:14:07.1944703 | 10:14:09.0048050 | 0 |
+| Worker | 10:14:24 | 10:14:31.7310487 | 10:14:37.344 | 10:14:46.5236472 | 10536 | 10:14:46.7408299 | 10:14:47.9862431 | 0 |
+| Sender | 10:14:59 | 10:15:05.7945681 | 10:15:08.850 | 10:15:17.2325481 | 20128 | 10:15:17.5038082 | 10:15:19.1003143 | 0 |
+
+#### R7 actual changes
+
+The coordinator edited only `docs/build-progress.md` for approval and results. Its SHA-256 from handoff through close was `B751B0441A95751CA741C789AEF5EE71151EED833ED3A7E048C9D4BA2723D94F`. Removing only the approval insertion in memory restored the opening digest. The builder edited the two tracked locks below. Each gained only `"net10.0/linux-x64": {}` under dependencies. Sender and test locks and test assets retained their opening hashes and last writes.
+
+| Changed lock or generated asset | Last write UTC | SHA-256 |
+|---|---|---|
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | 10:16:04.2241918Z | `3D0BEDCE6275729BBF366639D94C9718699391162C5F5443A26949065201B435` |
+| `service/dnapp/lambdas/api-handler/obj/project.assets.json` | 10:14:08.9507844Z | `D9487F0DB36D2A9D3DF8EF6F975910946011990B79DBCFE76AC35988AF2F6A79` |
+| `service/dnapp/lambdas/reports-handler/packages.lock.json` | 10:16:04.2312917Z | `2F0BAF76D10D57EEB757CA15FBCC97AF4E022AD46AFE405F164AA860AD5D1A4D` |
+| `service/dnapp/lambdas/reports-handler/obj/project.assets.json` | 10:14:47.9318312Z | `07E91411EC01401712E885C4F9A0ABCEA6D1A9245F2746832112222AF96120BD` |
+| `service/dnapp/lambdas/report-sender/obj/project.assets.json` | 10:15:19.0389646Z | `FB4C8CB877BCE1A6C4F1E67257B10FDA349FDA3767BD71C7AD4E41EE1F0F3F62` |
+
+For each of APIHandler, ReportsHandler and ReportSender the builder observed writes to `obj/<project>.csproj.nuget.dgspec.json`, `obj/project.assets.json` and `obj/project.nuget.cache` beside the Lambda project. The ignored `service/obj/M2c.BUILD-r7/` tree contained `locks/api.packages.lock.json`, `locks/worker.packages.lock.json`, `events/{api,worker,sender}.intent`, `events/{api,worker,sender}.jsonl` and empty `python/`. The eight files in ordinal order yielded `B99397E4DA92DC1A1F682E25AF92CBD06ECD795954BF218D5066BC7A0F60C2C2`.
+
+Both closes found HEAD `203312717eccdd23f067b094747284c1eb0d851b`, nine unstaged files, six untracked files and nothing staged. The 53 tracked inputs yielded `6C14254A31BF148DFD34632A80CF7FEB03C2974F2619A9CEB60A05DB94794F2C`. The 44 fixed inputs, 51 excluding the two locks, six untracked files, 12 partial service files, plan, ledger, r2/r3/r6 scratch and all 15 ordered reports matched the handoff. Whitespace checks passed with LF-to-CRLF notices for the progress log, Function.cs and RouteDispatcher.cs.
+
+The following PowerShell parser checks exited 0.
+
+| Saved body | SHA-256 |
+|---|---|
+| Coordinator input references | `4228C0E3675BCA76F9F600430358CE3B6BDA2202681230CA52EF6E891A43320A` |
+| Coordinator opening and handoff, parsed separately | `7BB29163817DA2AD3AD7BC4235BFF0141D7DA0E67DD8D0C463C35F659102D0F3` |
+| Builder progress comparison | `F2CD23DA4E6EDDA573751B0EEB283AD7C7568FA9DCC9086B9AB9BF2CA9F4772D` |
+| Builder handoff | `1A7E6AD250DDC989AAFF6CA388E3CBE1098DB706938D6E5AA0AC370C5B752DBE` |
+| SDK | `439DD49897F3AC4328E29BC4D6109A79572CA4BA52932193092AA9BF9F88653D` |
+| Scratch creation | `13B0AF13619E6FCD817E93B1813A0532968414E5A46F045FF592EDE5F17B9DB3` |
+| API intent | `ECE1A5728AE9DE0994DC5D04A9A1E33C8DC3871DE876EE4727DAF693E6599244` |
+| API wrapper | `8A627B22CD80EEB9B1BAC15520153A0F430DD814F317AA2FC195DDB99B522A55` |
+| Worker intent | `0B531A952BBEE952DF36E522E8CCE6A293282E3F7077D21CBAC889BDC1EA17D6` |
+| Worker wrapper | `8922F2E0D413AC0DA0B77F796C0A176A0F1AC9BE1BEA1244CB4CDD402830B716` |
+| Sender intent | `33D6D8340286E2CC1AB9CFB27422D7EFB1CC1E2E37ADD31E881FE8CB1F426DF7` |
+| Sender wrapper | `3A41DA8D863026CFEC4DB3C100C4824722E3CB7FC3985FBF0E4F387C2A5A3FD6` |
+| Coordinator event reads, ten separate parses | `B62188D11859792D4457AAA0EC2D39DF2E12133F28A5A90C9E424F319A643823` |
+| Coordinator ledger inventory | `1F9C64408486EAE7C284E5A93D0ABDE08E4EFF11D610EAF53C07BBEEC0F41A66` |
+| Candidate and Linux checks | `6F68FD01500E604F8CC7490E3874A90E346772E8CB92F7B8155E9E9C5EFA7604` |
+| Exclusive lock writes | `E0E3BD85BEC46FFB719CD073B9566C2775036A92B7016DC740AEC805539AB9E1` |
+| Archive metadata check | `68B1AFC20F3DD42293F78DBD4AAEFE6D3E92FA42462058728FBE3F3536273EAE` |
+| Builder close | `36665BB8107F7C146B261B6EBAF68304841788D8C53B7450563B29D337C121A0` |
+| Coordinator close | `F5861A5EB6CD55A217619DEED2D2CC3DC3C30342E7989B1F4922FBD9B0F69C1D` |
+
+Archive listing and extraction, the API role, Swagger site, gateway render, jq document check, locked solution restore, nonincremental build and tests were unreached. No new TRX exists. All 209 local observations remain pending in the unchanged ledger, including the three Linux cases that also require locked restore and build. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. No independent review, cloud or browser action, commit, push or deployment occurred.
+
+### M2c.BUILD r6
+
+**Blocked at the first restore.** The builder reported successful PowerShell parsing and announced the API restore. No submission time, permission state, process ID, start time, output or exit status reached the coordinator. The coordinator interrupted the unresponsive builder under the [approved watch procedure](#r6-restores-and-production-changes). Whether the restore was submitted, launched, completed or cancelled remains unknown. No retry occurred.
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 09:56:27.3455606–09:56:32.3649277 | Coordinator opening | Exit 0. [Approved baseline](#r6-opening-and-handoff) matched. |
+| 09:57:31.1341582–09:57:35.9011174 | Coordinator handoff | Exit 0. Only the approval insertion changed. Relayed `APPROVE M2c.BUILD r6`, the replacement progress digest and all 15 observed rows. |
+| 09:59:11.9652672–09:59:16.5672823 | Builder handoff | Exit 0. Both progress hashes and all input checks matched. Every TRX matched the verified original rows and the coordinator data by position. |
+| 09:59:26.1145074–09:59:26.3024768 | SDK | `dotnet --version` printed `10.0.404` and exited 0. |
+| 09:59:37.7568330–09:59:37.7928903 | Scratch directory creation times observed at close | `service/obj/M2c.BUILD-r6/` and its `locks/` and `python/` directories appeared. No files at close. |
+| 09:59:59 | API restore intent | The builder announced `dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --disable-parallel --lock-file-path "$apiLock"` with the absolute r6 candidate path. Parser exit 0. |
+| 10:00:07–10:01:10 | Coordinator watch and interruption | First recorded watch time 10:00:07. The coordinator requested status and received no reply or 30-second builder update. No launch evidence or result arrived within the 60-second watch. The builder changed from running to interrupted by 10:01:10. No builder closing report was available. |
+| 10:01:27.4166937–10:01:32.6775970 | Coordinator close before the results edit | Exit 0. The only new destination was the empty scratch tree described above. |
+
+The following parser checks exited 0. The builder reported parser success for the API restore without its digest. No separate scratch parser result or scratch command exit was reported before interruption.
+
+| Saved PowerShell body | SHA-256 |
+|---|---|
+| Coordinator opening and handoff, parsed separately | `AD3E8EF672DC1D95E545282E2F411BE55D5503FAE73C4CD8E62C16B68FD2E0AB` |
+| Builder progress comparison | `FB77E183563AD809AB78AD2EA4F8B4375F914EF07A47DBC6B478E9FC63B93565` |
+| Builder handoff | `1F54EFBAECE773CFEFFE9D6865FF666A2DF25C51AF94321871F9C732C64405BC` |
+| Builder SDK | `1AE2753C9AA9DA9D1C0E226ED319EA2AC87C011A2BFFF1182DEA8D6F079FFB60` |
+| Coordinator close | `3B42AD9506C2959E3BF33B70E28E29A42E0FD3B61222DD070CA581828D5BF9AB` |
+
+The coordinator edited only `docs/build-progress.md` for approval and results. Its SHA-256 from handoff through close was `C917696D7B39BF9B630564ADF747BA8D9CFEA45C8A4C013EFA98227F158A1760`. Removing only the insertion in memory restored `66EFAFA8F21991884F0B1BC940F69C6DCBD147FCD0EE328EEC85AC4F53ED6FFB`. HEAD remained `203312717eccdd23f067b094747284c1eb0d851b`. Git listed the same seven unstaged and six untracked files with nothing staged. Whitespace checks passed with the existing LF-to-CRLF notices for this log, Function.cs and RouteDispatcher.cs.
+
+The [12 partial files](#files-at-close), plan, ledger, 53, 44 and 51 tracked inventories and six untracked files matched at close. All four locks and resolved assets retained their [r4 hashes and last writes](#m2cbuild-r4). The r2 scratch contained only empty `python/`. All 1,802 r3 files and five download hashes matched. The 15 [retained TRXs](#opening-inventory-and-ordered-comparison) matched by position at opening, both handoffs and coordinator close. Their 1,989 bytes yielded `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`.
+
+Neither lock candidate, the API role, Swagger directory, rendered gateway nor r6 test results existed at close. No later restore, build, render or test result was reported. All 209 local observations remain pending in the unchanged ledger. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. No independent review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r5
+
+**Blocked at builder handoff.** The builder's read-only PowerShell command exited 1 during parsing. The first literal TRX row triggered an unexpected token error. The builder traced the unterminated string to JavaScript `String.replace` interpreting `$'` at the end of the TRX regular expression as a substitution for the suffix of the input. This inserted extra text into line 16 of the PowerShell command. No script statement ran. The builder could not compare the two lists or verify its handoff. This attempt produced no evidence of a TRX discrepancy.
+
+| UTC on 2026-12-18 | Action | Observation |
+|---|---|---|
+| 09:44:34.0826112–09:44:39.8181003 | Coordinator opening | Exit 0. [Approved baseline](#approved-m2cbuild-r5) matched. |
+| 09:45:28.4235481–09:45:36.2091383 | Coordinator handoff | Exit 0. Only the approval insertion changed. Relayed `APPROVE M2c.BUILD r5`, the replacement progress digest and all 15 observed rows. |
+| Script times unavailable | Builder handoff | PowerShell parser exit 1. The builder reported a duration of 0.2547619 seconds. It stopped without retrying. |
+| 09:47:11.3283459–09:47:17.5825761 | Coordinator close before the results edit | Exit 0. All inventory observations matched the coordinator handoff. |
+
+The coordinator edited only `docs/build-progress.md` for approval and results. Its SHA-256 from handoff through close was `10D4658D9A1B1D462E1B9CE6733FBE6E33D763CFDB5807BAC2AB017DD9860EF9`. Removing only the insertion in memory restored `99EA3F80AF96B2FDE7DBE85DD3A285820A2D506153C0E052DB5140536A347041`. HEAD remained `203312717eccdd23f067b094747284c1eb0d851b`. Git listed the same seven unstaged and six untracked files with nothing staged. Whitespace checks passed with the existing LF-to-CRLF notices for this log, Function.cs and RouteDispatcher.cs.
+
+At all three coordinator checks the [12 partial service files](#files-at-close), plan, ledger, 53, 44 and 51 tracked inventories and six untracked files matched. All four locks and resolved assets retained their [r4 hashes and last writes](#m2cbuild-r4). The r2 scratch held only empty `python/`. All 1,802 r3 scratch files matched, including the five downloads. Each [retained TRX](#opening-inventory-and-ordered-comparison) matched by position. The 15 rows yielded 1,989 bytes and SHA-256 `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`.
+
+The builder changed no files. No SDK check, restore intent, submission, permission request, restore process or exit occurred. The 60-second watch never started. No r5 scratch, lock candidate, API role, Swagger site, render or r5 TRX existed at close. No build or test ran. All 209 local M2c observations remain pending in the unchanged ledger. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. No retry, independent review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r4
+
+**Blocked after handoff.** The builder reported a matching inventory and announced the serial restores. It returned no SDK output, permission request time, launch evidence, restore exit code or closing report. The developer confirmed no permission prompt was visible. After two unanswered status requests, the coordinator interrupted the builder to stop the stalled attempt. The cause and dispatch of the first command remain unknown. The coordinator could not time the 60-second safeguard from a confirmed request.
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 09:22:24.4310039–09:22:29.1182608 | Coordinator opening | Exit 0. [Approved baseline](#approved-m2cbuild-r4) matched. |
+| 09:23:29.4174566–09:23:33.8219202 | Coordinator handoff | Exit 0. Only the approval insertion changed. Relayed `APPROVE M2c.BUILD r4`, the replacement progress digest and all 15 observed rows. |
+| 09:24:48.5302290–09:24:52.5699610 | Builder handoff | The builder confirmed both progress hashes and every position against the approved and coordinator lists. Inputs, scratch and paths matched. |
+| 09:25:45.2499995–09:33:47.7396865 | Coordinator observations | All four lock hashes matched the opening values. The last writes of all four resolved asset files predated r4. No restore result was available. |
+| By 09:34:03 | Interruption | The builder's status changed from running to interrupted. No retry. |
+| 09:34:04.3264907–09:34:08.8813994 | Coordinator close before the results edit | Exit 0. The closing inventory matched the coordinator handoff. No new destination existed. |
+
+The following last writes and hashes were observed at 09:33:47.7396865 UTC. Each assets path is `obj/project.assets.json` under the corresponding project. These observations cannot establish whether a restore started.
+
+| Project | Lock last write UTC | Assets last write UTC | Assets SHA-256 |
+|---|---|---|---|
+| API | 2026-12-15T09:12:34.5232301Z | 2026-12-15T18:01:13.0962927Z | `910CE98BE5970E6BA8A95096F1F5477CB0161612686BC95DBB42700D67CBED43` |
+| Worker | 2026-12-07T18:33:16.9253798Z | 2026-12-15T18:01:13.0962927Z | `30B42066E10EC4A082BD99549D99266FE48816BFFE37690E0182A7409DE2089F` |
+| Sender | 2026-12-18T08:56:11.0579624Z | 2026-12-18T08:56:11.0341121Z | `44A26305A56CEA20E2587BDEDBFEDE8C03E86718BBBB27BE2738B5D7445D99F5` |
+| Tests | 2026-12-15T13:04:15.6863256Z | 2026-12-15T18:01:13.0979099Z | `D5BD1C65412110FC4516CA2B5B1E13E8E3CAE1C8C48FA2097F19966EF1D3AEBF` |
+
+HEAD remained `203312717eccdd23f067b094747284c1eb0d851b`. Git listed the same seven unstaged edits and six untracked files with nothing staged. The coordinator changed only `docs/build-progress.md` for approval and results. Its SHA-256 from handoff through close was `0AAF05EFE96BD1EC41E3678171C10249C7FA6335BB6F51361C72AC99A81B73A1`. Removing the insertion in memory restored `0B785987D7D39C47A7582CF5A590462ADCB549D0A6BA50D4731927BE33805FA6`. The whitespace checks passed with the existing LF-to-CRLF notices for this log, Function.cs and RouteDispatcher.cs.
+
+All [12 service paths](#files-at-close), the 53, 44 and 51 tracked input inventories, six untracked files, four lock hashes, plan and ledger matched the approved baseline. Each of the [15 retained TRXs](#opening-inventory-and-ordered-comparison) matched by position at opening, both handoffs and coordinator close. The 1,989 bytes yielded `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. The r2 scratch still held only empty `python/`. The 1,802 r3 scratch files matched, including all five downloads.
+
+The API role manifest, Swagger directory, r4 scratch, rendered gateway and r4 results directory were absent. There is no r4 restore, build or test evidence. All 209 local M2c observations remain pending in the unchanged ledger. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. No independent review, cloud action, commit, push or deployment was reported.
+
+### M2c.BUILD r3
+
+**Blocked before restore.** The sender lock changed before the builder ran any project or solution restore. Its only semantic change was the expected `"net10.0/linux-x64": {}` entry. The writer is unknown. The builder stopped under the [approved r3 stop rules](#approved-m2cbuild-r3). The partial changes and verified downloads remain in place.
+
+#### Handoff and tool preparation
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 08:50:28.0578696–08:50:28.8903671 | Coordinator opening | Exit 0. [Approved baseline](#approved-m2cbuild-r3) matched. |
+| 08:51:22.4454138–08:51:23.3244880 | Coordinator handoff | Exit 0. Only the approval insertion changed. The coordinator relayed `APPROVE M2c.BUILD r3`, the replacement progress hash and all 15 observed rows. |
+| 08:52:26.6956168–08:52:27.5752960 | Builder handoff | All inputs and both progress hashes matched. Each path and hash matched both ordered lists at the same position. |
+| 08:52:40.2709999–08:52:40.3680957 | Scratch creation | Created ignored `service/obj/M2c.BUILD-r3/` and `python/`. Preserved r2. |
+| 08:53:52–08:54:05 | SDK and package verification | SDK 10.0.404. NuGet verification exited 0 with Python Software Foundation author and NuGet.org repository signatures. |
+| 08:54:23.2687337–08:54:25.7394416 | Archive checks and extraction | jq SHA-256 matched. The Swagger metadata and SHA-512 matched. The builder checked 1,773 Python and 22 Swagger archive paths and extracted the packages. |
+| 08:54:37.6043349–08:54:38.1359057 | Local tools | Both interpreter aliases matched `python.exe` at SHA-256 `5F7B89A612C9B8AF1D6456CDFCD1DBE5CA630849E79AEBCED9BEE9A6694952EC`. ProcessStartInfo reported Python 3.11.9. jq reported jq-1.8.1. Both exited 0. |
+
+The builder submitted five individual elevated download requests in [table order](#temporary-tools-and-assets). Each transfer returned HTTP 200 and exited 0 on the first attempt. Times below record request submission and return, with curl's transfer duration shown separately. The successful transfers establish launch. The exact permission prompt and process start times were unavailable.
+
+| File under `service/obj/M2c.BUILD-r3/` | Submitted–returned UTC | Seconds | Bytes | SHA-256 |
+|---|---|---:|---:|---|
+| `python.3.11.9.nupkg` | 08:52:42–08:53:01 | 0.651961 | 17,478,009 | `9283876D58C017E0E846F95B490DA3BCA0FC0A6EE1134B2870677CFB7EEC3C67` |
+| `jq.exe` | 08:53:03–08:53:09 | 0.524035 | 1,026,560 | `23CB60A1354EED6BCC8D9B9735E8C7B388CD1FDCB75726B93BC299EF22DD9334` |
+| `sha256sum.txt` | 08:53:11–08:53:18 | 0.420413 | 2,129 | `43580CDAF04C3AC63B9BAA7FE68F28C79C5E30C3CC4FC594F87DAF520626BBFA` |
+| `dist.json` | 08:53:20–08:53:27 | 0.404520 | 2,766 | `5FADA607FCE789AE0161A3EB129F12F6AAED5EE088388A5478DACEC9F94C6201` |
+| `swagger.tgz` | 08:53:29–08:53:34 | 0.484170 | 4,932,265 | `4AAC1154DE7E28E6A890AB5A897DD66AF65BF788C1A0F5FC57B5DEC7A34ED816` |
+
+The `swagger-ui-dist@4.5.0` integrity value was `sha512-s00bemwjowAeGGCPxj4BmZrTbeKc9ig/99UEuJUVsaDXovIALD5/Hj0tmDCBGT3tgZQ9O7LrBdPmUlyhcudsLQ==`. The extracted package included LICENSE and NOTICE.
+
+#### Partial implementation and stop
+
+| UTC on 2026-12-18 | Action | Observed result |
+|---|---|---|
+| 08:55:58.3575532–08:56:01.2404387 | First patch | Added the renderer and edited the two API source files and three Lambda projects. |
+| 08:56:11.0341121 and 08:56:11.0579624 | Sender file timestamps | The builder observed these last writes on `service/dnapp/lambdas/report-sender/obj/project.assets.json` and the adjacent project's `packages.lock.json`, respectively. The timestamps do not identify the writer. |
+| 08:56:30.1512747 | Coordinator status observation | Git reported the sender lock edit. The coordinator alerted the builder. |
+| 08:56:56.3055807–08:56:58.4510312 | Second patch | Added all three Lambda configurations and the worker and sender role manifests. The builder received the alert after this patch. |
+| 08:57:07.1012357–08:57:07.3842081 | Builder confirmation | Confirmed the unexpected lock change and stopped. No further production edits. |
+| 08:57:29.2200067–08:57:30.3791317 | Builder close | The fixed inputs, both progress hashes and every retained TRX matched. The builder reported six additions, five authored edits and one independent lock edit. |
+| 08:58:02.0243995–08:58:03.6448975 | Coordinator close before the results edit | Exit 0. Confirmed the builder's inventory, file hashes, lock diff and five download hashes. |
+
+#### Files at close
+
+| Change | Repository path | Last write UTC | SHA-256 |
+|---|---|---|---|
+| Builder edit | `service/dnapp/lambdas/api-handler/APIHandler.csproj` | 08:55:59.9736827 | `F73DC4C4BB4B8D154548EFF7480622BA0183702DA36556AE4218CBAFD3D76C83` |
+| Builder edit | `service/dnapp/lambdas/api-handler/Function.cs` | 08:55:58.8793671 | `C7CC71A79136F09811AAF7ED128264845CEE7133314884547A817CD8497BC62B` |
+| Builder edit | `service/dnapp/lambdas/api-handler/RouteDispatcher.cs` | 08:55:59.4371921 | `665EA2C0F7755D344E35C0359D4EFE88546AFB5B8AF70C65E6FF87F3646F46E0` |
+| Builder edit | `service/dnapp/lambdas/report-sender/ReportSender.csproj` | 08:56:01.2404387 | `E1BB13F917E218C33469DE84382CAB1060BEB638CD0434AC76760D8637C3F539` |
+| External edit, writer unknown | `service/dnapp/lambdas/report-sender/packages.lock.json` | 08:56:11.0579624 | `F8B8124D4A6109D7DCB21E50DE8108C6939A0AE1A028B675536BAA45C1051E5C` |
+| Builder edit | `service/dnapp/lambdas/reports-handler/ReportsHandler.csproj` | 08:56:00.5394662 | `DAF1B19C5667C238F56BFDB1A40DF165877A880FD80A92A66749453D1EF8D34B` |
+| Builder add | `service/dnapp/lambdas/api-handler/lambda_config.json` | 08:56:56.3055807 | `CC6E2557D1228E98424C2C747135B5CCC18A70E92C6167BC32C9EEB8502726E6` |
+| Builder add | `service/dnapp/lambdas/report-sender/deployment_resources.json` | 08:56:58.4510312 | `3B970486DFD67D09E474FD97114964456F91F70DAEED59968111491AD615A385` |
+| Builder add | `service/dnapp/lambdas/report-sender/lambda_config.json` | 08:56:57.3670990 | `E51991B357ADA4EB091D9676AEE65884E43F3AA612E6193763EAD4E5EAA7DC05` |
+| Builder add | `service/dnapp/lambdas/reports-handler/deployment_resources.json` | 08:56:57.8995748 | `8E769B8D628D7FCA710F316B34568126716A20D2196FF0E4B33A99364D20842A` |
+| Builder add | `service/dnapp/lambdas/reports-handler/lambda_config.json` | 08:56:56.8309736 | `B4B3F40A945E2F4AB2B3621C617352F95149F6D6FCFC0810F42C5775D79C0AFA` |
+| Builder add | `service/scripts/render-gateway.py` | 08:55:58.3575532 | `1A5AB5ABD33CD33549BA7231F6FE43BF2AC54C2308F059DE103CA5D87934886B` |
+
+HEAD remained `203312717eccdd23f067b094747284c1eb0d851b`. Git reported seven unstaged edits including `docs/build-progress.md`, six untracked files and no staged paths. Both closing whitespace checks passed with LF-to-CRLF notices for progress, Function.cs and RouteDispatcher.cs. Only the coordinator edited the progress log for approval and results. Its SHA-256 at handoff through close was `FCDC40CE4E8B142B3636CEE4A811049FBAE85A73C053F20D4E1D2E43D4101491`. Removing the approval insertion in memory restored `0EDA1958FC2013F67D1BFC30F582764B0B0D99F29C730B7B229611143E7FC9E5`.
+
+The 53 tracked inputs at both closes yielded `319CEBF2C134A3D81023AD7E689DCC70771453A39A76B0545EFDC0B755D515EB`. The 44 fixed inputs, plan and ledger retained their opening hashes. All 15 reports matched the [ordered rows](#approved-m2cbuild-r2) individually at opening, both handoffs and both closes. The 1,989 bytes yielded `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7`. The r2 scratch still held only the empty `python/` directory. The r3 scratch retained five downloads, 1,775 Python files including both aliases and 22 Swagger package files.
+
+The API `deployment_resources.json`, `service/swagger-ui/`, `service/restaurant_oas_v3.json` and r3 test results directory were absent. The API and worker locks were unchanged. The builder ran no gateway render, jq document check, project or solution restore, build or test. No new TRX exists. All 209 local M2c observations remain pending in the unchanged ledger. [TEST-REVIEW r16](#m2ctest-review-r16) remains the last passing step. The archive checks establish package integrity only. Site asset comparison and runtime evidence remain pending. No retry, independent review, cloud action, commit, push or deployment occurred.
+
+### M2c.BUILD r2
+
+**Blocked during tool preparation.** The developer confirmed that no permission prompt was visible and requested interruption after two unanswered status requests. The coordinator interrupted `restaurant_builder` and confirmed its status as interrupted. The builder returned no download command result or closing report. Dispatch, exit status and the cause of the stall remain unknown.
+
+| UTC on 2026-12-17 | Action | Observed result |
+|---|---|---|
+| 18:41:04.0621790–18:41:04.7387961 | Coordinator opening | Exit 0. [Approved baseline](#approved-m2cbuild-r2) matched, including every ordered path and SHA-256. |
+| 18:42:06.1828070–18:42:06.8585194 | Coordinator handoff | Exit 0. All rows and fixed inputs matched. Removing the approval insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.BUILD r2`, the replacement progress hash and all 15 observed rows. |
+| 18:43:22.0766433–18:43:22.8264321 | Builder handoff | Exit 0. Each path and hash matched both the approved list and the coordinator's handoff at the same position. Both progress hashes, all inputs, 11 absent destinations and ignore checks matched. |
+| 18:43:32.5267419–18:43:32.5596213 | Scratch creation times | The file system recorded `service/obj/M2c.BUILD-r2/` and `service/obj/M2c.BUILD-r2/python/`. The builder had reported starting tool preparation. |
+| 18:46:48–19:05:17 | Coordinator observations | Only the empty `python/` directory appeared under the scratch root. No download files or command results were available. |
+| 19:07:34 | Interruption confirmed | The developer instructed the coordinator to interrupt the builder and record r2 as blocked. No retry. |
+| 19:07:43.5558716–19:07:44.4904140 | Coordinator close before the results edit | Exit 0. The ordered comparison passed again. The only new destination was the ignored scratch root containing one empty directory. The other ten destinations remained absent. |
+
+All four inventories matched the [15 approved rows](#approved-m2cbuild-r2) individually and in order. The 1,989 UTF-8 bytes yielded `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` each time. This reconciles the current reports. The [r1 discrepancy](#m2cbuild-r1) remains unexplained.
+
+The progress SHA-256 from handoff through coordinator close was `DD58F86A8B591B4FBA40840A84FB5CFFE5D3038C2DC86880D1271F73C300409D`. Removing the insertion in memory restored `E2F8851CC6749EA10452968A7681CDAD248A16D480D0FA728DD1B7274029F8E2`. HEAD, the 53 and 44 input hashes and ledger remained unchanged. Git reported the existing LF-to-CRLF notice for `docs/build-progress.md`, the sole modified file. Nothing was staged or untracked.
+
+The coordinator preserved both scratch directories. No downloaded files, product changes, rendered output or new TRX were present. There are no restore, build or test results for r2. All 209 local M2c cases remain pending in the unchanged ledger. The [r16 replay](#m2ctest-review-r16) remains the latest evidence with 567 passes and 206 expected pre-implementation failures. No cloud actions, commit, push or deployment were reported. A fresh proposal and approval are required before any retry.
+
+### M2c.BUILD r1
+
+**Stopped at handoff.** The builder reported a different combined SHA-256 for the 15 retained test reports. The coordinator obtained the [approved value](#approved-m2cbuild-r1) before and after the handoff. The cause remains unresolved. The aggregate discrepancy alone does not establish a change to any individual report.
+
+| UTC on 2026-12-17 | Action | Observed result |
+|---|---|---|
+| 18:31:36.3189990–18:31:37.0534637 | Coordinator opening inventory | Exit 0. HEAD, clean tree, inputs, 15 retained TRXs, absent destinations and ignore checks matched. |
+| 18:32:50.0864042–18:32:50.8851472 | Coordinator handoff after inserting approval | Exit 0. The inventory matched. Removing the insertion in memory restored the opening progress hash. The coordinator relayed `APPROVE M2c.BUILD r1` and the replacement hash. |
+| 18:33:08 | Builder handoff read | Read the approved scope. |
+| 18:33:28.5970123–18:33:29.2603639 | Builder handoff inventory | Command exited 0. The 15-report hash differed from the approved value. The builder stopped before downloads or writes. |
+| 18:33:49.8598164–18:33:50.5580338 | Coordinator close before recording results | Exit 0. The original 15-report hash and all other expected inputs matched. All 11 proposed destinations checked at opening remained absent. |
+
+| Inventory | SHA-256 |
+|---|---|
+| Coordinator at opening, handoff and close, 15 TRXs | `15F0531360A5FAFDD6736E984B5FC4CA6236CFED5AFAA9D9FC7CE99E339D0AD7` |
+| Builder at handoff, 15 TRXs | `E44EB0110D0732BFE4200D5D6467ABCFA839AB7ABC0AEDEA50269247BB45AF05` |
+| Progress after approval through coordinator close | `DBD20D9A4275D235F43F47FF5146A3E54197F6F3902BCA561ACB62A07984BBFC` |
+| Progress with the insertion removed in memory | `2E51A7113370AAE46047262EC32DDBFED79BCA1408D019DB2D3F7299C5D1B68A` |
+
+The [approved inventory](#approved-m2cbuild-r1) used Git HEAD, status, tracked paths, whitespace and ignore checks, PowerShell path checks and SHA-256 manifests. The coordinator enumerated the retained files with `Get-ChildItem -LiteralPath service/tests/Restaurant.Tests/TestResults -Filter '*.trx' -Recurse -File`, converted the relative paths to forward slashes in a `[string[]]` and used `[Array]::Sort($trxs,[StringComparer]::Ordinal)`. The builder reported an additional `Where-Object { $_ -notmatch '/M2c\.BUILD-r1/' }` before sorting. The proposed output directory was absent. No retry or investigation ran under r1.
+
+HEAD remained `203312717eccdd23f067b094747284c1eb0d851b`. The 53 and 44 input hashes, ledger and ignore checks matched. Git reported an LF-to-CRLF notice for `docs/build-progress.md`. This was the sole changed path, edited by the coordinator for approval and results. Nothing was staged or untracked.
+
+The builder changed zero files. No downloads, extraction, generation, restore, build, xUnit runs, new TRX, AWS actions, commit, push or deployment occurred. All 209 M2c local results remain pending in the unchanged ledger. The [r16 replay](#m2ctest-review-r16) remains the latest evidence for 361 earlier tests, 203 controls and 209 permanent cases. No acceptance or deferred work changed. A fresh scoped proposal and developer approval are required before any retry.
+
 ### M2c.TEST-REVIEW r16
 
 **Passed.** `restaurant_reviewer` independently approved the corrected M2c tests under [REVIEW-01](#review-01). The reviewer found no unresolved reported defect or regression directly introduced by [TEST r19](#m2ctest-r19). This satisfies the independent review prerequisite for a separate M2c.BUILD r1 proposal. BUILD has no approval yet.
@@ -11212,5 +12516,5 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M2c / TEST-REVIEW / r16 | [Independent approval recorded](#m2ctest-review-r16). The 206 expected pre-implementation failures remain. Historical review r11 has no recorded outcome. | BUILD requires separate developer approval. Effective permissions, unreached product assertions, Swagger runtime and provenance, live AWS and browser evidence and M7b and M7d cross-year checks remain pending. | `restaurant_builder` can propose M2c.BUILD r1 against the [M2c plan](plans/M2c.md) and approved tests. Apply [REVIEW-01](#review-01) to subsequent reviews and milestones. |
+| M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | On developer request, `restaurant_planner` can propose [M2d.PLAN r1](build-plan/README.md#m2-dispatch-data-and-deployment-declarations) for shared resources and outputs. A separate approval is required. |
 | M2c / deferred work | Grouped Python traceback formats, broader JavaScript flow analysis, browser emulation and additional speculative fixtures. | Additional defensive tests exceed the specified local observations. Existing fault, Swagger and acceptance coverage remains in force. These items do not block BUILD. | Retain for a separate proposal if concrete evidence or an approved requirement warrants it. |

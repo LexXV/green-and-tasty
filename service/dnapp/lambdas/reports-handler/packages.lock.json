@@ -23,6 +23,7 @@
         "resolved": "2.2.0",
         "contentHash": "RyYLgEa6nh+VJrCfTDKxvTLS1+eLDIIDyHgwDY3TR1WQz1+UeDIcccOJvoDk2nmjkSA0TfWJmZX9Ld0ySf57lA=="
       }
-    }
+    },
+    "net10.0/linux-x64": {}
   }
 }

@@ -20,6 +20,30 @@ internal sealed class RouteDispatcher
 
     internal static RouteDispatcher Default { get; } = new(CatalogBindings);
 
+    private static readonly string[] ProductMethods = RouteRegistry.Operations
+        .Select(operation => operation.Method).Distinct().ToArray();
+
+    internal static APIGatewayProxyResponse? Preflight(APIGatewayProxyRequest request)
+    {
+        if (!string.Equals(request.HttpMethod, "OPTIONS", StringComparison.OrdinalIgnoreCase)) return null;
+
+        var methods = ProductMethods
+            .Where(method => RouteRegistry.Match(method, request.Path, out _) != null)
+            .ToArray();
+        if (methods.Length == 0) return WireResponse.Json(404, new ErrorBody("Not Found"));
+
+        return new APIGatewayProxyResponse
+        {
+            StatusCode = 200,
+            Headers = new Dictionary<string, string>
+            {
+                ["Access-Control-Allow-Headers"] = "Authorization, Content-Type",
+                ["Access-Control-Allow-Methods"] = string.Join(", ", methods)
+            },
+            Body = string.Empty
+        };
+    }
+
     private readonly FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers;
 
     internal RouteDispatcher(IReadOnlyDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers)

@@ -1,0 +1,43 @@
+{
+  "report-sender-role": {
+    "resource_type": "iam_role",
+    "principal_service": "lambda",
+    "custom_policies": ["report-sender-policy"]
+  },
+  "report-sender-policy": {
+    "resource_type": "iam_policy",
+    "policy_content": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/report-sender"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+          "Resource": "arn:aws:logs:${region}:${account_id}:log-group:/aws/lambda/report-sender:log-stream:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:Scan"],
+          "Resource": [
+            "arn:aws:dynamodb:${region}:${account_id}:table/Reports",
+            "arn:aws:dynamodb:${region}:${account_id}:table/Locations"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": "cognito-idp:ListUsersInGroup",
+          "Resource": "arn:aws:cognito-idp:${region}:${account_id}:userpool/${pool_id}"
+        },
+        {
+          "Effect": "Allow",
+          "Action": "ses:SendRawEmail",
+          "Resource": "arn:aws:ses:${region}:${account_id}:identity/${email_from}"
+        }
+      ]
+    }
+  }
+}
