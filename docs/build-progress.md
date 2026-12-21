@@ -133,6 +133,10 @@
 - [M2d.TEST r3](#m2dtest-r3) matched the handoff and stopped at the 90-second deadline for `git diff --check`. Both whitespace checks and the closing inventory remain pending. [PLAN-REVIEW r1](#m2dplan-review-r1) remains the last passing step. On developer request, `restaurant_tests` can propose M2d.TEST r4.
 - [M2d.TEST r4](#m2dtest-r4) passed. Both whitespace checks and the closing inventory passed with the two tests unchanged from [r2](#m2dtest-r2). The developer will request M2d.TEST-REVIEW r1 separately. Independent TEST-REVIEW must pass before BUILD.
 - [M2d.TEST-REVIEW r1](#m2dtest-review-r1) found five groups of test gaps. Both whitespace checks and the closing inventory passed. The reviewer skipped replay under [REVIEW-01](#review-01). [TEST r4](#m2dtest-r4) remains the last passing step. On developer request, `restaurant_tests` can propose M2d.TEST r5 for the five corrections.
+- [M2d.TEST r5](#m2dtest-r5) passed the author checks for the five corrections. Python produced the six passes and two expected pre-BUILD failures. Formatting, whitespace and inventory checks passed. On developer request, `restaurant_reviewer` can propose M2d.TEST-REVIEW r2. Independent correction review and replay must pass before BUILD.
+- [M2d.TEST-REVIEW r2](#m2dtest-review-r2) resolved four groups by inspection. A hyphenated heredoc delimiter can still make the PROVIDER check accept an absent account restriction. The reviewer skipped replay under [REVIEW-01](#review-01). [TEST r5](#m2dtest-r5) remains the last passing step. On developer request, `restaurant_tests` can propose M2d.TEST r6 for the remaining finding.
+- [M2d.TEST r6](#m2dtest-r6) passed the author checks. The focused run reproduced the false account guard. All four heredoc comparisons passed after the tokenizer correction. The full run retained the two expected pre-BUILD failures. On developer request, `restaurant_reviewer` can propose M2d.TEST-REVIEW r3 for independent inspection and replay under [REVIEW-01](#review-01).
+- [M2d.TEST-REVIEW r3](#m2dtest-review-r3) passed. Independent inspection resolved the PROVIDER finding. Replay passed all four heredoc comparisons and reproduced only the two expected pre-BUILD failures. On developer request, `restaurant_builder` can propose M2d.BUILD r1 against the [M2d plan](plans/M2d.md). Implementation needs separate approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -293,6 +297,323 @@
 | M2d / TEST / r3 | restaurant_tests / 2026-12-21T16:01:24Z / APPROVE M2d.TEST r3 | blocked | [PLAN-REVIEW r1](#m2dplan-review-r1) passed, [TEST r2](#m2dtest-r2) interrupted at close | [Proposal](#approved-m2dtest-r3) | [Interrupted at the Git deadline](#m2dtest-r3). Only the coordinator edited `docs/build-progress.md`. |
 | M2d / TEST / r4 | restaurant_tests / 2026-12-21T16:10:17Z / APPROVE M2d.TEST r4 | passed | [PLAN-REVIEW r1](#m2dplan-review-r1) passed, [TEST r3](#m2dtest-r3) timed out | [Proposal](#approved-m2dtest-r4) | [Both whitespace checks and closing inventory passed](#m2dtest-r4). Only the coordinator edited `docs/build-progress.md`. |
 | M2d / TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-21T16:18:40Z / APPROVE M2d.TEST-REVIEW r1 | blocked | TEST r4 passed with r2 evidence | [Proposal](#approved-m2dtest-review-r1) | [Five groups of findings](#m2dtest-review-r1). Replay skipped under REVIEW-01. Only the coordinator edited `docs/build-progress.md`. |
+| M2d / TEST / r5 | restaurant_tests / 2026-12-21T16:33:56Z / APPROVE M2d.TEST r5 | passed | TEST r4 passed, TEST-REVIEW r1 blocked | [Proposal](#approved-m2dtest-r5) | [Author checks passed](#m2dtest-r5). Edited `foundation/tests/test_bindings.py`, `foundation/tests/shared.tftest.hcl` and `docs/build-progress.md`. Independent correction review pending. |
+| M2d / TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-21T17:11:50Z / APPROVE M2d.TEST-REVIEW r2 | blocked | TEST r5 passed after five r1 findings | [Proposal](#approved-m2dtest-review-r2) | [One PROVIDER finding remains](#m2dtest-review-r2). Replay skipped under REVIEW-01. Only the coordinator edited `docs/build-progress.md`. |
+| M2d / TEST / r6 | restaurant_tests / 2026-12-21T17:20:02Z / APPROVE M2d.TEST r6 | passed | TEST r5 passed, TEST-REVIEW r2 blocked | [Proposal](#approved-m2dtest-r6) | [Author checks passed](#m2dtest-r6). Edited `foundation/tests/test_bindings.py` and `docs/build-progress.md`. Independent review and replay pending. |
+| M2d / TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-21T17:26:03Z / APPROVE M2d.TEST-REVIEW r3 | passed | TEST r6 passed after the r2 PROVIDER finding | [Proposal](#approved-m2dtest-review-r3) | [Independent inspection and replay passed](#m2dtest-review-r3). Only the coordinator edited `docs/build-progress.md`. |
+
+### Approved M2d.TEST-REVIEW r3
+
+The developer approved `APPROVE M2d.TEST-REVIEW r3` for `restaurant_reviewer` only. [TEST r6](#m2dtest-r6) passed the author checks. Apply [REVIEW-01](#review-01) to the [remaining CLOUD-TF-PROVIDER finding](#remaining-provider-finding) and direct regressions from the [r6 edits](#approved-r6-edits-and-checks). Keep the other r2 findings closed.
+
+The coordinator checked the repository from `2026-12-21T17:25:32.6816866Z` to `2026-12-21T17:25:33.4809191Z`. PowerShell and Git exited 0. Branch `main` tracks `origin/main` at `23b41790bb86f546a5f8985345e5628a357da0ae`. Only the two tracked tests and this log had unstaged edits. Nothing was staged or untracked.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 files in [PLAN-REVIEW r1 order](#approved-plan-review-checks) | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| Nine extras in [TEST r1 order](#approved-test-checks) | `021B069A38357542EC59D9F49A555D67B4E87B70441F29EB8333532215DE2A13` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `2CFF42379762F380401F94D2CB5881B7ED5D69633647DD119777DE09C5932856` |
+| `foundation/tests/test_bindings.py` | `195DC9EA4049B0D463BF08E8713895B83ACD22E419F8C35C1844A35E1EACB7A4` |
+| `foundation/tests/shared.tftest.hcl` | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `C:/Windows/System32/taskkill.exe` for replay timeout only | `1249717315FC8F4D2DF17D5DB9DA0444795FDB9FB83DFB1F763C3F39282244F7` |
+
+#### M2d.TEST-REVIEW r3 checks
+
+Repeat the [TEST-REVIEW r2 checks](#m2dtest-review-r2-checks) and linked [TEST r2 inventory](#approved-r2-checks) with the r3 scope. The coordinator checks the root, Git inventory, foundation listings, both manifests, individual hashes and assignments before recording approval. Relay the exact approval and replacement progress hash. The reviewer repeats the inventory at handoff and close. Only the approval entry may change the handoff hash. The opening inventory matched 40 ledger assignments across eight Python IDs, 29 distinct HCL IDs and FORMAT, INIT and VALIDATE.
+
+Compare the tokenizer and affected consumers with the [M2d plan](plans/M2d.md#foundation-files-for-build), [provider requirement](build-plan/platform.md#L439) and [ledger](acceptance-ledger.md#L672). For both `<<-AWS-PROFILE` and `<<AWS-PROFILE`, ignore an apparent account guard inside the heredoc. Recognize a direct guard after the exact closing marker and retain the region. Verify all four comparisons precede the scaffold assertion.
+
+Use bounded `Get-Content -Encoding UTF8 -LiteralPath`, `Select-String -Encoding UTF8 -CaseSensitive -AllMatches` and in-memory comparisons. Inspect the r6 changes within the existing diff. Expect Git exit 0 and zero whitespace defects. Record line-ending notices.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @g diff -- foundation/tests/test_bindings.py foundation/tests/shared.tftest.hcl
+git @g diff --check
+Select-String -Path foundation/tests/test_bindings.py,foundation/tests/shared.tftest.hcl -Pattern '[ \t]+$'
+```
+
+If a demonstrated blocker remains, skip replay, close the inventory and report the case, requirement, source location, observed behavior and correction. Defer speculative concerns with reasons. Otherwise run the existing suite once from the root with the [TEST r2 wrapper](#approved-r2-checks). Change only its timeout message to identify M2d.TEST-REVIEW r3.
+
+```powershell
+Invoke-M2dCheck 'python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py'
+```
+
+Use fresh synthetic fixtures with alias `synthetic`, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, `192.0.2.10/32` and `sender@example.invalid`. Use no credentials. Render the gateway in memory. Require all four comparisons to pass, then exit 1 with eight tests, six passes, two expected assertion failures and zero errors or skips. Under `CLOUD-TF-`, BACKEND, MAPPING, GATEWAY, API, WORKER and SENDER must pass. OWNERSHIP must report `found 0 of 8 outputs` and PROVIDER `missing account guard` for `allowed_account_ids = [var.account_id]`.
+
+Send the coordinator each request's UTC start and 90-second deadline including permission waits. Retain the r2 interruption procedure and 60-second replay process limit. Stop on refusal, unsafe action, changed scope, command or input, extra path, setup failure, interruption, timeout or unexpected result. Keep missing evidence pending. No retries or fixes.
+
+Expect an empty reviewer source diff. The coordinator alone edits `docs/build-progress.md` with two `apply_patch` calls. Record this approval and proposal before handoff. At close add UTC intervals, actual paths and hashes, PROVIDER disposition, direct regressions, exits, warnings, replay by ID or reason skipped, closing inventory and discrepancies. Update attempt status, current handoff and open work. Preserve prior attempts.
+
+No additions, deletions, downloads, generated files, caches, bytecode, Terraform commands, AWS or state access, saved plan, resource or billing effects, source, lock or ledger edits, commit, push or deployment. All 40 final local results, D8, D9 and 37 deployed observations remain open. BUILD requires a recorded independent pass including replay and separate approval.
+
+### Approved M2d.TEST r6
+
+The developer approved `APPROVE M2d.TEST r6` for `restaurant_tests` only. [PLAN-REVIEW r1](#m2dplan-review-r1) and [TEST r5](#m2dtest-r5) passed. Limit this correction to the [remaining PROVIDER finding](#remaining-provider-finding) from TEST-REVIEW r2 under [REVIEW-01](#review-01).
+
+The coordinator checked the repository from `2026-12-21T17:19:25.2634130Z` to `2026-12-21T17:19:26.0615760Z`. PowerShell and Git exited 0. Branch `main` tracks `origin/main` at `23b41790bb86f546a5f8985345e5628a357da0ae`. The progress log and both tracked tests had unstaged edits. Nothing was staged or untracked. Eight Python IDs, 29 distinct HCL IDs and three BUILD gates matched all 40 ledger assignments.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 files in [PLAN-REVIEW r1 order](#approved-plan-review-checks) | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| Nine extras in [TEST r1 order](#approved-test-checks) | `021B069A38357542EC59D9F49A555D67B4E87B70441F29EB8333532215DE2A13` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `C9290A0BAA51E356AB210E828165286D945A5AD7521A9F4691F840B0EBE44426` |
+| `foundation/tests/test_bindings.py` | `2FEEB387C1693EE91F466B035E456CD4EBA2A5048CA47CE9AD915AB92526D4A9` |
+| `foundation/tests/shared.tftest.hcl` | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `C:/Windows/System32/taskkill.exe` for timeout only | `1249717315FC8F4D2DF17D5DB9DA0444795FDB9FB83DFB1F763C3F39282244F7` |
+
+#### Approved r6 edits and checks
+
+Repeat the [TEST r5 inventory](#approved-r5-checks) at opening, handoff and close. Include the r4 root check, r2 inventory, both manifests and all 40 assignments. The coordinator relays the exact approval and replacement progress hash. Only this entry may change at handoff. Only `foundation/tests/test_bindings.py` may change between handoff and author close.
+
+Use two `apply_patch` calls on the Python test. First exercise both heredoc openers with a string-only guard and a direct guard after the string.
+
+```diff
+@@ def test_provider(self):
+         """CLOUD-TF-PROVIDER"""
++        for opener in ("<<-", "<<"):
++            profile = (
++                'provider "aws" {\n  region = var.aws_region\n'
++                f'  profile = {opener}AWS-PROFILE\n'
++                'allowed_account_ids=[var.account_id]\nAWS-PROFILE\n'
++            )
++            for guard, expected in (
++                ("", None),
++                ("  allowed_account_ids = [var.account_id]\n", "[var.account_id]"),
++            ):
++                [(header, body)] = declarations(profile + guard + "}\n", tokens=True)
++                self.assertEqual(header, ("provider", "aws"))
++                settings = direct_assignments(body)
++                self.assertEqual(settings.get("region"), "var.aws_region")
++                self.assertEqual(settings.get("allowed_account_ids"), expected, opener)
+```
+
+Run each Python command once from the root with the [r2 wrapper](#approved-r2-checks), changing its timeout message to r6. Retain the r5 isolated synthetic inputs including account `000000000000` in `us-west-2` and in-memory gateway rendering.
+
+```powershell
+Invoke-M2dCheck 'python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py -k test_provider'
+```
+
+Require exit 1, one test, one assertion failure for the first `<<-` fixture, zero errors and zero skips. Require `[var.account_id]` where `None` was expected. Only then change the tokenizer to capture the complete non-whitespace marker and keep the exact closing backreference.
+
+```diff
+@@ TOKEN = re.compile(
+-    r'|<<-?(?P<end>\w+)[ \t]*\n[\s\S]*?^[ \t]*(?P=end)[ \t]*$'
++    r'|<<-?(?P<end>\S+)[ \t]*\n[\s\S]*?^[ \t]*(?P=end)[ \t]*$'
+```
+
+```powershell
+Invoke-M2dCheck 'python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py'
+```
+
+Require all four comparisons to pass before PROVIDER reaches the scaffold assertion. Expect exit 1, eight tests, six passes, two expected failures, zero errors and zero skips. Under `CLOUD-TF-`, BACKEND, MAPPING, GATEWAY, API, WORKER and SENDER must pass. OWNERSHIP must report `found 0 of 8 outputs` and PROVIDER `missing account guard` for `allowed_account_ids = [var.account_id]`.
+
+Run the following checks separately before the closing inventory. Require exit 0, zero whitespace defects, only the approved incremental Python edits and unchanged HCL. Record line-ending notices.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @g diff --check
+Select-String -Path foundation/tests/test_bindings.py,foundation/tests/shared.tftest.hcl -Pattern '[ \t]+$'
+git @g diff -- foundation/tests/test_bindings.py
+```
+
+Retain UTC start and deadline notices to the coordinator, 90 seconds per request including permission waits and 60 seconds per wrapped process tree. Stop on refusal, timeout, interruption, scope or input change, extra path, setup failure or unexpected result. Keep missing evidence pending. No retries or fixes.
+
+The coordinator alone edits `docs/build-progress.md` with two `apply_patch` calls. Record this approval and proposal before handoff. At close add UTC intervals, actual paths and hashes, exits, regression and case results, warnings and discrepancies. Update the attempt status, current handoff and open work. Preserve all earlier attempts.
+
+No file additions or deletions, production, HCL, lock or ledger edits, downloads, generated files, bytecode, Terraform commands, AWS or state access, commit, push or deployment. Independent correction review and replay must pass separately before BUILD. All 40 final local results, D8, D9 and 37 deployed observations remain open.
+
+### Approved M2d.TEST-REVIEW r2
+
+The developer approved `APPROVE M2d.TEST-REVIEW r2` for `restaurant_reviewer` only. [TEST r5](#m2dtest-r5) passed the author checks. Apply [REVIEW-01](#review-01) to the [five r1 findings](#findings-for-the-test-author) and regressions directly introduced by the [r5 corrections](#approved-r5-edits).
+
+The coordinator verified the checkout from `2026-12-21T17:11:06.5628075Z` to `2026-12-21T17:11:07.2264803Z`. Git and PowerShell exited 0. Branch `main` tracks `origin/main` at `23b41790bb86f546a5f8985345e5628a357da0ae`. Only the two tracked tests and this log had unstaged edits. Nothing was staged or untracked.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 files in [PLAN-REVIEW r1 order](#approved-plan-review-checks) | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| Nine extras in [TEST r1 order](#approved-test-checks) | `021B069A38357542EC59D9F49A555D67B4E87B70441F29EB8333532215DE2A13` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `8553485586CB76AEB66D0A921880973CDBCB8BD26F9C0CAEB70DDDC9F2CD8C8E` |
+| `foundation/tests/test_bindings.py` | `2FEEB387C1693EE91F466B035E456CD4EBA2A5048CA47CE9AD915AB92526D4A9` |
+| `foundation/tests/shared.tftest.hcl` | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `C:/Windows/System32/taskkill.exe` for replay timeout only | `1249717315FC8F4D2DF17D5DB9DA0444795FDB9FB83DFB1F763C3F39282244F7` |
+
+#### Correction review scope
+
+Use the `CLOUD-TF-` prefix for the following case suffixes.
+
+1. PROVIDER. Check unique direct region and account assignments. Exclude nested assignments, quoted content, comments and heredocs. Compare all 16 AWS 5.100.0 checksums including multiplicity.
+2. OWNERSHIP, API, WORKER, SENDER and OUT-CDN-ID. Check both `jq -n` commands independently by destination, including exact arguments, object members, duplicates, substitutions and case. Trace `dev` through all three manifests and `CDN_ID` through invalidation and deployment wait. Check operator assertions precede the missing outputs assertion.
+3. BUCKETS, TARGET and INVOKE. Inspect the separate `111111111111` and `eu-west-1` mock for all four derived bucket names, unqualified sender ARN and sole matching grant. Verify fixture isolation and exclude overrides that supply tested values.
+4. CDN. Check the default and every ordered behavior, including any `/join/*` route, for signed origin, HTTPS redirect, compression, GET/HEAD caching and no cookie or query forwarding.
+5. SCHEDULE, SCHEDULE-ON, TARGET and INVOKE. Check Friday 08:00 UTC, window OFF, three retries, maximum age 3,600 seconds, unqualified target, execution role, trust, single invocation grant and attachment when enabled. Preserve separate checks for omission and explicit false.
+
+Reconcile the 40 ledger assignments against eight Python and 29 distinct HCL IDs plus FORMAT, INIT and VALIDATE. The opening inventory matched these assignments. BUCKETS, SCHEDULE and SCHEDULE-OFF occurred twice each. TARGET and INVOKE occurred three times each. Keep unrelated coverage closed. Consolidate demonstrated blockers with case, requirement, source location, observed behavior and correction. Defer speculative concerns with reasons.
+
+#### M2d.TEST-REVIEW r2 checks
+
+Use the [TEST r2 inventory](#approved-r2-checks) with both linked manifest calculations, foundation listings, individual hashes and case extraction. The coordinator checks at opening and relays the exact approval and replacement progress hash. The reviewer checks at handoff and close. Only this approval entry may change the handoff hash. Require all paths and hashes to stay unchanged during review.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+if ((Get-Location).Path -cne 'C:\Users\Admin\IdeaProjects\green-and-tasty') {
+    throw 'Unexpected root'
+}
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g ls-files foundation
+Get-FileHash -Algorithm SHA256 -LiteralPath .codex/agents/restaurant-reviewer.toml,foundation/.terraform.lock.hcl
+```
+
+Inspect bounded sections with `Get-Content -Encoding UTF8 -LiteralPath`, `Select-String -Encoding UTF8 -CaseSensitive -AllMatches` and in-memory comparisons of lines, IDs and content. Read operator commands as text only. Expect Git exit 0 and zero whitespace defects. Record line-ending notices.
+
+```powershell
+git @g diff -- foundation/tests/test_bindings.py foundation/tests/shared.tftest.hcl
+git @g diff --check
+Select-String -Path foundation/tests/test_bindings.py,foundation/tests/shared.tftest.hcl -Pattern '[ \t]+$'
+```
+
+If any blocker remains, skip replay, close the inventory and report in chat. Otherwise use the [TEST r2 wrapper](#approved-r2-checks) once from the repository root, changing only its timeout message to identify M2d.TEST-REVIEW r2.
+
+```powershell
+Invoke-M2dCheck 'python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py'
+```
+
+Use isolated fixtures with alias `synthetic`, account `000000000000`, region `us-west-2`, pool `us-west-2_example`, `192.0.2.10/32` and `sender@example.invalid`. Render the gateway in memory. Keep the alternate mock inspection-only.
+
+Compare results with r5 by ID. Require exit 1, eight tests, six passes, two expected assertion failures and zero errors or skips. BACKEND, MAPPING, GATEWAY, API, WORKER and SENDER must pass. OWNERSHIP must report `found 0 of 8 outputs` and PROVIDER `missing account guard` for `allowed_account_ids = [var.account_id]`. Leave setup failures pending.
+
+Send the coordinator each reviewer request's UTC start and 90-second deadline including permission waits. Terminate a pending cell at the deadline. The coordinator independently interrupts a stalled reviewer. Limit the replay process tree to 60 seconds. Stop on rejection, unsafe action, changed scope or inputs, extra path, interruption, timeout or unexpected command result. No retries or fixes.
+
+Expect an empty reviewer source diff. The coordinator alone edits `docs/build-progress.md` in two `apply_patch` calls, preserving earlier attempts.
+
+```diff
++| M2d / TEST-REVIEW / r2 | restaurant_reviewer / <UTC> / APPROVE M2d.TEST-REVIEW r2 | active | TEST r5 passed after five r1 findings | [Proposal](#approved-m2dtest-review-r2) | Pending |
++### Approved M2d.TEST-REVIEW r2
++<Opening hashes, scope, commands, conditional replay, deadlines and expected effects>
++### M2d.TEST-REVIEW r2
++<UTC, actual paths, hashes, five dispositions, direct regressions, exits, warnings, replay by ID or reason skipped>
++<Update attempt status, current handoff and open work for the observed outcome>
+```
+
+No additions, deletions, downloads, generated files, bytecode, Terraform commands, source, lock or ledger edits, AWS access, remote state, saved plan, resource or billing effects, commit, push or deployment. BUILD retains the three scaffold checks, mock execution and all 40 final local results. D8, D9 and 37 deployed observations remain open. Corrections require a separate author proposal. BUILD requires a recorded independent pass including replay and separate approval.
+
+### Approved M2d.TEST r5
+
+The developer approved `APPROVE M2d.TEST r5` for `restaurant_tests` only. Retain the [r2 evidence](#m2dtest-r2), [r4 pass](#m2dtest-r4) and earlier unknown outcomes. Limit corrections to the [five groups from TEST-REVIEW r1](#findings-for-the-test-author) under [REVIEW-01](#review-01).
+
+The coordinator verified the clean checkout from `2026-12-21T16:33:12.7193444Z` to `2026-12-21T16:33:13.3739040Z`. Branch `main` tracks `origin/main` at `23b41790bb86f546a5f8985345e5628a357da0ae`. Both tests are tracked. Git and PowerShell exited 0. No staged, modified or untracked paths appeared. Eight Python IDs, 29 distinct HCL IDs and the three BUILD gates matched all 40 ledger rows.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 24 files in [PLAN-REVIEW r1 order](#approved-plan-review-checks) | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| Nine extras in [TEST r1 order](#approved-test-checks) | `021B069A38357542EC59D9F49A555D67B4E87B70441F29EB8333532215DE2A13` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `63BB31650BFE9FA6A49177E8E727CD86BA0D4B1B6EDE0765418AFE1F523DD52D` |
+| `foundation/tests/test_bindings.py` | `91D46F78CC0DD08C51B35FB98BF2A95CEEBB595E7F588C3A6FED1365FEEC6D8C` |
+| `foundation/tests/shared.tftest.hcl` | `716765D6A7F9898686CE221B4E3BC925064164A3AC36609F63777317FFCAF0A2` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `C:/Windows/System32/taskkill.exe` for timeout only | `1249717315FC8F4D2DF17D5DB9DA0444795FDB9FB83DFB1F763C3F39282244F7` |
+
+#### Approved r5 edits
+
+Use `apply_patch` on the two tracked tests. Case suffixes use the `CLOUD-TF-` prefix.
+
+1. In `foundation/tests/test_bindings.py`, require unique direct AWS provider assignments for region and account restriction. Keep comments, nested assignments, quoted content and heredocs out of the guard match. Compare the lock's actual list with the 16 approved AWS 5.100.0 checksums including multiplicity (PROVIDER).
+2. In the same file, check each documented `jq -n` command by destination. Check complete case-sensitive argument and object maps for omissions, extras, duplicates and substitutions. Resolve all three manifests through the parsed aliases and synthetic shell values. Require `lambdas_alias_name` to resolve to `dev`. Check the CDN ID for both publication invalidation and deployment wait. Run the operator checks before the missing-output assertion. Never run guide commands or read private configuration (OWNERSHIP, API, WORKER, SENDER, OUT-CDN-ID).
+3. In `foundation/tests/shared.tftest.hcl`, add a separate `derived_bindings` mock plan using `111111111111` and `eu-west-1` only in this run. Check all four configured bucket names, unqualified sender target and sole invocation grant against these inputs. No override supplies the tested attributes (BUCKETS, TARGET, INVOKE).
+4. In the same file, check every ordered cache behavior alongside the single default. Require the signed origin, HTTPS redirect, compression, GET/HEAD caching and no cookie or query forwarding, including any `/join/*` route (CDN).
+5. In the enabled plan, repeat the complete default assertions for Friday 08:00 UTC, window OFF, three retries, maximum age 3,600 seconds, unqualified target, execution role, trust, single invocation grant and attachment alongside ENABLED. Keep omission and explicit false separate. Repeat existing case IDs where applicable (SCHEDULE, SCHEDULE-ON, TARGET, INVOKE).
+
+Representative changes follow.
+
+```diff
+- self.assertEqual(len(set(re.findall(r'"zh:[0-9a-f]{64}"', settings))), 15)
+- aws = single_block("provider", "aws").splitlines()
++ self.assertCountEqual(lock_hashes(settings), AWS_5_100_0_HASHES)
++ aws = direct_assignments("provider", "aws")
++ self.assertEqual(aws.get("region"), "var.aws_region")
++ self.assertEqual(aws.get("allowed_account_ids"), "[var.account_id]", "missing account guard")
+@@ def test_ownership(self):
++ self.check_operator_bindings()
+  blocks = list(root_blocks())
+@@ def function_grants(self, name, environment):
++ self.aliases = self.resolve_operator_aliases()
+@@
++ self.assertIn('aws cloudfront wait distribution-deployed --id "$CDN_ID"', verification)
+```
+
+```diff
+- alltrue([for behavior in aws_cloudfront_distribution.frontend.default_cache_behavior :
++ alltrue([for behavior in concat(
++   aws_cloudfront_distribution.frontend.default_cache_behavior,
++   aws_cloudfront_distribution.frontend.ordered_cache_behavior
++ ) :
+@@ run "friday_schedule_enabled"
++ # Repeat SCHEDULE, TARGET and INVOKE assertions with weekly_reports_enabled = true.
+@@
++run "derived_bindings" {
++  command = plan
++  variables {
++    account_id = "111111111111"
++    aws_region = "eu-west-1"
++  }
++  assert {
++    condition     = one(aws_scheduler_schedule.weekly.target).arn == "arn:aws:lambda:eu-west-1:111111111111:function:report-sender"
++    error_message = "CLOUD-TF-TARGET must derive the unqualified sender ARN from both inputs."
++  }
++  # BUCKETS and INVOKE compare all four names and the sole policy grant.
++}
+```
+
+#### Approved r5 checks
+
+Repeat the [r2 inventory](#approved-r2-checks) with the linked TEST r1 and PLAN-REVIEW r1 inventory blocks and [r4 root check](#approved-r4-checks). The coordinator checks at opening and relays the exact approval and replacement progress SHA-256. The author checks at handoff and close. Only this approval entry may change at handoff. Only the two test files may change after handoff. Verify all 40 case assignments.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g ls-files foundation
+Get-FileHash -Algorithm SHA256 -LiteralPath foundation/.terraform.lock.hcl
+```
+
+After the edits use the [r2 wrapper](#approved-r2-checks) with only the timeout message changed to r5. Run each invocation once in its own request from the repository root. Reset synthetic values per case. Retain `synthetic`, `000000000000`, `us-west-2`, `us-west-2_example`, `192.0.2.10/32` and `sender@example.invalid` for the original cases. Render the gateway in memory.
+
+```powershell
+Invoke-M2dCheck 'python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py'
+Invoke-M2dCheck 'terraform.exe -chdir=foundation fmt tests/shared.tftest.hcl'
+Invoke-M2dCheck 'terraform.exe -chdir=foundation fmt -check -recursive'
+```
+
+Require Python exit 1 with eight tests, six passes, two expected assertion failures and zero errors or skips. OWNERSHIP must report `found 0 of 8 outputs` and PROVIDER `missing account guard`. BACKEND, MAPPING, GATEWAY, API, WORKER and SENDER must pass. Only this outcome permits formatting the HCL test. Require both format calls to exit 0 and the recursive check to print no defects or paths.
+
+Check whitespace and the actual diff before the closing inventory. Require zero defects and record line-ending notices.
+
+```powershell
+git @g diff --check
+Select-String -Path foundation/tests/test_bindings.py,foundation/tests/shared.tftest.hcl -Pattern '[ \t]+$'
+git @g diff -- foundation/tests/test_bindings.py foundation/tests/shared.tftest.hcl
+```
+
+Retain the r4 deadline of 90 seconds per request including permission waits, UTC start and deadline notices to the coordinator and the r2 process-tree limit of 60 seconds. Stop on rejection, timeout, interruption, scope or input change, extra path, setup failure or unexpected result. Keep unavailable evidence pending. No retries or fixes.
+
+Only the coordinator edits `docs/build-progress.md` with two `apply_patch` calls. Record this approval and proposal before handoff. At close add the result with UTC, paths, hashes, case results, exits, diagnostics and discrepancies. Update attempt status, current handoff and open work. Preserve earlier attempts.
+
+No additions, deletions, production, ledger or lock edits, downloads, generated files, bytecode, provider installation, remote calls, AWS changes, commit, push or deployment. BUILD retains FORMAT, INIT, VALIDATE, mock execution and final verification of all 40 local cases. D8, D9 and 37 deployed observations remain open. A separate independent correction review and replay must pass before BUILD.
 
 ### Approved M2d.TEST-REVIEW r1
 
@@ -9147,6 +9468,151 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2d.TEST-REVIEW r3
+
+**Passed.** On 2026-12-21, `restaurant_reviewer` independently resolved the [r2 CLOUD-TF-PROVIDER finding](#remaining-provider-finding) by inspection and replay. The reviewer found no direct regression from [TEST r6](#m2dtest-r6). The four other groups resolved in r2 stayed closed under [REVIEW-01](#review-01).
+
+The [tokenizer](../foundation/tests/test_bindings.py#L116) consumes the full hyphenated marker through the matching closing line. The [body tokens](../foundation/tests/test_bindings.py#L122) and [direct assignments](../foundation/tests/test_bindings.py#L160) keep the profile string separate from provider settings. For both `<<-AWS-PROFILE` and `<<AWS-PROFILE`, the region remained visible. A guard inside the profile was ignored and a real guard after the closing marker was recognized. All [four comparisons](../foundation/tests/test_bindings.py#L268) passed before the scaffold assertion.
+
+The coordinator verified the [opening inventory](#approved-m2dtest-review-r3), recorded approval at 17:26:03 UTC and confirmed the handoff hash at 17:26:08 UTC. The hash command exited 0. The plan and ledger were unchanged. All seven reviewer requests finished within their 90-second deadlines. Replay finished within 60 seconds.
+
+| Reviewer interval UTC | Exit | Observation |
+|---|---:|---|
+| 17:26:34.602–17:26:35.233 | 0 | 1. Handoff matched the root, HEAD, inventory, both manifests and individual hashes. Eight Python IDs, 29 distinct HCL IDs and three BUILD gates accounted for all 40 ledger assignments. |
+| 17:26:46.027–17:26:46.092 | 0 | 2. Both r6 edits were present within the test diffs. Git issued LF-to-CRLF notices for both tests. |
+| 17:26:58.502–17:26:59.155 | 0 | 3. Compared the tokenizer, affected consumers and four comparisons with the plan, platform requirement and ledger. No blocker remained. |
+| 17:27:08.578–17:27:08.663 | 0 | 4. Git found zero whitespace defects and issued LF-to-CRLF notices for all three modified paths. |
+| 17:27:15.377–17:27:15.515 | 0 | 5. The test whitespace scan found zero matches. |
+| 17:27:30.656–17:27:31.167 | 1 expected | 6. Local Python replay with the approved `synthetic` fixtures in `us-west-2`, PID 7612. Eight tests in 0.041 s, six passes, two expected failures, zero errors and zero skips. |
+| 17:27:40.478–17:27:41.127 | 0 | 7. Closing inventory, both manifests, all hashes and assignments matched the handoff. |
+
+Under `CLOUD-TF-`, API, BACKEND, GATEWAY, MAPPING, SENDER and WORKER passed. [OWNERSHIP at line 329](../foundation/tests/test_bindings.py#L329) reported `found 0 of 8 outputs`. [PROVIDER at line 302](../foundation/tests/test_bindings.py#L302) reported `missing account guard: allowed_account_ids = [var.account_id]`. Both failures match the [expected pre-BUILD behavior](plans/M2d.md#what-the-local-checks-prove).
+
+HEAD remained `23b41790bb86f546a5f8985345e5628a357da0ae` on `main` tracking `origin/main`. The two tracked tests retained their opening hashes. The SHA-256 of `docs/build-progress.md` at handoff and reviewer close, before this result entry, was `8CD4F42FD8C9A3C61D21B18336479DC8842A14D341CBC20E147C1FD55AEDBFE8`. Only these three paths had unstaged edits. Nothing was staged or untracked.
+
+The reviewer source diff was empty. Only the coordinator edited `docs/build-progress.md` for approval and results. No discrepancies, retries, downloads, generated files, Terraform commands, AWS actions or ledger edits occurred. All 40 final local results, D8, D9 and 37 deployed observations remain open. The next separate proposal is M2d.BUILD r1 from `restaurant_builder`.
+
+### M2d.TEST r6
+
+**Passed the approved author checks.** On 2026-12-21, `restaurant_tests` reproduced the [remaining PROVIDER finding](#remaining-provider-finding) and corrected the heredoc matcher. All nine author requests finished within their 90-second deadlines. Both wrapped processes finished within 60 seconds.
+
+| UTC | Action | Observed result |
+|---|---|---|
+| 17:19:25–17:19:26 | Coordinator opening inventory | Exit 0. [Opening paths and hashes](#approved-m2dtest-r6) matched the proposal. |
+| 17:20:02–17:20:06 | Coordinator approval and handoff | Recorded the approved proposal in `docs/build-progress.md`. Hash command exited 0. The plan and ledger were unchanged. |
+| 17:20:14–17:20:31 | 1. Author handoff | Exit 0. Root, HEAD, inventory, both manifests, individual hashes and assignments matched, including the replacement progress hash. |
+| 17:20:31–17:20:39 | 2. Regression patch | Added four in-memory comparisons in `test_provider`. |
+| 17:20:39–17:20:50 | 3. Focused Python | Expected exit 1. PID 22312 ran from 17:20:49.4675181 to 17:20:50.0269452. One test in 0.001 s. At line 282 the first `<<-` fixture returned `[var.account_id]` where the assertion expected `None`. |
+| 17:20:50–17:20:57 | 4. Tokenizer patch | Changed `\w+` to `\S+` at line 116, retaining the exact closing marker. |
+| 17:20:57–17:21:03 | 5. Full Python | Expected exit 1. PID 27808 ran from 17:21:02.8330848 to 17:21:03.3301739. Eight tests in 0.043 s, six passes and two expected failures. All four regression comparisons passed. |
+| 17:21:03–17:21:10 | 6. Git whitespace | Exit 0. Zero defects. Git issued LF-to-CRLF notices for all three modified paths. |
+| 17:21:10–17:21:15 | 7. Test whitespace scan | Exit 0. Zero matches. |
+| 17:21:15–17:21:24 | 8. Python diff | Exit 0. Both approved edits and prior r5 work were present. Git issued an LF-to-CRLF notice for the Python test. |
+| 17:21:24–17:21:30 | 9. Closing inventory | Exit 0. Only the Python test hash changed after handoff. No staged or untracked paths appeared. |
+
+For both `<<-AWS-PROFILE` and `<<AWS-PROFILE`, the corrected matcher ignored the account restriction inside the string and recognized a direct assignment following it. Neither Python run had errors or skips.
+
+Under `CLOUD-TF-`, API, BACKEND, GATEWAY, MAPPING, SENDER and WORKER passed. OWNERSHIP at line 329 reported `found 0 of 8 outputs`. PROVIDER at line 302 reported `missing account guard` for `allowed_account_ids = [var.account_id]`. Both failures match the scaffold before BUILD. The 40 ledger assignments still comprise eight Python IDs, 29 distinct HCL IDs and FORMAT, INIT and VALIDATE.
+
+| Unstaged path at author close | SHA-256 before this result entry |
+|---|---|
+| `foundation/tests/test_bindings.py` (sole author edit) | `195DC9EA4049B0D463BF08E8713895B83ACD22E419F8C35C1844A35E1EACB7A4` |
+| `foundation/tests/shared.tftest.hcl` (unchanged in r6) | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `docs/build-progress.md` (coordinator only, unchanged from handoff) | `6A9A3FFD7F029F69EE8EC79E8FC620CA0B70079B9942A84C8070B106347FD9A2` |
+
+HEAD remained `23b41790bb86f546a5f8985345e5628a357da0ae` on `main` tracking `origin/main`. Both manifests and all other hashes matched the opening baseline. There were no discrepancies, retries, downloads, generated files, production edits, Terraform commands or AWS actions. Earlier outcomes remain unchanged.
+
+On developer request, `restaurant_reviewer` can propose M2d.TEST-REVIEW r3 under [REVIEW-01](#review-01). Limit inspection to the reported PROVIDER finding and regressions directly introduced by r6. Skip replay if a blocker remains. Require replay and a recorded independent pass before a separate BUILD proposal.
+
+### M2d.TEST-REVIEW r2
+
+**Blocked.** On 2026-12-21, `restaurant_reviewer` checked the [five r1 findings](#findings-for-the-test-author) and regressions directly introduced by [TEST r5](#m2dtest-r5). Four groups passed inspection. One account restriction gap remains in `CLOUD-TF-PROVIDER`. The reviewer found no separate regression from r5 and skipped Python replay under [REVIEW-01](#review-01). Independent replay remains pending.
+
+#### Remaining provider finding
+
+The [M2d plan](plans/M2d.md#foundation-files-for-build) and [CLOUD-TF-PROVIDER](acceptance-ledger.md#L672) require an account restriction on the AWS provider. The [heredoc matcher](../foundation/tests/test_bindings.py#L116) uses `\w+` for the delimiter. It misses a valid delimiter containing a hyphen. The reviewer traced the following example by source inspection only.
+
+```hcl
+provider "aws" {
+  region = var.aws_region
+  profile = <<-AWS-PROFILE
+allowed_account_ids=[var.account_id]
+AWS-PROFILE
+}
+```
+
+Here the apparent restriction is part of the profile string. The provider has no direct account restriction. The hyphen in `AWS-PROFILE` prevents the matcher from consuming the heredoc. [Lines 160–176](../foundation/tests/test_bindings.py#L160) collect its middle line as a direct assignment. [Lines 285–288](../foundation/tests/test_bindings.py#L285) accept that value. No modified fixture ran.
+
+The author should recognize hyphenated delimiters and keep all heredoc content opaque, or reject an unrecognized heredoc opener before its contents can supply the guard. The separate comparison of all 16 AWS 5.100.0 checksums, including multiplicity, passed inspection.
+
+#### Other r1 findings resolved by inspection
+
+All suffixes below use the `CLOUD-TF-` prefix.
+
+| Cases | Observed coverage |
+|---|---|
+| OWNERSHIP, API, WORKER, SENDER, OUT-CDN-ID | [Python lines 179–204](../foundation/tests/test_bindings.py#L179), [222–249](../foundation/tests/test_bindings.py#L222), [311–315](../foundation/tests/test_bindings.py#L311), [354–375](../foundation/tests/test_bindings.py#L354) and [455–467](../foundation/tests/test_bindings.py#L455) check the command destinations and exact maps independently, reject duplicates, resolve `dev` through all three manifests and require both CDN ID consumers before the missing outputs assertion. |
+| BUCKETS, TARGET, INVOKE | [HCL lines 439–472](../foundation/tests/shared.tftest.hcl#L439) vary account and region and check the four derived bucket names, unqualified sender target and sole matching grant. Overrides supply separate computed attributes. |
+| CDN | [HCL lines 230–268](../foundation/tests/shared.tftest.hcl#L230) bind the signed origin and apply HTTPS, compression, GET/HEAD caching and cookie and query restrictions to the default and every ordered behavior. |
+| SCHEDULE, SCHEDULE-ON, TARGET, INVOKE | [HCL lines 385–435](../foundation/tests/shared.tftest.hcl#L385) repeat timing, window, retries, maximum age, role, trust, target, sole grant and attachment with delivery enabled. [Lines 324–383](../foundation/tests/shared.tftest.hcl#L324) retain separate omitted and explicit false checks. |
+
+The 40 ledger assignments matched eight Python cases, 29 distinct HCL cases and three BUILD gates. BUCKETS, SCHEDULE and SCHEDULE-OFF occurred twice each. TARGET and INVOKE occurred three times each. These counts describe the assertions. No mock plan ran.
+
+#### M2d.TEST-REVIEW r2 evidence
+
+The coordinator verified the [opening inventory](#approved-m2dtest-review-r2) and recorded approval at 17:11:50 UTC. The handoff hash command exited 0 at 17:11:54 UTC. The plan and ledger hashes matched. All eight reviewer requests completed within their 90-second deadlines on 2026-12-21.
+
+| Command interval UTC | Exit | Observation |
+|---|---:|---|
+| 17:12:11.100–17:12:12.825 | 0 | 1. Handoff inventory, hashes and assignments matched. |
+| 17:12:18.508–17:12:19.312 | 0 | 2. Reviewed both test diffs. Git issued LF-to-CRLF notices for both tests. |
+| 17:12:25.361–17:12:26.544 | 0 | 3. Inspected Python helpers, provider and operator consumers. |
+| 17:12:31.111–17:12:32.347 | 0 | 4. Inspected mock inputs and affected HCL assertions. |
+| 17:12:43.216–17:12:44.643 | 0 | 5. Compared the ledger, operator guide, consumers and plan. |
+| 17:12:49.510–17:12:50.456 | 0 | 6. Git found zero whitespace defects and issued LF-to-CRLF notices for all three modified paths. |
+| 17:12:55.896–17:12:57.016 | 0 | 7. The test whitespace scan returned zero matches. |
+| 17:13:48.693–17:13:50.284 | 0 | 8. Closing inventory matched the handoff. |
+
+HEAD remained `23b41790bb86f546a5f8985345e5628a357da0ae` on `main` tracking `origin/main`. The existing unstaged edits in `foundation/tests/test_bindings.py` and `foundation/tests/shared.tftest.hcl` retained their opening hashes. Nothing was staged or untracked. Both manifests and all file hashes matched the handoff. The SHA-256 of `docs/build-progress.md` at handoff and reviewer close, before this result entry, was `B04BEAD1F5EA59E31EC2C68DC1013DDC2380BCFAD40F06C9A7DBEE9DA71698CB`.
+
+The reviewer source diff was empty. Only the coordinator edited `docs/build-progress.md` for approval and results. No downloads, generated files, Terraform commands, AWS actions or ledger edits occurred. Retain the r5 author evidence and all earlier outcomes. All 40 final local results, D8, D9 and 37 deployed observations remain open.
+
+On developer request, `restaurant_tests` can propose M2d.TEST r6 for the remaining PROVIDER finding. A separate independent correction review and replay must pass before BUILD.
+
+### M2d.TEST r5
+
+**Passed the approved author checks.** On 2026-12-21, `restaurant_tests` made the [five corrections](#approved-r5-edits) from [TEST-REVIEW r1](#m2dtest-review-r1). All 11 author requests returned within their 90-second deadlines. Each wrapped process completed within 60 seconds. Independent correction review and replay remain pending.
+
+| UTC | Action | Observed result |
+|---|---|---|
+| 16:33:12–16:33:13 | Coordinator opening inventory | Exit 0. [Opening paths and hashes](#approved-m2dtest-r5) matched the proposal. |
+| 16:33:56–16:34:02 | Coordinator approval and handoff | Recorded the approved proposal in `docs/build-progress.md`. Hash command exited 0. Plan and ledger were unchanged. |
+| 16:34:09–16:34:28 | 1. Author handoff | Exit 0. Root, HEAD, inventory, both manifests, individual hashes and case assignments matched, including the replacement progress hash. |
+| 16:34:37–16:35:03 | 2. Python provider and lock edits | Applied direct provider assignment checks and comparison with all 16 approved AWS 5.100.0 checksums. |
+| 16:35:14–16:35:47 | 3. Python operator and consumer edits | Applied separate checks for both configuration commands, the aliases used by all three functions and both CDN ID consumers. Moved the operator checks before the missing-output assertion. |
+| 16:35:47–16:36:16 | 4. HCL edits | Added the alternate account and region mock plan, covered ordered cache behaviors and repeated the timing, delivery, target and permission checks in the enabled plan. |
+| 16:36:16–16:36:27 | 5. Python discovery | Expected exit 1. PID 28936 ran from 16:36:26.4518347 to 16:36:27.0758304. Eight tests in 0.041 seconds, six passes, two expected assertion failures, zero errors or skips. |
+| 16:36:27–16:36:33 | 6. Terraform format | Exit 0. PID 18040 ran from 16:36:33.7202301 to 16:36:33.9489027. Only `tests\shared.tftest.hcl` was formatted. |
+| 16:36:33–16:36:40 | 7. Recursive format check | Exit 0. PID 19400 ran from 16:36:40.3134789 to 16:36:40.4184888. Terraform produced no output. |
+| 16:36:40–16:36:46 | 8. Git whitespace check | Exit 0, zero defects. Git issued LF-to-CRLF notices for both tests and the progress log. |
+| 16:36:46–16:36:52 | 9. Test whitespace scan | Exit 0, zero matches. |
+| 16:36:52–16:36:58 | 10. Author diff inspection | Exit 0. The diff covered the approved five groups. Git issued LF-to-CRLF notices for both tests. |
+| 16:36:58–16:37:04 | 11. Closing inventory | Exit 0. Only the two test hashes changed after handoff. No staged or untracked paths appeared. |
+
+Under `CLOUD-TF-`, API, BACKEND, GATEWAY, MAPPING, SENDER and WORKER passed. OWNERSHIP at `test_bindings.py` line 314 reported `found 0 of 8 outputs`. PROVIDER at line 287 reported `missing account guard` for `allowed_account_ids = [var.account_id]`. Both failures match the scaffold before BUILD.
+
+The 40 ledger assignments still comprise eight Python IDs, 29 distinct HCL IDs and FORMAT, INIT and VALIDATE. BUCKETS, SCHEDULE and SCHEDULE-OFF each appeared twice. TARGET and INVOKE each appeared three times. These counts describe the assertions. The Terraform mock plans remain unexecuted.
+
+| Actual unstaged path | SHA-256 at author close, before the coordinator's result entry |
+|---|---|
+| `foundation/tests/test_bindings.py` | `2FEEB387C1693EE91F466B035E456CD4EBA2A5048CA47CE9AD915AB92526D4A9` |
+| `foundation/tests/shared.tftest.hcl` | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `docs/build-progress.md` (coordinator only, unchanged from handoff) | `682233D46876D662F8762A6B63F5278974C7FC5C05F21AEC8EF55B1035FB5985` |
+
+HEAD remained `23b41790bb86f546a5f8985345e5628a357da0ae` on `main` tracking `origin/main`. Both manifests, the plan, ledger, provider lock and timeout tool retained their opening hashes. There were no discrepancies, retries, downloads, generated files, production edits or AWS actions. Earlier unknown outcomes remain unchanged.
+
+On developer request, `restaurant_reviewer` can propose M2d.TEST-REVIEW r2 under [REVIEW-01](#review-01). Limit inspection to the five reported groups and regressions directly introduced by these edits. Skip replay if a blocker remains. Require replay and a recorded independent pass before a separate BUILD proposal.
+
 ### M2d.TEST-REVIEW r1
 
 **Blocked.** On 2026-12-21, `restaurant_reviewer` completed the [approved initial inspection](#approved-m2dtest-review-r1) and consolidated five groups of findings under [REVIEW-01](#review-01). The examples below follow from the source assertions. The reviewer did not run modified fixtures. The remaining blockers precluded Python replay.
@@ -13290,5 +13756,5 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
 | M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | [M2d.PLAN r1](#m2dplan-r1) passed. Keep the outstanding evidence with its owning slices. |
-| M2d / TEST-REVIEW | [TEST-REVIEW r1](#m2dtest-review-r1) identified five groups of gaps in guard and lock checks, consumer bindings, input derivation, browser routing and enabled scheduling. Replay was skipped. | BUILD is blocked. All 40 final local results, D8, D9 and 37 deployed observations remain open. | On developer request, `restaurant_tests` can propose M2d.TEST r5. Limit the subsequent independent correction review to the findings and directly introduced regressions under [REVIEW-01](#review-01). Require replay and a recorded pass before BUILD. |
+| M2d / BUILD | [TEST-REVIEW r3](#m2dtest-review-r3) passed. The scaffold still lacks the account guard and all eight outputs. | All 40 final local results, D8, D9 and 37 deployed observations remain open. | On developer request, `restaurant_builder` can propose M2d.BUILD r1 for the [planned foundation changes and local checks](plans/M2d.md). Require separate approval before implementation. |
 | M2c / deferred work | Grouped Python traceback formats, broader JavaScript flow analysis, browser emulation and additional speculative fixtures. | Additional defensive tests exceed the specified local observations. Existing fault, Swagger and acceptance coverage remains in force. These items do not block BUILD. | Retain for a separate proposal if concrete evidence or an approved requirement warrants it. |

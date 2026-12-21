@@ -252,12 +252,17 @@ run "browser_delivery" {
       aws_cloudfront_distribution.frontend.price_class == "PriceClass_100" &&
       one(aws_cloudfront_distribution.frontend.viewer_certificate).cloudfront_default_certificate &&
       length(aws_cloudfront_distribution.frontend.default_cache_behavior) == 1 &&
-      alltrue([for behavior in aws_cloudfront_distribution.frontend.default_cache_behavior :
+      alltrue([for behavior in concat(
+        aws_cloudfront_distribution.frontend.default_cache_behavior,
+        aws_cloudfront_distribution.frontend.ordered_cache_behavior
+        ) : try(
         behavior.target_origin_id == one(aws_cloudfront_distribution.frontend.origin).origin_id &&
         behavior.viewer_protocol_policy == "redirect-to-https" && behavior.compress &&
         toset(behavior.cached_methods) == toset(["GET", "HEAD"]) &&
         !one(behavior.forwarded_values).query_string &&
-        one(one(behavior.forwarded_values).cookies).forward == "none"
+        one(one(behavior.forwarded_values).cookies).forward == "none",
+        false
+        )
       ])
     )
     error_message = "CLOUD-TF-CDN requires HTTPS redirects, compression, GET/HEAD caching without cookies or query strings, default TLS and PriceClass_100."
@@ -386,6 +391,84 @@ run "friday_schedule_enabled" {
     condition     = aws_scheduler_schedule.weekly.state == "ENABLED"
     error_message = "CLOUD-TF-SCHEDULE-ON must enable delivery only in this synthetic plan."
   }
+
+  assert {
+    condition = (
+      aws_scheduler_schedule.weekly.name == "weekly-reports-schedule" &&
+      aws_scheduler_schedule.weekly.group_name == "default" &&
+      aws_scheduler_schedule.weekly.schedule_expression == "cron(0 8 ? * FRI *)" &&
+      aws_scheduler_schedule.weekly.schedule_expression_timezone == "UTC" &&
+      one(aws_scheduler_schedule.weekly.flexible_time_window).mode == "OFF" &&
+      one(one(aws_scheduler_schedule.weekly.target).retry_policy).maximum_retry_attempts == 3 &&
+      one(one(aws_scheduler_schedule.weekly.target).retry_policy).maximum_event_age_in_seconds == 3600
+    )
+    error_message = "CLOUD-TF-SCHEDULE must retain Friday 08:00 UTC, no flexible window, three retries and one hour maximum age when enabled."
+  }
+
+  assert {
+    condition = (
+      one(aws_scheduler_schedule.weekly.target).arn == "arn:aws:lambda:us-west-2:000000000000:function:report-sender" &&
+      one(aws_scheduler_schedule.weekly.target).role_arn == aws_iam_role.scheduler.arn
+    )
+    error_message = "CLOUD-TF-TARGET must use the execution role and unqualified report-sender ARN when enabled."
+  }
+
+  assert {
+    condition = (
+      aws_iam_role.scheduler.name == "event-bridge-role" &&
+      length(jsondecode(aws_iam_role.scheduler.assume_role_policy).Statement) == 1 &&
+      alltrue([for s in jsondecode(aws_iam_role.scheduler.assume_role_policy).Statement :
+        s.Effect == "Allow" && s.Principal == { Service = "scheduler.amazonaws.com" } &&
+        toset(flatten([s.Action])) == toset(["sts:AssumeRole"])
+      ]) &&
+      aws_iam_policy.scheduler.name == "event-bridge-policy" &&
+      length(jsondecode(aws_iam_policy.scheduler.policy).Statement) == 1 &&
+      alltrue([for s in jsondecode(aws_iam_policy.scheduler.policy).Statement :
+        s.Effect == "Allow" && toset(flatten([s.Action])) == toset(["lambda:InvokeFunction"]) &&
+        toset(flatten([s.Resource])) == toset(["arn:aws:lambda:us-west-2:000000000000:function:report-sender"])
+      ]) &&
+      aws_iam_role_policy_attachment.scheduler.role == aws_iam_role.scheduler.name &&
+      aws_iam_role_policy_attachment.scheduler.policy_arn == aws_iam_policy.scheduler.arn
+    )
+    error_message = "CLOUD-TF-INVOKE requires Scheduler trust and the attached unqualified sender grant when enabled."
+  }
+}
+
+# Change both inputs to distinguish derived names and ARNs from the original
+# fixture literals. Compare only configured values, independent of mock IDs.
+run "derived_bindings" {
+  command = plan
+
+  variables {
+    account_id = "111111111111"
+    aws_region = "eu-west-1"
+  }
+
+  assert {
+    condition = { for key, bucket in aws_s3_bucket.app : key => bucket.bucket } == {
+      catalog  = "restaurant-backend-dev-images-111111111111"
+      profile  = "restaurant-backend-dev-profile-images-111111111111"
+      swagger  = "restaurant-backend-dev-swagger-ui-111111111111"
+      frontend = "restaurant-frontend-111111111111"
+    }
+    error_message = "CLOUD-TF-BUCKETS must derive all four configured names from the account ID."
+  }
+
+  assert {
+    condition     = one(aws_scheduler_schedule.weekly.target).arn == "arn:aws:lambda:eu-west-1:111111111111:function:report-sender"
+    error_message = "CLOUD-TF-TARGET must derive the unqualified sender ARN from both inputs."
+  }
+
+  assert {
+    condition = (
+      length(jsondecode(aws_iam_policy.scheduler.policy).Statement) == 1 &&
+      alltrue([for s in jsondecode(aws_iam_policy.scheduler.policy).Statement :
+        s.Effect == "Allow" && toset(flatten([s.Action])) == toset(["lambda:InvokeFunction"]) &&
+        toset(flatten([s.Resource])) == toset(["arn:aws:lambda:eu-west-1:111111111111:function:report-sender"])
+      ])
+    )
+    error_message = "CLOUD-TF-INVOKE must grant invocation only on the unqualified sender in the selected region and account."
+  }
 }
 
 run "handoff" {
@@ -434,6 +517,6 @@ run "handoff" {
       output.cloudfront_distribution_id == aws_cloudfront_distribution.frontend.id &&
       output.cloudfront_distribution_id == "EDISTRIBUTION456"
     )
-    error_message = "CLOUD-TF-OUT-CDN-ID must supply the distribution ID used for invalidation."
+    error_message = "CLOUD-TF-OUT-CDN-ID must supply the distribution ID used for the deployment wait and invalidation."
   }
 }

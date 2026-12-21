@@ -30,6 +30,26 @@ HANDLERS = {
     "report-sender": "ReportSender::ReportSender.Function::FunctionHandler",
 }
 
+# Approved checksums for hashicorp/aws 5.100.0. Keep this independent of the lock under test.
+AWS_5_100_0_HASHES = (
+    "h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=",
+    "zh:054b8dd49f0549c9a7cc27d159e45327b7b65cf404da5e5a20da154b90b8a644",
+    "zh:0b97bf8d5e03d15d83cc40b0530a1f84b459354939ba6f135a0086c20ebbe6b2",
+    "zh:1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274",
+    "zh:6330766f1d85f01ae6ea90d1b214b8b74cc8c1badc4696b165b36ddd4cc15f7b",
+    "zh:7c8c2e30d8e55291b86fcb64bdf6c25489d538688545eb48fd74ad622e5d3862",
+    "zh:99b1003bd9bd32ee323544da897148f46a527f622dc3971af63ea3e251596342",
+    "zh:9b12af85486a96aedd8d7984b0ff811a4b42e3d88dad1a3fb4c0b580d04fa425",
+    "zh:9f8b909d3ec50ade83c8062290378b1ec553edef6a447c56dadc01a99f4eaa93",
+    "zh:aaef921ff9aabaf8b1869a86d692ebd24fbd4e12c21205034bb679b9caf883a2",
+    "zh:ac882313207aba00dd5a76dbd572a0ddc818bb9cbf5c9d61b28fe30efaec951e",
+    "zh:bb64e8aff37becab373a1a0cc1080990785304141af42ed6aa3dd4913b000421",
+    "zh:dfe495f6621df5540d9c92ad40b8067376350b005c637ea6efac5dc15028add4",
+    "zh:f0ddf0eaf052766cfe09dea8200a946519f653c384ab4336e2a4a64fdd6310e9",
+    "zh:f1b7e684f4c7ae1eed272b6de7d2049bb87a0275cb04dbb7cda6636f600699c9",
+    "zh:ff461571e3f233699bf690db319dfe46aec75e58726636a0d97dd9ac6e32fb70",
+)
+
 # The CLI output names and the consuming shell variables are case sensitive.
 OUTPUTS = {
     "pool_id": ("POOL_ID", "aws_cognito_user_pool.restaurant.id"),
@@ -93,13 +113,13 @@ def read_json(path):
 # evaluates expressions. Treat quoted strings and heredocs as opaque tokens.
 TOKEN = re.compile(
     r'(?P<comment>#[^\n]*|//[^\n]*|/\*[\s\S]*?\*/)'
-    r'|<<-?(?P<end>\w+)[ \t]*\n[\s\S]*?^[ \t]*(?P=end)[ \t]*$'
+    r'|<<-?(?P<end>\S+)[ \t]*\n[\s\S]*?^[ \t]*(?P=end)[ \t]*$'
     r'|"(?:\\.|[^"\\])*"|[\w.-]+|[^\s]|\n',
     re.MULTILINE,
 )
 
 
-def declarations(source):
+def declarations(source, *, tokens=False):
     """Return top-level block headers and bodies, preserving duplicate labels."""
     header, body = [], []
     depth = 0
@@ -114,7 +134,7 @@ def declarations(source):
         elif token == "}":
             depth -= 1
             if depth == 0:
-                yield tuple(header), "".join(body).strip()
+                yield tuple(header), body if tokens else "".join(body).strip()
                 header, body = [], []
                 continue
         if depth:
@@ -125,16 +145,63 @@ def declarations(source):
         raise AssertionError(f"unbalanced or unsupported declaration {header}")
 
 
-def root_blocks():
+def root_blocks(*, tokens=False):
     for path in sorted(FOUNDATION.glob("*.tf")):
-        yield from declarations(path.read_text(encoding="utf-8"))
+        yield from declarations(path.read_text(encoding="utf-8"), tokens=tokens)
 
 
-def single_block(*header):
-    matches = [body for labels, body in root_blocks() if labels == header]
+def single_block(*header, tokens=False):
+    matches = [body for labels, body in root_blocks(tokens=tokens) if labels == header]
     if len(matches) != 1:
         raise AssertionError(f"expected one {header}, found {len(matches)}")
     return matches[0]
+
+
+def direct_assignments(tokens):
+    """Split only at outer newlines. A heredoc or quoted value stays one token."""
+    pairs, line = [], []
+    depth = 0
+    for token in [*tokens, "\n"]:
+        if token == "\n":
+            if depth == 0:
+                if len(line) >= 3 and line[1] == "=":
+                    pairs.append((line[0], "".join(line[2:])))
+                line = []
+            continue
+        if token in ("{", "[", "("):
+            depth += 1
+        elif token in ("}", "]", ")"):
+            depth -= 1
+        line.append(token)
+    return unique(pairs)
+
+
+def guide_commands(heading):
+    """Read the Bash examples in one operator section without executing them."""
+    guide = PLATFORM.read_text(encoding="utf-8")
+    _, marker, following = guide.partition(heading + "\n")
+    if not marker:
+        raise AssertionError(f"missing operator section {heading}")
+    section = re.split(r"^#{1,3} ", following, maxsplit=1, flags=re.MULTILINE)[0]
+    blocks = re.findall(r"^```bash\n(.*?)^```$", section, re.MULTILINE | re.DOTALL)
+    return "\n".join(blocks).replace("\\\n", " ")
+
+
+def syndicate_commands(source):
+    """Read each flat jq object together with its own --arg values and destination."""
+    command = re.compile(
+        r"^jq -n\s+((?:--arg\s+\w+\s+" + r'"\$\w+"\s+)+)'
+        r"'\{([^']+)\}'\s+" + r'> "\$SDCT_CONF/(\w+\.yml)"$',
+        re.MULTILINE,
+    )
+    commands = []
+    for args, body, destination in command.findall(source):
+        variables = unique(re.findall(r'--arg\s+(\w+)\s+"\$(\w+)"', args))
+        members = unique(tuple(part.strip() for part in pair.split(":", 1)) for pair in body.split(","))
+        commands.append((destination, (variables, members)))
+    if len(commands) != len(re.findall(r"^jq -n\b", source, re.MULTILINE)):
+        raise AssertionError("unrecognized Syndicate binding command")
+    return unique(commands)
 
 
 def check_keys(test, definition, fields, prefixes):
@@ -150,11 +217,35 @@ def check_keys(test, definition, fields, prefixes):
 
 class Bindings(unittest.TestCase):
     def setUp(self):
-        self.aliases = {
-            "region": REGION, "account_id": ACCOUNT, "pool_id": POOL, "client_id": "client123",
-            "imagesBucketName": f"restaurant-backend-dev-images-{ACCOUNT}",
-            "profileImagesBucketName": f"restaurant-backend-dev-profile-images-{ACCOUNT}",
-            "reports_queue_name": QUEUE, "email_from": SENDER, "lambdas_alias_name": "dev",
+        self.aliases = {"reports_queue_name": QUEUE}
+
+    def resolve_operator_aliases(self):
+        source = guide_commands("### 2. Bind and deploy the backend")
+        commands = syndicate_commands(source)
+        self.assertEqual(set(commands), {"syndicate.yml", "syndicate_aliases.yml"})
+        self.assertEqual(commands["syndicate.yml"], (
+            {"a": "TF_VAR_account_id", "r": "AWS_REGION", "p": "PWD", "b": "ARTIFACT_BUCKET"},
+            {"account_id": "$a", "region": "$r", "project_path": "$p", "deploy_target_bucket": "$b"},
+        ))
+        arguments, aliases = commands["syndicate_aliases.yml"]
+        self.assertEqual(arguments, {
+            "r": "AWS_REGION", "a": "TF_VAR_account_id", "p": "POOL_ID", "c": "CLIENT_ID",
+            "i": "CATALOG_BUCKET", "b": "PROFILE_BUCKET", "f": "EMAIL_FROM",
+        })
+        self.assertEqual(aliases, {
+            "region": "$r", "account_id": "$a", "pool_id": "$p", "client_id": "$c",
+            "imagesBucketName": "$i", "profileImagesBucketName": "$b", "email_from": "$f",
+            "user_pool_name": '"restaurant-backend-user-pool"', "reports_queue_name": '"restaurant-reports-queue"',
+            "api_gateway_name": '"restaurant-backend-api"', "lambdas_alias_name": '"dev"', "logs_expiration": "30",
+        })
+        shell = {
+            "AWS_REGION": REGION, "TF_VAR_account_id": ACCOUNT, "POOL_ID": POOL, "CLIENT_ID": "client123",
+            "CATALOG_BUCKET": f"restaurant-backend-dev-images-{ACCOUNT}",
+            "PROFILE_BUCKET": f"restaurant-backend-dev-profile-images-{ACCOUNT}", "EMAIL_FROM": SENDER,
+        }
+        return {
+            key: shell[arguments[value[1:]]] if value.startswith("$") else json.loads(value)
+            for key, value in aliases.items()
         }
 
     def resolve(self, text):
@@ -174,6 +265,21 @@ class Bindings(unittest.TestCase):
 
     def test_provider(self):
         """CLOUD-TF-PROVIDER"""
+        for opener in ("<<-", "<<"):
+            profile = (
+                'provider "aws" {\n  region = var.aws_region\n'
+                f'  profile = {opener}AWS-PROFILE\n'
+                'allowed_account_ids=[var.account_id]\nAWS-PROFILE\n'
+            )
+            for guard, expected in (
+                ("", None),
+                ("  allowed_account_ids = [var.account_id]\n", "[var.account_id]"),
+            ):
+                [(header, body)] = declarations(profile + guard + "}\n", tokens=True)
+                self.assertEqual(header, ("provider", "aws"))
+                settings = direct_assignments(body)
+                self.assertEqual(settings.get("region"), "var.aws_region")
+                self.assertEqual(settings.get("allowed_account_ids"), expected, opener)
         for name in ("aws_region", "account_id"):
             variable = single_block("variable", name).splitlines()
             self.assertIn("type=string", variable)
@@ -182,15 +288,19 @@ class Bindings(unittest.TestCase):
         self.assertIn('required_version=">= 1.10.0, < 2.0.0"', config.splitlines())
         self.assertRegex(config, r'required_providers\{\s*aws=\{\s*source="hashicorp/aws"\s+version="~> 5.0"\s*\}')
         lock = (FOUNDATION / ".terraform.lock.hcl").read_text(encoding="utf-8")
-        [(provider, settings)] = list(declarations(lock))
+        [(provider, body)] = list(declarations(lock, tokens=True))
         self.assertEqual(provider, ("provider", "registry.terraform.io/hashicorp/aws"))
-        self.assertIn('version="5.100.0"', settings.splitlines())
-        self.assertIn('constraints="~> 5.0"', settings.splitlines())
-        self.assertIn('"h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs="', settings)
-        self.assertEqual(len(set(re.findall(r'"zh:[0-9a-f]{64}"', settings))), 15)
-        aws = single_block("provider", "aws").splitlines()
-        self.assertIn("region=var.aws_region", aws)
-        self.assertIn("allowed_account_ids=[var.account_id]", aws, "missing account guard")
+        settings = direct_assignments(body)
+        self.assertEqual(settings.get("version"), '"5.100.0"')
+        self.assertEqual(settings.get("constraints"), '"~> 5.0"')
+        self.assertIn("hashes", settings)
+        # Terraform permits a trailing comma in the list of quoted checksums.
+        hashes = json.loads(re.sub(r",\]$", "]", settings["hashes"]))
+        self.assertCountEqual(hashes, AWS_5_100_0_HASHES)
+        aws = direct_assignments(single_block("provider", "aws", tokens=True))
+        self.assertEqual(aws.get("region"), "var.aws_region")
+        self.assertEqual(aws.get("allowed_account_ids"), "[var.account_id]",
+                         "missing account guard: allowed_account_ids = [var.account_id]")
 
     def test_mapping(self):
         """CLOUD-TF-MAPPING"""
@@ -213,6 +323,7 @@ class Bindings(unittest.TestCase):
 
     def test_ownership(self):
         """CLOUD-TF-OWNERSHIP"""
+        self.check_operator_bindings()
         blocks = list(root_blocks())
         outputs = [name for (kind, *names), _ in blocks if kind == "output" for name in names]
         self.assertCountEqual(outputs, list(OUTPUTS),
@@ -255,24 +366,28 @@ class Bindings(unittest.TestCase):
                 check_keys(self, index, INDEXES[key], ("index_key", "index_sort_key"))
         self.assertCountEqual(index_names, INDEXES.keys())
 
-        # Trace the actual operator commands without sourcing any private file.
-        guide = PLATFORM.read_text(encoding="utf-8")
-        bindings = re.findall(r'^(\w+)="\$\(terraform output -raw (\w+)\)"$', guide, re.MULTILINE)
+    def check_operator_bindings(self):
+        bootstrap = guide_commands("### 1. Bootstrap state and apply the shared foundation").splitlines()
+        self.assertIn('export TF_VAR_account_id="$EXPECTED_ACCOUNT_ID"', bootstrap)
+        self.assertIn('export TF_VAR_aws_region="$AWS_REGION"', bootstrap)
+        backend = guide_commands("### 2. Bind and deploy the backend")
+        bindings = re.findall(r'^(\w+)="\$\(terraform output -raw (\w+)\)"$', backend, re.MULTILINE)
         self.assertCountEqual(bindings, [(shell, name) for name, (shell, _) in OUTPUTS.items()])
-        for binding in (
-            'export TF_VAR_account_id="$EXPECTED_ACCOUNT_ID"', 'export TF_VAR_aws_region="$AWS_REGION"',
-            '--arg b "$ARTIFACT_BUCKET"', 'deploy_target_bucket:$b', '--arg a "$TF_VAR_account_id"',
-            '--arg r "$AWS_REGION"', '--arg p "$POOL_ID"', '--arg c "$CLIENT_ID"',
-            '--arg i "$CATALOG_BUCKET"', '--arg b "$PROFILE_BUCKET"', '--arg f "$EMAIL_FROM"',
-            'region:$r,account_id:$a,pool_id:$p,client_id:$c,imagesBucketName:$i,profileImagesBucketName:$b',
-            'email_from:$f,user_pool_name:"restaurant-backend-user-pool",reports_queue_name:"restaurant-reports-queue"',
+        self.resolve_operator_aliases()
+        publish = guide_commands("### 3. Publish the browser and Swagger UI").splitlines()
+        self.assertCountEqual([line for line in publish if line.startswith("aws s3 sync ")], [
             'aws s3 sync "$BROWSER_OUT/" "s3://$WEB_BUCKET/"',
             'aws s3 sync "$SWAGGER_OUT/" "s3://$SWAGGER_BUCKET/"',
-            'jq --arg url "$BACKEND_URL"', '"$SWAGGER_OUT/openapi.json"',
-            'aws cloudfront create-invalidation --distribution-id "$CDN_ID"',
-            '"https://$CDN_HOST/"', '"https://$CDN_HOST/join/example-invite"',
-        ):
-            self.assertIn(binding, guide)
+        ])
+        self.assertIn('jq --arg url "$BACKEND_URL" \'.servers = [{url:$url}]\' '
+                      '"$SERVICE_DIR/openapi.json" > "$SWAGGER_OUT/openapi.json"', publish)
+        self.assertEqual([line for line in publish if line.startswith("aws cloudfront create-invalidation ")],
+                         ['aws cloudfront create-invalidation --distribution-id "$CDN_ID" --paths \'/*\''])
+        verification = guide_commands("## Check a test deployment")
+        self.assertEqual([line for line in verification.splitlines() if line.startswith("aws cloudfront wait ")],
+                         ['aws cloudfront wait distribution-deployed --id "$CDN_ID"'])
+        self.assertIn('"https://$CDN_HOST/"', verification)
+        self.assertIn('"https://$CDN_HOST/join/example-invite"', verification)
 
     def test_gateway(self):
         """CLOUD-TF-GATEWAY"""
@@ -353,6 +468,7 @@ class Bindings(unittest.TestCase):
                       PLATFORM.read_text(encoding="utf-8"))
 
     def function_grants(self, name, environment):
+        self.aliases = self.resolve_operator_aliases()
         folder = LAMBDAS / name
         config = read_json(folder / "lambda_config.json")
         self.assertEqual(config["resource_type"], "lambda")
