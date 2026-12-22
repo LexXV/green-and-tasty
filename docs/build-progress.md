@@ -137,6 +137,17 @@
 - [M2d.TEST-REVIEW r2](#m2dtest-review-r2) resolved four groups by inspection. A hyphenated heredoc delimiter can still make the PROVIDER check accept an absent account restriction. The reviewer skipped replay under [REVIEW-01](#review-01). [TEST r5](#m2dtest-r5) remains the last passing step. On developer request, `restaurant_tests` can propose M2d.TEST r6 for the remaining finding.
 - [M2d.TEST r6](#m2dtest-r6) passed the author checks. The focused run reproduced the false account guard. All four heredoc comparisons passed after the tokenizer correction. The full run retained the two expected pre-BUILD failures. On developer request, `restaurant_reviewer` can propose M2d.TEST-REVIEW r3 for independent inspection and replay under [REVIEW-01](#review-01).
 - [M2d.TEST-REVIEW r3](#m2dtest-review-r3) passed. Independent inspection resolved the PROVIDER finding. Replay passed all four heredoc comparisons and reproduced only the two expected pre-BUILD failures. On developer request, `restaurant_builder` can propose M2d.BUILD r1 against the [M2d plan](plans/M2d.md). Implementation needs separate approval.
+- [M2d.BUILD r1](#m2dbuild-r1) stopped at the formatting request deadline. All eight production paths are present. The formatting outcome is unknown and all 40 local cases are pending. On developer request, `restaurant_builder` can propose M2d.BUILD r2 for reconciliation and the remaining checks.
+- [M2d.BUILD r2](#m2dbuild-r2) stopped at the initialization request deadline. The eight Python cases and recursive formatting check passed. Initialization is unconfirmed. Validation and the 29 mock cases did not run. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step. On developer request, `restaurant_builder` can propose M2d.BUILD r3 for the remaining checks.
+- [M2d.BUILD r3](#m2dbuild-r3) stopped when Windows denied access during the offline provider checksum calculation. Nine r2 passes remain valid. INIT, VALIDATE and 29 mock cases remain pending. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step. On developer request, `restaurant_builder` can propose M2d.BUILD r4 to address provider access and complete the remaining checks.
+- [M2d.BUILD r4](#m2dbuild-r4) reached the deadline for the request to run offline initialization as the repository owner. Launch and exit are unknown. Nine [r2 passes](#m2dbuild-r2) stand. INIT, VALIDATE and 29 mock cases remain pending. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step. On developer request, `restaurant_builder` can propose M2d.BUILD r5 to reconcile the interrupted request and complete the remaining checks.
+- [M2d.BUILD r5](#m2dbuild-r5) stopped when Windows denied Terraform access during the checksum calculation for the packed provider mirror. Nine [r2 passes](#m2dbuild-r2) stand. INIT, VALIDATE and 29 mock cases remain pending. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step. On developer request, `restaurant_builder` can propose M2d.BUILD r6 to investigate provider access and finish the local checks.
+- [M2d.BUILD r6](#m2dbuild-r6) reached the deadline for the combined Windows owner request. Launch and outcome are unknown. Nine [r2 passes](#m2dbuild-r2) stand. INIT, VALIDATE and 29 mock cases remain pending. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step. On developer request, `restaurant_builder` can propose M2d.BUILD r7 to check for effects of the interrupted request before any further verification.
+- [M2d.BUILD r7](#m2dbuild-r7) completed the read-only investigation. The builder found no matching process or temporary directory in the approved scope. The r6 outcome is still unknown. BUILD remains blocked with nine [r2 passes](#m2dbuild-r2) and 31 pending checks. On developer request, `restaurant_builder` can propose M2d.BUILD r8 for the remaining local verification.
+- [M2d.BUILD r8](#m2dbuild-r8) passed all 40 local cases. Nine passes came from [r2](#m2dbuild-r2) and 31 from the isolated diagnostic run. The r6 outcome remains unknown. Next is a separate independent M2d.REVIEW r1 proposal from `restaurant_reviewer`.
+- [M2d.REVIEW r1](#m2dreview-r1) stopped when the reviewer's warning scan received a null value for the expected empty format log. [BUILD r8](#m2dbuild-r8) remains passed with 40 local cases. Independent review is pending. On developer request, `restaurant_reviewer` can propose M2d.REVIEW r2 for the remaining checks.
+- [M2d.REVIEW r2](#m2dreview-r2) stopped before reviewer execution. The coordinator's progress comparison removed one extra line feed in memory. [BUILD r8](#m2dbuild-r8) remains passed. On developer request, `restaurant_reviewer` can propose M2d.REVIEW r3 with the corrected handoff comparison.
+- [M2d.REVIEW r3](#m2dreview-r3) passed. The independent reviewer confirmed all 40 local cases and eight output bindings. D8, D9 and all 37 deployed observations remain open. The next step before M3a is a separately approved [UI-BOOT r1 proposal](build-plan/experience.md#7-configure-the-agents-and-skills) from the coordinator.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -301,6 +312,619 @@
 | M2d / TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-21T17:11:50Z / APPROVE M2d.TEST-REVIEW r2 | blocked | TEST r5 passed after five r1 findings | [Proposal](#approved-m2dtest-review-r2) | [One PROVIDER finding remains](#m2dtest-review-r2). Replay skipped under REVIEW-01. Only the coordinator edited `docs/build-progress.md`. |
 | M2d / TEST / r6 | restaurant_tests / 2026-12-21T17:20:02Z / APPROVE M2d.TEST r6 | passed | TEST r5 passed, TEST-REVIEW r2 blocked | [Proposal](#approved-m2dtest-r6) | [Author checks passed](#m2dtest-r6). Edited `foundation/tests/test_bindings.py` and `docs/build-progress.md`. Independent review and replay pending. |
 | M2d / TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-21T17:26:03Z / APPROVE M2d.TEST-REVIEW r3 | passed | TEST r6 passed after the r2 PROVIDER finding | [Proposal](#approved-m2dtest-review-r3) | [Independent inspection and replay passed](#m2dtest-review-r3). Only the coordinator edited `docs/build-progress.md`. |
+| M2d / BUILD / r1 | restaurant_builder / 2026-12-21T17:57:30Z / APPROVE M2d.BUILD r1 | blocked | TEST-REVIEW r3 passed | [Proposal](#approved-m2dbuild-r1) | [Interrupted at the formatting deadline](#m2dbuild-r1). Eight production changes and the progress log are present. |
+| M2d / BUILD / r2 | restaurant_builder / 2026-12-21T18:21:16Z / APPROVE M2d.BUILD r2 | blocked | TEST-REVIEW r3 passed, BUILD r1 interrupted | [Proposal](#approved-m2dbuild-r2) | [Initialization request timed out](#m2dbuild-r2). Nine local passes observed. Only the coordinator edited `docs/build-progress.md`. |
+| M2d / BUILD / r3 | restaurant_builder / 2026-12-21T18:34:24Z / APPROVE M2d.BUILD r3 | blocked | TEST-REVIEW r3 passed, BUILD r2 supplied nine passes | [Proposal](#approved-m2dbuild-r3) | [Offline initialization exited 1](#m2dbuild-r3). Only the coordinator edited `docs/build-progress.md`. The builder created a temporary configuration and empty data directory. |
+| M2d / BUILD / r4 | restaurant_builder / 2026-12-21T18:40:33Z / APPROVE M2d.BUILD r4 | blocked | TEST-REVIEW r3 passed, BUILD r2 supplied nine passes | [Proposal](#approved-m2dbuild-r4) | [Initialization request timed out](#m2dbuild-r4). The builder created an empty temporary directory. Only the coordinator edited `docs/build-progress.md`. |
+| M2d / BUILD / r5 | restaurant_builder / 2026-12-21T18:52:38Z / APPROVE M2d.BUILD r5 | blocked | TEST-REVIEW r3 and nine r2 passes | [Proposal](#approved-m2dbuild-r5) | [Offline initialization exited 1](#m2dbuild-r5). The builder created a temporary packed mirror, configuration and empty data directory. Only the coordinator edited `docs/build-progress.md`. |
+| M2d / BUILD / r6 | restaurant_builder / 2026-12-22T07:39:55Z / APPROVE M2d.BUILD r6 | blocked | TEST-REVIEW r3 and nine r2 passes | [Proposal](#approved-m2dbuild-r6) | [Owner request deadline reached](#m2dbuild-r6). Only the coordinator edited `docs/build-progress.md`. Temporary installation effects are unknown. |
+| M2d / BUILD / r7 | restaurant_builder / 2026-12-22T07:56:52Z / APPROVE M2d.BUILD r7 | blocked | TEST-REVIEW r3 and nine r2 passes | [Proposal](#approved-m2dbuild-r7) | [Read-only investigation completed](#m2dbuild-r7). Only the coordinator edited `docs/build-progress.md`. No matching process or new temporary directory was observed. 31 local checks remain pending. |
+| M2d / BUILD / r8 | restaurant_builder / 2026-12-22T09:06:37Z / APPROVE M2d.BUILD r8 | passed | TEST-REVIEW r3 passed, BUILD r7 investigation completed | [Proposal](#approved-m2dbuild-r8) | [All 40 local cases passed](#m2dbuild-r8). Only the coordinator edited `docs/build-progress.md` and `docs/acceptance-ledger.md`. |
+| M2d / REVIEW / r1 | restaurant_reviewer / 2026-12-22T09:15:36Z / APPROVE M2d.REVIEW r1 | stopped | BUILD r8 passed | [Proposal](#approved-m2dreview-r1) | [Stopped on an empty-log handling error](#m2dreview-r1). Only the coordinator edited `docs/build-progress.md`. The reviewer made no edits. |
+| M2d / REVIEW / r2 | restaurant_reviewer / 2026-12-22T09:27:18Z / APPROVE M2d.REVIEW r2 | stopped | BUILD r8 passed, REVIEW r1 stopped | [Proposal](#approved-m2dreview-r2) | [Stopped at coordinator handoff](#m2dreview-r2). Only the coordinator edited `docs/build-progress.md`. The reviewer did not start. |
+| M2d / REVIEW / r3 | restaurant_reviewer / 2026-12-22T09:32:29Z / APPROVE M2d.REVIEW r3 | passed | BUILD r8 passed, REVIEW r1 and r2 stopped | [Proposal](#approved-m2dreview-r3) | [All 40 local cases confirmed](#m2dreview-r3). Only the coordinator edited `docs/build-progress.md`. The reviewer made no edits. |
+
+### Approved M2d.REVIEW r3
+
+The developer approved `APPROVE M2d.REVIEW r3` for `restaurant_reviewer` only. M1c.2 r1, M2c.REVIEW r2, [TEST-REVIEW r3](#m2dtest-review-r3) and [BUILD r8](#m2dbuild-r8) passed. Under [REVIEW-01](#review-01), retain [r1 observations](#m2dreview-r1) only if the corresponding inputs match. [Review r2](#m2dreview-r2) stopped before reviewer execution. Complete the independent local review from existing evidence.
+
+The coordinator checked the opening inventory from `2026-12-22T09:31:57.8532523Z` to `2026-12-22T09:31:59.6250071Z` with exit 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The four unstaged edits and six untracked files matched the [r1 opening inventory](#approved-m2dreview-r1).
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 files in [BUILD r2 order](#approved-m2dbuild-r2) | `333B2BC7F0EF3189E8C6821A68C791E2EAD2A774323845C8BEE8FDBF8CDD4CCA` |
+| `docs/build-progress.md` | `4AA24F7A2D8BB2F96CAB4D248640C81038C239799A03E7A9E677FAE8CBB4E83C` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight production files in [BUILD r1 stop order](#m2dbuild-r1) | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| Six tracked locks in Git order | `3E2855760FE11FF99334E0F8E5119F18A966062487E46F2673FBA50C3C95FCC1` |
+| Repository provider license then executable, basenames | `2E6F3F32E948A20A21F4A30E0162B89A4BEEA60A2877407E24BD3C00E1E9C9C2` |
+| `files.sha256` then 15 listed basenames in order | `2E7D10CB12EB563318E9CA21D5D71C853BDA1008FC5EEE0631F8F4137F581EB7` |
+
+Require the individual ledger, M2d plan, reviewer definition, Terraform lock and evidence manifest hashes from the [r1 opening table](#approved-m2dreview-r1). Use the [BUILD r1 manifest format](#m2dbuild-r1-checks). Limit external evidence to the 16 fixed files in `gt-verify-9235603f56/evidence/`.
+
+Use the [r2 PowerShell command block](#approved-m2dreview-r2) unchanged from the repository root with UTC times, ordinal comparisons, in-memory byte comparison, SHA-256, regular expressions and JSON parsing. Keep Git configuration unchanged.
+
+1. Insert the attempt row and approval section as one UTF-8 block at byte offset 110298, immediately after the r2 attempt row's LF. End with one LF. Preserve the existing blank line before the r2 approval heading. Compare the handoff with the original prefix, literal insertion and original suffix. Relay the offset, byte count, insertion SHA-256 and handoff digests. Both coordinator and reviewer check the insertion and remove exactly that byte count in memory to reproduce the opening progress digest. Keep the handoff hashes fixed through reviewer close.
+2. Retain the r1 bindings comparison. Compare the four remaining command and log pairs for format, init, validate and test with [BUILD r8](#external-local-observations-on-2026-12-22). Check arguments, users, UTC intervals, exit 0, content and warnings. Use `[IO.File]::ReadAllBytes()` and the [r2 empty-log check](#approved-m2dreview-r2). Only `format.log` must be empty, with the recorded empty SHA-256 and zero warnings. Decode the other logs as UTF-8 and count `(?i)warning:`. Expect backend-disabled initialization with read-only lock, AWS 5.100.0 with `(unauthenticated)`, valid configuration and nine passing mock plans selected by `'-filter=tests\shared.tftest.hcl'`.
+3. Compare all eight production digests with BUILD r1 and `inputs.sha256`. Trace the eight `foundation/outputs.tf` values to resource attributes, both foundation tests, handoff assertions, `CLOUD-TF-OUT-*`, `CLOUD-TF-OWNERSHIP`, [M2d bindings](plans/M2d.md#output-and-private-input-handoff), platform guide, M2c manifests and renderer. Check missing, duplicate, extra, mis-cased or swapped bindings and sole Swagger ownership. Use recorded synthetic accounts `000000000000` in `us-west-2` and `111111111111` in `eu-west-1`.
+4. Repeat inventory and whitespace checks at close. Expect unchanged hashes, ten dirty paths, zero staged and zero whitespace defects. Record Git line-ending notices. Account for all 40 local cases by ID, nine from BUILD r2 and 31 from the external run. Distinguish nine logged plan passes, 36 inferred assertions across 29 mock IDs and summary-only statements. Keep BUILD r6 unknown, D8, D9 and all 37 deployed observations open.
+
+Return findings in chat with case, requirement, observed behavior, path, line and correction. Give reasons for deferrals. Expect an empty reviewer source diff. Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Add this proposal and attempt row. At outcome update the row, current handoff and open work and add results with UTC times, exits, warnings, hashes, paths, retained and new evidence by ID, findings and limits. Preserve earlier attempts.
+
+No ledger changes, replay, Terraform execution, process or temporary-directory searches, downloads, generation, caches, cleanup, remote reads, AWS changes, state, saved plan, mail, commit, push or deployment. Stop on refusal, changed scope, command or input, extra path, missing or conflicting evidence, unexpected result or interruption. No retry or fix under this approval.
+
+### Approved M2d.REVIEW r2
+
+The developer approved `APPROVE M2d.REVIEW r2` for `restaurant_reviewer` only. M1c.2 r1, M2c.REVIEW r2, [TEST-REVIEW r3](#m2dtest-review-r3) and [BUILD r8](#m2dbuild-r8) passed. Under [REVIEW-01](#review-01), retain the completed [r1 checks](#m2dreview-r1) only if the corresponding inputs match. Finish the independent review using existing local evidence.
+
+The coordinator's opening inventory ran from `2026-12-22T09:26:44.7834546Z` to `2026-12-22T09:26:46.4363236Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The four unstaged edits and six untracked files matched the [r1 opening inventory](#approved-m2dreview-r1).
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 files in [BUILD r2 order](#approved-m2dbuild-r2) | `2B0C41E0A8C02161E6266F51219A0A57A54B88FA44F0B2E02B4E272455B88F44` |
+| `docs/build-progress.md` | `518378F3190673E9EC80AA54F3A104FF655A9686187506E37F1C452082A223DF` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight production files in [BUILD r1 stop order](#m2dbuild-r1) | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| Six tracked locks in Git order | `3E2855760FE11FF99334E0F8E5119F18A966062487E46F2673FBA50C3C95FCC1` |
+| Repository provider license then executable, basenames | `2E6F3F32E948A20A21F4A30E0162B89A4BEEA60A2877407E24BD3C00E1E9C9C2` |
+| `files.sha256` then 15 listed basenames in order | `2E7D10CB12EB563318E9CA21D5D71C853BDA1008FC5EEE0631F8F4137F581EB7` |
+
+The individual ledger, M2d plan, reviewer definition, Terraform lock and evidence manifest hashes must match the [r1 opening table](#approved-m2dreview-r1). Use the [BUILD r1 manifest format](#m2dbuild-r1-checks). Limit external evidence reads to the 16 pinned files under `gt-verify-9235603f56/evidence/`.
+
+The coordinator checks the baseline before recording approval and verifies the handoff. The reviewer repeats inventory at handoff and close. Remove only the new attempt row and approval section in memory to reproduce the opening progress digest. Preserve the handoff digest throughout review. Use PowerShell from the repository root with UTC times, ordinal comparisons, regular expressions, JSON parsing and in-memory SHA-256.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+Get-Location
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g ls-files -- '*.lock.json' 'package-lock.json' '*/package-lock.json' '*terraform.lock.hcl'
+Get-FileHash -Algorithm SHA256 -LiteralPath $paths
+Get-Content -Raw -Encoding UTF8 -LiteralPath $textInputs
+Select-String -CaseSensitive -AllMatches -Encoding UTF8 -LiteralPath $caseFiles -Pattern 'CLOUD-TF-[A-Z0-9-]+'
+git @g diff -- docs/build-progress.md docs/acceptance-ledger.md foundation/providers.tf foundation/variables.tf
+git @g diff --check
+Select-String -LiteralPath $production -Pattern '[ \t]+$'
+```
+
+1. Retain the r1 bindings comparison. Compare each saved command and log for format, init, validate and test against [BUILD r8](#external-local-observations-on-2026-12-22). Check arguments, user, UTC interval, exit 0, content and warnings. Only `format.log` may be empty. Require SHA-256 `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` for that log.
+
+```powershell
+$bytes = [IO.File]::ReadAllBytes($absoluteLogPath)
+if ($name -ceq 'format') {
+    if ($bytes.Length -ne 0) { throw 'Expected an empty format.log' }
+    $warningCount = 0
+} else {
+    if ($bytes.Length -eq 0) { throw "Empty $name.log" }
+    $logText = [Text.Encoding]::UTF8.GetString($bytes)
+    $warningCount = [regex]::Matches($logText,'(?i)warning:').Count
+}
+```
+
+2. Expect backend-disabled initialization with read-only lock, AWS 5.100.0 and the `(unauthenticated)` notice, valid configuration and nine passing mock plans with `'-filter=tests\shared.tftest.hcl'`. Separate direct observations, inferred assertion results and summary statements.
+3. Check all eight production hashes against BUILD r1 and `inputs.sha256`. Trace the eight outputs from `foundation/outputs.tf` to resource attributes, both foundation tests, handoff assertions, `CLOUD-TF-OUT-*`, `CLOUD-TF-OWNERSHIP`, [plan bindings](plans/M2d.md#output-and-private-input-handoff), platform guide, M2c manifests and renderer. Check casing, missing, duplicate, extra and swapped bindings and sole Swagger ownership. Use recorded synthetic accounts `000000000000` in `us-west-2` and `111111111111` in `eu-west-1`.
+4. Close with inventory and whitespace checks. Expect ten unchanged dirty paths, zero staged, unchanged hashes and zero whitespace defects. Record Git line-ending notices. Account for all 40 local cases, nine from BUILD r2 and 31 from the external run, including 36 assertions across 29 mock IDs. Leave the BUILD r6 outcome unknown and D8, D9 and all 37 deployed observations open.
+
+Return findings in chat by case, requirement, observed behavior, path, line and correction. Give reasons for deferrals. The expected reviewer source diff is empty. Only the coordinator edits `docs/build-progress.md` using `apply_patch`. Add the attempt row and approval section, then update the row, current handoff and open work and append the result with times, exits, warnings, hashes, paths, findings, retained and new evidence by ID, limits and next owner. Preserve earlier attempts.
+
+No ledger edits, test or Terraform execution, process or temporary-directory searches, downloads, generation, caches, cleanup, remote reads, AWS changes, state, saved plan, mail, commit, push or deployment. Stop on refusal, changed scope, command or input, extra path, missing or conflicting evidence, unexpected result or interruption. No retry or fix under this approval.
+
+### Approved M2d.REVIEW r1
+
+The developer approved `APPROVE M2d.REVIEW r1` for `restaurant_reviewer` only. M1c.2 r1, M2c.REVIEW r2, [TEST-REVIEW r3](#m2dtest-review-r3) and [BUILD r8](#m2dbuild-r8) passed. Independently inspect the implementation, tests, ledger and saved evidence under [REVIEW-01](#review-01). Use retained observations without replay. Keep the [BUILD r6 outcome](#m2dbuild-r6) unknown.
+
+The coordinator's opening inventory ran from `2026-12-22T09:15:33.1765490Z` to `2026-12-22T09:15:34.6407724Z` with exit 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The modified files were `docs/acceptance-ledger.md`, `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked files under `foundation/` were `hosting.tf`, `identity.tf`, `outputs.tf`, `queues.tf`, `scheduler.tf` and `storage.tf`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 files in [BUILD r2 order](#approved-m2dbuild-r2) | `A1D6121540C3948F0D2C4C19D7A31E027D01A61EE54EF20B3E1A04A460D80644` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight [BUILD r1 production files](#m2dbuild-r1) | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `6AA51ABFA2481DB2B62CC0983B7331D9C4AF394E8A703F8B72F32608E575DF68` |
+| `docs/acceptance-ledger.md` | `A94F3097A64B560F4B847B38CE13FB5AAA68F1CB483BBC1CE5BCC37FF7267A13` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| Six tracked locks in Git listing order | `3E2855760FE11FF99334E0F8E5119F18A966062487E46F2673FBA50C3C95FCC1` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| Repository provider license then executable, basenames | `2E6F3F32E948A20A21F4A30E0162B89A4BEEA60A2877407E24BD3C00E1E9C9C2` |
+| `gt-verify-9235603f56/evidence/files.sha256` | `EB40A95E7901F221C408B5E01C1C5B3C44C0507E581BD5EFEE990C3DE66CE919` |
+| `files.sha256` then 15 listed basenames in manifest order | `2E7D10CB12EB563318E9CA21D5D71C853BDA1008FC5EEE0631F8F4137F581EB7` |
+
+Repeat inventory and hashes at handoff and close using the [BUILD r1 manifest format](#m2dbuild-r1-checks). Removing only the approval entry and attempt row in memory must reproduce the opening progress digest. Retain the handoff digest throughout inspection. Use PowerShell from the repository root with ordinal comparisons, regular expressions, grouping, `ConvertFrom-Json` and in-memory SHA-256.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+Get-Location
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g ls-files -- '*.lock.json' 'package-lock.json' '*/package-lock.json' '*terraform.lock.hcl'
+Get-FileHash -Algorithm SHA256 -LiteralPath $paths
+git @g diff -- docs/build-progress.md docs/acceptance-ledger.md foundation/providers.tf foundation/variables.tf
+git @g diff --check
+Get-Content -Raw -Encoding UTF8 -LiteralPath $textInputs
+Select-String -CaseSensitive -AllMatches -Encoding UTF8 -LiteralPath $caseFiles -Pattern 'CLOUD-TF-[A-Z0-9-]+'
+Select-String -LiteralPath $production -Pattern '[ \t]+$'
+```
+
+1. Inspect both tracked hunks and all six new files against BUILD r1, the [M2d plan](plans/M2d.md), six guides, M2c consumers and ledger. Check the backend, account guard, Cognito, four encrypted buckets, sole Swagger ownership, private signed origin, both fallbacks, queue redrive, partial failures, schedule states, retries, trust and unqualified invocation. Trace all eight outputs and private inputs. Check casing, IAM, `dev`, `develop`, 13 tables, 14 GSIs, 41 protected and 28 public operations, 51 preflights, tester CIDRs and CORS.
+2. Inspect both test files against explicit requirements, missing and swapped bindings and synthetic fixtures `000000000000` in `us-west-2` and `111111111111` in `eu-west-1`. Verify only the 40 local ledger results and their evidence changed. Preserve definitions, previous cases and deployed fields.
+3. Read only the fixed 16 external evidence files. Check the manifest, 24 input hashes, six environment records, recorded r5 mirror digests and repository provider against the package checksum and lock. Compare five command records and logs for origin, users, intervals, exact arguments, exits, warnings, the offline `(unauthenticated)` notice and Windows filter. Distinguish summary statements from direct observations.
+4. Trace all 40 IDs and procedures to nine r2 passes and 31 external observations. Match each of the nine passing plans to the 36 source assertions for 29 IDs. Identify inferences from the logged runs. Keep 37 deployed observations and D8/D9 open.
+
+The reviewer returns consolidated findings in chat with an empty source diff. Cite the case, explicit requirement, observed behavior, path, line and correction for each blocker. Defer speculative concerns with reasons. Only the coordinator edits `docs/build-progress.md` with `apply_patch` at approval and outcome. Record checks, actual paths, exits, warnings, evidence limits, handoff and open work. No ledger edits, tests, Terraform execution, process investigation, temporary-directory searches, downloads, generation, caches, cleanup, AWS activity, state, saved plan, commit, push or deployment.
+
+Stop on refusal, changed baseline, extra path, changed scope or command, missing or conflicting evidence, unexpected command result or interruption. Fixes, retries and later steps need separate proposals and approval.
+
+### Approved M2d.BUILD r8
+
+The developer approved `APPROVE M2d.BUILD r8` for `restaurant_builder` only. M1c.2 r1, M2c.REVIEW r2 and [TEST-REVIEW r3](#m2dtest-review-r3) passed. After the [r7 investigation](#m2dbuild-r7), reconcile the external local diagnostic run `gt-verify-9235603f56` against the working tree. Keep the [r6 outcome](#m2dbuild-r6) unknown.
+
+The coordinator checked the opening inventory from `2026-12-22T09:06:34.8812951Z` to `2026-12-22T09:06:35.4377660Z` with exit 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths under `foundation/` were `hosting.tf`, `identity.tf`, `outputs.tf`, `queues.tf`, `scheduler.tf` and `storage.tf`.
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 files in [r2 order](#approved-m2dbuild-r2) | `15F1623755BE35F34A82E1C24E27DF2C63B20B7EE78C0CA2999AB3CA5D058072` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| 40 excluding the six tool files | `526DC64F6595859F87CA33E79D51049DCC650C98EFE781991F68A52B2D08A2F7` |
+| 38 excluding tools, progress and ledger | `7EE7B7AF532DD2B8CAC362F9B3543B782E4BD294C77C52C452FBB192491A288B` |
+| Eight [r1 production files](#m2dbuild-r1) | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `66447FE25F42DECBBB9DEBB63B4CC724611C1533DDE6963893CB3362DF0A4B30` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| `evidence/files.sha256` | `EB40A95E7901F221C408B5E01C1C5B3C44C0507E581BD5EFEE990C3DE66CE919` |
+| `evidence/inputs.sha256` | `4B0D8E54A0F0A2DD667C8EC89171ACE9EE12B5712D3473D7E0D3D2DA549A2AB5` |
+| `evidence/environment.sha256` | `5BD706B953360C74838046EDF0013B55FAF69727AB1508589E16C8E627C64B7B` |
+| `evidence/cases.txt` | `4D5C2DE0C8F61B37CD40A57DC1B980F8488254C07616AF3F7E5AFDD2E8746149` |
+
+Repeat the inventory at handoff and close. Only this entry and the attempt row may change the handoff progress hash. Use the [r1 manifest format](#m2dbuild-r1-checks). Compare the 44 unchanged inputs with r2. Use fixed paths, ordinal comparisons, UTC timestamps and in-memory SHA-256 calculations.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+Get-Location
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+Get-FileHash -Algorithm SHA256 -LiteralPath $paths
+Get-Content -Raw -Encoding UTF8 -LiteralPath $records
+Select-String -CaseSensitive -AllMatches -Encoding UTF8 -LiteralPath $caseFiles -Pattern 'CLOUD-TF-[A-Z0-9-]+'
+git @g diff -- docs/build-progress.md docs/acceptance-ledger.md foundation/providers.tf foundation/variables.tf
+git @g diff --check
+Select-String -LiteralPath $authored -Pattern '[ \t]+$'
+```
+
+Check the 15 named records in the supplied evidence manifest, all 24 repository inputs and all six environment entries. Compare the tool, original provider files, locked package checksum, AWS 5.100.0 selection, 16 lock hashes and [recorded r5 mirror hashes](#m2dbuild-r5). Read the five command records and logs for exact commands, users, intervals, exits and warnings. Trace `cases.txt` to the [40 local ledger cases](acceptance-ledger.md#m2d--shared-resources-and-outputs), eight binding results and 36 assertions across 29 IDs in nine named mock plans. Require the Windows filter that selected those plans. Report the offline installation notice and distinguish recorded observations from statements in the summary.
+
+The builder returns findings in chat. Only the coordinator edits this progress record and, on full success, the local result and evidence cells in `docs/acceptance-ledger.md`. Retain the [nine r2 passes](#m2dbuild-r2) if inputs match. Attribute INIT, VALIDATE and the 29 mock cases to the external local run. Preserve prior attempts, definitions, PLAN links, 37 pending deployed observations and D8/D9. Record actual times, changes, results and open work. Expect ten dirty paths on success, nine before ledger edits and nothing staged.
+
+Stop on a changed input, extra path, missing or conflicting evidence, unexpected result, interruption or refusal. Report the exact gap and keep the ledger pending on incomplete proof. No process or temporary-directory searches, Terraform execution, tests, source edits, generation, downloads, cleanup, AWS activity, state, saved plan, commit, push or deployment. Independent REVIEW needs a separate proposal and approval after BUILD passes.
+
+### Approved M2d.BUILD r7
+
+The developer approved `APPROVE M2d.BUILD r7` for `restaurant_builder` only. M1c.2 r1, M2c.REVIEW r2 and [TEST-REVIEW r3](#m2dtest-review-r3) passed. Investigate the [interrupted r6 request](#m2dbuild-r6) locally and stop. Preserve the [eight r1 production files](#m2dbuild-r1) and [nine r2 passes](#m2dbuild-r2). The r5 access denial remains unexplained.
+
+The coordinator verified the opening inventory from `2026-12-22T07:56:21.2925524Z` to `2026-12-22T07:56:22.7669930Z` with exit 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths under `foundation/` were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf`. All 40 case assignments matched.
+
+| Opening input in [r3 order](#approved-m2dbuild-r3) | SHA-256 |
+|---|---|
+| 48 files including original provider and license | `2D8164D6C947D0A5046B8A2AD301FD3BB3C441CF097589E7B3C6DE45541EE437` |
+| 46 files | `65512D9482A6F45DE68390C17F4D45D0348E2BCFB8940A67C23B94635D17D9C1` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight production files | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `1439DDC989D286BF5CCD6263A1FFE7CDB53E06DCC334739D21FFACB177532D40` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| Provider lock | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+
+Repeat the [r1 inventory, manifest calculations, case mapping and closing checks](#m2dbuild-r1-checks) at the applicable boundaries using all 48 inputs and process-local Git options. Only this entry and the attempt row may change the handoff progress hash. Expect nine dirty paths, zero staged paths and zero whitespace defects.
+
+Run a single process snapshot in a separate default sandbox request. Record names, PIDs and UTC starts only. Exclude command lines, environment values and credentials. Flag shells in the r6 window and setup, Terraform or provider processes since the request.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$from = [DateTimeOffset]::Parse('2026-12-22T07:41:16Z').UtcDateTime
+$until = [DateTimeOffset]::Parse('2026-12-22T07:51:16Z').UtcDateTime
+foreach ($name in 'powershell','pwsh','bash','mktemp','cygpath',
+                  'terraform','terraform-provider-aws_v5.100.0_x5') {
+  foreach ($proc in [Diagnostics.Process]::GetProcessesByName($name)) {
+    if ($proc.Id -eq $PID) { continue }
+    $utc = $proc.StartTime.ToUniversalTime()
+    if ($utc -ge $from -and
+        ($utc -le $until -or $name -notin 'powershell','pwsh','bash')) {
+      [pscustomobject]@{Name=$name; Id=$proc.Id; StartUtc=$utc.ToString('o')}
+    }
+  }
+}
+```
+
+Only if no outstanding candidate or visibility error appears, use a separate request to inspect the [r2–r5 trees and hashes](#approved-m2dbuild-r6) with `Get-ChildItem -Force -LiteralPath` and `Get-FileHash -Algorithm SHA256 -LiteralPath`. Compare the original license and executable with the locked package. Preserve each tree. Locate possible r6 directories, including late starts.
+
+```powershell
+$root = 'C:/Users/Admin/AppData/Local/Temp'
+$from = [DateTimeOffset]::Parse('2026-12-22T07:41:16Z').UtcDateTime
+$through = [DateTime]::UtcNow
+Get-ChildItem -Force -Directory -LiteralPath $root -Filter 'tmp.*' |
+  Where-Object { $_.Name -cmatch '^tmp\.[A-Za-z0-9]{10}$' -and
+    $_.CreationTimeUtc -ge $from -and $_.CreationTimeUtc -le $through } |
+  Select-Object Name,CreationTimeUtc,LastWriteTimeUtc,Attributes
+```
+
+List one level at a time along `providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/` only. Never follow reparse points or inspect unrelated contents. Hash only regular `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe` at that leaf against the originals. Record absent, empty, partial or matching trees and timestamps. Timestamps alone cannot attribute a candidate to r6. This evidence cannot establish command success.
+
+Allow 90 seconds per request including permission waits. Report UTC request start and deadline before each request, then actual PID, times, exit, diagnostics and warnings. Stop on outstanding or ambiguous work, visibility or access failure, changed inputs, unexpected path or result, refusal, interruption or timeout. Record limits and unknowns. No resubmission or process termination.
+
+Only the coordinator edits `docs/build-progress.md` at approval and outcome with `apply_patch`. Preserve earlier attempts. Record the closing inventory, actual paths, process and temporary observations, hashes, discrepancies and outcome. Update the attempt, handoff and open work. Keep BUILD blocked pending INIT, VALIDATE and 29 mock cases. All 40 local ledger results stay pending until full success. Leave D8, D9 and all 37 deployed observations open.
+
+No generated files, downloads, cleanup, permission changes, Terraform execution, live account, AWS access, state, saved plan, mail, review, commit, push or deployment. The existing fixtures remain `synthetic` in `us-west-2` and alternate `111111111111` in `eu-west-1`. Further verification or retry requires a separate proposal and approval.
+
+### Approved M2d.BUILD r6
+
+The developer approved `APPROVE M2d.BUILD r6` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed. Keep the [eight r1 production files](#m2dbuild-r1) and [nine r2 passes](#m2dbuild-r2). Complete CLOUD-TF-INIT, CLOUD-TF-VALIDATE and the 29 [mock cases](plans/M2d.md#later-verification-and-deployment). The r1 formatting write and r2 and r4 initialization outcomes remain unknown.
+
+The coordinator's opening inventory ran from `2026-12-22T07:39:17.6557944Z` to `2026-12-22T07:39:20.3968073Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths under `foundation/` were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf`.
+
+| Opening input in [r3 order](#approved-m2dbuild-r3) | SHA-256 |
+|---|---|
+| 46 files | `459C93BCCD70EEE260C0F1D3CFFFA59A944D7D4181DC791061ED19C0BF6C7571` |
+| 48 including license and executable | `4DA3139F217776A9756978BA0A71A94D5353F136B11DA12B6A13429453DFE788` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight production files | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `922AA353D9CAE1EA214CF4D4C12304C753AA9DF9B697AE3C2ECA5EA6D9C5B4F8` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| Provider lock | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+| r5 `offline.tfrc` | `7E77E3E6F30154E3C04CD9D0D036B7E97BD6E99ECEC809A79E0A791313C9C273` |
+| r5 ZIP, 718,947,095 bytes | `7EA8FCDD5D790A3A9B92004A198A08AB88DF91939711373ADF9390BC53998A69` |
+
+Repeat the [r1 inventory, assignments and closing checks](#m2dbuild-r1-checks) and [r5 temporary checks](#approved-m2dbuild-r5) at opening, handoff and close. All 40 assignments matched at opening. Preserve the r2–r5 trees and the original mirror. Allow only this entry and the attempt row to change the handoff progress hash.
+
+Use the default sandbox for inventory. Use one `require_escalated` request for the owner preflight, setup and three Terraform commands. Keep the [r5 archive and configuration](#m2dbuild-r5) constant to check installation under the Windows repository owner. A successful installation would leave the cause of the earlier denial open. Use the [TEST r2 wrapper](#approved-r2-checks) with r6 diagnostics, pinned Git Bash and Terraform 1.14.7. Recheck the handoff inputs before launching Bash.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$old = 'C:/Users/Admin/AppData/Local/Temp/tmp.a9Q1Gd0CYd'
+$pkg = 'registry.terraform.io/hashicorp/aws'
+$zip = "$old/mirror/$pkg/terraform-provider-aws_5.100.0_windows_amd64.zip"
+$cfg = "$old/offline.tfrc"
+[Security.Principal.WindowsIdentity]::GetCurrent().Name
+Get-ChildItem -Force -Recurse -LiteralPath $old
+Get-Content -LiteralPath $cfg
+Get-FileHash -Algorithm SHA256 -LiteralPath $cfg,$zip,'foundation/.terraform.lock.hcl'
+```
+
+Require `DESKTOP-1Q4U0C3\Admin`, matching hashes and the AWS-only filesystem mirror with checkpoints disabled. Run setup once from the repository root without `exec`.
+
+```bash
+base=$(mktemp -d) && cygpath -am "$base"
+```
+
+Use the printed absolute path for `$base`. Remove inherited `TF_CLI_ARGS*`, `TF_PLUGIN_CACHE_DIR`, `TF_VAR_*`, `TF_LOG*` and AWS credential and profile variables from each Terraform child environment only. Set the following values.
+
+```powershell
+$start.EnvironmentVariables['TF_DATA_DIR'] = $base
+$start.EnvironmentVariables['TF_CLI_CONFIG_FILE'] = $cfg
+$start.EnvironmentVariables['CHECKPOINT_DISABLE'] = '1'
+$start.EnvironmentVariables['AWS_EC2_METADATA_DISABLED'] = 'true'
+```
+
+Run each once with `exec`. Return each successful exit to the wrapper. Proceed only after success.
+
+```bash
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+After init and at close use `Get-ChildItem -Force -Recurse -LiteralPath $base` and `Get-FileHash -Algorithm SHA256 -LiteralPath` on the lock, ZIP, config and both installed files. Expect only parent directories and `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe` under `$base/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`. Require both files to match the originals. Keep the lock unchanged and checksums enforced. Record local authentication notices separately.
+
+Expect exit 0 throughout, valid configuration and nine passing mock plans covering 36 assertions across 29 IDs. Use alias `synthetic`, account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`. Report the UTC request start and deadline before launch, then actual launch times, PIDs, exits, diagnostics and warnings. Allow 60 seconds per child, 300 for init and 600 for the combined request including permission waits. Terminate only that invocation's running process tree at child timeout. Interrupt at the request deadline and record missing outcomes as unknown.
+
+The builder makes no repository edits, additions or deletions. The coordinator edits this log at approval and outcome. Preserve earlier attempts. Record actual paths, hashes, identity, times, exits, warnings, results by ID and discrepancies. Set status to `passed` or `blocked` and update handoff and open work. Only on full success edit the 40 local result and evidence cells in `docs/acceptance-ledger.md`.
+
+```diff
+-... | Pending | Local only · provider installation without state access | [PLAN r1](build-progress.md#approved-m2dplan-r1) |
++... | Passed | Local only · provider installation without state access | [PLAN r1](build-progress.md#approved-m2dplan-r1), [BUILD r6](build-progress.md#m2dbuild-r6) |
+```
+
+Use [BUILD r2](#m2dbuild-r2) evidence for the eight Python cases and FORMAT, [BUILD r6](#m2dbuild-r6) for the other 31. Check document diffs, whitespace and status. Expect ten dirty paths on success. Preserve definitions, D8, D9 and all 37 deployed observations.
+
+Stop on refusal, changed inputs or commands, extra paths, missing dependencies, unexpected results, interruption or timeout. No retry, permission changes, cleanup, downloads, registry fallback, live AWS access, real credentials, state, saved plan, resource changes, mail, review, commit, push or deployment.
+
+### Approved M2d.BUILD r5
+
+The developer approved `APPROVE M2d.BUILD r5` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed. Preserve the [eight r1 files](#m2dbuild-r1) and [nine r2 passes](#m2dbuild-r2). Complete CLOUD-TF-INIT, CLOUD-TF-VALIDATE and the 29 [mock cases](plans/M2d.md#later-verification-and-deployment). The r1 formatting write and r2 and r4 initialization outcomes remain unknown.
+
+The coordinator's opening inventory ran from `2026-12-21T18:52:04.6519021Z` to `2026-12-21T18:52:06.2257217Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths under `foundation/` were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf`.
+
+| Opening input in [r3 order](#approved-m2dbuild-r3) | SHA-256 |
+|---|---|
+| 46 files | `52800F971F1A30370D857C621F41DB5BD07E4F60F8EA52BD47DFA283FAD0F696` |
+| 48 including license and provider | `E2D091BEDDCA07E72CA0B135A10B7EEB6F551FEBB5BD2D6EEE8D514CC8928BD6` |
+| `docs/build-progress.md` | `E090D9FE220FBDEBB5D500C270CC59E2548FE46D119B3745A78D883EBAD9744D` |
+
+The 44 unchanged inputs, eight production files, ledger and r3 configuration match the [r4 hashes](#approved-m2dbuild-r4). The lock matches [r1](#approved-m2dbuild-r1). The two original files reproduce the locked content checksum `h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`. The 40 ledger IDs match eight Python IDs, three CLI checks and 29 distinct HCL IDs.
+
+Repeat the [r1 inventory, manifest and closing checks](#m2dbuild-r1-checks) and [r4 temporary checks](#approved-m2dbuild-r4) at opening, handoff and close. Include `C:/Users/Admin/AppData/Local/Temp/tmp.IiOCU8nhcc` from r4. It remains empty, as do the r2 directory and r3 `data/`. Preserve all three trees. Empty directories cannot establish launch or exit. Stop on new effects or evidence of an outstanding invocation. Only this entry and the attempt row may change the handoff progress hash.
+
+Use the default sandbox throughout. To address r3's directory checksum failure and r4's owner-request wait, prepare a fresh packed filesystem mirror using the original license and executable. Terraform must verify the archive contents against the existing lock. The new ZIP has its own archive digest.
+
+Use the [TEST r2 wrapper](#approved-r2-checks) and [r4 timing rules](#approved-m2dbuild-r4) with r5 diagnostics, pinned Git Bash and Terraform 1.14.7. From the repository root run once, without `exec` for setup.
+
+```bash
+base=$(mktemp -d) && mkdir "$base/data" && cygpath -am "$base"
+```
+
+Use the printed absolute path for `$base`. Require exactly the original two regular files in `$src`. Run once in PowerShell.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$pkg = 'registry.terraform.io/hashicorp/aws'
+$src = (Resolve-Path -LiteralPath "foundation/.terraform/providers/$pkg/5.100.0/windows_amd64").Path
+$dest = "$base/mirror/$pkg"
+[IO.Directory]::CreateDirectory($dest) | Out-Null
+$zip = "$dest/terraform-provider-aws_5.100.0_windows_amd64.zip"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::CreateFromDirectory($src,$zip,[IO.Compression.CompressionLevel]::NoCompression,$false)
+$config = [IO.File]::ReadAllText('C:/Users/Admin/AppData/Local/Temp/tmp.u79T9N5bOy/offline.tfrc').Replace('C:/Users/Admin/IdeaProjects/green-and-tasty/foundation/.terraform/providers',"$base/mirror")
+[IO.File]::WriteAllText("$base/offline.tfrc",$config,[Text.UTF8Encoding]::new($false))
+Get-Content -LiteralPath "$base/offline.tfrc"
+Get-FileHash -Algorithm SHA256 -LiteralPath $zip,"$base/offline.tfrc"
+Get-ChildItem -Force -Recurse -LiteralPath $base
+```
+
+Require the new mirror as the only installation source, AWS only, checkpoints disabled. Set the [r3 child environment](#approved-m2dbuild-r3) using this `$base`. Run each once in a separate request with `exec`, proceeding only after success.
+
+```bash
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+Expect exit 0 throughout. After init and at close, list `$base` recursively and compare `Get-FileHash -Algorithm SHA256` for both extracted files under `$base/data/providers/$pkg/5.100.0/windows_amd64/` with their originals. Require unchanged lock and original mirror. Record any local authentication notice separately. Expect valid configuration and nine passing mock plans covering 36 assertions across 29 IDs. Use `synthetic` account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`.
+
+Report each UTC request start and deadline before launch, then launch time, PID, exit, diagnostics and warnings. Allow 60 seconds per process and 90 per request, extended to 300 and 330 seconds for init. Kill only that invocation's running process tree at process timeout. Interrupt at the request deadline and record missing outcomes as unknown.
+
+The builder makes no repository edits, additions or deletions. The coordinator edits this log at approval and outcome. Preserve earlier attempts. Record the attempt row and approved proposal, then actual paths, hashes, times, exits, warnings, results by ID and discrepancies. Set final status to `passed` or `blocked` and update handoff and open work. Only on full success edit the 40 local result and evidence cells in `docs/acceptance-ledger.md`.
+
+```diff
+-... | Pending | Local only · provider installation without state access | [PLAN r1](build-progress.md#approved-m2dplan-r1) |
++... | Passed | Local only · provider installation without state access | [PLAN r1](build-progress.md#approved-m2dplan-r1), [BUILD r5](build-progress.md#m2dbuild-r5) |
+```
+
+Use [BUILD r2](#m2dbuild-r2) evidence for the eight Python cases and FORMAT, [BUILD r5](#m2dbuild-r5) for the remaining 31. Preserve definitions, D8, D9 and all 37 deployed observations. Check document diffs, whitespace and status. Expect ten dirty paths on success.
+
+Stop on refusal, changed inputs or commands, extra paths, missing dependencies, unexpected results, interruption or timeout. No retry, cleanup, permission changes, downloads, registry fallback, AWS access, real credentials, state, saved plan, resource changes, mail, review, commit, push or deployment.
+
+### Approved M2d.BUILD r4
+
+The developer approved `APPROVE M2d.BUILD r4` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed. Keep the [eight r1 production files](#m2dbuild-r1) and [nine r2 passes](#m2dbuild-r2). Complete INIT, VALIDATE and the 29 [mock cases](plans/M2d.md#later-verification-and-deployment) after [r3 stopped on provider access](#m2dbuild-r3). The r1 formatting write and r2 initialization outcomes remain unknown.
+
+The coordinator's opening inventory ran from `2026-12-21T18:40:04.9041061Z` to `2026-12-21T18:40:06.5519192Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The only unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf` under `foundation/`. All 40 assignments matched.
+
+| Opening input in [r3 order](#approved-m2dbuild-r3) | SHA-256 |
+|---|---|
+| 46 files | `CD72E32A9C31611C338253FDF401EDE39EE8E55094AC8B67962F426D0C8F6E9A` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight r1 production files | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| 48 including the mirror license and executable | `CFD4A858B0856F185472BD7EAAD38DC8F175DCEB8E2BAB9087B39D17E89B1911` |
+| `docs/build-progress.md` | `4813BCCE861479C60509722D695A92D81DD46ACE1ED55ECAAC03DB41C3810167` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| r3 `offline.tfrc` | `382B3478CF61EB2D0B8C164C1CAA95E3103CCB2968E3388679CA6A125E6A0E89` |
+
+Repeat the [r1 inventory, manifest and closing checks](#m2dbuild-r1-checks) at the applicable boundaries. Check the 40 assignments. Allow only this entry and the attempt row to change the progress hash at handoff. Inspect the old and new temporary directories with `Get-ChildItem -Force -Recurse -LiteralPath`. Verify the configuration with `Get-FileHash -Algorithm SHA256 -LiteralPath`. Preserve the empty r2 directory `C:/Users/Admin/AppData/Local/Temp/tmp.akdtDbV6Qe`, r3's empty `data/` and its 221-byte configuration.
+
+Use the [TEST r2 wrapper](#approved-r2-checks) with r4 diagnostics from the repository root. Start in the default sandbox with Git Bash.
+
+```bash
+base=$(mktemp -d) && cygpath -am "$base"
+```
+
+Use the printed absolute path for `$base`. Set these variables on each child before launch.
+
+```powershell
+$start.EnvironmentVariables['TF_DATA_DIR'] = $base
+$start.EnvironmentVariables['TF_CLI_CONFIG_FILE'] = 'C:/Users/Admin/AppData/Local/Temp/tmp.u79T9N5bOy/offline.tfrc'
+$start.EnvironmentVariables['CHECKPOINT_DISABLE'] = '1'
+$start.EnvironmentVariables['AWS_EC2_METADATA_DISABLED'] = 'true'
+```
+
+Run each command once, in order, as the Windows repository owner in a separate `require_escalated` request through pinned Git Bash and Terraform 1.14.7. Use the existing offline mirror without changing permissions, bypassing checksums, contacting the registry or downloading files.
+
+```bash
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+Expect exit 0 throughout. Allow the provider executable and license linked or copied under `$base/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/`. Require unchanged lock and mirror, valid configuration and nine passing mock plans covering 36 assertions across 29 IDs. Record any local installation authentication notice separately. Use alias `synthetic`, account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`.
+
+Report each UTC request start and deadline before launch, then PID, exit, diagnostics and warnings. Allow 60 seconds per process and 90 per request including permission waits, extended to 300 and 330 seconds for init. Kill only that invocation's running process tree at the process timeout. Interrupt at the request deadline and record missing outcomes as unknown.
+
+The builder makes no repository edits. The coordinator edits this log at approval and outcome. Preserve earlier attempts and record actual paths, times, hashes, exits, warnings, results by case ID, discrepancies, handoff and open work. Only on full success mark all 40 local results `Passed` in `docs/acceptance-ledger.md`. Append [BUILD r2](#m2dbuild-r2) evidence for the eight Python cases and FORMAT, and [BUILD r4](#m2dbuild-r4) evidence for the remaining 31 cases. Check document diffs, whitespace and status. Expect ten dirty paths on success. Preserve definitions, D8, D9 and all 37 deployed observations.
+
+Stop on refusal, changed baseline or command, extra paths, missing dependencies, unexpected results, interruption or timeout. No retry, cleanup, AWS access, real credentials, state, saved plan, resource changes, mail, review, commit, push or deployment.
+
+### Approved M2d.BUILD r3
+
+The developer approved `APPROVE M2d.BUILD r3` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed. Keep the [eight r1 production files](#m2dbuild-r1) and the [nine r2 passes](#m2dbuild-r2). The r1 formatting write and r2 initialization outcomes remain unknown. Complete INIT, VALIDATE and the 29 mock cases in the [M2d plan](plans/M2d.md#later-verification-and-deployment).
+
+The coordinator's opening inventory ran from `2026-12-21T18:33:50.1869950Z` to `2026-12-21T18:33:51.9082836Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The only unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf` under `foundation/`. All 40 case assignments matched. The r2 temporary directory remained empty.
+
+| Opening input | SHA-256 |
+|---|---|
+| 46 files in [r2 order](#approved-m2dbuild-r2) | `A62DF62A7FEFCF5BAA08124084C6358B0D6744CE397D9C0CCF94E1040151129A` |
+| 44 excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight authored files in [r1 stop order](#m2dbuild-r1) | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `FE5F962C44D84967F754F5431AD19E066F648B90C5B67F1846A8B4C5C977879A` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| 46 followed by `LICENSE.txt` and `terraform-provider-aws_v5.100.0_x5.exe` under `foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64/` | `D60DA0AE560070B3FF0705C0ACC32DB64274C903099492DB6AD6C689108B82D0` |
+
+Repeat the [r1 inventory, manifest encoding and closing checks](#m2dbuild-r1-checks) at the applicable boundaries. Check the 40 assignments and run `Get-ChildItem -Force -Recurse -LiteralPath 'C:/Users/Admin/AppData/Local/Temp/tmp.akdtDbV6Qe'` at opening, handoff and close. Inventory the new temporary tree after setup. Only this entry and the attempt row may change the handoff progress hash. The existing ignored provider package matches the lock checksum `h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`.
+
+Use the [TEST r2 wrapper](#approved-r2-checks) with this revision in diagnostics, pinned Git Bash and Terraform 1.14.7. Run once per command in separate requests from the root, using Bash for setup and exec for individual Terraform processes. Report UTC request start, deadline, launch, PID, exit, diagnostics and warnings. Allow 60 seconds per process and 90 per request including permission waits, extended to 300 and 330 seconds for init. Kill only the invocation's running process tree on process timeout. Interrupt at the request deadline and record missing outcomes as unknown.
+
+```bash
+base=$(mktemp -d) && mkdir "$base/data" && cygpath -am "$base"
+```
+
+Use the printed absolute path for `$base`. Create only `$base/offline.tfrc` with `[IO.File]::WriteAllText` in UTF-8 without BOM.
+
+```hcl
+disable_checkpoint = true
+
+provider_installation {
+  filesystem_mirror {
+    path = "C:/Users/Admin/IdeaProjects/green-and-tasty/foundation/.terraform/providers"
+    include = ["registry.terraform.io/hashicorp/aws"]
+  }
+}
+```
+
+Set the child environment to `TF_CLI_CONFIG_FILE=$base/offline.tfrc`, `TF_DATA_DIR=$base/data`, `CHECKPOINT_DISABLE=1` and `AWS_EC2_METADATA_DISABLED=true`. Use the default sandbox with no registry fallback, downloads or network escalation.
+
+```bash
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+Expect zero exits, AWS 5.100.0 linked or copied under `$base/data/providers/`, an unchanged lock and mirror, valid configuration and nine passing mock plans covering 36 assertions across 29 IDs. Record any local installation authentication notice separately from checksum verification. Use synthetic account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`. No live AWS, credentials, state, saved plan, mail, resource changes or cleanup.
+
+The builder makes no repository edits. Only the coordinator edits this log at approval and outcome. Preserve earlier attempts, update status, handoff and open work, and record actual paths, hashes, times, exits, warnings, results by case ID and discrepancies. Only on full success change the 40 local `Pending` cells in `docs/acceptance-ledger.md` to `Passed`. Append [BUILD r2](#m2dbuild-r2) evidence for the eight Python cases and FORMAT, and [BUILD r3](#m2dbuild-r3) evidence for the remaining 31. Preserve definitions, D8, D9 and all 37 deployed observations. Check document changes, Git whitespace and status. Expect ten dirty paths on success.
+
+Stop on refusal, changed inputs or scope, extra paths, missing dependencies, unexpected results, interruption or timeout. No fix, further retry, review, commit, push or deployment in this step.
+
+### Approved M2d.BUILD r2
+
+The developer approved `APPROVE M2d.BUILD r2` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed. Verify the [eight existing changes](#m2dbuild-r1) and the [40 local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs). The r1 formatting outcome remains unknown. Omit the formatting write loop. Preserve all source files, tests, backend, service, provider lock and existing ignored provider.
+
+The coordinator's opening inventory ran from `2026-12-21T18:20:49.8469220Z` to `2026-12-21T18:20:50.4596340Z` and exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The only unstaged edits were `docs/build-progress.md`, `foundation/providers.tf` and `foundation/variables.tf`. The untracked paths were `identity.tf`, `storage.tf`, `hosting.tf`, `queues.tf`, `scheduler.tf` and `outputs.tf` under `foundation/`. All eight source hashes matched r1 at stop.
+
+| Opening input | SHA-256 |
+|---|---|
+| 40 inputs in [r1 order](#approved-m2dbuild-r1) followed by the six additions in the order above | `191269AC2195263CB9690C574168C5D2D585B77F9568EC4143FE1A26A9AD4961` |
+| 44 inputs excluding progress and ledger | `40249F678318A1FB43ABE39FF7525DBAE31F1CCFC00E37B1D04D6532ED9C237C` |
+| Eight Terraform files in r1 stop order | `F804EF7D99E7DA8B93F8DF1F900BAB1B0AC210666C949731B02941C93D27F7AA` |
+| `docs/build-progress.md` | `19B85D91759D65B7175A8B667798FADD76F1B168CF2B081B880FAF9C4B9C13D4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+
+Repeat the [r1 inventory, manifest calculations and closing checks](#m2dbuild-r1-checks) at the applicable boundaries. Only this entry and the attempt row may change the handoff progress hash. Check tracked and untracked source, whitespace, case assignments and generated files. Use the [TEST r2 wrapper](#approved-r2-checks) with BUILD r2 diagnostics, pinned Git Bash, Python 3.11 and Terraform 1.14.7. Run once from the repository root with separate requests, Bash setup and exec for individual executables. Pass the printed absolute data directory to every Terraform process.
+
+```bash
+python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py
+TF_DATA_DIR="$(mktemp -d)" && export TF_DATA_DIR && cygpath -am "$TF_DATA_DIR"
+terraform.exe -chdir=foundation fmt -check -recursive
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+Send the coordinator each request's UTC start and deadline before launch. Report launch time and PID as available, then exit and diagnostics. Allow 60 seconds per process and 90 per request including permission waits, extended to 300 and 330 seconds for init. Terminate only that invocation's running process tree on process timeout. Interrupt at the request deadline and record missing outcomes as unknown.
+
+Use `synthetic` account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`. Expect zero exits, eight Python passes, silent recursive format check, backend-free initialization with unchanged lock, valid configuration and nine passing mock plans with 36 assertions across 29 distinct IDs. Allow registry access for hashicorp/aws 5.100.0, its license and temporary installation files in the fresh data tree. No cleanup, generated source, bytecode, state, saved plan, AWS authentication, mail, resource changes, commit, push or deployment.
+
+Only the coordinator edits this log at approval and outcome. Preserve r1 and record paths, hashes, times, PIDs, exits, warnings, generated files, results by case ID, discrepancies, handoff and open work. On full success only, edit `docs/acceptance-ledger.md` to mark the 40 M2d local results `Passed` and append [BUILD r2](#m2dbuild-r2) evidence. Preserve definitions and deployed fields. Expect ten dirty paths on success and no whitespace defects. D8, D9 and all 37 deployed observations stay open.
+
+Stop on refusal, baseline drift, changed scope or command, extra paths, missing dependencies, unexpected results, interruption or timeout. No retry or fix. Independent review needs a separate proposal and approval.
+
+### Approved M2d.BUILD r1
+
+The developer approved `APPROVE M2d.BUILD r1` for `restaurant_builder` only. [TEST-REVIEW r3](#m2dtest-review-r3) passed with the two expected scaffold failures, PROVIDER and OWNERSHIP. Implement the [foundation plan](plans/M2d.md#foundation-files-for-build) and verify [40 local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs).
+
+The coordinator checked the repository from `2026-12-21T17:56:41.0848873Z` to `2026-12-21T17:56:42.4203808Z`. The inventory exited 0. Branch `main` tracks `origin/main` at `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. No paths were staged, modified or untracked. All six additions were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 24 files in [PLAN-REVIEW order](#approved-plan-review-checks) | `10960311F67972C8B132A3381B5333AFC84B6148643515461D5A9E0F86F64B6F` |
+| Nine extras in [TEST r1 order](#approved-test-checks) | `021B069A38357542EC59D9F49A555D67B4E87B70441F29EB8333532215DE2A13` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `docs/plans/M2d.md` | `24DA403B3D2B133FAD6E421FC7400B266B32BB49BD8B24C26D26133521542AF4` |
+| `docs/acceptance-ledger.md` | `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192` |
+| `docs/build-progress.md` | `178E2B31B83F0B318EFF0FE3B1BEF0D57E15F52C7AA2EF5C056D00C7F1330E05` |
+| `foundation/tests/test_bindings.py` | `195DC9EA4049B0D463BF08E8713895B83ACD22E419F8C35C1844A35E1EACB7A4` |
+| `foundation/tests/shared.tftest.hcl` | `992085ABF5B49B75F8F8D5903EC475FE38EFA58A0A25F2ED4362BD28154E3A09` |
+| `C:/Windows/System32/taskkill.exe` | `1249717315FC8F4D2DF17D5DB9DA0444795FDB9FB83DFB1F763C3F39282244F7` |
+| Combined 40 files in the order above | `594355EE9DCCFA3BFD7C6D95E306544AB39B1FE022CF67D5D12676081ED0FE85` |
+| 36 unchanged files excluding providers, variables, progress and ledger | `E271D9FC67AF7A17405FC4F2288954CB36843E1EBE8DCF27B95722F9BE6E509F` |
+| `foundation/providers.tf` | `35C580E393F3A043F6E4817D2D1B13BB8E04D26CEBCB42685209CCF6F5129501` |
+| `foundation/variables.tf` | `D531B3430C905DF6F09CF4E00CEF00BAA9D5A8B8B61446F80CC9EE0CDEE15387` |
+| `foundation/backend.tf` | `393BCEE6BD8990F5DE130098B376E4C80C0C04698AB418E8EF7A3DD08594D6A6` |
+| `foundation/.terraform.lock.hcl` | `6C4D28A195E36FD3194EC9A9B4C1B7366E42AEE81A05AA01E296F34B2CAC9792` |
+
+#### M2d.BUILD r1 production changes
+
+Use `apply_patch` for these edits and six additions in `foundation/`. Delete nothing. Preserve the partial encrypted S3 backend with locking, Terraform and AWS constraints, required string inputs, all 16 AWS 5.100.0 checksums, tests and service files.
+
+```diff
+# foundation/providers.tf
+ provider "aws" {
+-  region = var.aws_region
++  region              = var.aws_region
++  allowed_account_ids = [var.account_id]
+ }
+# foundation/variables.tf
+ variable "account_id" {
+   type = string
+ }
++
++variable "weekly_reports_enabled" {
++  type    = bool
++  default = false
++}
+```
+
+| Add | Declarations |
+|---|---|
+| `identity.tf` | Cognito pool `restaurant-backend-user-pool` with email self-registration, eight-character mixed-case, number and symbol minimum, seven-day temporary passwords, verified email then phone recovery and inactive deletion protection. Secretless `restaurant-backend-api-client` permits sign-up attributes, password auth and revocation with 30-day refresh and three-minute sessions. |
+| `storage.tf` | Four account-suffixed [application buckets](plans/M2d.md#storage-and-routing) with AES256 and public ACLs blocked. Keep profile and frontend private. After access controls, grant public object reads only for the two specified catalog prefixes and Swagger objects. Terraform alone creates the Swagger website with index and error documents. |
+| `hosting.tf` | Sign the regional REST origin with SigV4 OAC. Scope frontend reads to the CloudFront principal and exact distribution ARN. Redirect HTTP, compress, cache GET/HEAD without cookies or queries, use the default certificate and PriceClass_100. Serve index.html at root and /index.html with 200 for both 403 and 404. |
+| `queues.tf` | Standard encrypted reports queue and DLQ with the [specified names](plans/M2d.md#queues-and-friday-delivery). Source 1,024 bytes, zero delay and receive wait, 345,600-second retention and 600-second visibility. DLQ retention 1,209,600 seconds. Redrive to its ARN with numeric count 3. |
+| `scheduler.tf` | Friday 08:00 UTC in group default, flexible window off, three retries, maximum age 3,600 seconds. Default disabled. Attach event-bridge-policy to event-bridge-role with Scheduler trust before creating weekly-reports-schedule. Derive the same unqualified report-sender ARN from region and account for the target and sole invocation grant. |
+| `outputs.tf` | Bind pool_id and client_id to resource IDs, catalog_bucket, profile_bucket, swagger_bucket and frontend_bucket to the four bucket names, cloudfront_distribution_domain_name and cloudfront_distribution_id to distribution attributes. Check all eight [consumer bindings](plans/M2d.md#output-and-private-input-handoff). |
+
+#### M2d.BUILD r1 checks
+
+Use the linked SHA-256 calculations with uppercase file digest, two spaces, exact path and LF per UTF-8 record. Repeat inventory at handoff and close. Only this entry and the attempt row may change the progress hash at handoff. Check unchanged inputs and all eight authored hashes at close.
+
+```powershell
+$g = @('--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty')
+Get-Location
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+Get-ChildItem -Force -LiteralPath foundation -Recurse -Name
+Get-FileHash -Algorithm SHA256 -LiteralPath $paths
+Select-String -Encoding UTF8 -CaseSensitive -AllMatches -Path docs/acceptance-ledger.md,foundation/tests/test_bindings.py,foundation/tests/shared.tftest.hcl -Pattern 'CLOUD-TF-[A-Z0-9-]+'
+```
+
+Use the [TEST r2 wrapper](#approved-r2-checks) with this revision in diagnostics and pinned paths. Send the coordinator each UTC request start and deadline. Allow 60 seconds per process and 90 per request including permission waits, extended to 300 and 330 seconds for initialization. Terminate only that invocation's running process tree on timeout. Run once from the root, using Bash for the loop and temporary directory setup and exec for individual executables. Pass the same fresh data directory to init, validate and test.
+
+```bash
+for file in providers.tf variables.tf identity.tf storage.tf hosting.tf queues.tf scheduler.tf outputs.tf
+do
+  terraform.exe -chdir=foundation fmt "$file" || exit $?
+done
+python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py
+TF_DATA_DIR="$(mktemp -d)"
+export TF_DATA_DIR
+cygpath -am "$TF_DATA_DIR"
+terraform.exe -chdir=foundation fmt -check -recursive
+terraform.exe -chdir=foundation init -backend=false -input=false -lockfile=readonly
+terraform.exe -chdir=foundation validate
+terraform.exe -chdir=foundation test -filter=tests/shared.tftest.hcl
+```
+
+Use the credential-free [synthetic fixtures](plans/M2d.md#what-the-local-checks-prove) in us-west-2 and alternate account `111111111111` in eu-west-1. Render the gateway in memory. Expect eight passing Python cases, silent recursive format check, successful backend-free initialization with unchanged lock and valid configuration. Require nine mock plans with 36 assertions across 29 distinct IDs. Expect exit 0 throughout. Record warnings. Allow registry access for the locked provider, license and installer temporary files in the fresh data tree. Preserve the existing ignored provider. No cleanup, state, saved plan, bytecode or generated source.
+
+At close inspect the six additions and both source edits. Expect zero whitespace defects and no staged or extra paths.
+
+```powershell
+git @g diff -- foundation/providers.tf foundation/variables.tf
+Get-Content -Encoding UTF8 -LiteralPath $added
+git @g diff --check
+Select-String -Path $authored -Pattern '[ \t]+$'
+```
+
+Only the coordinator edits this log at approval and outcome. Preserve earlier attempts. Record paths, hashes, times, exits, diagnostics, generated files, case results and discrepancies. Update status, handoff and open work. Only on full success change the 40 local `Pending` cells in `docs/acceptance-ledger.md` to `Passed` and append `[BUILD r1](build-progress.md#m2dbuild-r1)` to evidence. Keep definitions and deployed fields. Check documents in memory, repeat Git whitespace and status checks and expect ten changed paths on success.
+
+Stop on refusal, changed scope, command or input, extra path, missing dependency, unexpected result, interruption or timeout. No retry or fix. Keep D8, D9 and all 37 deployed observations open. No AWS authentication, live checks, mail, resource changes, commit, push or deployment. Independent review needs a separate proposal and approval.
 
 ### Approved M2d.TEST-REVIEW r3
 
@@ -9468,6 +10092,394 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M2d.REVIEW r3
+
+**Passed independent local review.** Under [REVIEW-01](#review-01), `restaurant_reviewer` found no blocker or new deferred finding. The [approved review](#approved-m2dreview-r3) confirmed all 40 local cases from [BUILD r8](#m2dbuild-r8) and all eight Terraform output bindings. The reviewer made no edits. Only the coordinator edited `docs/build-progress.md` to record approval and results.
+
+| UTC on 2026-12-22 | Action | Result |
+|---|---|---|
+| 09:31:57.853–09:31:59.625 | Coordinator opening | Exit 0. Root, HEAD, inventory and opening hashes matched. |
+| 09:32:29 approval entry, 09:32:45.587–09:32:47.506 checks | Coordinator handoff | Exit 0. The inserted bytes matched the literal approval block. The original prefix and suffix hashes matched. Removing the block in memory reproduced the opening digest. |
+| 09:33:31.945–09:33:33.781 | Reviewer handoff | Exit 0. Inventory, hashes and progress reconstruction matched. |
+| 09:33:42.716–09:33:42.906 | Saved commands | Exit 0. The four remaining pairs matched the recorded commands, users, UTC intervals, exit codes and logs. |
+| 09:33:53.385–09:33:53.651 | Production files | Exit 0. All [eight production hashes](#m2dbuild-r1) matched `inputs.sha256` and BUILD r1. The reviewer inspected resource attributes and ledger assignments. |
+| 09:34:03.452–09:34:04.092 | Consumers and tests | Exit 0. Reviewed assertions, fixtures, private alias definitions, publishing commands, service resources and policies. |
+| 09:34:18.697–09:34:19.011 | Output comparison | Exit 0. All eight declarations, resource expressions, handoff assertions and guide bindings matched. The reviewer checked the renderer, Lambda consumers and 40 ledger rows. |
+| 09:34:25.609–09:34:27.615 | Reviewer close | Exit 0. Inventory and reconstruction matched. Both Git diff commands exited 0. No production whitespace defects. |
+
+#### Handoff and closing inventory
+
+At handoff and reviewer close, HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd` on `main` tracking `origin/main`. The [four modified and six untracked paths](#approved-m2dreview-r1) were unchanged. Nothing was staged. Git emitted LF-to-CRLF notices for both documents and both tracked Terraform edits on each diff invocation.
+
+The approval block occupied 5,415 bytes at zero-based offset 110,298. Removing exactly that range in memory preserved the original blank line before the r2 approval heading and recovered the original 1,664,769 bytes. The coordinator and reviewer reproduced the [opening progress digest](#approved-m2dreview-r3). The reviewer repeated that comparison at close.
+
+| Input before the outcome write | SHA-256 |
+|---|---|
+| Approval block including attempt row | `3A21F64B57F1B925B081EC3EB38323EA3060D0203ADF0AF3DA65A7698F124A15` |
+| Progress at handoff and close, 1,670,184 bytes | `EEA7A6550C377190A92D50074C17E8CE8EAF9D9E5B9389246829FE92B3EBC72B` |
+| 46 files at handoff and close | `62016C3D6D7FBF19AA30D639813F905A643FEEA3959443A5E79ACF5490B6964F` |
+
+The other 44 inputs, production files, six locks, provider and 16 evidence files matched the r3 opening hashes. The ledger, plan, reviewer definition, Terraform lock and evidence manifest matched the [r1 table](#approved-m2dreview-r1). These comparisons support retaining [r1's completed source, test, binding, contract, provider, manifest and ledger checks](#m2dreview-r1).
+
+#### Saved evidence and local cases
+
+All four [saved commands](#external-local-observations-on-2026-12-22) exited 0. The four logs contained zero `warning:` entries. The reviewer handled the expected empty format log directly.
+
+| Pair | User | Log bytes | Observation |
+|---|---|---:|---|
+| Format | `CodexSandboxOffline` | 0 | Recursive check passed. Empty SHA-256 `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855`. |
+| Init | `Admin` | 636 | Backend disabled, lock read-only. The offline AWS 5.100.0 installation logged `(unauthenticated)`. |
+| Validate | `Admin` | 38 | Valid configuration. |
+| Test | `Admin` | 421 | `'-filter=tests\shared.tftest.hcl'` selected nine named plans. All passed, zero failed. |
+
+The nine BUILD r2 cases carry the `CLOUD-TF-` prefix and suffixes API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER and WORKER. The external run supplied INIT, VALIDATE and the 29 distinct mock IDs in the [run-by-run case table](#local-case-attribution). The log directly records nine plan passes. The reviewer inferred 36 assertion outcomes from those passes and the matching source. Isolation, initial data-directory state, before and after comparisons, forward-slash filter behavior and access denials remain statements from the supplied summary.
+
+The [eight output bindings](plans/M2d.md#output-and-private-input-handoff) agreed across `foundation/outputs.tf` lines 1–31, `foundation/tests/test_bindings.py` lines 54–62, 222–249 and 324–390, `foundation/tests/shared.tftest.hcl` lines 474–522 and the [ledger](acceptance-ledger.md#m2d--shared-resources-and-outputs) lines 715–723. No binding was missing, duplicated, extra, mis-cased or swapped. The alternate-account derivation matched lines 439–472 of the Terraform test.
+
+| Case suffix under `CLOUD-TF-` | Output and verified consumer |
+|---|---|
+| OUT-POOL | `pool_id` feeds the gateway renderer, API and sender through `POOL_ID`. |
+| OUT-CLIENT | `client_id` feeds the API client binding through `CLIENT_ID`. |
+| OUT-CATALOG and OUT-PROFILE | `catalog_bucket` and `profile_bucket` feed distinct image aliases and corresponding permissions. |
+| OUT-SWAGGER and OWNERSHIP | Terraform alone provisions `swagger_bucket`. The publisher writes its objects through `SWAGGER_BUCKET`. |
+| OUT-FRONTEND | `frontend_bucket` supplies the browser publishing destination `WEB_BUCKET`. |
+| OUT-CDN-DOMAIN and OUT-CDN-ID | `cloudfront_distribution_domain_name` supplies `CDN_HOST` for browser URLs. `cloudfront_distribution_id` supplies `CDN_ID` for checks and invalidation. |
+
+The reviewer traced these uses through `docs/build-plan/platform.md` lines 505–515, 535–537, 679–681 and 712–714 and `service/scripts/render-gateway.py` lines 94–109. No test replay, Terraform execution, downloads, generation, AWS action or deployment occurred. [BUILD r6](#m2dbuild-r6) remains unknown. D8, D9 and the 37 deployed observations remain open. The next step before M3a is a separate [UI-BOOT r1 proposal](build-plan/experience.md#7-configure-the-agents-and-skills).
+
+### M2d.REVIEW r2
+
+**Stopped at coordinator handoff before reviewer execution.** The coordinator recorded [the approved proposal](#approved-m2dreview-r2). The progress digest comparison failed. The coordinator did not relay execution approval to `restaurant_reviewer`. [BUILD r8](#m2dbuild-r8) remains the last passing step.
+
+| UTC on 2026-12-22 | Action | Observed result |
+|---|---|---|
+| 09:26:44.783–09:26:46.436 | Coordinator opening | Exit 0. Root, HEAD, ten dirty paths, zero staged and all opening hashes matched. |
+| 09:27:18 | Coordinator approval entry | Added the r2 attempt row and approved proposal to `docs/build-progress.md`. |
+| 09:27:25.000–09:27:26.793 | Coordinator handoff inventory | PowerShell exited 0. The printed reconstruction digest failed comparison. HEAD, path inventory and all inputs outside the progress log matched. |
+
+The coordinator removed 6,055 characters in memory from the start of the new attempt row up to the start of the r1 approval heading. The patch inserted 6,054 characters. The selected range also removed the existing blank line before the r1 heading. This comparison left the file on disk unchanged.
+
+| Input before the outcome write | SHA-256 |
+|---|---|
+| 46 files at handoff | `576FD95DB0FE7886D276C96FC8AF26425F1F811C39B9070B90F1CDEF025C68F1` |
+| Progress at handoff | `D11C6C3C0A901EB2BB17FAEB494385FF13A9AB839D57D05B8982F11603503F3F` |
+| Expected opening progress | `518378F3190673E9EC80AA54F3A104FF655A9686187506E37F1C452082A223DF` |
+| Observed reconstruction | `2555E1CCCF11AFE4113B9CF48C2915302EEDA337C7ED634421AE5472F2A4B350` |
+
+Only the coordinator edited `docs/build-progress.md`. No warnings appeared in the two inventories. No retry, reviewer checks, test or Terraform execution, downloads, generation, AWS actions or deployment occurred. [REVIEW r1](#m2dreview-r1) retains its recorded observations. Zero new cases were verified. The [40 local BUILD results](#local-case-attribution) remain unchanged. The BUILD r6 outcome remains unknown. D8, D9 and all 37 deployed observations remain open.
+
+On developer request, `restaurant_reviewer` can propose M2d.REVIEW r3. Preserve the existing blank line by removing only the exact inserted text in memory. Recheck the baseline and complete the pending log comparisons, production hashes, output checks and reviewer closing inventory under separate approval.
+
+### M2d.REVIEW r1
+
+**Stopped during the command-record comparison. Independent review remains pending.** The reviewer found no substantive blocker in the completed inspection. [BUILD r8](#m2dbuild-r8) remains the last passing step with all 40 local observations recorded.
+
+The supplemental PowerShell comparison passed for `bindings`. For `format`, `Get-Content -Raw` returned a null value for the expected zero-byte `format.log`. The warning scan `[regex]::Matches([string]$output,'(?i)warning:')` raised `ArgumentNullException`. The review command exited 1 before reporting a finish time. The saved format command exited 0 and its log matched the empty-content SHA-256 `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855`. The reviewer stopped under the [approved scope](#approved-m2dreview-r1) without a retry or reviewer closing inventory.
+
+| UTC on 2026-12-22 | Action | Result |
+|---|---|---|
+| 09:15:33.177–09:15:34.641 | Coordinator opening | Exit 0. HEAD, ten dirty paths, zero staged and all opening hashes matched. |
+| 09:15:36 approval entry, 09:16:09.760–09:16:11.322 inventory | Coordinator handoff | Exit 0. Removing the attempt row and proposal section in memory reproduced the opening progress digest. |
+| 09:16:29.428–09:16:31.086 | Reviewer handoff | Exit 0. Working directory, HEAD, status, six tracked locks and all handoff hashes matched. The reviewer reproduced the opening progress digest. |
+| 09:16:37.341–09:16:37.827 | Diff and source inspection | Exit 0. Read both tracked hunks, all eight production files, backend and lock. Git and the production whitespace scan found no defects. |
+| 09:16:40.457–09:16:50.364 | Input inspection | Exit 0. Read both test bodies, ledger, 16 evidence files, renderer, proxy, dispatcher, tables, Lambda declarations and IAM policies. |
+| 09:17:06.232–09:17:07.670 | Manifest, ledger and provider comparisons | Exit 0. All 15 manifest records, 24 distinct repository inputs and six environment hashes matched. Reversing the ledger cell edits in memory reproduced the pre-r8 ledger hash. |
+| 09:17:15.897–09:17:35.307 | Contract and JSON comparisons | Exit 0. All 69 method, path and access combinations matched on 51 paths. The reviewer checked the gateway, Lambda bindings, tables and indexes. |
+| 09:17:55.782–09:17:56.181 | Case and plan assignments | Exit 0. All 446 ledger IDs were unique. All 40 M2d local results, procedures and evidence assignments matched. Three observations are local only and 37 deployed entries remain pending. |
+| 09:18:13.1798784 start, finish unreported | Supplemental command comparison | Exit 1. The warning check stopped on the empty format log. No subsequent reviewer command ran. |
+| 09:18:21.981–09:18:23.795 | Coordinator stop inventory | Exit 0. HEAD, paths, handoff digests, lock, provider and evidence hashes matched. No whitespace defects. This inventory records the stop and leaves the independent review open. |
+
+The reviewer matched 41 Cognito and 28 `NONE` operations, including five PATCH methods across the 69 operations. The tester CIDR restriction applies to the whole API. The reviewer checked the renderer for 51 OPTIONS integrations, CORS, stage `develop` and target `api-handler:dev`. The API, reports worker and sender declarations contained 27, two and five environment entries respectively. Only the worker mapped SQS. The 13 tables and 14 GSIs matched.
+
+The repository license and executable reproduced the lock checksum `h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`. All 16 distinct checksums matched the Python expectations. The reconstructed ledger SHA-256 was `DE6EF3E7D0CB9D59AFF89F025E48B74E0F5527E2C15F0324DB9E87D0F3B3B192`.
+
+The reviewer read all [five saved command pairs](#external-local-observations-on-2026-12-22) before the supplemental comparison. Each recorded exit was 0. `CodexSandboxOffline` ran bindings and formatting. `Admin` ran initialization, validation and the mock tests. The offline AWS 5.100.0 installation logged `(unauthenticated)`. Validation reported a valid configuration. The Windows argument `'-filter=tests\shared.tftest.hcl'` selected all nine plans. Isolation, the fresh data directory, before/after comparison and zero-match forward-slash attempt are statements from the supplied summary.
+
+The reviewer confirmed the [case attribution and full run-to-ID mapping](#local-case-attribution). The nine r2 results cover API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER and WORKER under `CLOUD-TF-`. The external run supplied INIT, VALIDATE and 29 distinct mock IDs. The nine passing plan names matched the test source in order. Assertion counts were `identity` 2, `storage` 6, `browser_delivery` 5, `queues` 3, `friday_schedule_default` 4, `friday_schedule_false` 1, `friday_schedule_enabled` 4, `derived_bindings` 3 and `handoff` 8. The 36 assertion results follow from the source and per-run passes.
+
+| Handoff and coordinator stop before the outcome write | SHA-256 |
+|---|---|
+| 46 files | `E3D8A55EA210EF11D7E8245F4A69CF7282A67EF608F46E800D4087B40EFCB494` |
+| `docs/build-progress.md` | `A2902FF44B1F03BD774A02FD8B85E49DD22B2A88906F0084F424AAB7A5DA4DD3` |
+
+The [opening hashes](#approved-m2dreview-r1) for the other inputs remained unchanged. Only the coordinator edited `docs/build-progress.md`. The reviewer made no edits. Git issued LF-to-CRLF notices for both documents and the two tracked Terraform edits. No tests, Terraform execution, process investigation, temporary-directory searches, downloads, generation, AWS actions or deployment occurred. The BUILD r6 outcome remains unknown. D8, D9 and all 37 deployed observations remain open.
+
+On developer request, `restaurant_reviewer` can propose M2d.REVIEW r2. Retain the completed checks if inputs match. Handle the expected empty format output explicitly, finish the supplemental comparison for format, init, validate and test, complete the BUILD r1 production digest and output cross-checks, and perform the reviewer's closing inventory and whitespace checks. Require separate approval before execution.
+
+### M2d.BUILD r8
+
+**Passed all 40 local cases.** The [approved reconciliation](#approved-m2dbuild-r8) retained the [nine r2 passes](#m2dbuild-r2). The isolated diagnostic run `gt-verify-9235603f56` supplied 31 additional local observations for the [M2d ledger](acceptance-ledger.md#m2d--shared-resources-and-outputs). The [r6 request](#m2dbuild-r6) still has no known permission decision, launch, exit or result. Independent review remains pending.
+
+#### External local observations on 2026-12-22
+
+The five command records and logs came from a separate copy of the working tree. The summary identifies Git Bash 5.2.26(1)-release with `--noprofile --norc`, Python 3.11.9 and Terraform 1.14.7 on `windows_amd64`. It reports that the 24 inputs matched before and after the checks, `git-bash-data` was initially empty, only the [r5 filesystem mirror](#m2dbuild-r5) was configured and checkpoints and EC2 metadata were disabled. The mock fixtures use synthetic account `000000000000` in `us-west-2` and alternate `111111111111` in `eu-west-1`.
+
+| Evidence pair | UTC start–finish | Windows user | Exit | Observation |
+|---|---|---|---:|---|
+| `bindings.txt` and `.log` | 08:04:48.9085326–08:04:49.4405551 | `CodexSandboxOffline` | 0 | Eight passes in 0.054 s. Confirms the r2 binding observations. |
+| `format.txt` and `.log` | 08:04:50.4027603–08:04:50.5414283 | `CodexSandboxOffline` | 0 | Zero-byte log. Confirms the r2 recursive format check. |
+| `init.txt` and `.log` | 08:05:05.8167489–08:05:08.0636655 | `Admin` | 0 | INIT passed. Backend disabled, read-only lock. Terraform installed hashicorp/aws 5.100.0 with the offline notice `(unauthenticated)`. |
+| `validate.txt` and `.log` | 08:05:15.7493036–08:05:17.9185464 | `Admin` | 0 | VALIDATE passed. Valid configuration, no warnings. |
+| `test.txt` and `.log` | 08:05:26.8840808–08:05:28.6887264 | `Admin` | 0 | Nine named plans passed, zero failed. |
+
+The builder compared these recorded commands with the logs. No command in this block ran during r8.
+
+```text
+python3.11.exe -B -u -m unittest discover -v -s foundation/tests -p test_bindings.py
+terraform -chdir=foundation fmt -check -recursive
+terraform -chdir=foundation init -backend=false -input=false -lockfile=readonly -no-color
+terraform -chdir=foundation validate -no-color
+terraform -chdir=foundation test '-filter=tests\shared.tftest.hcl' -no-color
+```
+
+The summary reports that the forward-slash filter selected zero tests on Windows. The quoted backslash filter in `test.txt` selected all nine runs in `test.log`. The summary also reports sandbox access denials for the mirror ZIP and installed provider. The three owner records show successful checks under that account. The exact Windows access rule remains unknown.
+
+#### Local case attribution
+
+All suffixes below use the `CLOUD-TF-` prefix. The eight binding diagnostics for API, BACKEND, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER and WORKER and the FORMAT observation retain r2 attribution. INIT, VALIDATE and the following 29 distinct mock cases use the external evidence. Each of the nine logged passes matched a `command = plan` run under `mock_provider "aws"` in `foundation/tests/shared.tftest.hcl`. The 36 assertion results follow from the matching source and passing runs. The log lists results per run.
+
+| Passing run | Assertions | Case suffixes in that run |
+|---|---:|---|
+| `identity` | 2 | POOL, CLIENT |
+| `storage` | 6 | BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, PROFILE, SWAGGER, FRONTEND |
+| `browser_delivery` | 5 | OAC, CDN, ROOT, FALLBACK-403, FALLBACK-404 |
+| `queues` | 3 | QUEUE, DLQ, REDRIVE |
+| `friday_schedule_default` | 4 | SCHEDULE, SCHEDULE-OFF, TARGET, INVOKE |
+| `friday_schedule_false` | 1 | SCHEDULE-OFF |
+| `friday_schedule_enabled` | 4 | SCHEDULE-ON, SCHEDULE, TARGET, INVOKE |
+| `derived_bindings` | 3 | BUCKETS, TARGET, INVOKE |
+| `handoff` | 8 | OUT-POOL, OUT-CLIENT, OUT-CATALOG, OUT-PROFILE, OUT-SWAGGER, OUT-FRONTEND, OUT-CDN-DOMAIN, OUT-CDN-ID |
+
+#### Reconciliation on 2026-12-22
+
+| UTC | Action | Result |
+|---|---|---|
+| 09:06:34.881–09:06:35.438 | Coordinator opening | Exit 0. [Opening inventory](#approved-m2dbuild-r8) matched, including the 44 unchanged r2 inputs. |
+| 09:06:37 approval entry, 09:07:12.913–09:07:19.504 handoff checks | Coordinator handoff | Exit 0. The first in-memory extraction kept an extra LF. Preserving the original single blank line when removing the two insertions reproduced the opening progress digest. |
+| 09:07:55.694–09:07:56.292 | Builder handoff | Exit 0. Nine dirty paths, zero staged, all hashes matched. The builder also reproduced the opening progress digest. |
+| 09:08:24.740–09:08:26.422 | Builder manifests | Exit 0. All 15 named records, 24 repository inputs, eight production hashes, six environment records and the lock matched. |
+| 09:08:43.207–09:08:43.652 | Builder records and logs | Exit 0. All five command strings, users, intervals, exits and complete logs matched. |
+| 09:09:06.654–09:09:06.989 | Builder case comparison | Exit 0. All 40 IDs and procedures in `cases.txt` matched the ledger, binding diagnostics and assertion assignments. |
+| 09:09:13.243–09:09:14.118 | Builder close | Exit 0. Handoff and evidence hashes unchanged, tracked hunks matched, no whitespace defects. |
+| 09:09:35.353–09:09:35.964 | Coordinator before ledger edit | Exit 0. The 46-file handoff digest was `55230E5F0E2DA93BA51D5DFCCB1D7C97CEBEE480DC5CDCF4C30632E2BA7CA65D`. Progress retained `7148D87E5AD9D32EEDDC00FE957E7B78FF887C83D40D15D98A5F462A8E061B20`. |
+| 09:09:40.272–09:09:41.048 | Coordinator ledger and diff checks | Exit 0. Nine retained and 31 external results. Reversing the cell changes in memory reproduced the opening ledger SHA-256. Ten dirty paths, zero staged and zero whitespace defects. |
+
+The recorded r5 configuration and packed ZIP digests matched `environment.sha256`. The original provider executable and license under `foundation/.terraform/` matched the recorded installation hashes and reproduced the locked `h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`. The unchanged lock selects AWS 5.100.0 under `~> 5.0` with 16 checksums. The builder found no evidence gaps.
+
+Only the coordinator edited `docs/build-progress.md` and `docs/acceptance-ledger.md`. The ledger SHA-256 became `A94F3097A64B560F4B847B38CE13FB5AAA68F1CB483BBC1CE5BCC37FF7267A13`. Git issued LF-to-CRLF notices for both documents, `foundation/providers.tf` and `foundation/variables.tf`. The builder made no edits. No source changes, tests, Terraform execution, process or temporary-directory searches, downloads, AWS actions or deployment occurred in r8.
+
+Keep D8, D9 and all 37 deployed observations open. The next step is a separate independent M2d.REVIEW r1 proposal from `restaurant_reviewer` under [REVIEW-01](#review-01). Require developer approval before review.
+
+### M2d.BUILD r7
+
+**Read-only investigation completed. BUILD remains blocked.** The builder observed no outstanding process or new temporary directory matching the [approved filters](#approved-m2dbuild-r7). The [r6 request](#m2dbuild-r6) has no confirmed permission decision, launch, exit or Terraform result. The [r5 access denial](#m2dbuild-r5) remains unexplained.
+
+| Action on 2026-12-22 | Request and deadline UTC | PowerShell PID | Observed UTC | Result |
+|---|---|---:|---|---|
+| Coordinator opening inventory | 07:56:20–07:57:50 | 5196 | 07:56:21.293–07:56:22.767 | Exit 0. Opening paths, SHA-256 values and 40 case assignments matched. |
+| Coordinator handoff after approval at 07:56:52 | 07:56:57–07:58:27 | 18660 | 07:56:58.039–07:56:59.607 | Exit 0. Removing the approval entry and attempt row in memory reproduced the opening progress hash. |
+| Builder request 1, handoff | 07:57:16–07:58:46 | 17592 | 07:57:22.574–07:57:24.212 | Exit 0. All manifests, paths, original files and 40 assignments matched. |
+| Builder request 2, process snapshot | 07:57:30–07:59:00 | 9940 | 07:57:35.905–07:57:35.956 | Exit 0. Zero candidates across seven process names. No reported visibility error. |
+| Builder request 3, temporary directories and provider | 07:58:07–07:59:37 | 2396 | 07:58:13.734–07:58:15.845 | Exit 0. The earlier trees and package matched. Zero new candidates. |
+| Coordinator closing inventory | 07:58:22–07:59:52 | 18548 | 07:58:22.631–07:58:24.091 | Exit 0. Handoff hashes, paths and assignments matched. |
+| Coordinator source and whitespace inspection | 07:58:26–07:59:56 | 9888 | 07:58:26.744–07:58:27.064 | Exit 0. Both tracked hunks and all six additions were present. Zero whitespace defects. |
+
+The snapshot covered PowerShell and Bash starts from 07:41:16 through 07:51:16 UTC and the specified setup, Terraform and provider processes started since 07:41:16. The directory listing covered `C:/Users/Admin/AppData/Local/Temp` from 07:41:16 through 07:58:15.8269523 UTC. No directory with the prefix `tmp.` and ten alphanumeric characters matched that creation window. There was no candidate installation to inspect. These observations cannot rule out completed processes, removed directories or effects outside the search.
+
+| Earlier temporary path under the same root | Observed state |
+|---|---|
+| r2 `tmp.akdtDbV6Qe/` and r4 `tmp.IiOCU8nhcc/` | Both remained empty. |
+| r3 `tmp.u79T9N5bOy/` | Empty `data/`. The configuration matched its [recorded hash](#approved-m2dbuild-r4). |
+| r5 `tmp.a9Q1Gd0CYd/` | Empty `data/`. The configuration and packed provider matched the [r5 hashes](#m2dbuild-r5). |
+
+The original license and provider executable reproduced the locked checksum `h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=`. HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd` with the same nine dirty paths and nothing staged. The 44 unchanged inputs, eight production files, ledger and provider lock retained their opening hashes.
+
+| Handoff and close before recording the outcome | SHA-256 |
+|---|---|
+| 48 files | `3E0F4394D2AEDD31C87BBF6025B2F70EA7E3A4997E528FE49775E6D32818ACE7` |
+| 46 files | `94DA304BF594EDA4CCA62352509D3233B95857FAD38EA40A8FBFCE70EF513FBA` |
+| `docs/build-progress.md` | `DFD1FDF7873F6522C08E1A72F1842DA6E1BD80A4EC372476BDF37F1DF0A268C4` |
+
+The builder reported no warnings or discrepancies and made no edits. Git issued LF-to-CRLF notices for the progress log, `providers.tf` and `variables.tf` during the coordinator's checks. Only the coordinator edited `docs/build-progress.md`. No files were generated, downloaded or removed. No process termination, Terraform command, retry, AWS action or deployment occurred.
+
+The [r6 case table](#m2dbuild-r6) still applies. Retain the nine r2 passes. `CLOUD-TF-INIT`, `CLOUD-TF-VALIDATE` and all 29 mock cases remain pending. All 40 local ledger results stay pending until full success. D8, D9 and all 37 deployed observations remain open. The next step, on developer request, is a separate M2d.BUILD r8 proposal from `restaurant_builder` for the pending local checks.
+
+### M2d.BUILD r6
+
+**Blocked at the owner request deadline.** The coordinator interrupted `restaurant_builder` at 07:51:16 UTC after 600 seconds without a result for the combined request. The deadline included permission waits. The builder reported no permission decision, owner identity, process launch, PID, temporary path, command output, warning or exit for that request. Whether the preflight, setup, initialization, validation or tests ran is unknown. The [r5 access error](#m2dbuild-r5) remains unexplained. No retry occurred.
+
+| UTC on 2026-12-22 | Action | Observed result |
+|---|---|---|
+| 07:39:17.656–07:39:20.397 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r6), 40 case assignments, locked package checksum and r2–r5 temporary trees matched. |
+| 07:39:55 approval, 07:40:02.364–07:40:04.765 inventory | Coordinator handoff | Exit 0. Removing the approval entry and attempt row in memory reproduced the opening progress hash. |
+| 07:40:42 request, 07:40:46.478–07:40:49.282 process | Request 1, PowerShell PID 7236 | Exit 0 before 07:42:12. The builder verified the handoff manifests, inputs, paths, package checksum, r2–r5 trees and all 40 case assignments. No warnings. |
+| 07:41:16 request, 07:51:16 deadline | Request 2, Windows owner invocation | Interrupted at the deadline. No result or evidence of provider installation reached the coordinator. |
+| 07:51:21.536–07:51:23.993 | Coordinator stop inventory | Exit 0. All handoff hashes, case assignments and known paths matched. The builder reported no new data directory path to inspect. |
+| 07:51:26.144–07:51:26.528 | Coordinator source and whitespace inspection | Exit 0. Both existing source edits and all six additions were present. No whitespace defects. Git issued LF-to-CRLF notices for the progress log, providers.tf and variables.tf. |
+
+The [local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) use the `CLOUD-TF-` prefix.
+
+| Result | Case suffixes |
+|---|---|
+| Passed in r2, retained (9) | API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER, WORKER |
+| Pending, no command results (2) | INIT, VALIDATE |
+| Pending, no mock plan or assertion results (29) | BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, CDN, CLIENT, DLQ, FALLBACK-403, FALLBACK-404, FRONTEND, INVOKE, OAC, OUT-CATALOG, OUT-CDN-DOMAIN, OUT-CDN-ID, OUT-CLIENT, OUT-FRONTEND, OUT-POOL, OUT-PROFILE, OUT-SWAGGER, POOL, PROFILE, QUEUE, REDRIVE, ROOT, SCHEDULE, SCHEDULE-OFF, SCHEDULE-ON, SWAGGER, TARGET |
+
+HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The 44 unchanged inputs, eight production files, ledger, lock, original mirror, r3 configuration and r5 configuration and ZIP retained their opening hashes. The r2 and r4 directories and the r3 and r5 data directories remained empty. The r1 formatting write and r2 and r4 initialization outcomes remain unknown.
+
+| Handoff and stop input before recording the outcome | SHA-256 |
+|---|---|
+| 46 files | `BA804E057D5ACE833439DC3214DAB8BE82203D3BEC55A61161F9D1B1964D08F7` |
+| 48 including license and executable | `9E86DF46129D9EE0180F473974E5BFD8C758DE7ADAB686506BF53CF367325E01` |
+| `docs/build-progress.md` | `D7319934D1DB20925A8C583DF6730F9FEBE0403E51501D817D95997D128B7004` |
+
+Only the coordinator edited `docs/build-progress.md` in the repository. No AWS action or deployment was reported. All 40 local ledger results stay pending under the full-success rule. D8, D9 and all 37 deployed observations remain open. On developer request, `restaurant_builder` can propose M2d.BUILD r7 to reconcile the interrupted owner request and its possible temporary effects before any further verification. Require separate approval before execution.
+
+### M2d.BUILD r5
+
+**Blocked during offline initialization.** Terraform 1.14.7 selected the locked AWS provider 5.100.0. It reported `Failed to install provider` and `Access is denied.` while calculating the checksum for the temporary ZIP. The same error occurred with the unpacked provider in [r3](#m2dbuild-r3). PowerShell could hash the ZIP before and after the command. Terraform reported no checksum mismatch or authentication notice. The cause of the access denial remains unknown.
+
+| UTC on 2026-12-21 | Action | Observed result |
+|---|---|---|
+| 18:52:04.652–18:52:06.226 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r5), 40 assignments, original package checksum and earlier temporary trees matched. |
+| 18:52:38 approval, 18:52:44.975–18:52:46.533 inventory | Coordinator handoff | Exit 0. Only the approval entry and attempt row changed. |
+| 18:53:09 request, 18:53:14.950–18:53:16.615 process | Request 1, PID 26980 | Exit 0 before 18:54:39. Handoff, file and package hashes, paths, all assignments and earlier temporary trees matched. |
+| 18:53:18 request, 18:53:24.934–18:53:25.079 process | Request 2, PID 13716 | Exit 0 before 18:54:48. Git Bash printed `BEGIN` and the fresh temporary path. Created `data/`. |
+| 18:53:32 request, 18:53:38.771–18:53:42.971 process | Request 3, PID 6472 | Exit 0 before 18:55:02. Created the packed mirror and CLI configuration. Only the local AWS mirror was enabled. Checkpoints were disabled. |
+| 18:53:45 request, 18:53:52.376–18:53:52.551 process | Request 4, PID 27980 | Exit 1 before 18:59:15. After `BEGIN`, Terraform reused the locked selection and failed during provider installation. The builder stopped without retrying. |
+| 18:54:02.970–18:54:05.926 | Coordinator stop inventory | Exit 0. Handoff and temporary file hashes matched. The data directory was empty. Neither provider file was extracted. |
+| 18:54:09.866–18:54:10.751 | Coordinator source and whitespace inspection | Exit 0. Both tracked hunks and all six additions were present. No whitespace defects. Git issued LF-to-CRLF notices for the progress log, providers.tf and variables.tf. |
+
+The builder reported zero warnings. The only generated files were under `C:/Users/Admin/AppData/Local/Temp/tmp.a9Q1Gd0CYd/`. Both remained at close.
+
+| Relative path | Bytes | SHA-256 at creation and stop |
+|---|---:|---|
+| `offline.tfrc` | 201 | `7E77E3E6F30154E3C04CD9D0D036B7E97BD6E99ECEC809A79E0A791313C9C273` |
+| `mirror/registry.terraform.io/hashicorp/aws/terraform-provider-aws_5.100.0_windows_amd64.zip` | 718947095 | `7EA8FCDD5D790A3A9B92004A198A08AB88DF91939711373ADF9390BC53998A69` |
+
+The [local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) use the `CLOUD-TF-` prefix.
+
+| Result | Case suffixes |
+|---|---|
+| Passed in r2, retained (9) | API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER, WORKER |
+| Pending on provider access (1) | INIT |
+| Pending, validation unrun (1) | VALIDATE |
+| Pending, zero mock plans or assertions ran (29) | BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, CDN, CLIENT, DLQ, FALLBACK-403, FALLBACK-404, FRONTEND, INVOKE, OAC, OUT-CATALOG, OUT-CDN-DOMAIN, OUT-CDN-ID, OUT-CLIENT, OUT-FRONTEND, OUT-POOL, OUT-PROFILE, OUT-SWAGGER, POOL, PROFILE, QUEUE, REDRIVE, ROOT, SCHEDULE, SCHEDULE-OFF, SCHEDULE-ON, SWAGGER, TARGET |
+
+HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The 44 unchanged inputs, eight production files, ledger, lock and original mirror retained their opening hashes. At handoff and stop the 46-file SHA-256 was `D2575CBEF4D057266CF9AF3956325175054E907F4854561E3C976F833E88A5F7` and the 48-file SHA-256 was `0C727DDB3DD8AA34D04E6D05D89A0FBF33F674296AC060D3F2D0ABBBB8DC6B9D`. The progress SHA-256 before this outcome was `4E2F8A8752DFB04BD934B4E5F66BDA196B28B2F4176377BFA90EA0231D4C1329`. The r2 and r4 directories and r3 data directory remained empty. The r3 configuration hash matched. The r1 formatting write and r2 and r4 initialization outcomes remain unknown.
+
+Only the coordinator edited `docs/build-progress.md` in the repository. The builder made no repository edits. No cleanup, download, permission change, AWS access or deployment occurred. All 40 local ledger results stay pending under the full-success rule. D8, D9 and all 37 deployed observations remain open. On developer request, `restaurant_builder` can propose M2d.BUILD r6 to investigate provider access and complete the remaining checks. Require separate approval before execution.
+
+### M2d.BUILD r4
+
+**Blocked at the initialization request deadline.** The coordinator interrupted `restaurant_builder` after 330 seconds without a result for the request to run offline initialization as the Windows repository owner. The request deadline included permission waits. No launch time, PID, Terraform output, exit code or permission decision was reported. Whether Terraform ran or encountered the [r3 access issue](#m2dbuild-r3) is unknown. No retry occurred.
+
+| UTC on 2026-12-21 | Action | Observed result |
+|---|---|---|
+| 18:40:04.904–18:40:06.552 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r4), 40 assignments and prior temporary directories matched. |
+| 18:40:33–18:40:42.400 | Coordinator approval and handoff | Recorded the attempt and proposal. Handoff inventory exited 0. |
+| 18:41:00 request, 18:41:01.821–18:41:03.505 process | Request 1, PowerShell PID 25388 | Exit 0 before 18:42:30. Handoff, manifests, provider package checksum, r2 and r3 directories and all 40 assignments matched. No warnings. |
+| 18:41:17 request, 18:41:20.298–18:41:20.428 process | Request 2, PID 22812 | Exit 0 before 18:42:47. Git Bash printed `BEGIN` and the fresh data path `C:/Users/Admin/AppData/Local/Temp/tmp.IiOCU8nhcc`. No warnings. |
+| 18:41:25 request, 18:46:55 deadline | Request 3, offline initialization | Interrupted at the request deadline. Launch, diagnostics, warnings and outcome unknown. Validation and tests were never reached. |
+| 18:47:02.466–18:47:04.038 | Coordinator stop inventory | Exit 0. All handoff hashes matched. The new data directory was empty. The r2 and r3 directories and offline configuration were unchanged. |
+| 18:47:07.583–18:47:07.946 | Coordinator source and whitespace inspection | Exit 0. Both tracked hunks and all six additions were present. No whitespace defects. Git issued LF-to-CRLF notices for the progress log, providers.tf and variables.tf. |
+
+The [local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) use the `CLOUD-TF-` prefix.
+
+| Result | Case suffixes |
+|---|---|
+| Passed in r2, retained (9) | API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER, WORKER |
+| Pending, outcome unknown (1) | INIT |
+| Pending, validation unrun (1) | VALIDATE |
+| Pending, zero mock plans or assertions ran (29) | BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, CDN, CLIENT, DLQ, FALLBACK-403, FALLBACK-404, FRONTEND, INVOKE, OAC, OUT-CATALOG, OUT-CDN-DOMAIN, OUT-CDN-ID, OUT-CLIENT, OUT-FRONTEND, OUT-POOL, OUT-PROFILE, OUT-SWAGGER, POOL, PROFILE, QUEUE, REDRIVE, ROOT, SCHEDULE, SCHEDULE-OFF, SCHEDULE-ON, SWAGGER, TARGET |
+
+HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The 44 unchanged inputs, eight production files, provider lock and mirror retained their opening hashes. At handoff and stop the 46-file SHA-256 was `DA794424F4348628166978572AFA549C28DA97FC6F08C38A3BC6C2E0B962EB31` and the 48-file SHA-256 was `ACB628D2D0BE5D30C2927210128C752B73B180997AC52845D34AEAAB5111EFD2`. The progress SHA-256 before this outcome was `152944FD7C4CB455FFC375B67AF80EA14BA572892101611953F0B83BAFA8DFE8`.
+
+The coordinator edited only `docs/build-progress.md` in the repository. The builder made no repository edits. No cleanup, AWS action or deployment was reported. All 40 local ledger results remain pending under the full-success rule. D8, D9 and all 37 deployed observations remain open. On developer request, `restaurant_builder` can propose M2d.BUILD r5 to reconcile the interrupted request and finish the 31 pending checks. Require separate approval before execution.
+
+### M2d.BUILD r3
+
+**Blocked during offline provider installation.** Terraform exited 1 when Windows denied access during checksum calculation. The builder stopped at request 4. No retry occurred. The [nine r2 passes](#m2dbuild-r2) still apply to the unchanged inputs.
+
+| UTC on 2026-12-21 | Action | Observed result |
+|---|---|---|
+| 18:33:50.187–18:33:51.908 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r3), 40 assignments and empty r2 directory matched. |
+| 18:34:24–18:34:24.564 | Coordinator approval and handoff | Recorded the attempt and proposal. Progress hash command exited 0. |
+| 18:34:45.996–18:34:47.608 | Request 1, PowerShell PID 10844 | Handoff and baseline inventory exited 0. Files, mirror, r2 directory and case assignments matched. |
+| 18:35:04.936–18:35:05.113 | Request 2, PID 22892 | Git Bash created `C:/Users/Admin/AppData/Local/Temp/tmp.u79T9N5bOy` and its `data/` directory. Exit 0. |
+| 18:35:18.801–18:35:18.966 | Request 3, PowerShell PID 7972 | Wrote `offline.tfrc` in the new temporary directory and confirmed the two entries. Exit 0. |
+| 18:35:29.730–18:35:29.846 | Request 4, PID 27296 | Backend-free initialization selected the locked AWS 5.100.0 provider. Exit 1 during installation. |
+| 18:35:40.820–18:35:42.422 | Coordinator stop inventory | Exit 0. Handoff matched. The r2 directory and the r3 data directory were empty. The r3 configuration hash matched. |
+| 18:35:45.367–18:35:45.903 | Coordinator source and whitespace inspection | Exit 0. Both tracked hunks and all six additions were present. No whitespace defects. Git issued LF-to-CRLF notices for the progress log, providers.tf and variables.tf. |
+
+All four requests finished within their deadlines. The builder reported no warnings. Terraform reported `Failed to install provider` and `Access is denied.` while calculating the checksum for `foundation/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/windows_amd64`. It reported neither a checksum mismatch nor an authentication notice. The prior package hash and unchanged source files do not establish successful installation. The temporary `offline.tfrc` measured 221 bytes with SHA-256 `382B3478CF61EB2D0B8C164C1CAA95E3103CCB2968E3388679CA6A125E6A0E89`. No provider appeared in the new data directory. No cleanup occurred.
+
+The [local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) use the `CLOUD-TF-` prefix.
+
+| Result | Case suffixes |
+|---|---|
+| Passed in r2, retained (9) | API, BACKEND, FORMAT, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER, WORKER |
+| Pending on dependency access (1) | INIT |
+| Pending, validation unrun (1) | VALIDATE |
+| Pending, zero mock plans or assertions ran (29) | BUCKETS, CATALOG-DISHES, CATALOG-LOCATIONS, CDN, CLIENT, DLQ, FALLBACK-403, FALLBACK-404, FRONTEND, INVOKE, OAC, OUT-CATALOG, OUT-CDN-DOMAIN, OUT-CDN-ID, OUT-CLIENT, OUT-FRONTEND, OUT-POOL, OUT-PROFILE, OUT-SWAGGER, POOL, PROFILE, QUEUE, REDRIVE, ROOT, SCHEDULE, SCHEDULE-OFF, SCHEDULE-ON, SWAGGER, TARGET |
+
+HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The 44 unchanged inputs, eight production files, provider lock and mirror retained their opening hashes. At handoff and stop the 46-file SHA-256 was `F077EEFF565657F920D7374B156F2CF4768941E0A3E9C1FE1E0F18A95CED65F1` and the 48-file SHA-256 was `CBD8B5FD430A03B537A86720F6093DF98CE77154EDE77411C8D78C478C392854`. The progress SHA-256 before this outcome was `CCF6549576BEBF67C0621B3E97A41105AE9EAFE79F5603ED2DC0DCBF0C7D9A97`.
+
+The coordinator edited only `docs/build-progress.md` in the repository. The builder made no repository edits. All 40 local ledger results remain pending under the full-success rule. D8, D9 and all 37 deployed observations remain open. No AWS action or deployment occurred. The earlier r1 formatting write and r2 initialization outcomes remain unknown. On developer request, `restaurant_builder` can propose M2d.BUILD r4 to address local provider access and finish the 31 pending checks. Require separate approval before execution.
+
+### M2d.BUILD r2
+
+**Blocked at the initialization request deadline.** Nine of the 40 [local cases](acceptance-ledger.md#m2d--shared-resources-and-outputs) passed. The coordinator interrupted `restaurant_builder` after the 330-second request deadline. No initialization result arrived. No retry occurred.
+
+| UTC on 2026-12-21 | Action | Observed result |
+|---|---|---|
+| 18:20:49.847–18:20:50.460 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r2) and 40 case assignments matched. |
+| 18:21:16–18:21:20.375 | Approval and handoff | Coordinator recorded approval and the proposal. The progress hash command exited 0. |
+| 18:21:38.610–18:21:39.375 | Request 1 | Builder inventory exited 0. Handoff, file hashes and assignments matched. |
+| 18:21:56.152–18:21:56.770 | Request 2, PID 27132 | Python exited 0. Eight passes in 0.107 s, zero errors, failures, skips or warnings. |
+| 18:22:05.991–18:22:06.095 | Request 3, PID 6356 | Created `C:/Users/Admin/AppData/Local/Temp/tmp.akdtDbV6Qe` for Terraform data. Exit 0, no warnings. |
+| 18:22:18.662–18:22:18.841 | Request 4, PID 29296 | Recursive format check exited 0 with empty output and no warnings. No formatting writes. |
+| 18:22:22–18:27:52 | Request 5, request window | Backend-free initialization with a read-only lock. No launch time, PID, output or exit reported by the deadline. The coordinator observed the elapsed deadline at 18:27:54 and interrupted the agent. Process launch, downloads and completion remain unknown. |
+| 18:27:59.967–18:28:00.666 | Coordinator stop inventory | Exit 0. Handoff matched. Recursive listing of the fresh data directory returned zero entries. The existing ignored provider and license in `foundation/.terraform/` predated r2. |
+| 18:28:06.431–18:28:06.813 | Coordinator source and whitespace inspection | Exit 0. Both tracked hunks and all six additions were present. No whitespace defects. Git issued LF-to-CRLF notices for the progress log, providers.tf and variables.tf. |
+
+Under `CLOUD-TF-`, API, BACKEND, GATEWAY, MAPPING, OWNERSHIP, PROVIDER, SENDER, WORKER and FORMAT passed. The new FORMAT observation verifies the current files. The [r1 write command](#m2dbuild-r1) still has no known result. INIT remains pending. VALIDATE and all 29 distinct IDs in `foundation/tests/shared.tftest.hcl` remain unrun. There are no mock plan or assertion results.
+
+HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Nothing was staged. The [eight production files](#m2dbuild-r1) retained their r1 stop hashes. The 44-input and eight-file manifests matched the opening values. The 46-file SHA-256 at handoff and stop was `EBA81C6C39515E938E1BB50B454E226A89AAD6DC08621BF3A65291EB9BCAD218`. The progress SHA-256 before this outcome entry was `75FA2A3ECCCE3B518A33B7057919172EBCCF99C6E0FFF146C5597674DB34606C`.
+
+The only repository path changed during r2 was `docs/build-progress.md`, edited by the coordinator. The [approval](#approved-m2dbuild-r2) requires full success before ledger updates. All 40 local ledger cells remain pending. D8, D9 and all 37 deployed observations stay open. No AWS action or deployment was reported. The next separate proposal is M2d.BUILD r3 from `restaurant_builder` to reconcile initialization and complete the remaining checks.
+
+### M2d.BUILD r1
+
+**Blocked at the formatting request deadline.** The builder applied all eight production changes. The coordinator interrupted `restaurant_builder` when request 3 reached its 90-second deadline without a reported result. [TEST-REVIEW r3](#m2dtest-review-r3) remains the last passing step.
+
+| UTC on 2026-12-21 | Action | Observed result |
+|---|---|---|
+| 17:56:41.085–17:56:42.420 | Coordinator opening inventory | Exit 0. [Approved baseline](#approved-m2dbuild-r1) matched, including 40 unique ledger assignments. |
+| 17:57:30–17:57:35.827 | Approval and handoff | Recorded the approval and proposal. The progress hash command exited 0. |
+| 17:57:53–17:58:00.595 | Request 1 | Builder inventory exited 0. Handoff, hashes and assignments matched. |
+| 17:58:40–17:58:50 | Request 2 | Builder reported successful application of the two edits and six additions. |
+| 17:58:58–18:00:28 | Request 3 | Targeted Terraform formatting loop. The request deadline expired. Launch, process ID, individual file completion, output and exit status are unknown. No retry. |
+| 18:00:41.089–18:00:41.422 | Coordinator stop inventory | Exit 0. HEAD remained `95ea432a1ab88656be9a293ea760b0fbeef5dadd`. Three tracked unstaged edits and six untracked additions, nothing staged. |
+| By 18:00:51.750 | Coordinator path inspection | The two tracked edits matched the approved hunks. Git reported LF-to-CRLF notices for both. The six additions contained the proposed resource and output declarations. |
+
+The only coordinator change was `docs/build-progress.md`. Its SHA-256 at handoff and stop, before the outcome entry, was `76FB578B5EE4191184B4B03D29DC1725A77132CC8E79064F7753A9E49065E43D`. The two reviewed tests, provider lock, backend and acceptance ledger retained their opening hashes. The ignored provider and license were already present.
+
+| Actual production path | Change | SHA-256 at stop |
+|---|---|---|
+| `foundation/providers.tf` | Edit | `EBC8B62FFE47027C074CB8D05EA8A81E5F76FC0A4FBB2FB1F03C3730E3BBF6AD` |
+| `foundation/variables.tf` | Edit | `1585DDD1D3DF3FB3182C0223B01C67A7407813813B6B3D1DBDBBAE3441D65147` |
+| `foundation/identity.tf` | Add | `6856B7F18E42DD84E966AE4E0D5FF68641CB0AA7240E9FD02AC26EE07A0DE3F5` |
+| `foundation/storage.tf` | Add | `A887DA175205E47787528A40D47ACEBC96B12FD41742DC805C3A6567BE9F2A53` |
+| `foundation/hosting.tf` | Add | `4935945E6B96505372F933D04605C5DEE5541FCF2A9122220436EB57EF77B04F` |
+| `foundation/queues.tf` | Add | `3FBAE3D88439F6DA27DE53CAB274A79C8119B1F058E27D3600BCCD1E01175AB4` |
+| `foundation/scheduler.tf` | Add | `324375B06E9FD981FEC5C440F7FF442FBF8D90655EBB3A0696E550AE1203552C` |
+| `foundation/outputs.tf` | Add | `645CA19BEEE9656B348A9B6DC85C65B533A169D6197ABDB4C7A3D800D6D3DECA` |
+
+No later check request was reported. All 40 [local results](acceptance-ledger.md#m2d--shared-resources-and-outputs) stay pending. These include the eight Python cases, FORMAT, INIT, VALIDATE and the 29 distinct mock cases. No new temporary data directory, download, AWS action or deployment was reported. D8, D9 and all 37 deployed observations remain open.
+
+On developer request, `restaurant_builder` can propose M2d.BUILD r2 to reconcile the interrupted formatting request against the recorded files and complete the remaining checks. Require separate approval before execution.
+
 ### M2d.TEST-REVIEW r3
 
 **Passed.** On 2026-12-21, `restaurant_reviewer` independently resolved the [r2 CLOUD-TF-PROVIDER finding](#remaining-provider-finding) by inspection and replay. The reviewer found no direct regression from [TEST r6](#m2dtest-r6). The four other groups resolved in r2 stayed closed under [REVIEW-01](#review-01).
@@ -13756,5 +14768,5 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
 | M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | [M2d.PLAN r1](#m2dplan-r1) passed. Keep the outstanding evidence with its owning slices. |
-| M2d / BUILD | [TEST-REVIEW r3](#m2dtest-review-r3) passed. The scaffold still lacks the account guard and all eight outputs. | All 40 final local results, D8, D9 and 37 deployed observations remain open. | On developer request, `restaurant_builder` can propose M2d.BUILD r1 for the [planned foundation changes and local checks](plans/M2d.md). Require separate approval before implementation. |
+| M2d / REVIEW | [REVIEW r3](#m2dreview-r3) passed the independent local review. The [BUILD r6](#m2dbuild-r6) outcome remains unknown. | D8, D9 and 37 deployed observations remain open. Local checks do not establish live access, delivery or redrive. | Keep these observations with their M8 and M9 owners. On developer request, the coordinator can propose [UI-BOOT r1](build-plan/experience.md#7-configure-the-agents-and-skills) before M3a. Require separate approval. |
 | M2c / deferred work | Grouped Python traceback formats, broader JavaScript flow analysis, browser emulation and additional speculative fixtures. | Additional defensive tests exceed the specified local observations. Existing fault, Swagger and acceptance coverage remains in force. These items do not block BUILD. | Retain for a separate proposal if concrete evidence or an approved requirement warrants it. |
