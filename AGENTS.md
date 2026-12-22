@@ -17,3 +17,10 @@ Keep restaurant_reviewer independent from the author. Review authored tests befo
 The coordinator records approval and results. It does not approve its own steps or an agent's steps.
 Delegate one named proposal at a time. Do not run speculative implementation or nested execution agents.
 Read the plan sections, progress record and workspace files needed for the step.
+
+For UI work, follow docs/build-plan/experience.md sections 7–8.
+Use experience_planner for slice plans and restaurant_reviewer for independent plan and result reviews.
+Use restaurant-ui-contract for UI planning, tests and implementation. Use restaurant-ui-proof for UI reviews.
+Use the `propose-diff` skill for every execution step, including plans, tests, reviews, fixes and asset exports.
+Only proposal preparation may read the supplied inputs before approval. Do not execute the proposed work yet.
+Never infer approval from silence, a passing review, a parent milestone approval or a tool permission grant.

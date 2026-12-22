@@ -148,6 +148,13 @@
 - [M2d.REVIEW r1](#m2dreview-r1) stopped when the reviewer's warning scan received a null value for the expected empty format log. [BUILD r8](#m2dbuild-r8) remains passed with 40 local cases. Independent review is pending. On developer request, `restaurant_reviewer` can propose M2d.REVIEW r2 for the remaining checks.
 - [M2d.REVIEW r2](#m2dreview-r2) stopped before reviewer execution. The coordinator's progress comparison removed one extra line feed in memory. [BUILD r8](#m2dbuild-r8) remains passed. On developer request, `restaurant_reviewer` can propose M2d.REVIEW r3 with the corrected handoff comparison.
 - [M2d.REVIEW r3](#m2dreview-r3) passed. The independent reviewer confirmed all 40 local cases and eight output bindings. D8, D9 and all 37 deployed observations remain open. The next step before M3a is a separately approved [UI-BOOT r1 proposal](build-plan/experience.md#7-configure-the-agents-and-skills) from the coordinator.
+- UI-BOOT r1 installed. Fresh-session discovery pending.
+  The next proposal is UI-BOOT.DISCOVER r1 from the coordinator.
+- [UI-BOOT.DISCOVER r1](#ui-bootdiscover-r1) remains pending. The session listed all five agents and six project skills. The catalog exposed skill names and paths only.
+  The coordinator can propose UI-BOOT.DISCOVER r2 to check the six descriptions from the linked files against the approved definitions. UI dispatch remains pending.
+- [UI-BOOT.DISCOVER r2](#ui-bootdiscover-r2) passed.
+  GATE-05 passed for UI-BOOT. Five project agents and six project skills were discovered.
+  The next proposal is U0.PLAN r1 from `experience_planner`.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -323,6 +330,190 @@
 | M2d / REVIEW / r1 | restaurant_reviewer / 2026-12-22T09:15:36Z / APPROVE M2d.REVIEW r1 | stopped | BUILD r8 passed | [Proposal](#approved-m2dreview-r1) | [Stopped on an empty-log handling error](#m2dreview-r1). Only the coordinator edited `docs/build-progress.md`. The reviewer made no edits. |
 | M2d / REVIEW / r2 | restaurant_reviewer / 2026-12-22T09:27:18Z / APPROVE M2d.REVIEW r2 | stopped | BUILD r8 passed, REVIEW r1 stopped | [Proposal](#approved-m2dreview-r2) | [Stopped at coordinator handoff](#m2dreview-r2). Only the coordinator edited `docs/build-progress.md`. The reviewer did not start. |
 | M2d / REVIEW / r3 | restaurant_reviewer / 2026-12-22T09:32:29Z / APPROVE M2d.REVIEW r3 | passed | BUILD r8 passed, REVIEW r1 and r2 stopped | [Proposal](#approved-m2dreview-r3) | [All 40 local cases confirmed](#m2dreview-r3). Only the coordinator edited `docs/build-progress.md`. The reviewer made no edits. |
+| UI-BOOT / UI-BOOT / r1 | Main-session coordinator / 2026-12-22T10:50:16.7339262Z / APPROVE UI-BOOT r1 | installed | M1d.2 r3, SERVICE-BOOT.DISCOVER r1 and M2d.REVIEW r3 passed | [Proposal](#approved-ui-boot-r1) | [Three definitions installed and two files edited](#ui-boot-r1). Fresh-session discovery pending. |
+| UI-BOOT / UI-BOOT.DISCOVER / r1 | Main-session coordinator / 2026-12-22T11:04:18.0150785Z / APPROVE UI-BOOT.DISCOVER r1 | pending | UI-BOOT r1 installed. Fresh-session baseline matched. | [Proposal](#approved-ui-bootdiscover-r1) | [Only this log changed](#ui-bootdiscover-r1). The active catalog omitted skill descriptions. |
+| UI-BOOT / UI-BOOT.DISCOVER / r2 | Main-session coordinator / 2026-12-22T11:10:38.5351542Z / APPROVE UI-BOOT.DISCOVER r2 | passed | UI-BOOT r1 installed. Post-r1 baseline matched. | [Proposal](#approved-ui-bootdiscover-r2) | [GATE-05 passed](#ui-bootdiscover-r2). Only this log changed. |
+
+### Approved UI-BOOT.DISCOVER r2
+
+The developer approved `APPROVE UI-BOOT.DISCOVER r2` for the main-session coordinator. The opening check began at `2026-12-22T11:10:38.5351542Z`. M1d.2 r3, SERVICE-BOOT.DISCOVER r1 and M2d.REVIEW r3 passed. [UI-BOOT r1](#ui-boot-r1) installed the approved definitions. [Discovery r1](#ui-bootdiscover-r1) remains pending because the catalog omitted skill descriptions. This revision checks [GATE-05](build-plan/acceptance.md#agent-approval-checks) in a fresh trusted session.
+
+The repository root is `C:/Users/Admin/IdeaProjects/green-and-tasty`. Branch `main` tracks `origin/main` at HEAD `7e9708775a74ea3b157385f9d530a0e7a86fa6e1`. The two unstaged edits are `AGENTS.md` and `docs/build-progress.md`. The untracked files are `.agents/skills/restaurant-ui-contract/SKILL.md`, `.agents/skills/restaurant-ui-proof/SKILL.md` and `.codex/agents/experience-planner.toml`. The index is clean.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `7B94BCE68979F9D22C6F7D14D6A92D2ED027EF4DC7C21C82E898244CAB291F17` |
+| `docs/build-plan/README.md` | `5CA66B64DCA590D9E68A446402F91560BD4D83BDA219CD32F0AFAF903850AE43` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+| `docs/build-plan/acceptance.md` | `14490A7EF9F818EC906C5098871CE6170C9EC96F157860D04E3DB9D61ADD05E9` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/build-plan/platform.md` | `C9816605CE918C96E3D38030EFCDE2EB20C0CEB3206E986F6F7341E2555D7A5A` |
+| `AGENTS.md` | `64965F76F320F4A408EC6FECCA8F9B9A603DC59CB41E45D328E03A1B7788626C` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.codex/agents/restaurant-tests.toml` | `CB98EF9C79CA90B6AE81DCBA28C8089E2A383B055A15904FDA3937164C601B26` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.codex/agents/restaurant-planner.toml` | `FC8887EE65BD2C5A9851951DD37A121DF40DF7E3A40AD0EF0987E8F31A7E993D` |
+| `.codex/agents/experience-planner.toml` | `6AA73BCB274B9B197EE6341AC37D7237226383B18F2279952C713B00934F1DAC` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.agents/skills/scaffold-proof/SKILL.md` | `EBBE9ECB96DCF9724B8B3890B71D6BB1AAAF18BD490FDCAE4055B1E5F5856F8C` |
+| `.agents/skills/restaurant-contract/SKILL.md` | `6F6FF399A1090FA3823A2C2D4EC46CB032C45F351A58A0845F8941630445CD0A` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+| `.agents/skills/restaurant-ui-contract/SKILL.md` | `80379FD858369BD3D3CEBDADE183E611A0A7047E6151C60033E394EF9FF8F11C` |
+| `.agents/skills/restaurant-ui-proof/SKILL.md` | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+
+Edit only `docs/build-progress.md` using two `apply_patch` writes. Record the approval and active attempt after checking the baseline. Record the outcome, evidence and handoff in the second write. Preserve earlier attempts and outstanding M2c and M2d evidence. The proposed success hunks follow.
+
+```diff
+ ## Session attempts
++| UI-BOOT / UI-BOOT.DISCOVER / r2 | Main-session coordinator / <UTC> / APPROVE UI-BOOT.DISCOVER r2 | active | UI-BOOT r1 installed. Post-r1 baseline matched. | [Proposal](#approved-ui-bootdiscover-r2) | Pending |
++### Approved UI-BOOT.DISCOVER r2
++<Exact approval, UTC time, prerequisites, 19 input hashes, proposed changes, commands, evidence sources, expected inventory and stop conditions.>
+ ## Current handoff
++- [UI-BOOT.DISCOVER r2](#ui-bootdiscover-r2) passed.
++  GATE-05 passed for UI-BOOT. Five project agents and six project skills were discovered.
++  The next proposal is U0.PLAN r1 from experience_planner.
+ ## Session attempts
+-<UI-BOOT.DISCOVER r2 active row>
++<UI-BOOT.DISCOVER r2 passed row with actual outcome and evidence link>
+ ## Check results
++### UI-BOOT.DISCOVER r2
++<Opening baseline, client version, OS, shell, instruction sources, installed definition comparisons, agent selector, skill catalog, linked-file description evidence, warnings, exit codes, actual changed paths and closing UTC time.>
+ ## Open work
+-| UI-BOOT / DISCOVER | [r1](#ui-bootdiscover-r1) could not compare descriptions directly because the active skill catalog showed names and file paths only. | GATE-05 and UI agent dispatch remain pending. | Coordinator to propose UI-BOOT.DISCOVER r2 with an explicit source for description evidence. Require separate approval. |
+```
+
+Use the repository root and the process-local prefix `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` for every Git command. Use `[DateTime]::UtcNow.ToString('o')` for UTC times. The 19 inputs above form `$inputFiles`. The last 12 form `$definitionFiles`.
+
+1. Check `git rev-parse --show-toplevel`, `git rev-parse --verify HEAD`, `git status --porcelain=v1 --branch --untracked-files=all` and `Get-FileHash -LiteralPath $inputFiles -Algorithm SHA256` before recording approval.
+2. Record `codex.cmd --version`, `[Environment]::OSVersion.VersionString`, `(Get-Process -Id $PID).Path` and `$PSVersionTable.PSVersion`. Include exit codes and warnings, including any recurrence of the nonfatal PATH alias warning from r1.
+3. Run `Get-Item -LiteralPath $definitionFiles`, `Get-FileHash -LiteralPath $definitionFiles -Algorithm SHA256` and `Get-Content -LiteralPath $definitionFiles -Raw -Encoding UTF8`. Read `docs/build-plan/scaffold.md` and `docs/build-plan/experience.md` with `Get-Content -LiteralPath <path> -Raw -Encoding UTF8`. Check the 12 regular files against approved contents and hashes. Compare the loaded instructions with all of `AGENTS.md`, including the six UI routing lines.
+4. Compare the active selector names and descriptions with the corresponding TOML files for `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer`, `restaurant_planner` and `experience_planner`.
+5. Check each catalog name and resolved project path. Compare the linked file's frontmatter name and description with its approved definition. Use `scaffold.md` lines 98, 120, 474 and 495 for `propose-diff`, `scaffold-proof`, `restaurant-contract` and `restaurant-platform-proof` respectively. Use `experience.md` lines 242 and 262 for `restaurant-ui-contract` and `restaurant-ui-proof`. Record the source of each description separately. A catalog entry can omit its description. Any visible description must match. Count only the five named agents and six named skills.
+6. Run `git diff --check`, `git diff --name-status`, `git diff --cached --name-status`, `git ls-files --others --exclude-standard`, `git status --porcelain=v1 --branch --untracked-files=all`, `Get-FileHash -LiteralPath $inputFiles -Algorithm SHA256` and `Get-Content -LiteralPath docs/build-progress.md -Encoding UTF8`. Record closing UTC time. Verify the resulting entry and inventory after the second write.
+
+Expect the same five dirty paths, zero staged paths and only the progress hash to change. No additions, deletions, downloads, installations, dependency changes, generated files, tests, builds, exports, agent dispatches, commits, pushes or deployments. Stop on the first changed input, missing definition, evidence mismatch, unexpected command result, additional changed path or interruption. If safe, record the discrepancy and retain the pending handoff and open-work entry. Any correction, retry or subsequent step requires separate approval.
+
+### Approved UI-BOOT.DISCOVER r1
+
+The developer approved `APPROVE UI-BOOT.DISCOVER r1` for the main-session coordinator. The coordinator recorded the approval at the opening baseline check on `2026-12-22T11:04:18.0150785Z`. M1d.2 r3, SERVICE-BOOT.DISCOVER r1 and M2d.REVIEW r3 passed. [UI-BOOT r1](#ui-boot-r1) installed the UI definitions. This step checks [GATE-05](build-plan/acceptance.md#agent-approval-checks) in a fresh trusted session.
+
+The proposed baseline is `C:/Users/Admin/IdeaProjects/green-and-tasty`, branch `main` tracking `origin/main`, HEAD `7e9708775a74ea3b157385f9d530a0e7a86fa6e1`. The two unstaged edits are `AGENTS.md` and `docs/build-progress.md`. The three untracked files are `.agents/skills/restaurant-ui-contract/SKILL.md`, `.agents/skills/restaurant-ui-proof/SKILL.md` and `.codex/agents/experience-planner.toml`. The index is clean.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `20C27E089B48F71EF4C8FA1979CBA4BAB1AE8B722E5CFA1640122943E9503FEE` |
+| `docs/build-plan/README.md` | `5CA66B64DCA590D9E68A446402F91560BD4D83BDA219CD32F0AFAF903850AE43` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+| `docs/build-plan/acceptance.md` | `14490A7EF9F818EC906C5098871CE6170C9EC96F157860D04E3DB9D61ADD05E9` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/build-plan/platform.md` | `C9816605CE918C96E3D38030EFCDE2EB20C0CEB3206E986F6F7341E2555D7A5A` |
+| `AGENTS.md` | `64965F76F320F4A408EC6FECCA8F9B9A603DC59CB41E45D328E03A1B7788626C` |
+| `.codex/agents/restaurant-builder.toml` | `D494EE75DB04E6BBB36C87B875BFF7B928B4BDD7CD3357BDD018FE01E93F9E37` |
+| `.codex/agents/restaurant-tests.toml` | `CB98EF9C79CA90B6AE81DCBA28C8089E2A383B055A15904FDA3937164C601B26` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.codex/agents/restaurant-planner.toml` | `FC8887EE65BD2C5A9851951DD37A121DF40DF7E3A40AD0EF0987E8F31A7E993D` |
+| `.codex/agents/experience-planner.toml` | `6AA73BCB274B9B197EE6341AC37D7237226383B18F2279952C713B00934F1DAC` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.agents/skills/scaffold-proof/SKILL.md` | `EBBE9ECB96DCF9724B8B3890B71D6BB1AAAF18BD490FDCAE4055B1E5F5856F8C` |
+| `.agents/skills/restaurant-contract/SKILL.md` | `6F6FF399A1090FA3823A2C2D4EC46CB032C45F351A58A0845F8941630445CD0A` |
+| `.agents/skills/restaurant-platform-proof/SKILL.md` | `443AA4AB5C6E645B9CAFFA296BB26A00C5FA7DE2B5DA941AA577A7E08F98C1BF` |
+| `.agents/skills/restaurant-ui-contract/SKILL.md` | `80379FD858369BD3D3CEBDADE183E611A0A7047E6151C60033E394EF9FF8F11C` |
+| `.agents/skills/restaurant-ui-proof/SKILL.md` | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+
+Edit only `docs/build-progress.md` with two `apply_patch` writes. First add the active attempt, exact approval, UTC time and this proposal after checking the baseline. Then record the status, actual changes, observations and closing UTC time. Preserve earlier attempts and outstanding M2c and M2d evidence. The proposed success hunks follow.
+
+```diff
+ ## Session attempts
++| UI-BOOT / UI-BOOT.DISCOVER / r1 | Main-session coordinator / <UTC> / APPROVE UI-BOOT.DISCOVER r1 | active | UI-BOOT r1 installed. Fresh-session baseline matched. | [Proposal](#approved-ui-bootdiscover-r1) | Pending |
++### Approved UI-BOOT.DISCOVER r1
++<Exact approval, UTC time, prerequisites, input hashes, proposed changes, commands, expected inventory and stop conditions.>
+ ## Current handoff
++- UI-BOOT.DISCOVER r1 passed. GATE-05 passed for UI-BOOT.
++  Five project agents and six project skills loaded.
++  The next proposal is U0.PLAN r1 from experience_planner.
+ ## Check results
++### UI-BOOT.DISCOVER r1
++<Opening baseline, client version, OS, shell, instruction sources, definition comparisons, observed agent and skill inventory, command results, actual changed paths and closing UTC time.>
+ ## Open work
+-| UI-BOOT / DISCOVER | Fresh-session discovery pending. | UI agent dispatch remains pending. | Coordinator to propose UI-BOOT.DISCOVER r1 in a fresh trusted session. |
+```
+
+Run from the root with `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks` on each Git invocation. Use `[DateTime]::UtcNow.ToString('o')` for UTC times.
+
+1. Recheck `git rev-parse --show-toplevel`, `git rev-parse --verify HEAD`, `git status --porcelain=v1 --branch --untracked-files=all` and `Get-FileHash -LiteralPath $inputFiles -Algorithm SHA256` for the 19 inputs above.
+2. Record `codex.cmd --version`, `[Environment]::OSVersion.VersionString`, `(Get-Process -Id $PID).Path` and `$PSVersionTable.PSVersion` with outputs, warnings and exit codes.
+3. For `AGENTS.md`, the five TOML files and six skills, run `Get-Item -LiteralPath $definitionFiles`, `Get-FileHash -LiteralPath $definitionFiles -Algorithm SHA256` and `Get-Content -LiteralPath $definitionFiles -Raw -Encoding UTF8`. Check regular files against approved contents. Check the full loaded root instructions, including all six UI routing lines.
+4. Compare the active agent selector's names and descriptions with `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer`, `restaurant_planner` and `experience_planner`. Compare active catalog names, descriptions and resolved project paths with `propose-diff`, `scaffold-proof`, `restaurant-contract`, `restaurant-platform-proof`, `restaurant-ui-contract` and `restaurant-ui-proof`. Count only these five agents and six skills. Dispatch no agents.
+5. Check `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`. Recheck definition hashes and read back the entry with `Get-Content -LiteralPath docs/build-progress.md -Encoding UTF8`. Record results and verify the resulting entry and inventory after the second write.
+
+Expect the same five dirty paths, zero staged paths and unchanged definitions. No additions, deletions, downloads, installations, generated files, tests, builds, exports, commits, pushes or deployments. Stop on the first changed input, missing definition, instruction mismatch, unexpected command result, additional changed path or interruption. If safe, record the discrepancy and first incomplete check and keep dispatch pending. A correction, retry or subsequent step needs separate approval.
+
+### Approved UI-BOOT r1
+
+The developer approved `APPROVE UI-BOOT r1` for the main-session coordinator. [M1d.2 r3](#m1d2-r3), [SERVICE-BOOT.DISCOVER r1](#service-bootdiscover-r1) and [M2d.REVIEW r3](#m2dreview-r3) passed. This approval covers installation before M3a. [GATE-05](build-plan/acceptance.md#agent-approval-checks) remains pending until separately approved discovery in a fresh trusted session.
+
+At `2026-12-22T10:49:38.7345180Z`, both opening Git commands exited 0. Branch `main` tracked `origin/main` at HEAD `7e9708775a74ea3b157385f9d530a0e7a86fa6e1`. There were no modified, staged or untracked paths. Four project agents and four project skills were present. All seven hashes matched. The three add destinations and both new skill directories were absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `AGENTS.md` | `B691E6A295A158B1FEEB513DBF3061301CCDCC87B521A536091E8CAD6A0831A1` |
+| `docs/build-progress.md` | `B5FA197FD141DDC601C68FEA995DFBFD85C56DF5142B5C44E880EEA088C31009` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+| `docs/build-plan/scaffold.md` | `DC6ACA37AAB429CA027576F984DA1C411F99D725B21E47305D3FC5ADD7DF1BFF` |
+| `docs/build-plan/README.md` | `5CA66B64DCA590D9E68A446402F91560BD4D83BDA219CD32F0AFAF903850AE43` |
+| `docs/build-plan/acceptance.md` | `14490A7EF9F818EC906C5098871CE6170C9EC96F157860D04E3DB9D61ADD05E9` |
+
+Use the complete bodies of the first four fenced blocks in [experience section 7](build-plan/experience.md#7-configure-the-agents-and-skills) at the recorded input hash. Line numbers below are inclusive, starting at 1. Omit the fences. Use regular files, UTF-8 without BOM and LF endings with a final LF.
+
+| Action and path | Approved contents | Expected bytes | Expected SHA-256 |
+|---|---|---:|---|
+| Add `.codex/agents/experience-planner.toml` | Lines 226–234, the full `experience_planner` definition. | 707 | `6AA73BCB274B9B197EE6341AC37D7237226383B18F2279952C713B00934F1DAC` |
+| Add `.agents/skills/restaurant-ui-contract/SKILL.md` | Lines 240–254, including the front matter and all ten instructions. | 1197 | `80379FD858369BD3D3CEBDADE183E611A0A7047E6151C60033E394EF9FF8F11C` |
+| Add `.agents/skills/restaurant-ui-proof/SKILL.md` | Lines 260–272, including the front matter and all eight instructions. | 1046 | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+| Edit `AGENTS.md` | Preserve all existing bytes and append one blank line and lines 278–283. | 2216 | `64965F76F320F4A408EC6FECCA8F9B9A603DC59CB41E45D328E03A1B7788626C` |
+
+Approved append to `AGENTS.md`
+
+```diff
+ Delegate one named proposal at a time. Do not run speculative implementation or nested execution agents.
+ Read the plan sections, progress record and workspace files needed for the step.
++
++For UI work, follow docs/build-plan/experience.md sections 7–8.
++Use experience_planner for slice plans and restaurant_reviewer for independent plan and result reviews.
++Use restaurant-ui-contract for UI planning, tests and implementation. Use restaurant-ui-proof for UI reviews.
++Use the `propose-diff` skill for every execution step, including plans, tests, reviews, fixes and asset exports.
++Only proposal preparation may read the supplied inputs before approval. Do not execute the proposed work yet.
++Never infer approval from silence, a passing review, a parent milestone approval or a tool permission grant.
+```
+
+Edit `docs/build-progress.md` twice, preserving prior attempts and outstanding M2d evidence. Before installation, add the active attempt and this approved proposal with the UTC time and exact approval. After installation, update the attempt and record actual paths, comparisons, hashes, command outcomes and discrepancies. On success, add the following handoff, results and open work.
+
+```diff
+ ## Session attempts
++| UI-BOOT / UI-BOOT / r1 | Main-session coordinator / <UTC> / APPROVE UI-BOOT r1 | active | M1d.2 r3, SERVICE-BOOT.DISCOVER r1 and M2d.REVIEW r3 passed | [Proposal](#approved-ui-boot-r1) | Pending |
++### Approved UI-BOOT r1
++<Approved file changes, hunks, baseline, commands and effects.>
+ ## Current handoff
++- UI-BOOT r1 installed. Fresh-session discovery pending.
++  The next proposal is UI-BOOT.DISCOVER r1 from the coordinator.
+ ## Check results
++### UI-BOOT r1
++<Observed file inventory, byte comparisons, Git checks and UTC time.>
+ ## Open work
++| UI-BOOT / DISCOVER | Fresh-session discovery pending. | UI agent dispatch remains pending. | Coordinator to propose UI-BOOT.DISCOVER r1 in a fresh trusted session. |
+```
+
+Run from the repository root with `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` on each Git invocation.
+
+1. Recheck `git rev-parse --verify HEAD` and `git status --porcelain=v1 --branch --untracked-files=all`. Use `Get-FileHash -Algorithm SHA256` for the seven inputs and `Test-Path -LiteralPath` for the three new files and two new parent directories.
+2. Record approval. Use `Get-Content -Encoding UTF8` on `docs/build-plan/experience.md` to extract the four bodies. Request scoped permission for the protected writes. Create the two skill directories with `New-Item -ItemType Directory`. Use .NET file operations to create the three definitions and append the approved routing block.
+3. Compare all three files byte for byte with their source blocks. Compare the complete instructions with the opening bytes plus the approved append. Run `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git ls-files --others --exclude-standard`.
+4. Record results and repeat the four Git checks. Expect three new files, two edited files, zero staged paths and five project agents and six project skills on disk.
+
+No deletions, external downloads, dependencies, generated artifacts, lockfile changes, application changes, tests, asset exports, agent dispatch, commits, pushes or deployments. Stop on a changed baseline, unexpected path or result, failed comparison, interrupted execution or blocked protected write. Record the observed state. Corrections, retries, operator handoffs and fresh-session discovery each require a separate proposal and approval.
 
 ### Approved M2d.REVIEW r3
 
@@ -10091,6 +10282,64 @@ RepoGit status --porcelain=v1 --branch --untracked-files=all
 The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVER checks the client version, OS, shell, loaded instruction sources, three custom agent names and two project skills under its own approval. Each subsequent named agent prepares its own proposal. A change to baseline, scope or commands, and each retry, requires a new proposal and matching developer approval.
 
 ## Check results
+
+### UI-BOOT.DISCOVER r2
+
+The main-session coordinator recorded [the approved proposal](#approved-ui-bootdiscover-r2) after the opening check at `2026-12-22T11:10:38.5351542Z`. The three Git commands exited 0. The repository root, branch, HEAD, five dirty paths, clean index and 19 opening SHA-256 values matched. The progress SHA-256 after the first write was `9326BF5E400F8EECC3503028DFB604C2A897853D571EB8CD22240A99E5FAA68D`.
+
+| Local check | Observed result |
+|---|---|
+| Client | `codex.cmd --version` exited 0 and printed `codex-cli 0.162.1`. The r1 warning recurred verbatim. `WARNING: proceeding, even though we could not create PATH aliases: Could not find home directory` |
+| OS and shell | `Microsoft Windows NT 10.0.26200.0`, `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`, version `5.1.26100.9818`. |
+| Definitions and instructions | All 12 regular files matched the approved hashes and the definition blocks in `scaffold.md` and `experience.md`. This fresh session loaded the full root `AGENTS.md` from `C:/Users/Admin/IdeaProjects/green-and-tasty`, including all six UI routing lines. |
+| Active agent selector | Five project names and their displayed descriptions matched the respective TOML files in `.codex/agents/`. The names were `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer`, `restaurant_planner` and `experience_planner`. |
+
+The active catalog supplied all six names and paths. Each path resolved to `.agents/skills/<name>/SKILL.md` under the repository root. The catalog omitted description text for all six entries. The coordinator compared the name and description in each linked file's frontmatter with the approved guide block.
+
+| Catalog name | Catalog path | Description source | Approved text | Comparison |
+|---|---|---|---|---|
+| `propose-diff` | Matched | Linked `SKILL.md` | `scaffold.md` line 98 | Both fields matched |
+| `scaffold-proof` | Matched | Linked `SKILL.md` | `scaffold.md` line 120 | Both fields matched |
+| `restaurant-contract` | Matched | Linked `SKILL.md` | `scaffold.md` line 474 | Both fields matched |
+| `restaurant-platform-proof` | Matched | Linked `SKILL.md` | `scaffold.md` line 495 | Both fields matched |
+| `restaurant-ui-contract` | Matched | Linked `SKILL.md` | `experience.md` line 242 | Both fields matched |
+| `restaurant-ui-proof` | Matched | Linked `SKILL.md` | `experience.md` line 262 | Both fields matched |
+
+At `2026-12-22T11:12:17.2809722Z`, all five closing Git commands had exited 0. The whitespace check passed. Git printed LF-to-CRLF notices for `AGENTS.md` and `docs/build-progress.md`. The two unstaged edits and three untracked files matched the opening inventory. The index was clean. All 18 other input hashes remained unchanged. The PowerShell checks exited 0. A focused read of the progress sections confirmed the r2 approval and the earlier r1 result after the full log exceeded the display limit.
+
+Only `docs/build-progress.md` changed during r2. The first write recorded approval and the second recorded the result, updated the handoff and removed the resolved discovery item from Open work. No agent dispatch, download, installation, dependency change, generation, test, build, export, commit, push or deployment occurred. [GATE-05](build-plan/acceptance.md#agent-approval-checks) passed for UI-BOOT. The next step requires a separate U0.PLAN r1 proposal from `experience_planner`.
+
+### UI-BOOT.DISCOVER r1
+
+The main-session coordinator recorded [the approved proposal](#approved-ui-bootdiscover-r1) after the baseline matched at `2026-12-22T11:04:18.0150785Z`. The opening Git commands exited 0. The root, branch, HEAD, five dirty paths, clean index and 19 SHA-256 values matched the proposal.
+
+| Local check | Observed result |
+|---|---|
+| Client and shell at `2026-12-22T11:04:47.0224209Z` | `codex.cmd --version` printed `codex-cli 0.162.1` and exited 0. It also printed `WARNING: proceeding, even though we could not create PATH aliases: Could not find home directory`. The OS was `Microsoft Windows NT 10.0.26200.0`. The shell was `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`, version `5.1.26100.9818`. |
+| Installed files and loaded instructions | All 12 regular files matched the approved hashes. The session's repository instructions matched the complete text of `C:\Users\Admin\IdeaProjects\green-and-tasty\AGENTS.md`, including all six UI routing lines. |
+| Agent selector | All five names and descriptions matched their TOML definitions. The session listed `restaurant_builder`, `restaurant_tests`, `restaurant_reviewer`, `restaurant_planner` and `experience_planner`. |
+| Project skill catalog | The session listed `propose-diff`, `scaffold-proof`, `restaurant-contract`, `restaurant-platform-proof`, `restaurant-ui-contract` and `restaurant-ui-proof`. Each name and resolved path matched the corresponding `.agents/skills/<name>/SKILL.md` under the repository root. |
+| First incomplete check | The catalog exposed no description text for the six skills. Each linked file contained its approved description. A direct comparison between catalog descriptions and file descriptions was unavailable. The coordinator stopped discovery at this check and kept [GATE-05](build-plan/acceptance.md#agent-approval-checks) pending for UI-BOOT. |
+| Closing inventory at `2026-12-22T11:05:41.4716942Z` | All four Git commands exited 0. The whitespace check passed. Git printed LF-to-CRLF notices for `AGENTS.md` and `docs/build-progress.md`. The two unstaged edits and three untracked additions matched the opening inventory. The index was clean. All 12 hashes still matched and the approval entry read back correctly. |
+
+Only `docs/build-progress.md` changed during this attempt. The coordinator recorded approval and then recorded the pending result. No agent dispatch, installation, download, generation, test, build, export, commit, push or deployment occurred. A revised comparison requires a separately approved proposal.
+
+### UI-BOOT r1
+
+The main-session coordinator recorded [the approval and proposal](#approved-ui-boot-r1) at `2026-12-22T10:50:16.7339262Z`. The resulting progress SHA-256 was `6B400B5ED6B5CE46E29E03D7DA2F847E184973931A88E9346859F4CF1DFFCF98`. The protected write began at `2026-12-22T10:50:36.4010149Z` after the input checks matched, including this progress edit. It created the two skill directories and the three regular files below. The coordinator appended one blank line and all six routing instructions to `AGENTS.md`.
+
+At `2026-12-22T10:50:47.0778302Z`, the byte comparisons passed. Each new file matched its complete section 7 block in UTF-8 without BOM and with LF endings. The full instructions matched the original 1603 bytes plus the approved 613-byte append.
+
+| Actual change | Bytes | Observed SHA-256 |
+|---|---:|---|
+| Added `.codex/agents/experience-planner.toml` | 707 | `6AA73BCB274B9B197EE6341AC37D7237226383B18F2279952C713B00934F1DAC` |
+| Added `.agents/skills/restaurant-ui-contract/SKILL.md` | 1197 | `80379FD858369BD3D3CEBDADE183E611A0A7047E6151C60033E394EF9FF8F11C` |
+| Added `.agents/skills/restaurant-ui-proof/SKILL.md` | 1046 | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+| Edited `AGENTS.md` | 2216 | `64965F76F320F4A408EC6FECCA8F9B9A603DC59CB41E45D328E03A1B7788626C` |
+
+At `2026-12-22T10:50:55.5939511Z`, all four Git checks exited 0. The whitespace check passed. The two unstaged edits were `AGENTS.md` and `docs/build-progress.md`. The untracked inventory matched the three additions above. There were zero staged paths. Git printed LF-to-CRLF notices for both tracked edits. The coordinator's second progress edit records these results and the handoff. No scope discrepancies occurred.
+
+The repository now contains five project agent definitions and six project skill definitions. The installation downloaded and generated zero files and dispatched zero agents. No tests or exports ran. [GATE-05](build-plan/acceptance.md#agent-approval-checks) remains pending until a separately approved UI-BOOT.DISCOVER r1 checks the loaded instructions and cumulative inventory in a fresh trusted session.
 
 ### M2d.REVIEW r3
 
