@@ -163,6 +163,19 @@
   The next proposal is U0.PLAN-REVIEW r2 from `restaurant_reviewer`. All 23 browser observations remain pending.
 - [U0.PLAN-REVIEW r2](#u0plan-review-r2) passed. Both clock corrections satisfy the requirements. The reviewer found no regressions from the three edits.
   The developer will request U0.TEST personally. No test agent was contacted. All 23 browser observations remain pending.
+- [U0.TEST r1](#u0test-r1) passed its assignment and reference checks. All 23 browser observations remain pending.
+  The developer will request U0.TEST-REVIEW r1 personally. No reviewer was contacted for this step.
+- [U0.TEST-REVIEW r1](#u0test-review-r1) passed. The reviewer confirmed the test omission, all 23 assignments and 15 reference crops. All browser observations remain pending.
+  The next separate proposal is U0.BUILD r1 from `restaurant_builder` to account for the plan-only scope and work assigned to the first screens. No builder was contacted.
+- [U0.BUILD r1](#u0build-r1) stopped after confirming the shell and 23 assignments. The builder selected both plan and manifest rows during the crop comparison.
+  The next step is a separate U0.BUILD r2 proposal from `restaurant_builder` that limits extraction to the manifest's comparison table. U0.TEST-REVIEW r1 remains the last passing step.
+- [U0.BUILD r2](#u0build-r2) passed. The builder confirmed 23 assignments and matched all 15 supplied crops and reference copies to the manifest. All browser observations remain pending.
+  On developer request, `restaurant_reviewer` can propose U0.REVIEW r1 for independent review.
+- [U0.REVIEW r1](#u0review-r1) passed with no blocking findings. The reviewer confirmed 23 case assignments and 15 crop pairs. All local and deployed observations remain pending. The next step on developer request is a separate M3a.PLAN r1 proposal.
+- [M3a.PLAN r1](#m3aplan-r1) passed its documentation checks. The account-session plan and 65 definitions are ready for independent plan review. All applicable observations remain pending.
+  The developer will request M3a.PLAN-REVIEW r1 personally. No reviewer was contacted.
+- [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed with no blocking findings. The reviewer confirmed all 65 definitions and preserved earlier evidence. All applicable product observations remain pending.
+  On developer request, `restaurant_tests` can propose M3a.TEST r1. No test agent was contacted.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -345,6 +358,559 @@
 | U0 / U0.PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-22T12:26:13.1723702Z / APPROVE U0.PLAN-REVIEW r1 | blocked | [U0.PLAN r1](#u0plan-r1) passed | [Proposal](#approved-u0plan-review-r1) | [One issue in two procedures](#u0plan-review-r1). Only this log changed. |
 | U0 / U0.PLAN / r2 | experience_planner / 2026-12-22T12:34:33.7014565Z / APPROVE U0.PLAN r2 | passed | [U0.PLAN-REVIEW r1](#u0plan-review-r1) blocked | [Proposal](#approved-u0plan-r2) | [Plan and progress log edited](#u0plan-r2). Independent review pending. |
 | U0 / U0.PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-22T12:40:55.5101656Z / APPROVE U0.PLAN-REVIEW r2 | passed | [U0.PLAN r2](#u0plan-r2) passed | [Proposal](#approved-u0plan-review-r2) | [Both corrections verified](#u0plan-review-r2). Only the coordinator edited this log. |
+| U0 / U0.TEST / r1 | restaurant_tests / 2026-12-22T13:28:26Z / APPROVE U0.TEST r1 | passed | [U0.PLAN-REVIEW r2](#u0plan-review-r2) passed | [Proposal](#approved-u0test-r1) | [23 assignments and 15 crops verified](#u0test-r1). Only the coordinator edited this log. |
+| U0 / U0.TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-22T13:36:19Z / APPROVE U0.TEST-REVIEW r1 | passed | [U0.TEST r1](#u0test-r1) | [Proposal](#approved-u0test-review-r1) | [Omission justified, 23 assignments and 15 crops verified](#u0test-review-r1). Only the coordinator edited this log. |
+| U0 / U0.BUILD / r1 | restaurant_builder / 2026-12-22T13:42:27Z / APPROVE U0.BUILD r1 | blocked | [U0.TEST-REVIEW r1](#u0test-review-r1) | [Proposal](#approved-u0build-r1) | [Stopped during crop comparison](#u0build-r1). Only the coordinator edited this log. |
+| U0 / U0.BUILD / r2 | restaurant_builder / 2026-12-22T13:48:21Z / APPROVE U0.BUILD r2 | passed | [U0.TEST-REVIEW r1](#u0test-review-r1) | [Proposal](#approved-u0build-r2) | [23 assignments and 15 crop pairs verified](#u0build-r2). Only the coordinator edited this log. |
+| U0 / U0.REVIEW / r1 | restaurant_reviewer / 2026-12-22T13:55:13Z / APPROVE U0.REVIEW r1 | passed | [U0.BUILD r2](#u0build-r2) | [Proposal](#approved-u0review-r1) | [Independent review passed](#u0review-r1). Only the coordinator edited this log. |
+| M3a / M3a.PLAN / r1 | restaurant_planner / 2026-12-22T14:06:44Z / APPROVE M3a.PLAN r1 | passed | M2a.REVIEW r1, M2b.REVIEW r1, UI-BOOT.DISCOVER r2, U0.REVIEW r1 | [Proposal](#approved-m3aplan-r1) | [Added the plan and 65 ledger definitions](#m3aplan-r1). The coordinator updated this log. |
+| M3a / M3a.PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-22T14:16:31.8552038Z / APPROVE M3a.PLAN-REVIEW r1 | passed | [M3a.PLAN r1](#m3aplan-r1) | [Proposal](#approved-m3aplan-review-r1) | [Independent plan review passed](#m3aplan-review-r1). Only the coordinator edited this log. |
+
+### Approved M3a.PLAN-REVIEW r1
+
+The developer approved **`APPROVE M3a.PLAN-REVIEW r1`** for `restaurant_reviewer` only. The coordinator verified the opening baseline at `2026-12-22T14:16:31.8552038Z`. [M3a.PLAN r1](#m3aplan-r1) by `restaurant_planner` passed its documentation checks. Use `propose-diff`, `restaurant-contract` and `restaurant-ui-proof` for the independent review.
+
+**Baseline.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Unstaged edits to `docs/acceptance-ledger.md` and `docs/build-progress.md`, untracked `docs/plans/M3a.md` and nothing staged.
+
+| Input | SHA-256 |
+|---|---|
+| [44 tracked inputs in Git order](#approved-m3aplan-r1) | `43855D6788411C6E21A6D0141C2D95BAEBFDD9929FCFF2BF8DCEE5F649C804AA` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.agents/skills/restaurant-ui-proof/SKILL.md` | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `A7C34723D787618E8778DE7DCD59B1642B89B6F6214EC84B19D04FD24D50B483` |
+
+**Review scope**
+
+- Compare the [plan](plans/M3a.md) and [ledger](acceptance-ledger.md#m3a--account-session) with the packet, decisions D1, D2, D7 and D9 and the nine approved groups. Expect 65 unique eight-column definitions across 21 handler, 42 U1 browser and two deployed cases. Verify earlier evidence and reuse of the U0 header and dialog cases. Expect 63 pending and two inapplicable local observations, with 55 pending and ten inapplicable deployed observations.
+- Check `POST /register`, `POST /signin` and `GET /me` for actors, validation boundaries, casing, credentials, claims, role precedence, status, response, Cognito calls, permissions, partial failures and prohibited effects.
+- Inspect signup, login, profile retrieval, session restore, sign-out, three role landings, direct guards, account and guest credential isolation, expiry, retry, context, keyboard focus and narrow layouts. Keep the live lockout signal and absent account visual evidence open.
+- Check fixtures, clock, reset, expected initial failures, future paths, dependencies, locks, commands, deployment boundaries and later owners. Apply [REVIEW-01](#review-01) to the full initial inspection. Consolidate findings in chat with IDs, paths and lines, evidence, acceptance impact and correction owner. Defer speculative additions.
+
+**Proposed edits.** Only the coordinator edits `docs/build-progress.md`. Add the active attempt and this approval entry before handoff. After review, record UTC times, actual paths, exits, case counts, findings, pending evidence and next owner under Check results. Update the attempt, Current handoff and Open work. Preserve earlier attempts. No additions or deletions of files, reviewer edits or ledger result changes.
+
+**Commands and effects.** From the root, reuse both PowerShell blocks under [Approved M3a.PLAN r1](#approved-m3aplan-r1) verbatim for inventory and documentation checks. The plan exists. Repeat inventory before logging approval, at handoff and at close. Only the coordinator's declared approval entry may change the progress hash at handoff. Include these additional reads.
+
+```powershell
+[DateTime]::UtcNow.ToString('o')
+$extra = '.codex/agents/restaurant-reviewer.toml','.agents/skills/restaurant-ui-proof/SKILL.md','docs/plans/M3a.md','docs/acceptance-ledger.md','docs/build-progress.md'
+Get-FileHash -LiteralPath $extra -Algorithm SHA256 | Format-List Path,Hash
+$inputs = $files + $extra
+Select-String -LiteralPath $inputs -Pattern 'M3a|U1\b|REVIEW-01|register|signup|signin|login|/me\b|Cognito|token|guard|VISUAL-U0-(HEADER|DIALOG-FOCUS)'
+Get-Content -Encoding UTF8 -LiteralPath $inputs | Out-Null
+```
+
+Read sections with `Get-Content -Encoding UTF8 -LiteralPath <listed input> | Select-Object -Skip <offset> -First <count>`. Expect successful commands, unchanged inventory, no malformed rows, duplicate IDs or whitespace defects and an empty incremental reviewer source diff. Git may issue LF-to-CRLF notices. No generated files, installs, downloads, tests, builds, exports, remote actions, staging or commits. Stop on changed inputs, extra paths, command changes, interruption or unexpected execution results. Any correction, retry or next step requires a separate proposal and approval.
+
+### Approved M3a.PLAN r1
+
+The developer approved **`APPROVE M3a.PLAN r1`** for `restaurant_planner` only. The coordinator verified the opening baseline at `2026-12-22T14:06:44Z`. The developer will request the next step personally. Do not dispatch a reviewer. [M2a.REVIEW r1](#m2areview-r1), [M2b.REVIEW r1](#m2breview-r1), [UI-BOOT.DISCOVER r2](#ui-bootdiscover-r2) and [U0.REVIEW r1](#u0review-r1) passed. Use `propose-diff`, `restaurant-contract` and `restaurant-ui-contract` for one combined service and U1 browser plan.
+
+**Baseline.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Only `docs/build-progress.md` had an unstaged edit. No staged or untracked paths. The M3a plan was absent.
+
+| Input | SHA-256 |
+|---|---|
+| 44 unchanged inputs, in the Git order below | `43855D6788411C6E21A6D0141C2D95BAEBFDD9929FCFF2BF8DCEE5F649C804AA` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| `docs/build-progress.md` | `C63A870195E313E636313AB479442F7B6E43C73E2D743B01A6E77D629CC2CFA8` |
+
+**Manual edits and owners**
+
+| Action | Path | Intended change |
+|---|---|---|
+| Add | `docs/plans/M3a.md` | The planner specifies contracts, UI states, fixtures, intended test and implementation paths, expected failures, verification commands, deployment evidence and unresolved inputs. |
+| Edit | `docs/acceptance-ledger.md` | The planner appends 65 permanent eight-column definitions after VISUAL-M11 and preserves all previous rows and evidence. |
+| Edit | `docs/build-progress.md` | The coordinator records approval and scope before handoff, then actual changes and results. Preserve every earlier attempt and the existing edit. |
+
+No deletions, product code, authored tests, dependency changes, generated files, downloads, asset exports, AWS calls, staging or commits.
+
+**Plan scope**
+
+- Anonymous `POST /register` accepts `{firstName,lastName,email,password,confirmPassword}`. Apply 2–50 ASCII letter, apostrophe or hyphen name rules, the contract email expression and 254-character limit, matching 8–16 character passwords and the separate pool complexity rules. Check 400 before identity mutations for invalid fields or mismatch. Use email as username, set `email`, `given_name` and `family_name`, confirm with `AdminConfirmSignUp` and assign Customer. Expect 200 `{message}` and one `CONFIRMED` Customer. Check 500 and the state reached for duplicate, signup, confirmation and group failures. Assume no rollback or automatic replay.
+- Anonymous `POST /signin` accepts `{email,password}`. Use the same email rule, a nonblank password and `USER_PASSWORD_AUTH`. Expect 200 `{message,idToken,accessToken}`, 400 invalid input, 401 incorrect credentials or a generic 500 for unexpected provider failure.
+- Cognito `GET /me` uses the ID token and no body. Require `sub` and `cognito:username` or return 401. Propose a paginated username-filtered `ListUsers` lookup with the existing permission and subject verification. Read `cognito:groups` in Admin, Waiter, Customer precedence. Check 200 `{id,firstName,lastName,email,role}` matching the signed-in identity and generic 500 on provider failure. No new IAM permissions, DynamoDB account records, objects, queue messages or mail.
+- Cover root and unknown redirects to `/main`, the `/signup` form and food and brand panel, validation, password rules, pending and duplicate-submit controls, failure, retry and return to sign-in. Open `/login` over home. Cover visibility, invalid credentials with the overlay open, dismissal, keyboard focus containment and restoration. Show the five-minute retry time in a lockout fixture. The developer owns the unresolved live lockout signal. Do not invent a status, field, threshold or automatic retry.
+- Store tokens under `auth`, use `Authorization: Bearer <idToken>` for `GET /me`, store the profile under `user` and land C on `/main`, W on `/waiter-reservations` and A on `/reports`. Include restore, failed profile load, signed-in entry redirects, account menu, header, sign-out clearing both keys and protected reload. Exercise direct guards separately from navigation visibility. Keep `/waiter-pre-order` unguarded and `/join/:token` anonymous. Preserve guest and reservation context.
+- Separate account and owner ID tokens, public invitation and group status requests, guest session bearers and expiry handling. Cover forbidden responses and order 404 without a global toast. Reserve the access token for M3b password-change bodies. Reuse `VISUAL-U0-HEADER` and `VISUAL-U0-DIALOG-FOCUS`. Use written design rules and record unavailable evidence.
+- Freeze local UTC at `2030-01-07T10:00:00Z`. Reset synthetic identity and browser state for each variation. Use a fresh registration alias alongside C, W and A, recording identity collaborators, Lambda proxy requests and Angular HTTP/router fixtures. Redact credentials. Preserve D1, D2, D7, D9 and [REVIEW-01](#review-01). Leave profile editing with M3b, artwork and fonts with M3g, downstream features with their owners, local reconciliation with M7e and deployment evidence with M9a/M9e.
+
+**Acceptance definitions.** Expand each suffix to one permanent row. Parameterize boundary values with the same outcome. Record source, actor, inputs, outcome, effect, planned test or procedure, local and deployed disposition and approval link. Reuse M2a declarations and M2c route and preflight evidence as prerequisites. Leave applicable results pending and explain local-only injected faults and deployment-only observations.
+
+| Prefix | Suffixes | Count |
+|---|---|---:|
+| `API-M3A-REGISTER-` | OK, FIRST, LAST, EMAIL, PASSWORD, MISMATCH, DUPLICATE, SIGNUP, CONFIRM, GROUP | 10 |
+| `API-M3A-SIGNIN-` | OK, EMAIL, BLANK, BAD, FAULT | 5 |
+| `API-M3A-ME-` | CUSTOMER, WAITER, ADMIN, NO-SUB, NO-USERNAME, FAULT | 6 |
+| `ACCT-U1-SIGNUP-` | INVALID, PENDING, OK, 400, UNCERTAIN | 5 |
+| `ACCT-U1-LOGIN-` | OPEN, CLOSE, VISIBILITY, PENDING, 400, INVALID, LOCKOUT, RETRY, PROFILE-FAIL | 9 |
+| `ACCT-U1-NAV-` | ROOT, UNKNOWN, BRAND, C, W, A, RESTORE, SIGNOUT, RELOAD, SIGNED-LOGIN, SIGNED-SIGNUP | 11 |
+| `ACCT-U1-GUARD-` | PROFILE, RESERVATIONS, WAITER, REPORTS, NONADMIN, WAITER-REDIRECT, ADMIN-REDIRECT, UNGUARDED, INVITATION | 9 |
+| `ACCT-U1-HTTP-` | ID, OWNER, PUBLIC, SESSION, EXPIRED, GUEST-401, FORBIDDEN, ORDER-404 | 8 |
+| `ACCT-STAGE-` | ME-401, IDENTITY | 2 |
+
+Representative ledger hunk
+
+```diff
++## M3a — account session
++| Case ID and source row | Owning slice / step | Entry point, actor and fixture | Expected response and effects | Test or procedure | Local result | Deployed result | Approval and evidence |
++|---|---|---|---|---|---|---|---|
++| `API-M3A-REGISTER-MISMATCH` · Registration and sign-in | M3a.TEST | API Lambda, visitor, different confirmation | 400, zero signup, confirmation or membership calls | AccountSessionTests.cs | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) |
++| `ACCT-U1-NAV-W` · Navigation | M3a.TEST / U1 | W signs in in a separate profile | Read own profile with ID token, persist the Waiter profile and land on /waiter-reservations | account-session.spec.ts | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) |
+```
+
+**Future targets in the plan only**
+
+- Map `service/tests/Restaurant.Tests/AccountSessionTests.cs` and recording identity fixtures. Under `service/dnapp/lambdas/api-handler/`, map `Function.cs`, `RouteDispatcher.cs`, `Accounts/{AccountHandlers,AccountService,CognitoIdentityRepository}.cs`, `APIHandler.csproj`, its NuGet lock and the test project's lock. Propose `AWSSDK.CognitoIdentityProvider` 4.0.1.4 and `Microsoft.Extensions.DependencyInjection` 10.0.12. Preserve existing wire, dispatch, preflight, CORS and generic-error behavior.
+- Under `web/src/app/`, map `app.{ts,html,scss,spec.ts}`, `app.config.ts`, `app.routes.ts`, `core/{api-client,account-session,account-interceptor,account-guards}.ts`, `shared/{header,dialog}/`, `features/account/{login,signup}/`, adjacent specs including `core/account-session.spec.ts`, and `web/src/styles.scss`. Preserve shell checks and use route fixtures for later screens. No new browser package.
+- Expect an initial 500 for unbound registration where a mismatch should return 400, and no login overlay on the empty router. Document the locked restore, nonincremental build, xUnit, clean browser install, TypeScript, configured and missing-URL builds, bundle checks and ChromeHeadless commands. Leave test and product execution to later approvals.
+
+**Coordinator hunks**
+
+```diff
++| M3a / M3a.PLAN / r1 | restaurant_planner / <UTC> / APPROVE M3a.PLAN r1 | active | M2a.REVIEW r1, M2b.REVIEW r1, UI-BOOT.DISCOVER r2, U0.REVIEW r1 | [Proposal](#approved-m3aplan-r1) | Pending |
++
++### Approved M3a.PLAN r1
++
++<Exact approval, baseline, proposed paths, hunks, commands and expected effects.>
+```
+
+On completion, update the active row, Current handoff and Open work with the observed outcome, outstanding lockout signal, design gaps and next action.
+
+```diff
++### M3a.PLAN r1
++
++<UTC, actual paths, exit codes, hashes, case counts, pending observations and discrepancies.>
+```
+
+**Commands.** Run this inventory from the root before recording approval, at handoff with only the declared progress edit, and at close with the three proposed paths. The Git ownership exception is command-local.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+
+Test-Path -LiteralPath docs/plans/M3a.md
+
+$files = git @g ls-files -- AGENTS.md .codex/agents/restaurant-planner.toml .agents/skills/propose-diff .agents/skills/restaurant-contract .agents/skills/restaurant-ui-contract 'docs/build-plan/*.md' docs/design/U0-plan.md docs/design/manifest.md docs/plans/M2c.md service/openapi.json service/dnapp/lambdas/api-handler 'service/tests/Restaurant.Tests/Api*.cs' service/tests/Restaurant.Tests/RouteDispatchTests.cs service/tests/Restaurant.Tests/Restaurant.Tests.csproj service/tests/Restaurant.Tests/packages.lock.json web/src/app web/src/styles.scss web/package.json web/package-lock.json
+
+$files.Count
+$rows = foreach ($p in $files) {
+  "$((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)  $p"
+}
+
+[BitConverter]::ToString(
+  [Security.Cryptography.SHA256]::Create().ComputeHash(
+    [Text.Encoding]::UTF8.GetBytes($rows -join "`n")
+  )
+).Replace('-','')
+
+Get-FileHash -LiteralPath docs/acceptance-ledger.md,docs/build-progress.md -Algorithm SHA256 |
+  Format-List Path,Hash
+```
+
+After the manual Markdown patches, run the following checks and inspect the plan, ledger diff, links, expected IDs, evidence classifications and coordinator changes.
+
+```powershell
+git @g diff --check
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+
+Get-Content -Encoding UTF8 -LiteralPath docs/plans/M3a.md
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/plans/M3a.md
+Select-String -Path docs/plans/M3a.md -Pattern '[ \t]+$'
+
+$cases = Get-Content -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md |
+  Where-Object { $_ -match '^\| `(API-M3A-|ACCT-U1-|ACCT-STAGE-)' }
+
+$cases.Count
+
+$cases | Where-Object {
+  ($_ -split '\|').Count -ne 10
+}
+
+$cases | ForEach-Object {
+  ($_ -split '`')[1]
+} | Group-Object | Where-Object Count -ne 1
+```
+
+Expect unchanged HEAD and 44-input digest, 65 distinct new eight-column definitions (21 handler, 42 browser, two deployed), no malformed rows, duplicates or whitespace findings, two edited documents, one untracked plan, zero staged paths and zero generated outputs. Stop on a changed baseline, unexpected result, extra path, changed command or interruption. On success, the next separate step is M3a.PLAN-REVIEW r1 on the developer's own request.
+
+### Approved U0.REVIEW r1
+
+The developer approved **`APPROVE U0.REVIEW r1`** for `restaurant_reviewer` only. The coordinator verified the opening baseline at `2026-12-22T13:55:13Z`. [U0.BUILD r2](#u0build-r2), [U0.PLAN-REVIEW r2](#u0plan-review-r2) and [U0.TEST-REVIEW r1](#u0test-review-r1) passed. Use `propose-diff` and `restaurant-ui-proof` for the independent, read-only review.
+
+**Scope.** Check the actual diff, untracked inventory, scaffold shell, existing spec, styles, dependencies and locks. Check the omission of standalone implementation and tests against the [plan](design/U0-plan.md#ownership-and-paths) and [roadmap](build-plan/README.md#delivery-sequence). Verify that the first screens own the shared controls and M3g owns artwork, fonts and asset checks.
+
+Trace all 23 unique [ledger cases](acceptance-ledger.md#u0--shared-presentation-and-visual-references) to the plan, acceptance procedures and API contract. Expect 2 for M3a, 3 for M3e, 3 for M3g, 2 for M4e, 8 for M5c, 2 for M5d and 3 for M5e. Check the written procedures for keyboard and nested focus, context restoration, narrow layouts, retry, fallbacks, C1/C2, group states, request effects, prices and time boundaries. Retain the M5e check for a stored award that differs from its preview.
+
+Compare only the [manifest comparison table](design/manifest.md#comparison-states) with the 15 supplied PNGs, their reference copies and ledger links. Include M03b. Check names, destinations, native dimensions and SHA-256 values. Identify outstanding Figma nodes, capture settings, scale and missing full-screen or mobile references. Apply [REVIEW-01](#review-01). Report findings in chat with case IDs, paths, lines, reproduction steps, acceptance impact and owner. All 23 local and deployed observations stay pending for their owners, including M7e reconciliation and M9e comparisons.
+
+**Baseline.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Only `docs/build-progress.md` had an unstaged edit. No staged or untracked paths.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `4EFD72A5CE9C9C93CE3C37F5B458D70D25BFB8B8A83BCE6DAC07F34B278EDE4A` |
+| `docs/design/U0-plan.md` | `166D06C0EA22E9042C185B27A27B6666A63D8F75E30C28B8FBACB789A364B56A` |
+| `docs/design/manifest.md` | `29F978E5165A382BD70D0CD0888FCA4A32BF9ABF1ABAF6AA3CAE0CDE55372859` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| 47 U0.BUILD inputs | `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F` |
+| 49 review inputs | `F84ED41594E342BE8B408054EE1DF76AF43382D0083C02D513E6757E93147780` |
+
+**Inventory.** Repeat the five Git commands with command-local `safe.directory` and the PowerShell inventory in [Approved U0.BUILD r1](#approved-u0build-r1) at coordinator opening and handoff, reviewer handoff and close, and coordinator confirmation before results. Extend the 47-input block in the same PowerShell session with the following commands. Only this approval entry may change the opening progress hash before handoff. Keep the handoff hash through confirmation.
+
+```powershell
+$paths += '.codex/agents/restaurant-reviewer.toml','.agents/skills/restaurant-ui-proof/SKILL.md'
+[Array]::Sort($paths, [StringComparer]::Ordinal)
+$rows = foreach ($p in $paths) {
+  (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash + '  ' + $p
+}
+$rows
+$paths.Count
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+```
+
+**Reviewer inspection.** Run the following reads after handoff.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff -- docs/build-progress.md
+Select-String -Encoding UTF8 -Path docs/build-progress.md -Pattern '^### (Approved )?U0\.(PLAN-REVIEW r2|TEST r1|TEST-REVIEW r1|BUILD r[12])$','REVIEW-01' -Context 0,24
+Get-Content -Encoding UTF8 -LiteralPath docs/design/U0-plan.md
+Get-Content -Encoding UTF8 -LiteralPath docs/design/manifest.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/README.md,docs/build-plan/experience.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/acceptance.md,docs/build-plan/api-contract.md
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/app.html,web/src/app/app.routes.ts,web/src/app/app.spec.ts,web/src/styles.scss,web/package.json
+Select-String -Encoding UTF8 -Path docs/acceptance-ledger.md -Pattern '^## U0','^\| `VISUAL-'
+foreach ($dir in 'docs/build-plan/design-frames','docs/design/reference') {
+  foreach ($file in Get-ChildItem -File "$dir/*.png") {
+    $b = [IO.File]::ReadAllBytes($file.FullName)
+    $w = [Convert]::ToInt32([BitConverter]::ToString($b,16,4).Replace('-',''),16)
+    $h = [Convert]::ToInt32([BitConverter]::ToString($b,20,4).Replace('-',''),16)
+    "$dir/$($file.Name) $w x $h"
+  }
+}
+```
+
+**Expected effects.** Expect successful commands, passing whitespace checks, unchanged source and locks, 23 traceable cases and 15 matching crop pairs. The reviewer changes zero files. Only the coordinator edits `docs/build-progress.md` for approval and results. Preserve earlier attempts. Record UTC times, command exits, warnings, counts, actual paths, findings and closing inventory. Update the attempt, current handoff and open work. No ledger edits, tests, builds, caches, generation, installs, downloads, exports, remote actions, staging, commits, pushes or deployment. Stop on changed inputs, extra paths, changed commands or scope, unexpected results or interruption.
+
+### Approved U0.BUILD r2
+
+The developer approved **`APPROVE U0.BUILD r2`** for `restaurant_builder` only. The coordinator verified the opening baseline at `2026-12-22T13:48:21Z`. [U0.PLAN-REVIEW r2](#u0plan-review-r2) and [U0.TEST-REVIEW r1](#u0test-review-r1) passed. [U0.TEST r1](#u0test-r1) explains the omission of standalone tests. Repeat the read-only handoff checks after [r1](#u0build-r1) included plan rows in the crop comparison. Use `propose-diff` and `restaurant-ui-contract`.
+
+**Baseline.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Only `docs/build-progress.md` had an unstaged edit. No staged or untracked paths.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `ECB8B41F6F117A3A364977B8EB0563A9E615EF6A5400675A4FA6BAF6ECC00E84` |
+| `docs/design/U0-plan.md` | `166D06C0EA22E9042C185B27A27B6666A63D8F75E30C28B8FBACB789A364B56A` |
+| `docs/design/manifest.md` | `29F978E5165A382BD70D0CD0888FCA4A32BF9ABF1ABAF6AA3CAE0CDE55372859` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| 47 inputs excluding progress | `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F` |
+
+**Inventory.** Reuse the five Git commands with command-local `safe.directory` and the 47-input PowerShell block from [Approved U0.BUILD r1](#approved-u0build-r1) at coordinator opening and handoff, builder handoff and close, and coordinator confirmation before results. Only the approval entry may change the opening progress hash before handoff. Keep the handoff hash through confirmation.
+
+**Builder inspection.** Repeat the [r1 inspection commands](#approved-u0build-r1) with `BUILD r[12]` in the progress pattern and `Get-Content -Encoding UTF8 -LiteralPath docs/design/U0-plan.md` as the plan read. Read the [manifest](design/manifest.md#comparison-states) separately. Check the table boundaries before processing lines 13–27 in memory.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$m = Get-Content -Encoding UTF8 -LiteralPath docs/design/manifest.md
+
+if ($m[6] -cne '## Comparison states' -or
+    $m[10] -cne '| ID | Supplied filename or Figma URL and node | Access/export outcome | Destination file | Dimensions and crop | SHA-256 | Usage permission/reference | Approval or remaining gap |' -or
+    $m[11] -cne '|---|---|---|---|---|---|---|---|' -or
+    $m[27] -cne '' -or $m[30] -cne '## Supplied artwork') {
+  throw 'Unexpected manifest comparison table boundaries'
+}
+
+$ids = 'C1','C2','M00','M01','M02','M03','M03b','M04',
+       'M05','M06','M07','M08','M09','M10','M11'
+
+foreach ($i in 0..14) {
+  $id = $ids[$i]
+  $c = $m[12 + $i].Split('|').ForEach({ $_.Trim() })
+
+  if ($c.Count -ne 10 -or $c[0] -cne '' -or $c[9] -cne '' -or
+      $c[1] -cne $id -or $c[3] -cne 'Copied') {
+    throw "Invalid row $id"
+  }
+
+  $src = [regex]::Match(
+    $c[2],
+    '^`docs/build-plan/design-frames/([A-Za-z0-9-]+\.png)`$'
+  )
+  if (!$src.Success) { throw "Invalid source $id" }
+
+  $file = $src.Groups[1].Value
+  if ($file -cnotlike "$id-*" -or
+      $c[4] -cne "[$file](reference/$file)") {
+    throw "Invalid filename or destination $id"
+  }
+
+  foreach ($dir in 'docs/build-plan/design-frames','docs/design/reference') {
+    $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath "$dir/$file").Hash
+    if ($c[6] -cne ('`{0}`' -f $sha)) {
+      throw "Digest mismatch $dir/$file"
+    }
+  }
+
+  "$id $file $sha"
+}
+```
+
+**Expected results.** Confirm the shell heading, router outlet, empty routes and scaffold styles. The first screens own the shared controls. M3g owns artwork and Poppins. Expect 23 unique pending [ledger cases](acceptance-ledger.md#u0--shared-presentation-and-visual-references), with 2 for M3a, 3 for M3e, 3 for M3g, 2 for M4e, 8 for M5c, 2 for M5d and 3 for M5e. Match all 15 IDs, filenames, destination links and both PNG digests per row. Expect an unchanged closing inventory and passing whitespace checks. Record command exits, actual paths, warnings including LF-to-CRLF notices, and discrepancies.
+
+**Scope and stops.** Only the coordinator edits `docs/build-progress.md` for approval and results. Preserve r1 and earlier attempts. No additions, deletions, production, ledger, dependency or lock changes, tests, builds, installations, downloads, generation, caches, exports, remote actions, staging, commits, pushes or deployment. Stop on changed inputs, extra paths, malformed rows, command changes, interruption or unexpected results. A retry or independent review needs its own proposal and approval.
+
+Keep all 23 local and deployed observations, M7e reconciliation, M9e comparisons, Figma child nodes, capture settings and scale, and missing full-screen and mobile references pending. Retain the M5e test consideration for a stored award that differs from the preview.
+
+### Approved U0.BUILD r1
+
+The developer approved **`APPROVE U0.BUILD r1`** for `restaurant_builder` only. The coordinator verified the opening baseline at `2026-12-22T13:42:27Z`. [U0.PLAN-REVIEW r2](#u0plan-review-r2) and [U0.TEST-REVIEW r1](#u0test-review-r1) passed. [U0.TEST r1](#u0test-r1) documented why this step has no standalone tests or expected behavioral failure.
+
+**Scope.** Use `propose-diff` and `restaurant-ui-contract` to verify the plan and reference handoff. Expect an empty production diff. Confirm the existing shell, empty routes and [first-screen assignments](design/U0-plan.md#ownership-and-paths) against the [roadmap](build-plan/README.md#delivery-sequence). M3a–b owns account controls and initial tokens, M3e owns discovery and M3g owns artwork, fonts and asset checks.
+
+Verify the 23 unique [ledger cases](acceptance-ledger.md#u0--shared-presentation-and-visual-references). Expect 2 for M3a, 3 for M3e, 3 for M3g, 2 for M4e, 8 for M5c, 2 for M5d and 3 for M5e. Match all 15 [manifest](design/manifest.md#comparison-states) IDs, paths and SHA-256 values to the supplied and copied PNGs, including M03b. Keep local and deployed observations pending. Retain the M5e stored-award test consideration and outstanding design evidence.
+
+**Baseline.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Only `docs/build-progress.md` had an unstaged edit. No staged or untracked paths.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `81EDDDF54D2A196428AD9F27A4758C1DB752CBE647E2CB2E58FCAEBF14B7CD19` |
+| `docs/design/U0-plan.md` | `166D06C0EA22E9042C185B27A27B6666A63D8F75E30C28B8FBACB789A364B56A` |
+| `docs/design/manifest.md` | `29F978E5165A382BD70D0CD0888FCA4A32BF9ABF1ABAF6AA3CAE0CDE55372859` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| 47 inputs excluding progress | `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F` |
+
+**Inventory.** Run at coordinator opening and handoff, builder handoff and close, and coordinator confirmation before recording results. Only the approval entry may change the opening progress hash before handoff. Keep the handoff hash through confirmation.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty rev-parse HEAD
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty status --short --branch --untracked-files=all
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff --name-status
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff --cached --name-status
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff --check
+
+$paths = [string[]]@(
+  'AGENTS.md','.codex/agents/restaurant-builder.toml',
+  '.agents/skills/propose-diff/SKILL.md','.agents/skills/restaurant-ui-contract/SKILL.md',
+  'docs/build-plan/README.md','docs/build-plan/experience.md',
+  'docs/build-plan/api-contract.md','docs/build-plan/acceptance.md',
+  'docs/acceptance-ledger.md','docs/design/U0-plan.md','docs/design/manifest.md',
+  'web/src/app/app.html','web/src/app/app.routes.ts','web/src/app/app.spec.ts',
+  'web/src/styles.scss','web/package.json','web/package-lock.json'
+)
+foreach ($dir in 'docs/build-plan/design-frames','docs/design/reference') {
+  $paths += Get-ChildItem -File "$dir/*.png" | ForEach-Object { "$dir/" + $_.Name }
+}
+[Array]::Sort($paths, [StringComparer]::Ordinal)
+$rows = foreach ($p in $paths) {
+  (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash + '  ' + $p
+}
+$rows
+$paths.Count
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+(Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-progress.md).Hash
+```
+
+**Builder inspection.** Run the following commands after verifying the handoff.
+
+```powershell
+git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty diff -- docs/build-progress.md
+Select-String -Encoding UTF8 -Path docs/build-progress.md -Pattern '^### (Approved )?U0\.(PLAN-REVIEW r2|TEST r1|TEST-REVIEW r1|BUILD r1)$' -Context 0,24
+Get-Content -Encoding UTF8 -LiteralPath docs/design/U0-plan.md,docs/design/manifest.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/README.md,docs/build-plan/experience.md
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/app.html,web/src/app/app.routes.ts,web/src/app/app.spec.ts,web/src/styles.scss
+Select-String -Encoding UTF8 -Path docs/acceptance-ledger.md -Pattern '^## U0','^\| `VISUAL-'
+```
+
+**Expected effects.** Only the coordinator edits `docs/build-progress.md` for approval and results. Preserve earlier attempts. Expect unchanged inputs, no added or deleted paths and a passing whitespace check. Record command exits, actual paths, warnings and any discrepancies. Exclude tests, builds, installations, downloads, generation, caches, exports, dependency or lock changes, remote actions, staging and commits. Stop on any changed input, extra path, unexpected result or interruption. A fix, retry or independent review requires a separate proposal and approval.
+
+### Approved U0.TEST-REVIEW r1
+
+The developer approved **`APPROVE U0.TEST-REVIEW r1`** for `restaurant_reviewer` only. [U0.PLAN-REVIEW r2](#u0plan-review-r2) passed and [U0.TEST r1](#u0test-r1) completed the assignment and reference checks. The coordinator verified the opening baseline at `2026-12-22T13:36:19Z`.
+
+**Independent review.** Use `propose-diff` and `restaurant-ui-proof`. Inspect the approved test scope, actual diff, untracked inventory and dependencies. Assess the omission of standalone tests under [experience section 8](build-plan/experience.md#8-develop-one-observable-ui-slice-at-a-time) against the shell and [U0 plan](design/U0-plan.md#ownership-and-paths). Check that the first feature using each control owns the behavioral tests and expected failures.
+
+Trace each of the 23 unique eight-column [ledger rows](acceptance-ledger.md#u0--shared-presentation-and-visual-references) to the plan, roadmap, acceptance fixtures and API contract. Check ownership, entry conditions, visible outcomes, procedures, required or absent requests and separate pending local and deployed fields. Check keyboard access, nested focus, context restoration, narrow layouts, loading, empty, retry and fallback behavior. Verify C1/C2 actions, review states, eligible selections, owner quantities, mutation effects and time boundaries. Flag procedures that could miss incorrect results or side effects.
+
+| Owner | Case IDs without `VISUAL-` | Count |
+|---|---|---:|
+| M3a | U0-HEADER, U0-DIALOG-FOCUS | 2 |
+| M3e | U0-LOADING, U0-EMPTY, U0-RETRY | 3 |
+| M3g | U0-HOME-ASSETS, U0-DEEP-ASSETS, U0-IMAGE-FALLBACK | 3 |
+| M4e | C1, C2 | 2 |
+| M5c | M00, M01, M02, M03b, M05, M06, M08, M11 | 8 |
+| M5d | M03, M04 | 2 |
+| M5e | M07, M09, M10 | 3 |
+
+Check the 15 unique crop IDs, paths and SHA-256 values against the [manifest](design/manifest.md#comparison-states) and ledger. Leave unverified Figma nodes, capture settings and scale, and missing full-screen and mobile references pending. M7e owns local reconciliation and M9e deployed comparison. Report findings in chat with IDs, paths, lines, reproduction steps, acceptance impact and responsible authors. Separate fixture, Lambda and deployed evidence.
+
+**Opening state.** `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Only `docs/build-progress.md` had an unstaged edit. No staged or untracked paths.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `72D88980F1D766D900264A39FBFC1A5B85EAEC66F437EAE98B59D73F638D6AF5` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| `docs/design/U0-plan.md` | `166D06C0EA22E9042C185B27A27B6666A63D8F75E30C28B8FBACB789A364B56A` |
+| `docs/design/manifest.md` | `29F978E5165A382BD70D0CD0888FCA4A32BF9ABF1ABAF6AA3CAE0CDE55372859` |
+| 29 U0.TEST inputs | `931C8CAA23CAE34D8CF1482521C161F127FEEFFBEE79736C633BB36187010855` |
+| 33 review inputs | `977F64180D700E5B4A5A568DAECDAB82AF4F24C8DDA65BCE539D7CDD956CD3D6` |
+
+**Commands.** Use the repository owner's Git context at coordinator opening and handoff, reviewer handoff and close, and coordinator confirmation before recording results. Only the approval entry may change the opening log hash before handoff. Preserve the handoff hash through confirmation.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch --untracked-files=all
+git diff --name-status
+git diff --cached --name-status
+git diff --check
+
+$ErrorActionPreference = 'Stop'
+$paths = [string[]]@(
+  'AGENTS.md',
+  '.codex/agents/restaurant-tests.toml',
+  '.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-ui-contract/SKILL.md',
+  'docs/build-plan/README.md',
+  'docs/build-plan/experience.md',
+  'docs/build-plan/api-contract.md',
+  'docs/build-plan/acceptance.md',
+  'docs/acceptance-ledger.md',
+  'docs/design/U0-plan.md',
+  'docs/design/manifest.md',
+  'web/src/app/app.html',
+  'web/src/app/app.routes.ts',
+  'web/src/app/app.spec.ts'
+)
+$paths += Get-ChildItem -File docs/design/reference/*.png |
+  ForEach-Object { 'docs/design/reference/' + $_.Name }
+
+foreach ($n in 29,33) {
+  if ($n -eq 33) {
+    $paths += '.codex/agents/restaurant-reviewer.toml',
+      '.agents/skills/restaurant-ui-proof/SKILL.md',
+      'web/package.json','web/package-lock.json'
+  }
+  [Array]::Sort($paths, [StringComparer]::Ordinal)
+  $rows = foreach ($p in $paths) {
+    (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash + '  ' + $p
+  }
+  if ($n -eq 33) { $rows }
+  $paths.Count
+  [BitConverter]::ToString(
+    [Security.Cryptography.SHA256]::Create().ComputeHash(
+      [Text.Encoding]::UTF8.GetBytes($rows -join "`n")
+    )
+  ).Replace('-','')
+}
+(Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-progress.md).Hash
+```
+
+Use these reads for the review.
+
+```powershell
+git diff -- docs/build-progress.md
+Select-String -Encoding UTF8 -Path docs/build-progress.md -Pattern '^### (Approved )?U0\.(PLAN-REVIEW r2|TEST r1)$' -Context 0,20
+Get-Content -Encoding UTF8 -LiteralPath docs/design/U0-plan.md,docs/design/manifest.md
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/app.html,web/src/app/app.routes.ts,web/src/app/app.spec.ts
+Select-String -Encoding UTF8 -Path docs/acceptance-ledger.md -Pattern '^## U0','^\| `VISUAL-'
+Select-String -Encoding UTF8 -Path docs/design/manifest.md -Pattern '^\| (C[12]|M[01][0-9]b?) \|'
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/README.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/experience.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/acceptance.md
+Get-Content -Encoding UTF8 -LiteralPath docs/build-plan/api-contract.md
+```
+
+**Expected results and progress edits.** Expect successful commands, clean whitespace, unchanged inputs and locks, a justified omission, 23 traceable assignments and 15 matching files. All 23 local and deployed observations stay pending. The reviewer changes no files. No tests, builds, caches, generation, installs, downloads, exports, remote actions, commits, pushes or deployments.
+
+The coordinator edits only `docs/build-progress.md` in two `apply_patch` writes. Record the active attempt and approval after opening verification. After the review, complete the row, record UTC times, inventories, hashes, commands, exits, warnings, omission finding, assignments, crops, test totals, actual changed paths and discrepancies. Update Current handoff and Open work with the outcome, pending observations and next separately proposed action. Preserve prior attempts and the existing edit. Stop on changed inputs, extra paths, changed scope or commands, unexpected results or interruption. Corrections, retries and later steps need separate proposals and approval.
+
+### Approved U0.TEST r1
+
+The developer approved **`APPROVE U0.TEST r1`** for `restaurant_tests` only. The coordinator verified the opening baseline at `2026-12-22T13:28:26Z`. The developer will request the next step personally. Do not dispatch `restaurant_reviewer`.
+
+**Prerequisite and scope.** [U0.PLAN-REVIEW r2](#u0plan-review-r2) passed. Use `propose-diff` and `restaurant-ui-contract` to check the [23 case assignments](acceptance-ledger.md#u0--shared-presentation-and-visual-references) and [15 reference crops](design/manifest.md#comparison-states). The [plan](design/U0-plan.md#ownership-and-paths) assigns each control to its first screen. [Experience section 8](build-plan/experience.md#8-develop-one-observable-ui-slice-at-a-time) permits omitting authored tests for plan-only work. The shell has a heading, a router outlet and no routes. A missing import or screen cannot demonstrate a behavioral failure. Leave browser specs and their expected failures with the owning features.
+
+Check each unique eight-column row for its owner, entry conditions, expected behavior, procedure and two pending result fields.
+
+| Owner | Case IDs without `VISUAL-` | Count |
+|---|---|---:|
+| M3a | U0-HEADER, U0-DIALOG-FOCUS | 2 |
+| M3e | U0-LOADING, U0-EMPTY, U0-RETRY | 3 |
+| M3g | U0-HOME-ASSETS, U0-DEEP-ASSETS, U0-IMAGE-FALLBACK | 3 |
+| M4e | C1, C2 | 2 |
+| M5c | M00, M01, M02, M03b, M05, M06, M08, M11 | 8 |
+| M5d | M03, M04 | 2 |
+| M5e | M07, M09, M10 | 3 |
+
+Compare the 15 crop IDs, paths and SHA-256 values with the manifest. Retain the Figma, scale, full-screen and mobile evidence gaps. Keep local reconciliation at M7e and deployed comparison at M9e. Identify any discrepancy by case and path.
+
+**Opening state.** Clean `main...origin/main` at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. No staged, unstaged or untracked paths.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `36B8F400248E83F4AAD4A4369079726781EB96946929C7794B3F6CEB59A2DD5B` |
+| `docs/design/U0-plan.md` | `166D06C0EA22E9042C185B27A27B6666A63D8F75E30C28B8FBACB789A364B56A` |
+| `docs/design/manifest.md` | `29F978E5165A382BD70D0CD0888FCA4A32BF9ABF1ABAF6AA3CAE0CDE55372859` |
+| `docs/acceptance-ledger.md` | `43413D69F6DF545B1F5DA6B8828ED73FCEB631641169928FEBEB1B86856B5BDF` |
+| 29 inputs excluding this log | `931C8CAA23CAE34D8CF1482521C161F127FEEFFBEE79736C633BB36187010855` |
+
+**Commands.** Use the repository owner's Git context at opening, handoff and close. Only the coordinator's approval entry may change before handoff. Preserve the handoff log hash through agent close.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch --untracked-files=all
+git diff --name-status
+git diff --cached --name-status
+git diff --check
+
+$paths = [string[]]@(
+  'AGENTS.md',
+  '.codex/agents/restaurant-tests.toml',
+  '.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-ui-contract/SKILL.md',
+  'docs/build-plan/README.md',
+  'docs/build-plan/experience.md',
+  'docs/build-plan/api-contract.md',
+  'docs/build-plan/acceptance.md',
+  'docs/acceptance-ledger.md',
+  'docs/design/U0-plan.md',
+  'docs/design/manifest.md',
+  'web/src/app/app.html',
+  'web/src/app/app.routes.ts',
+  'web/src/app/app.spec.ts'
+)
+$paths += Get-ChildItem -File docs/design/reference/*.png |
+  ForEach-Object { 'docs/design/reference/' + $_.Name }
+
+[Array]::Sort($paths, [StringComparer]::Ordinal)
+$rows = foreach ($p in $paths) {
+  (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash + '  ' + $p
+}
+$rows
+$paths.Count
+[BitConverter]::ToString(
+  [Security.Cryptography.SHA256]::Create().ComputeHash(
+    [Text.Encoding]::UTF8.GetBytes($rows -join "`n")
+  )
+).Replace('-','')
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-progress.md
+```
+
+Inspect the assignments and reference inputs with these commands.
+
+```powershell
+Select-String -Encoding UTF8 -Path docs/acceptance-ledger.md -Pattern '^\| `VISUAL-'
+Select-String -Encoding UTF8 -Path docs/design/manifest.md -Pattern '^\| (C[12]|M[01][0-9]b?) \|'
+Get-Content -Encoding UTF8 -LiteralPath docs/design/U0-plan.md,web/src/app/app.html,web/src/app/app.routes.ts,web/src/app/app.spec.ts
+```
+
+**Expected results and progress edits.** Expect successful commands, matching hashes and assignments, a clean whitespace check and an empty agent diff. Keep all 23 observations pending. No tests, builds, exports, installs, downloads, generation, caches or remote operations. No changes to the ledger, product, fixtures, configuration, dependencies or locks. Stop on a changed input, extra path, changed scope, unexpected result or interruption.
+
+The coordinator edits only `docs/build-progress.md` with two `apply_patch` writes. First add the active attempt and this approved proposal after baseline verification. After the agent returns, complete that row, record UTC times, command results, warnings, hashes, case and crop counts, the test omission, actual paths and any discrepancies under Check results. Update Current handoff and Open work with the outcome, pending observations and separately proposed next step. Preserve earlier attempts.
 
 ### Approved U0.PLAN-REVIEW r2
 
@@ -10607,6 +11173,170 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3a.PLAN-REVIEW r1
+
+**Passed with no blocking findings.** `restaurant_reviewer` completed the [approved review](#approved-m3aplan-review-r1) under [REVIEW-01](#review-01). No planner corrections are required. The [ledger](acceptance-ledger.md#m3a--account-session) contains all 65 IDs in the approved order across nine groups. Each row has eight populated columns. The reviewer found no duplicates, missing IDs or changes to earlier evidence.
+
+| Group | Definitions | Local pending / inapplicable | Deployed pending / inapplicable |
+|---|---:|---:|---:|
+| API registration, sign-in and current user | 10 + 5 + 6 | 21 / 0 | 14 / 7 |
+| U1 signup, login, navigation, guards and HTTP | 5 + 9 + 11 + 9 + 8 | 42 / 0 | 39 / 3 |
+| `ACCT-STAGE-ME-401` and `ACCT-STAGE-IDENTITY` | 2 | 0 / 2 | 2 / 0 |
+| **Total** | **65** | **63 / 2** | **55 / 10** |
+
+- [Plan lines 16–56](plans/M3a.md#fixtures-and-observations) and [ledger lines 769–794](acceptance-ledger.md#registration-through-the-api) cover `POST /register`, `POST /signin` and `GET /me`, validation boundaries, claims, roles, provider call order, partial writes and failure effects. The existing runtime bindings and `ListUsers` permission support the planned lookup.
+- [Plan lines 58–96](plans/M3a.md#u1-browser-behavior) and [ledger lines 800–856](acceptance-ledger.md#u1-registration-and-sign-in) cover session state, role destinations, direct guards, credential separation, recovery, keyboard access and narrow layouts. Ledger lines 737–738 retain `VISUAL-U0-HEADER` and `VISUAL-U0-DIALOG-FOCUS`.
+- [Plan lines 98–144](plans/M3a.md#intended-changes-for-later-approvals) and [ledger lines 862–863](acceptance-ledger.md#live-account-evidence) separate test, implementation and live evidence. Inspection of the dispatcher and empty Angular routes supports the expected initial registration 500 and absent login overlay. Both observations await test execution.
+
+| Check on 2026-12-22 | UTC | Result |
+|---|---|---|
+| Coordinator opening and handoff inventories | 14:16:31 and 14:17:02 | Exit 0. Opening baseline matched. Only the approved log entry changed at handoff. |
+| Reviewer handoff and documentation checks | 14:17:17 and 14:17:24–25 | Exit 0. No whitespace defects. Git issued LF-to-CRLF notices for the ledger and progress log. |
+| Reviewer input scan and section reads | 14:17:30–44 and through 14:18:50 | Exit 0. All nine groups reconciled. |
+| Reviewer closing inventory | 14:19:09–10 | Exit 0. Empty incremental reviewer diff. |
+| Coordinator confirmation before results | 14:19:26 | Exit 0. Inventory and hashes matched handoff. |
+
+HEAD remained `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. The 44-input digest, reviewer definition, UI proof skill, plan and ledger hashes matched the proposal. The progress SHA-256 from handoff through confirmation was `8324115AD7E6CAC36B781DD9F0683701EF01D3537BB074E3F926C86D71FB4450`. Git still listed unstaged edits to the ledger and progress log, the untracked plan and no staged paths.
+
+Only the coordinator edited `docs/build-progress.md` for approval and results. No tests, builds, downloads, generation, exports or remote actions ran. The developer owns the live lockout signal for `ACCT-U1-LOGIN-LOCKOUT`. Account visual evidence remains pending for M9e. On developer request, `restaurant_tests` can propose M3a.TEST r1 separately.
+
+### M3a.PLAN r1
+
+**Passed the documentation checks.** `restaurant_planner` added [docs/plans/M3a.md](plans/M3a.md) and appended [65 definitions](acceptance-ledger.md#m3a--account-session) to `docs/acceptance-ledger.md`. The coordinator alone edited `docs/build-progress.md` for approval and results. The three paths matched the [approved scope](#approved-m3aplan-r1).
+
+The nine groups contain 21 API handler cases, 42 U1 browser cases and two deployed cases. All 65 IDs matched the proposal. Each row has eight columns. There were zero malformed rows and zero duplicate IDs. Local observations are pending for 63 cases and inapplicable for the two live cases. Deployed observations are pending for 55 cases and inapplicable for ten. The plan reuses `VISUAL-U0-HEADER` and `VISUAL-U0-DIALOG-FOCUS` without creating duplicate definitions.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening inventory | 14:06:44 | Exit 0. HEAD, path inventory and opening hashes matched. |
+| Coordinator handoff inventory | 14:07:34–14:07:35 | Exit 0. Only the approved progress entry changed. |
+| Planner handoff inventory | 14:07:53–14:07:54 | Exit 0. Handoff matched. |
+| Plan and ledger patches | 14:09:05 and 14:10:47 | Both applied. |
+| Planner Git diff commands | 14:10:55–14:10:57 | All four exited 0. No whitespace findings or staged changes. |
+| Plan read, hash, trailing whitespace and ledger checks | 14:11:03–14:11:06 | Exits 0. The expected count was 65 and the observed count was 65. |
+| Planner case, link and evidence inspection | Through 14:11:11 | All nine groups matched. |
+| Planner closing inventory | 14:11:14–14:11:15 | Exit 0. The two tracked edits and the untracked plan matched the proposal. |
+| Coordinator confirmation before results | 14:11:31 and 14:11:37–14:11:38 | Inventory and documentation checks exited 0. Paths, hashes and case totals matched. |
+
+Branch `main...origin/main` remained at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Git issued LF-to-CRLF notices for the ledger and progress log. Nothing was staged.
+
+| Input | SHA-256 at confirmation before the results entry |
+|---|---|
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` from handoff through confirmation | `E08C93C9D0B132C2E72FBFAD091E9A393BC0042441187584E1C6AAFC1EEDC070` |
+| 44 unchanged inputs | `43855D6788411C6E21A6D0141C2D95BAEBFDD9929FCFF2BF8DCEE5F649C804AA` |
+
+The planner reported no discrepancies or interruptions. No product tests, builds, downloads, generation, asset exports or remote actions ran. The live lockout signal and account visual evidence remain open. No reviewer was contacted. The developer will request M3a.PLAN-REVIEW r1 personally.
+
+### U0.REVIEW r1
+
+**Passed with no blocking findings.** Under [REVIEW-01](#review-01), `restaurant_reviewer` independently confirmed the [U0.BUILD r2](#u0build-r2) documentation and reference handoff. The [roadmap](build-plan/README.md#delivery-sequence), [UI sequence](build-plan/experience.md#8-develop-one-observable-ui-slice-at-a-time) and [ownership table](design/U0-plan.md#ownership-and-paths) support omitting standalone implementation and behavioral tests. The shell retained its heading, router outlet, empty routes, existing spec and scaffold styles. The first screens own controls and feature tests. M3g owns artwork, Poppins and asset checks.
+
+All 23 unique eight-column [ledger cases](acceptance-ledger.md#u0--shared-presentation-and-visual-references) at lines 737–759 matched their procedures and owners. M3a owns 2, M3e 3, M3g 3, M4e 2, M5c 8, M5d 2 and M5e 3. Every local and deployed observation remains pending. All 15 [manifest rows](design/manifest.md#comparison-states) at lines 13–27, including M03b, matched the ledger links, filenames, destinations, SHA-256 values and native dimensions of the 30 PNGs. C1 is 640 × 1013, C2 is 654 × 1013, M00 is 1200 × 750 and the remaining 12 crops are 800 × 768.
+
+The written procedures cover keyboard and nested focus restoration, narrow screens, retries with preserved context, independent loading and termination of image fallbacks. They distinguish C1 submission from C2 persistence, zero requests on Keep or Wait from one confirmed mutation, and the $63 eligible total from the $25 draft. M10 yields eight merged salads, a $136.00 subtotal and $122.40 due. The bonus cutoffs and local and deployed clock procedures match the acceptance cases.
+
+**M5e test consideration.** For `VISUAL-M10` at ledger line 758 the preview and saved reward both give 10%. A test using this fixture alone could pass when the UI reads the preview. At M5e, `restaurant_tests` should vary the preview independently as in `docs/build-plan/acceptance.md` line 188 and verify the saved award on reopen per `docs/design/U0-plan.md` lines 88 and 117.
+
+| Check on 2026-12-22 | UTC | Result |
+|---|---|---|
+| Coordinator opening inventory | 13:55:09–13:55:13 | All exits 0 |
+| Coordinator handoff inventory | 13:55:44–13:55:48 | All exits 0 |
+| Reviewer handoff inventory | 13:56:05–13:56:08 | All exits 0 |
+| Reviewer progress diff and first `Select-String` | 13:56:18–13:56:28 | Both exits 0 |
+| Five `Get-Content` reads, ledger `Select-String` and PNG dimensions | 13:56:33–13:56:44 | All exits 0 |
+| Independent evidence comparison | Through 13:57:03 | Matched |
+| Reviewer closing inventory | 13:57:06–13:57:09 | All exits 0 |
+| Coordinator confirmation before results | 13:57:28–13:57:31 | All exits 0 |
+
+All five Git commands and the [extended PowerShell inventory](#approved-u0review-r1) passed at each inventory. Branch `main...origin/main` remained at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. Whitespace checks passed with LF-to-CRLF notices for this log only. The 47-input SHA-256 stayed `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F` and the 49-input SHA-256 stayed `F84ED41594E342BE8B408054EE1DF76AF43382D0083C02D513E6757E93147780`. The progress SHA-256 from handoff through coordinator confirmation was `D148D91D7C855BE3ABBBC866CB44BFCAC0A0AF35173AACD5EE755674800CC9F0`.
+
+The reviewer changed zero paths and reported no discrepancies or interruptions. Only the coordinator edited `docs/build-progress.md` for approval and results. Nothing was staged or untracked. Source, dependencies, lock and ledger stayed unchanged. Zero browser fixture tests, zero Lambda tests and zero deployed checks ran. No builds, installations, downloads, generation, caches, exports or remote actions occurred. M7e reconciliation and M9e rendered comparisons remain pending. Figma child nodes, capture settings and scale, and additional full-screen and mobile references remain unverified.
+
+### U0.BUILD r2
+
+**Passed.** `restaurant_builder` read the [manifest comparison table](design/manifest.md#comparison-states) separately from the plan. Lines 13–27 contained the expected 15 IDs, including M03b. All source filenames and destination links matched. The SHA-256 values of the 15 supplied PNGs and their 15 reference copies matched the corresponding manifest entries. This completes the comparison and closing inventory left open by [r1](#u0build-r1).
+
+The shell retained the restaurant heading, router outlet, empty route list and scaffold styles. The [first screens](design/U0-plan.md#ownership-and-paths) own shared controls. M3g owns artwork and Poppins. All 23 unique [ledger cases](acceptance-ledger.md#u0--shared-presentation-and-visual-references) at lines 737–759 matched their expected assignments. M3a owns 2, M3e 3, M3g 3, M4e 2, M5c 8, M5d 2 and M5e 3.
+
+| Check on 2026-12-22 | UTC | Exit |
+|---|---|---|
+| Coordinator opening inventory | 13:48:18–13:48:21 | All 0 |
+| Coordinator handoff inventory | 13:48:55–13:48:59 | All 0 |
+| Builder handoff inventory | 13:49:17–13:49:21 | All 0 |
+| Builder progress diff, two `Select-String` and three `Get-Content` commands | 13:49:30–13:49:39 | All 0 |
+| Separate manifest comparison | 13:49:49–13:49:50 | 0 |
+| Builder closing inventory | 13:49:52–13:49:55 | All 0 |
+| Coordinator confirmation before results | 13:50:08–13:50:11 | All 0 |
+
+All five [Git commands and the PowerShell hash block](#approved-u0build-r1) passed at each inventory. Branch `main...origin/main` stayed at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. The 47-input SHA-256 remained `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F`. The progress SHA-256 from handoff through coordinator confirmation was `73E1EA0E9F3587200FEBE906FE734449D05A6815F3036F1E0518B501B0219562`. Whitespace checks passed. Git issued LF-to-CRLF notices for this log only.
+
+The builder changed zero files and reported no discrepancies or interruptions. The coordinator edited only `docs/build-progress.md` for approval and results. Nothing was staged or untracked. No tests, builds, installations, downloads, generation, exports or remote actions ran. All 23 local and deployed observations remain pending. M7e owns local reconciliation and M9e owns deployed comparisons. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. Keep the [M5e stored-award check](#u0test-review-r1) open. No independent review started.
+
+### U0.BUILD r1
+
+**Stopped during the reference comparison.** `restaurant_builder` confirmed the shell heading and router outlet, empty route list and scaffold comment in the global styles. The [ledger](acceptance-ledger.md#u0--shared-presentation-and-visual-references) showed all 23 pending cases with the expected assignments. M3a owns 2, M3e 3, M3g 3, M4e 2, M5c 8, M5d 2 and M5e 3.
+
+After the six inspection commands exited 0, the builder selected rows from both the [plan](design/U0-plan.md) and the [manifest](design/manifest.md#comparison-states) in the captured output. A row lacked the expected destination link. The comparison raised `TypeError: Cannot read properties of undefined (reading 'split')`. The builder stopped immediately. The full comparison of 15 crop IDs, paths and SHA-256 values and the builder's closing inventory remain pending. The error leaves the comparison inconclusive. The coordinator's inventory below records the workspace state only.
+
+| Check on 2026-12-22 | UTC |
+|---|---|
+| Coordinator opening inventory | 13:42:24–13:42:27 |
+| Coordinator handoff inventory | 13:42:58–13:43:09 |
+| Builder handoff verification | 13:43:26–13:43:30 |
+| Builder inspection commands | Through 13:43:53 |
+| Builder closing inventory | Skipped after the comparison error |
+| Coordinator confirmation before recording results | 13:44:13–13:44:16 |
+
+All five [Git inventory commands](#approved-u0build-r1) and the PowerShell SHA-256 block exited 0 at each completed inventory. The builder's progress diff, two `Select-String` reads and three `Get-Content` reads exited 0. Whitespace checks passed. Git issued LF-to-CRLF notices for this log only. Branch `main...origin/main` stayed at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. The 47-input SHA-256 remained `233065D68594BE200411BF931224DD116F9B200042028FD78620370FBC00489F`. The progress SHA-256 from handoff through coordinator confirmation was `6FB37094F28DDF576FB0C80E17118AE7EAE24B3C007B284EF222C8E03E34905C`.
+
+The builder changed zero files. The coordinator edited only `docs/build-progress.md` for approval and results. Nothing was staged or untracked. No tests, builds, installations, downloads, generation, exports or remote actions ran. All 23 local and deployed observations remain pending. M7e owns local reconciliation and M9e owns deployed comparison. Figma child nodes, capture settings and scale, and additional full-screen and mobile references remain unverified. No retry or review started.
+
+### U0.TEST-REVIEW r1
+
+**Passed with no blocking findings.** `restaurant_reviewer` confirmed that [experience section 8](build-plan/experience.md#8-develop-one-observable-ui-slice-at-a-time), the [roadmap](build-plan/README.md#delivery-sequence) and the [approved plan](design/U0-plan.md#ownership-and-paths) justify omitting standalone tests. The app has a heading, a router outlet and no routes. The existing spec checks that shell. Each control's first feature owns its behavioral tests and expected failure evidence. There is no U0 behavioral failure result.
+
+All 23 unique eight-column [ledger rows](acceptance-ledger.md#u0--shared-presentation-and-visual-references) at lines 737–759 matched the [approved assignments](#approved-u0test-review-r1) and procedures. M3a owns 2, M3e 3, M3g 3, M4e 2, M5c 8, M5d 2 and M5e 3. All 15 crop IDs, reference paths and SHA-256 values matched the [manifest](design/manifest.md#comparison-states) at lines 13–27 and their ledger links, including M03b.
+
+The written procedures cover role navigation, nested focus and restoration, narrow screens, independent loading, retry with retained filters and image fallback termination. C1 submits once. C2 persists edits without submitting. Keep and Wait for guests issue no request. Confirmed removal and confirmed partial submission each send one mutation. The $63 eligible total excludes the $25 draft. M10 combines eight salads, one bowl and one platter for $136.00. The $13.60 reward leaves $122.40. M11 permits submission after a missed reward.
+
+**M5e test consideration.** The standard M10 fixture can show 10% for both the live preview and the stored award. That observation alone cannot distinguish the source. When authoring M5e tests, `restaurant_tests` should exercise a differing preview and saved reward as illustrated in [acceptance.md](build-plan/acceptance.md) line 188. Verify that the result uses the stored award as required by [the plan](design/U0-plan.md) lines 88 and 117 and [VISUAL-M10](acceptance-ledger.md#u0--shared-presentation-and-visual-references) at line 758.
+
+| Check on 2026-12-22 | UTC |
+|---|---|
+| Coordinator opening inventory | 13:36:17–13:36:19 |
+| Coordinator handoff inventory | 13:36:57–13:36:59 |
+| Reviewer handoff verification | 13:37:14–13:37:16 |
+| Independent inspection | Through 13:37:49 |
+| Reviewer closing inventory | 13:37:52–13:37:54 |
+| Coordinator confirmation before recording results | 13:38:11–13:38:14 |
+
+All five [Git inventory commands](#approved-u0test-review-r1) and the PowerShell SHA-256 block exited 0 at each inventory. The reviewer's progress diff, three `Select-String` reads and six `Get-Content` reads exited 0. The coordinator's progress diff and plan, manifest and roadmap reads also exited 0. Whitespace checks passed. Git issued LF-to-CRLF notices for this log only.
+
+Branch `main...origin/main` stayed at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. The 29-input SHA-256 remained `931C8CAA23CAE34D8CF1482521C161F127FEEFFBEE79736C633BB36187010855` and the 33-input SHA-256 remained `977F64180D700E5B4A5A568DAECDAB82AF4F24C8DDA65BCE539D7CDD956CD3D6`. The progress SHA-256 from handoff through coordinator confirmation was `C8281EA4AF9C6B72E046512CB378201658A14121392219187A5919E571F741C0`.
+
+The reviewer changed zero files and reported no discrepancies or interruptions. The coordinator edited only `docs/build-progress.md` for approval and results. Nothing was staged or untracked. Source, dependencies and locks stayed unchanged. Zero browser or Lambda tests ran. There were no builds, caches created, generated files, installs, downloads, exports, remote actions or deployed checks. All 23 local and deployed observations remain pending. M7e owns local reconciliation and M9e deployed comparison. Figma child nodes, capture settings and scale, and additional full-screen and mobile references remain unverified. No subsequent step has started.
+
+### U0.TEST r1
+
+**Assignment and reference checks passed.** `restaurant_tests` verified all 23 unique eight-column [ledger rows](acceptance-ledger.md#u0--shared-presentation-and-visual-references) at lines 737–759 against the [plan](design/U0-plan.md). The owners, entry conditions, expected behavior and procedures matched the [approved assignments](#approved-u0test-r1). M3a owns 2 cases, M3e 3, M3g 3, M4e 2, M5c 8, M5d 2 and M5e 3. All 15 crop IDs, paths and SHA-256 values matched the [manifest](design/manifest.md#comparison-states) at lines 13–27.
+
+The app has a heading, a router outlet and an empty route list. The [approved plan](design/U0-plan.md#ownership-and-paths) places each shared control and its behavioral tests with the first screen that uses it. The agent authored and ran zero standalone tests. There is no behavioral failure result. All 23 local and deployed observations remain pending. M7e owns local reconciliation and M9e owns deployed comparisons. Figma child nodes, capture settings and scale, and additional full-screen and mobile references remain unverified.
+
+| Check on 2026-12-22 | UTC |
+|---|---|
+| Coordinator opening inventory | 13:28:24–13:28:26 |
+| Coordinator handoff inventory | 13:29:09–13:29:12 |
+| Agent handoff verification | 13:29:22–13:29:36 |
+| Assignment and reference checks | Through 13:29:54 |
+| Agent closing inventory | 13:29:55–13:30:00 |
+| Coordinator confirmation before recording results | 13:30:13–13:30:16 |
+
+All five [Git commands](#approved-u0test-r1) and the PowerShell hash checks exited 0 at each inventory. Both `Select-String` reads and `Get-Content` exited 0. Whitespace checks passed. Git issued LF-to-CRLF notices for this log only. Branch `main...origin/main` stayed at `b4b1c42a68cd8109b1cf8f303bb8f051e1733f8e`. The 29-input SHA-256 stayed `931C8CAA23CAE34D8CF1482521C161F127FEEFFBEE79736C633BB36187010855`. The progress SHA-256 from handoff through coordinator confirmation was `938F4E5461F29D0C1B8048DB48756DDA74FE327AC8BE9FB43A69975C32D592D7`.
+
+The agent changed zero files and reported no discrepancies or interruptions. The coordinator edited only `docs/build-progress.md` for approval and results. Nothing was staged or untracked. No builds, downloads, generation, exports or remote actions ran. The developer will request U0.TEST-REVIEW r1 personally. The coordinator did not contact `restaurant_reviewer`.
+
 ### U0.PLAN-REVIEW r2
 
 **Passed.** Under [REVIEW-01](#review-01), `restaurant_reviewer` verified both [r1 clock corrections](#u0plan-review-r1) and found no directly introduced regressions. Each [approved replacement](#approved-u0plan-r2) appeared exactly once in [the plan](design/U0-plan.md#comparison-procedures) at lines 100, 117 and 148. Reversing all three in memory restored the r1 SHA-256 `A185C980949F58FCE974838ED1668235668BDCA30FF6F2A8892A9C9D43367A9D`.
@@ -15439,7 +16169,9 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| U0 / TEST | [U0.PLAN-REVIEW r2](#u0plan-review-r2) passed. U0.TEST has not started. | All 23 browser observations remain pending. | The developer will request the U0.TEST proposal from `restaurant_tests` personally. Execution requires separate approval. |
+| M3a / PLAN-REVIEW | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed with no blocking findings. | All 63 applicable local and 55 applicable deployed observations remain pending. | On developer request, `restaurant_tests` can propose M3a.TEST r1. No test agent was contacted. |
+| M3a / U1 | Which response identifies a live lockout separately from incorrect credentials? Account visual references remain unavailable. | A fixture can show the five-minute retry time. Live recognition and visual comparisons remain pending. | The developer owns the lockout signal. Retain the written [U1 behavior](plans/M3a.md#u1-browser-behavior) and track visual evidence with U0 and M9e. |
+| U0 / REVIEW | [U0.REVIEW r1](#u0review-r1) passed. The standard M10 fixture alone cannot distinguish a saved reward from an identical preview. | All 23 local and deployed observations remain pending, including M7e reconciliation and M9e comparisons. | At M5e, `restaurant_tests` should check the stored award with a different preview. |
 | U0 / design evidence | [U0.PLAN r1](#u0plan-r1) records 15 supplied crops. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. | Visual comparison remains pending for uncovered screens and viewports. | The planner records new evidence under separate approval. M3g owns asset and font installation. M7e and M9e own local reconciliation and deployed comparisons. |
 | M2c / REVIEW | [REVIEW r2](#m2creview-r2) passed all local checks and resolved the [r1](#m2creview-r1) extraction issue. The [r6](#m2cbuild-r6) and [r4](#m2cbuild-r4) restore outcomes and [r3 sender lock writer](#m2cbuild-r3) remain unknown. Historical review r11 has no recorded outcome. | Effective permissions, live AWS and browser evidence, redrive, delivery, M7b and M7d cross-year checks and M7e feature successes remain separate. | [M2d.PLAN r1](#m2dplan-r1) passed. Keep the outstanding evidence with its owning slices. |
 | M2d / REVIEW | [REVIEW r3](#m2dreview-r3) passed the independent local review. The [BUILD r6](#m2dbuild-r6) outcome remains unknown. | D8, D9 and 37 deployed observations remain open. Local checks do not establish live access, delivery or redrive. | Keep these observations with their M8 and M9 owners. On developer request, the coordinator can propose [UI-BOOT r1](build-plan/experience.md#7-configure-the-agents-and-skills) before M3a. Require separate approval. |
