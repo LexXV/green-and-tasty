@@ -176,6 +176,25 @@
   The developer will request M3a.PLAN-REVIEW r1 personally. No reviewer was contacted.
 - [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed with no blocking findings. The reviewer confirmed all 65 definitions and preserved earlier evidence. All applicable product observations remain pending.
   On developer request, `restaurant_tests` can propose M3a.TEST r1. No test agent was contacted.
+- [M3a.TEST r1](#m3atest-r1) stopped when the coordinator interrupted the stalled elevated test request. The ten test files contain all 65 expected IDs. The xUnit outcome is unknown and the browser block was unreached.
+  Preserve the test files. On developer request, `restaurant_tests` can propose M3a.TEST r2 for recovery and focused verification.
+- [M3a.TEST r2](#m3atest-r2) observed the expected HTTP 500 instead of 400 for mismatched registration. The coordinator interrupted the browser request after 60 seconds without launch evidence or a result.
+  Preserve the tests and service evidence. On developer request, `restaurant_tests` can propose M3a.TEST r3 for the outstanding browser check.
+- [M3a.TEST r3](#m3atest-r3) stopped during the check for outstanding r2 browser work. Chrome start times were unreadable. The coordinator interrupted the agent after 60 seconds without launch evidence or a result for the read-only process query.
+  Preserve the ten files and r2 service evidence. On developer request, `restaurant_tests` can propose M3a.TEST r4 to resolve the outstanding process check before any new browser run.
+- [M3a.TEST r4](#m3atest-r4) stopped after 120 seconds without launch evidence or a result for the combined process and browser request. The coordinator interrupted the agent. The process check, both TypeScript checks and the login assertion remain unverified.
+  Preserve the ten test files and [r2 registration failure](#m3atest-r2). On developer request, `restaurant_tests` can propose M3a.TEST r5 to resolve possible outstanding r2 and r4 work before a fresh browser run.
+- [M3a.TEST r5](#m3atest-r5) stopped at the separate read-only process request. The coordinator interrupted the agent after 120 seconds without launch evidence or a result. The browser request was never reached.
+  Preserve the ten test files and [r2 registration failure](#m3atest-r2). On developer request, `restaurant_tests` can propose M3a.TEST r6 to establish whether r2 or r4 browser work is still active before a fresh run.
+- The developer rejected M3a.TEST r6, ended the recovery investigation and ran the r7 browser checks in an isolated workspace.
+- [M3a.VERIFY r1](#m3averify-r1) passed. The independent reviewer confirmed that the r7 transcript matches both TypeScript checks and the expected missing Sign In overlay failure on direct `/login`.
+  Preserve the [r2 registration failure](#m3atest-r2), ten [r1 files](#m3atest-r1) and earlier unknown outcomes. On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r1 before BUILD.
+- [M3a.TEST-REVIEW r1](#m3atest-review-r1) found eight blocking issues in the tests. The reviewer inspected all ten files and skipped the conditional ID comparison under [REVIEW-01](#review-01). The r2 and verified r7 failures stand.
+  On developer request, `restaurant_tests` can propose M3a.TEST r8 for these corrections. Independent acceptance of the corrected tests and separate developer approval are required before BUILD.
+- [M3a.TEST r8](#m3atest-r8) edited seven test files for all eight findings. Compilation, the 65-ID comparison and whitespace checks passed. The r2 and verified r7 failures stand.
+  On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r2 for an independent recheck under [REVIEW-01](#review-01). BUILD remains blocked.
+- [M3a.TEST-REVIEW r2](#m3atest-review-r2) resolved findings 1, 2, 3, 5 and 8 by inspection. Findings 4, 6 and 7 still block BUILD.
+  On developer request, `restaurant_tests` can propose M3a.TEST r9 for field errors and pending announcements, dialog visibility and stale identity. Corrections, independent recheck and BUILD each require separate approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -365,6 +384,656 @@
 | U0 / U0.REVIEW / r1 | restaurant_reviewer / 2026-12-22T13:55:13Z / APPROVE U0.REVIEW r1 | passed | [U0.BUILD r2](#u0build-r2) | [Proposal](#approved-u0review-r1) | [Independent review passed](#u0review-r1). Only the coordinator edited this log. |
 | M3a / M3a.PLAN / r1 | restaurant_planner / 2026-12-22T14:06:44Z / APPROVE M3a.PLAN r1 | passed | M2a.REVIEW r1, M2b.REVIEW r1, UI-BOOT.DISCOVER r2, U0.REVIEW r1 | [Proposal](#approved-m3aplan-r1) | [Added the plan and 65 ledger definitions](#m3aplan-r1). The coordinator updated this log. |
 | M3a / M3a.PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-22T14:16:31.8552038Z / APPROVE M3a.PLAN-REVIEW r1 | passed | [M3a.PLAN r1](#m3aplan-r1) | [Proposal](#approved-m3aplan-review-r1) | [Independent plan review passed](#m3aplan-review-r1). Only the coordinator edited this log. |
+| M3a / M3a.TEST / r1 | restaurant_tests / 2026-12-22T14:42:20.0004997Z / APPROVE M3a.TEST r1 | stopped | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) | [Proposal](#approved-m3atest-r1) | [Nine tests or fixtures added and one test edited](#m3atest-r1). The coordinator updated this log. The filtered test request was interrupted. |
+| M3a / M3a.TEST / r2 | restaurant_tests / 2026-12-22T15:56:06.8983569Z / APPROVE M3a.TEST r2 | stopped | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed. [TEST r1](#m3atest-r1) interrupted. | [Proposal](#approved-m3atest-r2) | [Expected registration failure observed](#m3atest-r2). Browser request interrupted. Only the coordinator edited this log. |
+| M3a / M3a.TEST / r3 | restaurant_tests / 2026-12-22T16:04:32.0665925Z / APPROVE M3a.TEST r3 | stopped | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed. [TEST r2](#m3atest-r2) browser request interrupted. | [Proposal](#approved-m3atest-r3) | [Process query interrupted](#m3atest-r3). Browser checks pending. Only the coordinator edited this log. |
+| M3a / M3a.TEST / r4 | restaurant_tests / 2026-12-22T16:11:11.9610022Z / APPROVE M3a.TEST r4 | stopped | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed. [TEST r3](#m3atest-r3) interrupted. | [Proposal](#approved-m3atest-r4) | [Combined request interrupted](#m3atest-r4). Browser evidence pending. Only the coordinator edited this log. |
+| M3a / M3a.TEST / r5 | restaurant_tests / 2026-12-22T16:19:00.2767663Z / APPROVE M3a.TEST r5 | stopped | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed. [TEST r4](#m3atest-r4) interrupted. | [Proposal](#approved-m3atest-r5) | [Read-only request interrupted](#m3atest-r5). Browser request unreached. Only the coordinator edited this log. |
+| M3a / M3a.TEST / r6 | restaurant_tests / developer rejected proposal | rejected | [TEST r5](#m3atest-r5) interrupted. | Read-only process query and conditional browser run proposed in chat. | No execution or edits. The developer ended the recovery investigation. |
+| M3a / M3a.TEST / r7 | restaurant_tests handoff / developer operated / 2026-12-23T09:02:46.6116906Z | transcript supplied | [PLAN-REVIEW r1](#m3aplan-review-r1) passed. | Isolated PowerShell handoff in chat. | The developer ran the two compiler checks and focused browser command and supplied the transcript for [verification](#approved-m3averify-r1). |
+| M3a / M3a.VERIFY / r1 | restaurant_reviewer / 2026-12-23T09:07:38.3668109Z / APPROVE M3a.VERIFY r1 | passed | [PLAN-REVIEW r1](#m3aplan-review-r1) passed. Developer supplied the TEST r7 transcript. | [Proposal](#approved-m3averify-r1) | [Operator evidence verified](#m3averify-r1). Only the coordinator edited this log. |
+| M3a / M3a.TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-23T09:19:44.1589756Z / APPROVE M3a.TEST-REVIEW r1 | blocked | [PLAN-REVIEW r1](#m3aplan-review-r1), [TEST r2](#m3atest-r2) and [VERIFY r1](#m3averify-r1). | [Proposal](#approved-m3atest-review-r1) | [Eight findings](#m3atest-review-r1). Only the coordinator edited this log. |
+| M3a / M3a.TEST / r8 | restaurant_tests / 2026-12-23T09:28:48.8169077Z / APPROVE M3a.TEST r8 | passed | [PLAN-REVIEW r1](#m3aplan-review-r1), [TEST r2](#m3atest-r2), [VERIFY r1](#m3averify-r1) and [TEST-REVIEW r1](#m3atest-review-r1). | [Proposal](#approved-m3atest-r8) | [Seven test edits, ID comparison and compilation](#m3atest-r8). The coordinator updated this log. Independent recheck pending. |
+| M3a / M3a.TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-23T09:36:47.7897149Z / APPROVE M3a.TEST-REVIEW r2 | blocked | [TEST r8](#m3atest-r8) corrected the [eight r1 findings](#m3atest-review-r1). | [Proposal](#approved-m3atest-review-r2) | [Five findings resolved and three open](#m3atest-review-r2). Only the coordinator edited this log. |
+
+### Approved M3a.TEST-REVIEW r2
+
+The developer approved **`APPROVE M3a.TEST-REVIEW r2`** for `restaurant_reviewer` only. [TEST r8](#m3atest-r8) passed its author checks. Preserve the [TEST r2 registration mismatch](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes.
+
+At `2026-12-23T09:36:47.7897149Z` the coordinator confirmed `main...origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to this log and `web/src/app/app.spec.ts`, nine untracked [TEST r1 additions](#m3atest-r1) and nothing staged. Individual test hashes matched the seven TEST r8 closing rows and the TEST r1 interceptor, header and shell rows.
+
+| Input group in manifest order | Opening SHA-256 |
+|---|---|
+| 94 [TEST r1 inputs](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten files in TEST r1 `$tests` order | `2299E3293279FC313C8BBDD1DEAF789098EABB19439EEBBA4E57BD62045D2B77` |
+| `.codex/agents/restaurant-reviewer.toml`, `.agents/skills/restaurant-ui-proof/SKILL.md`, `global.json` | `89B108E129364BC58B277709B2EF64CD28D61827EDEC30EC7DBFEF3FD0FB217B` |
+| `docs/build-progress.md` | `4E5073F91518BB843C85BFBE22925A7BBE8461DE551DE7381D2705E2C586B037` |
+
+**Scope.** Apply [REVIEW-01](#review-01) to the [seven corrections](#approved-m3atest-r8) and regressions they directly introduced. Trace affected assertions and shared helper callers against the [M3a plan](plans/M3a.md), ledger, relevant build-plan contracts, U0 plan and manifest.
+
+1. Check handled registration 500s, generic unexpected faults, redaction and provider effects.
+2. Check safe subject-mismatch errors without profile disclosure or state changes. Leave exact non-2xx status open.
+3. Check preserved signup values and zero repeated mutations through the visible action after either uncertain outcome.
+4. Check visible field-linked errors and changed accessible pending announcements.
+5. Check writable login inputs before correction or retry and the exact single anonymous request.
+6. Check Sign In over home and visible dialog state on each affected navigation path.
+7. Check visitor controls, stale identity and authenticated actions in text and accessible names before profile retry.
+8. Check initial focus, backdrop exclusion, dismissal and focus restoration. Leave native Tab and Shift+Tab traversal pending.
+
+Consolidate all eight dispositions in chat. For blockers cite the case, requirement, path and line, counterexample, impact and correction. Explain deferrals.
+
+**Commands and effects.** At opening, handoff and close repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) with its UTC, command-scoped Git and SHA-256 checks. Apply its `$rows` calculation to each ordered group and compare individual test hashes. Only the coordinator's approval entry may change at handoff. Compare the handoff log hash through close.
+
+Use `Get-Content -Encoding UTF8 -LiteralPath`, `Select-Object -Skip … -First …`, `Select-String -Encoding UTF8 -CaseSensitive -AllMatches` and in-memory comparisons for scoped reads.
+
+```powershell
+git @g diff -- web/src/app/app.spec.ts
+git @g diff --check
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+git @g diff -- docs/build-progress.md
+```
+
+Expect the existing shell diff, clean whitespace and successful commands. Record warnings. Only if inspection finds no blocker, repeat TEST r1's `$pattern`, `$expected`, `$actual`, count and `Compare-Object` block. Expect 65 distinct IDs on each side, 21 API, 42 U1 and two U0, with zero differences. Keep all 63 local and 55 deployed M3a observations pending, including outstanding live lockout, native keyboard, viewport and visual evidence.
+
+**Proposed diff.** Expect an empty incremental source diff. Only the coordinator edits this log twice using `apply_patch`. Record approval and the active attempt before handoff. At close update the attempt, Check results, Current handoff and Open work with UTCs, exits, findings, ID comparison or skip, hashes, actual paths and next owner. Preserve earlier attempts.
+
+Stop on changed inputs, extra paths, changed commands or scope, interruption, rejection or unexpected execution results. No downloads, generated files, caches, builds, runtime tests, process queries, fixes, ledger changes or remote actions. BUILD requires a recorded independent pass and separate approval.
+
+### Approved M3a.TEST r8
+
+The developer approved **`APPROVE M3a.TEST r8`** for `restaurant_tests` only. Correct the [eight test findings](#m3atest-review-r1) under [REVIEW-01](#review-01). Preserve [TEST r2](#m3atest-r2), the [verified developer-run r7 evidence](#m3averify-r1), the r6 rejection and earlier unknown outcomes.
+
+At `2026-12-23T09:28:48.8169077Z` the coordinator verified `main...origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to this log and `web/src/app/app.spec.ts`, nine untracked [TEST r1 additions](#m3atest-r1) and nothing staged. All ten test hashes matched TEST r1.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 94 [TEST r1 inputs](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten files in TEST r1 `$tests` order | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| `docs/build-progress.md` | `BD2051B33650057AD51F013AE2773A1B6F8E69D238661D8A812F68C86DC0C47E` |
+| Eight compiler inputs | `40915FAE20C38D7A0A9971E5B7F45393F51E1F48A5E88E3CC7199970E98BA383` |
+
+**Manual edits.** Use `apply_patch` on these seven existing files. Browser paths are relative to `web/src/app/`. Preserve the synthetic fixtures, frozen clock, isolated resets, public entry points, doubles and redacted diagnostics.
+
+| Findings | Path | Approved correction |
+|---|---|---|
+| 1–2 | `service/tests/Restaurant.Tests/AccountSessionTests.cs` | Accept safe handled duplicate and password complexity errors at 500. Keep exact generic text for unexpected faults, JSON shape, redaction and effect checks. On a mismatched subject require a safe non-2xx error without profile fields or values. |
+| 3–6 | `core/account-fixture.spec.ts` | Check visible dialogs, writable inputs, visible field-specific feedback, changed accessible submission announcements and distinct home content behind Sign In. |
+| 3, 4, 6 | `features/account/signup/signup.spec.ts` | After 500 or transport loss check all five values and activate Create Account. Forbid replay or false success. Check inline validation, pending state and Sign In over home after success. |
+| 4–6 | `features/account/login/login.spec.ts` | Keep the direct overlay assertion first. Check home on both entries, pending announcements, editable fields before correction or retry and the exact single anonymous sign-in request. |
+| 6 | `core/account-guards.spec.ts` | Permit hidden or closed dialogs after signed-in navigation. Keep destination, storage and request assertions. |
+| 7 | `core/account-session.spec.ts` | Check visitor controls, visible text and accessible names for stale Admin identity or authenticated actions after profile failure. Retain the single profile retry. |
+| 8 | `shared/dialog/dialog.spec.ts` | Remove the synthetic Tab wrap assumption. Keep visible focus, backdrop exclusion, dismissal and focus restoration. Leave native traversal to the U0 procedure. |
+
+Only the coordinator edits this log. Record approval before handoff and results at close. Preserve earlier attempts, update the active row, Current handoff and Open work. Leave the shell, interceptor and header specs unchanged.
+
+**Commands and effects.** Repeat the [TEST r1 inventory](#approved-m3atest-r1) at opening, handoff and close with the same UTC, Git and SHA-256 commands. Only this approval entry may change at handoff. Hash the compiler inputs in the order below with the same row calculation. Read scoped files with `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String`. Compare the seven files with their opening contents in memory. Repeat TEST r1's case-ID extraction, counts and `Compare-Object`. Expect 65 distinct IDs on both sides, 21 API, 42 U1 and two U0, with zero differences.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$compiler = @('global.json',$node,'web/node_modules/typescript/bin/tsc','web/node_modules/typescript/lib/_tsc.js','service/tests/Restaurant.Tests/obj/project.assets.json','service/dnapp/lambdas/api-handler/obj/project.assets.json','service/dnapp/lambdas/reports-handler/obj/project.assets.json','service/dnapp/lambdas/report-sender/obj/project.assets.json')
+git @g diff --check
+git @g diff -- web/src/app/app.spec.ts
+git @g diff -- docs/build-progress.md
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+dotnet --version
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+& $node --version
+& $node web/node_modules/typescript/bin/tsc -p web/tsconfig.spec.json --noEmit
+```
+
+Expect clean whitespace, the existing shell diff, SDK `10.0.404`, four projects built with zero warnings and errors, Node `v24.16.0` and successful spec compilation. Allow service `bin/`, `obj/` and SDK temporary outputs. No xUnit or Jasmine rerun, browser investigation, generated source, product, configuration, dependency, lockfile, asset or ledger changes, installation, restore, downloads, remote actions, staging, commit, push or deployment.
+
+Stop on changed inputs, extra paths, command or scope changes, interruption, rejection or unexpected results. Keep behavioral observations pending. An independent recheck by `restaurant_reviewer` and BUILD each require separate approval.
+
+### Approved M3a.TEST-REVIEW r1
+
+The developer approved **`APPROVE M3a.TEST-REVIEW r1`** for `restaurant_reviewer` only. Independently inspect the ten [authored files](#m3atest-r1) before BUILD. Preserve the [r2 registration mismatch](#m3atest-r2), the [verified r7 login evidence](#m3averify-r1) and all earlier unknown outcomes.
+
+The coordinator confirmed the opening inventory at `2026-12-23T09:19:44.1589756Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git showed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, nine untracked [TEST r1 additions](#m3atest-r1) and nothing staged. All ten individual hashes matched TEST r1.
+
+| Input group in manifest order | Opening SHA-256 |
+|---|---|
+| 94 inputs from [Approved M3a.TEST r1](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten files in TEST r1 `$tests` order | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| `.codex/agents/restaurant-reviewer.toml`, `.agents/skills/restaurant-ui-proof/SKILL.md`, `global.json` | `89B108E129364BC58B277709B2EF64CD28D61827EDEC30EC7DBFEF3FD0FB217B` |
+| `docs/build-progress.md` | `4380D149172D8F3CF5787C9179E69FFCD56C59047A3C5110759BABC81AAA447E` |
+
+**Review scope**
+
+1. Compare the full test files and shell diff with [TEST r1](#approved-m3atest-r1), the [M3a plan](plans/M3a.md), [ledger](acceptance-ledger.md), build packet, U0 plan and manifest. Trace 21 API, 42 U1 and two reused U0 IDs to executable assertions. Check fixture isolation, frozen time, redaction, linked identities, dependencies and retained shell coverage.
+2. Check the Lambda entry point and provider doubles for registration, sign-in and current-user reads. Check casing, validation, credentials, CORS, call order, partial writes, missing effects, claim isolation, pagination, subject agreement and role precedence.
+3. Check DOM, router and HTTP observations for signup, login, retries, profile failure, storage order, landings, guards, account and guest credentials, context restoration, headers, keyboard focus and layout. Leave live lockout recognition, unavailable references and unsupported native and viewport observations pending.
+4. Apply [REVIEW-01](#review-01). Finish the inspection and consolidate findings in chat. Include the case, requirement, path and line, counterexample, impact and correction for each blocker. Explain any deferrals.
+
+**Checks and effects.** At opening, handoff and close repeat the [TEST r1 inventory](#approved-m3atest-r1) with its command-scoped Git trust setting, UTC and SHA-256 commands. Use the same `$rows` calculation for the other groups and compare individual test hashes. Only the coordinator's approval entry may change at handoff.
+
+Read declared inputs with `Get-Content -Encoding UTF8 -LiteralPath`, `Select-Object -Skip … -First …`, `Select-String -Encoding UTF8 -CaseSensitive -AllMatches` and in-memory comparisons. Run `git @g diff -- web/src/app/app.spec.ts`, `git @g diff --check` and `Select-String -LiteralPath $tests -Pattern '[ \t]+$'`. At close include `git @g diff -- docs/build-progress.md`. Expect clean whitespace and successful commands. Record any LF-to-CRLF notices.
+
+Only if inspection finds no blocker, repeat the TEST r1 `$pattern`, `$expected`, `$actual`, count and `Compare-Object` checks. Expect 65 distinct IDs on each side and zero differences. Keep all 63 local and 55 deployed M3a observations pending.
+
+**Proposed diff.** Expect an empty incremental source diff. Only the coordinator edits `docs/build-progress.md` twice with `apply_patch`, preserving earlier attempts.
+
+```diff
+ ## Session attempts
++<Active attempt, UTC, exact approval, prerequisites and proposal link.>
++### Approved M3a.TEST-REVIEW r1
++<Opening inventory, commands, checks and boundaries.>
+ ## Check results
++### M3a.TEST-REVIEW r1
++<UTCs, exits, ID coverage, findings, replay status, hashes and actual paths.>
+ ## Current handoff
++<Review decision, preserved evidence and next owner.>
+ ## Open work
+-<Existing M3a / TEST row>
++<Pending evidence and next separately approved action.>
+```
+
+Update the active attempt at close. Stop on changed inputs, extra paths, command or scope changes, interruption, rejection or unexpected execution results. No runtime rerun, recovery investigation, process query, install, download, generated files, caches, exports, remote actions, ledger changes, fixes or BUILD. Subsequent work requires separate approval.
+
+### Approved M3a.VERIFY r1
+
+The developer approved **`APPROVE M3a.VERIFY r1`** for `restaurant_reviewer` only. Compare the developer's TEST r7 transcript with the operator handoff, repository inputs and [M3a plan](plans/M3a.md). This approval covers independent evidence verification only. The developer rejected TEST r6 and ran r7 personally. Neither attempt receives retroactive agent approval.
+
+At `2026-12-23T09:07:38.3668109Z` the coordinator confirmed the proposal baseline. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the nine [r1 additions](#m3atest-r1) as untracked and nothing staged. All ten individual test hashes matched r1.
+
+| Input in [r4 inventory order](#approved-m3atest-r4) | Opening SHA-256 |
+|---|---|
+| 94 inputs | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten tests | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| Three Karma launcher files | `804809C01796E1CE95A829FBB9641EEF8069F219325D845676019476CC1EFACA` |
+| `docs/build-progress.md` | `7A7AF589D251DE4B407474B2A16EB6887FCA5B9F511F36BAA5D7D7BDD4D0FBA5` |
+| `web/src/environments/environment.production.ts` (ignored) | `74DE5A46C27F44E7C4F74B243623DA315856E9F92B553A50DB1A37B1ECEA043D` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `.agents/skills/restaurant-ui-proof/SKILL.md` | `57ADDE7C9AC57E478CF7D9DC1ACA71CA85DB44158C99C540545FB1D1A2611128` |
+
+**Proposed changes.** Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Record approval before handoff and results at close. Preserve all prior attempts. Expect an empty incremental source diff.
+
+```diff
+ ## Session attempts
++<M3a.TEST r6 rejected. M3a.TEST r7 developer-run, transcript supplied.>
++| M3a / M3a.VERIFY / r1 | restaurant_reviewer / <UTC> / APPROVE M3a.VERIFY r1 | active | PLAN-REVIEW r1 passed. Operator transcript supplied. | <proposal> | Pending |
++### Approved M3a.VERIFY r1
++<Exact approval, baseline, commands, criteria, limitations and effects.>
+ ## Check results
++### M3a.VERIFY r1
++<Evidence attribution, checks, exits, totals, assertion, findings and actual paths.>
+ ## Current handoff
++<Verification outcome, preserved r2 result, earlier unknowns and next owner.>
+ ## Open work
+-<Existing M3a / TEST row>
++<Remaining evidence and next separately approved step.>
+```
+
+**Read-only checks.** At opening, handoff and close repeat the [r4 inventory](#approved-m3atest-r4) with the r1 Git and SHA-256 commands. Also run `Get-FileHash -Algorithm SHA256 -LiteralPath` for the final three paths above. Only the coordinator's approval entry may change at handoff. At close include `git @g diff --check` and `git @g diff -- docs/build-progress.md`.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$web = (Resolve-Path -LiteralPath web).Path
+$inputs = @(
+  Get-ChildItem -LiteralPath "$web\src","$web\public" -File -Force -Recurse
+  foreach ($name in 'angular.json','package.json','package-lock.json',
+    'tsconfig.json','tsconfig.app.json','tsconfig.spec.json') {
+    Get-Item -LiteralPath "$web\$name" -Force
+  }
+)
+$rows = foreach ($f in $inputs) {
+  "$((Get-FileHash -Algorithm SHA256 -LiteralPath $f.FullName).Hash)  $($f.FullName.Substring($web.Length+1))"
+}
+[Array]::Sort($rows,[StringComparer]::Ordinal)
+$rows.Count
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash(
+  [Text.Encoding]::UTF8.GetBytes($rows -join [char]10))).Replace('-','')
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/features/account/login/login.spec.ts -TotalCount 40
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/core/account-fixture.spec.ts,web/src/app/app.routes.ts
+Select-String -LiteralPath docs/plans/M3a.md,docs/acceptance-ledger.md -Pattern 'ACCT-U1-LOGIN-OPEN|ACCT-U1-LOGIN-\*|first browser failure'
+```
+
+Compare 30 browser inputs against SHA-256 `BE7D8F317B558DD2DD66E359431DCFCD27D0A9D45E301384164646A78612A905` in the r7 handoff and transcript. Check the ordered UTC markers, reported `CI=true`, Node `v24.16.0` exit 0 and both [TypeScript commands](#approved-m3atest-r5) exiting 0. Check the exact focused command, ChromeHeadless connection and one executed Jasmine failure with zero successes. Require exit 1 and the `ACCT-U1-LOGIN-OPEN` assertion “Expected the Sign In overlay on direct /login” at the corresponding source location. Record skips and diagnostics separately.
+
+Stop on drift, extra paths, missing or contradictory evidence, command failure or interruption. No retry, rerun, generated outputs, process inspection, access to the operator's temporary workspace, recovery investigation, downloads, ledger changes or remote actions. This comparison cannot independently establish the historical runtime, temporary contents or dependency bytes. Preserve the [r2 failure](#m3atest-r2) and all unknown outcomes. Keep all 63 local and 55 deployed observations pending. TEST-REVIEW needs separate approval.
+
+### Approved M3a.TEST r5
+
+The developer approved **`APPROVE M3a.TEST r5`** for `restaurant_tests` only. [M3a.PLAN r1](#m3aplan-r1) and [PLAN-REVIEW r1](#m3aplan-review-r1) passed. Preserve all [ten r1 tests](#m3atest-r1) and the [r2 registration failure](#m3atest-r2) of HTTP 500 where 400 was expected. The r1 service, r2 browser, r3 query and r4 combined request outcomes remain unknown.
+
+The coordinator verified the opening baseline at `2026-12-22T16:19:00.2767663Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the nine r1 additions as untracked and nothing staged. Each test hash matched the r1 closing table.
+
+| Input in [r4 inventory order](#approved-m3atest-r4) | Opening SHA-256 |
+|---|---|
+| 94 inputs | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten tests | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| Three Karma launcher files | `804809C01796E1CE95A829FBB9641EEF8069F219325D845676019476CC1EFACA` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `global.json` | `FD15F068803ED49DABB43E938C4EBE3CED3921A1F22B2AFD57600ABBAC2EF065` |
+| `docs/build-progress.md` | `E59FBD051D5F687509ED895F52DA6B49C05F4D7A8EB1AB05483AF15CDFD5047E` |
+
+**Authored changes.** Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Record approval before handoff. At close update the r5 attempt status and actual changes, preserving earlier attempts. Expect an empty incremental source diff.
+
+```diff
+ ## Session attempts
++| M3a / M3a.TEST / r5 | restaurant_tests / <UTC> / APPROVE M3a.TEST r5 | active | PLAN-REVIEW r1 passed. TEST r4 interrupted. | [Proposal](#approved-m3atest-r5) | Pending |
++### Approved M3a.TEST r5
++<Exact approval, baseline, commands, conditions and expected effects.>
+ ## Current handoff
++<r5 outcome, preserved r2 result and next owner.>
+ ## Check results
++### M3a.TEST r5
++<UTCs, process classifications, permission and launch evidence,
++exits, warnings, Jasmine totals, assertion by ID, paths and hashes.>
+ ## Open work
+-<Existing M3a / TEST row>
++<Remaining evidence and next separately approved action.>
+```
+
+**Commands and conditions**
+
+At opening, handoff and close repeat the [r4 inventory](#approved-m3atest-r4), including the r1 Git and SHA-256 commands, individual test hashes and the three launcher files. Only the coordinator's approval entry may change at handoff. At close include `git @g diff --check` and `git @g diff -- docs/build-progress.md`.
+
+1. Request one read-only owner-context PowerShell snapshot from the root using the first [r4 PowerShell block](#approved-m3atest-r4) through the incomplete snapshot guard. Use `2026-12-22T15:57:54Z` as the lower bound for both r2 and r4. This request cannot run tests.
+2. Classify in memory using UTC creation times and valid parent chronology. Exclude the current query, reliably older processes and demonstrably unrelated work. Check r2 Bash stdin, the r4 PowerShell wrapper, project paths, the two TypeScript commands, Angular filter, esbuild descendants, headless Chrome and Karma profiles. Report only relevant PIDs, starts and classifications. Stop on matching or unresolved work, incomplete data, denied access or query failure. Never terminate existing processes or disclose command lines. Return the classification to the coordinator before continuing.
+3. Only a clear snapshot permits a separate owner-context request using both [r4 PowerShell blocks](#approved-m3atest-r4) together. Repeat the process check under the same rules before preflight. Use the pinned portable Node `v24.16.0`, installed Chrome, `NG_CLI_ANALYTICS=false` and existing dependencies. Run these commands from `web/`, stopping on either compiler failure.
+
+```powershell
+& $node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+& $node node_modules/typescript/bin/tsc -p tsconfig.spec.json --noEmit
+& $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/login/login.spec.ts --filter=ACCT-U1-LOGIN-OPEN
+```
+
+Expect both compilers to exit 0. Require Jasmine exit 1 with exactly one executed failure, `ACCT-U1-LOGIN-OPEN`, “Expected the Sign In overlay on direct /login”. The empty router should leave the overlay absent. Use the anonymous visitor, reset storage, synthetic HTTP and `2030-01-07T10:00:00Z`. No credentials or live calls.
+
+Announce each request's UTC intent separately. Set its literal latest start to intent plus 105 seconds and reject expired dispatches, including before browser launch. Use 10-second yields, polls at most 15 seconds apart when available and 30-second updates. At 120 seconds without launch evidence or a result, the coordinator interrupts the unresponsive agent. Record permission, shell launch, session and exit evidence separately. Follow a confirmed run through exit. Never resubmit. Stop on rejection, interruption, drift, extra paths, changed commands, setup or compiler failure, empty selection, unexpected pass or different failure.
+
+Allow only `web/.angular/cache/`, `web/dist/test-out/` and temporary Karma and Chrome profiles if browser checks run. No service rerun, downloads, installs, generated source, production build, ledger edit, remote action, staging, commit, push or deployment. All 63 local and 55 deployed acceptance observations remain pending. Independent TEST-REVIEW needs separate approval before BUILD.
+
+### Approved M3a.TEST r4
+
+The developer approved **`APPROVE M3a.TEST r4`** for `restaurant_tests` only. [M3a.PLAN r1](#m3aplan-r1) and [PLAN-REVIEW r1](#m3aplan-review-r1) passed. Preserve all [ten r1 test files](#m3atest-r1) and the [r2 registration failure](#m3atest-r2) of HTTP 500 where 400 was expected. The r1 service, r2 browser and r3 process-query outcomes remain unknown. Recover only the two TypeScript checks and `ACCT-U1-LOGIN-OPEN`.
+
+The coordinator verified the opening baseline at `2026-12-22T16:11:11.9610022Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the nine r1 additions as untracked and nothing staged. Each test hash matched the r1 closing table.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 94 inputs in [r1 inventory order](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten tests in r1 `$tests` order | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| Three installed launcher inputs in the order below | `804809C01796E1CE95A829FBB9641EEF8069F219325D845676019476CC1EFACA` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `global.json` | `FD15F068803ED49DABB43E938C4EBE3CED3921A1F22B2AFD57600ABBAC2EF065` |
+| `docs/build-progress.md` | `3988DD1DE118E03360244B084AA54082BF3E6CEAFBE1454B521757C706B668BB` |
+
+**Authored changes.** Only the coordinator edits `docs/build-progress.md` using `apply_patch`. Record approval before handoff. At close update the r4 attempt status and actual changes, preserving all earlier attempts. Expect an empty incremental source diff.
+
+```diff
+ ## Session attempts
++| M3a / M3a.TEST / r4 | restaurant_tests / <UTC> / APPROVE M3a.TEST r4 | active | PLAN-REVIEW r1 passed. TEST r3 interrupted. | [Proposal](#approved-m3atest-r4) | Pending |
++### Approved M3a.TEST r4
++<Exact approval, baseline, commands, conditions and expected effects.>
+ ## Current handoff
++<r4 outcome, carried r2 observation and next owner.>
+ ## Check results
++### M3a.TEST r4
++<UTCs, process classification, access and launch evidence, exits,
++warnings, Jasmine totals, assertion by ID, paths and hashes.>
+ ## Open work
+-<Existing M3a / TEST row>
++<Remaining evidence and next separately approved action.>
+```
+
+**Commands and conditions**
+
+At opening, handoff and close repeat the [r3 inventory procedure](#approved-m3atest-r3) including the r1 Git and SHA-256 commands. Repeat the same digest calculation for `web/node_modules/karma-chrome-launcher/index.js`, `web/node_modules/karma/lib/launchers/base.js` and `web/node_modules/karma/lib/launchers/process.js` in that order. Only the approval entry may change at handoff. Include `git @g diff --check` and `git @g diff -- docs/build-progress.md` at close.
+
+Use one owner-context PowerShell request from the root for process reconciliation and the conditional browser run. Announce UTC intent and insert its UTC time plus 105 seconds as the literal deadline.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$latestStart = [DateTimeOffset]::Parse('<UTC intent plus 105 seconds>').UtcDateTime
+$since = [DateTimeOffset]::Parse('2026-12-22T15:57:54Z').UtcDateTime
+[DateTime]::UtcNow.ToString('o')
+if ([DateTime]::UtcNow -gt $latestStart) { throw 'Expired dispatch' }
+$names = 'powershell','pwsh','cmd','bash','sh','node','esbuild','chrome','chrome-headless-shell'
+$filter = ($names | ForEach-Object { "Name='$_.exe'" }) -join ' OR '
+$processes = @(Get-CimInstance -ClassName Win32_Process -Filter $filter `
+  -Property ProcessId,ParentProcessId,CreationDate,Name,CommandLine `
+  -OperationTimeoutSec 15 -ErrorAction Stop)
+if ($PID -notin $processes.ProcessId) { throw 'Incomplete snapshot' }
+```
+
+Classify in memory. Exclude the current shell and processes reliably dated before `$since`. Check creation times, parent chains with valid PID chronology, project paths, the r2 Bash stdin invocation, TypeScript arguments, Angular filter, `--headless` and `--user-data-dir` with a `karma-<id>` profile. Clear only positively unrelated processes, including ordinary Chrome children traced to an unrelated browser. Stop on a match, unresolved candidate, incomplete query or denied access. Report relevant PIDs, UTC starts and classifications only. Never print raw command lines or terminate existing processes.
+
+Only a clear snapshot permits the following continuation in that same request.
+
+```powershell
+if ([DateTime]::UtcNow -gt $latestStart) { throw 'Expired browser start' }
+[DateTime]::UtcNow.ToString('o')
+$nodebin = 'C:\Users\Admin\AppData\Local\Temp\m1a1-r2-b35b7618703a4cf59180eadf86551826\node-v24.16.0-win-x64'
+$node = Join-Path $nodebin 'node.exe'
+$env:PATH = "$nodebin;$env:PATH"
+$env:NG_CLI_ANALYTICS = 'false'
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$version = & $node --version
+$version
+if ($LASTEXITCODE -ne 0 -or $version -ne 'v24.16.0') {
+  throw 'Node preflight failed'
+}
+if (-not (Test-Path -LiteralPath $env:CHROME_BIN -PathType Leaf)) {
+  throw 'Chrome missing'
+}
+Set-Location -LiteralPath web
+foreach ($config in 'tsconfig.app.json','tsconfig.spec.json') {
+  & $node node_modules/typescript/bin/tsc -p $config --noEmit
+  "$config exit $LASTEXITCODE"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+& $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/login/login.spec.ts --filter=ACCT-U1-LOGIN-OPEN
+exit $LASTEXITCODE
+```
+
+Expect both compilers to exit 0. Require exactly one executed Jasmine failure, exit 1, for `ACCT-U1-LOGIN-OPEN` with “Expected the Sign In overlay on direct /login”. The anonymous visitor uses reset storage, the synthetic HTTP backend and fixed clock `2030-01-07T10:00:00Z`. The current router has no routes. No authentication or live calls.
+
+Use 10-second yields, polls at most 15 seconds apart and updates every 30 seconds. Allow 120 seconds from intent for launch evidence or a result, including permission waits. The coordinator interrupts an unresponsive agent at that limit. Report a confirmed run through exit. Preserve unknown outcomes and never resubmit. Stop on rejection, interruption, drift, extra paths, command changes, setup or compilation failure, empty selection, unexpected pass or different failure.
+
+Allow only `web/.angular/cache/`, `web/dist/test-out/` and temporary Karma and Chrome profile data. No service rerun, installation, downloads, generated source, production build, ledger edits, remote actions, staging, commit, push or deployment. Keep all 63 local and 55 deployed acceptance observations pending. Independent TEST-REVIEW requires separate approval before BUILD.
+
+### Approved M3a.TEST r3
+
+The developer approved **`APPROVE M3a.TEST r3`** for `restaurant_tests` only. [M3a.PLAN r1](#m3aplan-r1) and [PLAN-REVIEW r1](#m3aplan-review-r1) passed. Preserve the [ten r1 files](#m3atest-r1) and [r2 registration failure](#m3atest-r2) of HTTP 500 where 400 was expected. The r1 service outcome and r2 browser outcome remain unknown. Recover only the two TypeScript checks and `ACCT-U1-LOGIN-OPEN`. No service rerun.
+
+The coordinator verified the opening baseline at `2026-12-22T16:04:32.0665925Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the nine r1 additions as untracked and nothing staged.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 94 inputs in [r1 inventory order](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten tests in r1 `$tests` order | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `global.json` | `FD15F068803ED49DABB43E938C4EBE3CED3921A1F22B2AFD57600ABBAC2EF065` |
+| `docs/build-progress.md` | `571F677D44436C7271251D4940E36946F70150B0A3C34EAC13D0F282C0E8FFEB` |
+
+**Authored changes.** Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Add the active attempt and approval before handoff. At close update the r3 status, actual changes, handoff, results and open work. Preserve prior entries. Expect an empty incremental source diff.
+
+```diff
+ ## Session attempts
++| M3a / M3a.TEST / r3 | restaurant_tests / <UTC> / APPROVE M3a.TEST r3 | active | PLAN-REVIEW r1 passed. TEST r2 browser interrupted. | [Proposal](#approved-m3atest-r3) | Pending |
++### Approved M3a.TEST r3
++<Exact approval, baseline, scope, commands and expected results.>
+ ## Current handoff
++<Browser outcome, preserved r2 result and next owner.>
+ ## Check results
++### M3a.TEST r3
++<UTCs, process checks, permissions, actual paths, hashes,
++exits, warnings, Jasmine totals and assertion by ID.>
+ ## Open work
+-<Existing M3a / TEST row>
++<Remaining evidence, effect and next separately approved action.>
+```
+
+**Commands and effects**
+
+At opening, handoff and close repeat the [r1 root PowerShell inventory](#approved-m3atest-r1), plus `git @g rev-parse --show-toplevel`, `Get-FileHash -Algorithm SHA256 -LiteralPath global.json` and the r1 `$tests` array and individual SHA-256 check. Compare each test to the [r1 results](#m3atest-r1). Repeat the aggregate digest calculation with `$tests` in place of `$files`. Both digests use UTF-8 rows of hash, two spaces and path joined by LF without a trailing LF. Only the approval entry may change at handoff. Include `git @g diff --check` and `git @g diff -- docs/build-progress.md` at close.
+
+Check for outstanding r2 browser work before launching a new run.
+
+```powershell
+$names = 'bash','sh','node','esbuild','chrome','chrome-headless-shell'
+$since = [DateTimeOffset]::Parse('2026-12-22T15:57:54Z').UtcDateTime
+Get-Process -ErrorAction Stop |
+  Where-Object { $_.ProcessName -in $names } |
+  Select-Object Id,ProcessName,StartTime
+```
+
+For candidates started at or after `$since` or with unreadable start times, request one read-only owner-context query.
+
+```powershell
+$filter = "Name='bash.exe' OR Name='sh.exe' OR Name='node.exe' OR Name='esbuild.exe' OR Name='chrome.exe' OR Name='chrome-headless-shell.exe'"
+$processes = Get-CimInstance -ClassName Win32_Process -Filter $filter `
+  -Property ProcessId,ParentProcessId,CreationDate,Name,CommandLine `
+  -OperationTimeoutSec 15 -ErrorAction Stop
+```
+
+Classify in memory by start times, parent chains, Bash stdin invocation, project and TypeScript paths, Angular filter, Karma and ChromeHeadless profile markers. Report only relevant PIDs, UTC starts and classifications. Stop on matching or unresolved work, denied access or query failure. Never terminate existing processes.
+
+Only a clear snapshot permits one fresh browser run. Request owner access once for portable Node and the temporary Chrome profile. Use native PowerShell from the root to expose launch and per-command results.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+[DateTime]::UtcNow.ToString('o')
+$nodebin = 'C:\Users\Admin\AppData\Local\Temp\m1a1-r2-b35b7618703a4cf59180eadf86551826\node-v24.16.0-win-x64'
+$node = Join-Path $nodebin 'node.exe'
+$env:PATH = "$nodebin;$env:PATH"
+$env:NG_CLI_ANALYTICS = 'false'
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$version = & $node --version
+$version
+if ($LASTEXITCODE -ne 0 -or $version -ne 'v24.16.0') {
+  throw 'Node preflight failed'
+}
+if (-not (Test-Path -LiteralPath $env:CHROME_BIN -PathType Leaf)) {
+  throw 'Chrome missing'
+}
+Set-Location -LiteralPath web
+foreach ($config in 'tsconfig.app.json','tsconfig.spec.json') {
+  & $node node_modules/typescript/bin/tsc -p $config --noEmit
+  "$config exit $LASTEXITCODE"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+& $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/login/login.spec.ts --filter=ACCT-U1-LOGIN-OPEN
+exit $LASTEXITCODE
+```
+
+Expect both compilers to exit 0. For the anonymous visitor with reset storage, synthetic HTTP backend and fixed clock `2030-01-07T10:00:00Z`, require one failed Jasmine case, exit 1, for `ACCT-U1-LOGIN-OPEN` with “Expected the Sign In overlay on direct /login”. The empty routes should leave the overlay absent. No credentials or live requests.
+
+Announce UTC intent before each permission-sensitive request. Use 10-second yields, polls at most 15 seconds apart and updates every 30 seconds. At 60 seconds without launch evidence or a result, stop waiting. The coordinator interrupts an unresponsive agent if control has not returned. Keep unconfirmed results unknown. Do not resubmit. Stop on interruption, rejection, changed inputs or commands, extra paths, failed setup, compilation error, empty selection, unexpected pass or different failure.
+
+Allow only `web/.angular/cache/`, `web/dist/test-out/` and temporary Karma and Chrome profile data. No installs, downloads, production build, generated source, remote actions, staging, commit, push or deployment. Keep acceptance evidence pending. Independent TEST-REVIEW requires separate approval before BUILD.
+
+### Approved M3a.TEST r2
+
+The developer approved **`APPROVE M3a.TEST r2`** for `restaurant_tests` only. [M3a.PLAN r1](#m3aplan-r1) and [PLAN-REVIEW r1](#m3aplan-review-r1) passed. Preserve the ten [r1 test files and their individual hashes](#m3atest-r1). Check for an outstanding service run and recover only the two focused observations. The r1 outcome remains unknown.
+
+The coordinator verified the opening baseline at `2026-12-22T15:56:06.8983569Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed unstaged edits to `docs/build-progress.md` and `web/src/app/app.spec.ts`, the nine additions from r1 as untracked and nothing staged.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 94 inputs in [r1 inventory order](#approved-m3atest-r1) | `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8` |
+| Ten tests in r1 `$tests` order, same hash-row format | `EDBC8CC3733B4384037EA0CC0F3AFB48B91D5BB91534782130143BD8340F7968` |
+| `global.json` | `FD15F068803ED49DABB43E938C4EBE3CED3921A1F22B2AFD57600ABBAC2EF065` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `FFC9F5326EE120BE1A9AD7E70248D9C15E6EDA65FF7AF11A0597B19F2B1A4E53` |
+
+**Authored changes.** Only the coordinator edits `docs/build-progress.md` with `apply_patch`. Add the active attempt and approval before handoff. At close update the attempt, Current handoff and M3a / TEST Open work, preserving earlier attempts. Expect an empty incremental source diff.
+
+```diff
+ ## Session attempts
++| M3a / M3a.TEST / r2 | restaurant_tests / <UTC> / APPROVE M3a.TEST r2 | active | PLAN-REVIEW r1 passed. TEST r1 interrupted. | [Proposal](#approved-m3atest-r2) | Pending |
++### Approved M3a.TEST r2
++<Exact approval, opening inventory, hashes, commands and scope.>
+ ## Current handoff
++<M3a.TEST r2 outcome, pending work and next owner.>
+ ## Check results
++### M3a.TEST r2
++<UTC, process reconciliation, permissions, actual paths, hashes,
++exits, warnings, test totals, observations by ID and discrepancies.>
+```
+
+**Commands and effects**
+
+Repeat the [r1 PowerShell inventory](#approved-m3atest-r1) from the root at opening, handoff and close. Include `git @g rev-parse --show-toplevel`, `Get-FileHash -Algorithm SHA256 -LiteralPath global.json` and the ten test hashes. Only the approval entry may change at handoff. Repeat r1's `git @g diff --check`, `git @g diff -- web/src/app/app.spec.ts`, whitespace scan and case ID comparison once. Expect 65 distinct IDs, zero differences and no whitespace defects. Include `git @g diff -- docs/build-progress.md` at close.
+
+Before any build or test, check for processes started since `2026-12-22T14:42:20.0004997Z` or with unreadable start times.
+
+```powershell
+$names = 'dotnet','MSBuild','vstest.console','testhost','testhost.x86'
+Get-Process -ErrorAction Stop |
+  Where-Object { $_.ProcessName -in $names } |
+  Select-Object Id,ProcessName,StartTime
+```
+
+For candidates only, request one read-only owner-context query.
+
+```powershell
+$filter = "Name='dotnet.exe' OR Name='MSBuild.exe' OR Name='vstest.console.exe' OR Name='testhost.exe' OR Name='testhost.x86.exe'"
+$processes = Get-CimInstance -ClassName Win32_Process -Filter $filter `
+  -Property ProcessId,ParentProcessId,CreationDate,Name,CommandLine `
+  -OperationTimeoutSec 15 -ErrorAction Stop
+```
+
+Classify candidates in memory by method, project, assembly, related hosts and parent IDs. Report only relevant PIDs, UTC starts and classifications. Stop on any matching or unresolved process, denied access or failed query. Never terminate earlier processes. Only a clear snapshot permits the new run.
+
+```powershell
+dotnet --version
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName=Restaurant.Tests.AccountSessionTests.RegistrationMismatchThroughDefaultLambda" --logger "console;verbosity=normal"
+```
+
+Use existing SDK and NuGet files with owner access where required. Expect SDK `10.0.404`, zero build warnings or errors and exit 1 for one failed xUnit case, zero passed and zero skipped. Require `API-M3A-REGISTER-MISMATCH` through the default Lambda with anonymous R1A and unequal password fields. Expect HTTP 400 and observe 500. Only this assertion permits the browser run.
+
+Pass the unchanged LF-normalized [r1 Bash block](#approved-m3atest-r1) to `C:\Program Files\Git\bin\bash.exe --noprofile --norc -s` from the root, including Node and Chrome checks. Expect both TypeScript checks to exit 0. Require one failed Jasmine case, exit 1, for `ACCT-U1-LOGIN-OPEN` with “Expected the Sign In overlay on direct /login”. Use the existing anonymous fixture, storage reset, synthetic HTTP backend and fixed UTC clock.
+
+Report each permission-sensitive request and UTC intent before dispatch. Use 10-second yields, polls at most 15 seconds apart and status updates every 30 seconds. Without launch evidence or a result by 60 seconds, stop waiting. The coordinator interrupts an unresponsive agent if tool control has not returned. Preserve unconfirmed outcomes as unknown. Do not resubmit. Stop on interruption, rejection, changed inputs or commands, extra paths, setup or compilation failure, empty selection, unexpected pass or different failure.
+
+Allow service `bin/`, `obj/`, possible `TestResults/`, SDK temporary files, `web/.angular/cache/`, `web/dist/test-out/` and temporary Karma and Chrome profiles. No restore, downloads, installs, production build, generated source, remote actions, staging, commit, push or deployment. Keep acceptance, deployed and visual evidence pending. Independent TEST-REVIEW requires separate approval before BUILD.
+
+### Approved M3a.TEST r1
+
+The developer approved **`APPROVE M3a.TEST r1`** for `restaurant_tests` only. [M3a.PLAN r1](#m3aplan-r1) and [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed. The coordinator verified the clean opening inventory at `2026-12-22T14:42:20.0004997Z`. Branch `main` tracks `origin/main` at `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git showed zero staged, unstaged or untracked paths.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 94 inputs in the inventory order below | `6D36454381C1CCD852CF721CB462A5AE90099F058E866C8D1452CDF2C2A127CF` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `27224259C01FFD75609B35B8ABA325C1448F8598E8C54C4F4DD0B3C29988704E` |
+| `web/src/app/app.spec.ts` | `D15007C6AEAF6305DC38D949674B79B4B76E840B60084D8CB8E14CF200A04052` |
+
+**Manual patches.** Use `apply_patch` for the following paths. Browser paths are relative to `web/src/app/`.
+
+| Action | Path | Test coverage or purpose |
+|---|---|---|
+| Add | `service/tests/Restaurant.Tests/AccountSessionTests.cs` | xUnit CaseId traits for 10 registration, five sign-in and six current-user cases. Include recording identity fixtures. |
+| Add | `core/account-fixture.spec.ts` | Angular setup, synthetic identities, HTTP recording, forms, navigation, storage reset and reload. |
+| Add | `features/account/signup/signup.spec.ts` | Five signup cases covering labelled controls, presentation, validation, anonymous requests, pending, success, correction and uncertain outcomes. |
+| Add | `features/account/login/login.spec.ts` | Eight login cases through RETRY, including direct entry, dismissal, visibility, duplicate prevention, validation, rejected credentials, lockout and retry. |
+| Add | `core/account-session.spec.ts` | LOGIN-PROFILE-FAIL and NAV-C, W, A, RESTORE, SIGNOUT and RELOAD. Check storage order, role landings, profile retry and context preservation. |
+| Add | `core/account-guards.spec.ts` | NAV-SIGNED-LOGIN, SIGNED-SIGNUP and all nine GUARD cases, including waiter order context and anonymous invitations. |
+| Add | `core/account-interceptor.spec.ts` | All eight HTTP cases for account, owner, public and guest credentials, 401, 403 and order-detail 404. |
+| Add | `shared/header/header.spec.ts` | NAV-BRAND and VISUAL-U0-HEADER for visitor, Customer, Waiter and Admin. |
+| Add | `shared/dialog/dialog.spec.ts` | VISUAL-U0-DIALOG-FOCUS through the login overlay. Check initial focus, both boundaries, backdrop exclusion and focus restoration. |
+| Edit | `app.spec.ts` | NAV-ROOT and NAV-UNKNOWN. Preserve heading and router outlet assertions. |
+| Edit | `docs/build-progress.md` | The coordinator records this approval and the active attempt before handoff. At close add the results below, update the attempt, Current handoff and Open work, and preserve earlier attempts. |
+
+Representative test hunk
+
+```diff
+ import { App } from './app';
++import { openAccountApp } from './core/account-fixture.spec';
+
+ describe('App', () => {
++  for (const [id, url] of [
++    ['ACCT-U1-NAV-ROOT', '/'],
++    ['ACCT-U1-NAV-UNKNOWN', '/unknown-account-fixture'],
++  ] as const) {
++    it(id, async () => {
++      const page = await openAccountApp(url);
++      expect(page.router.url).toBe('/main');
++      page.expectVisitorHeader();
++    });
++  }
++
+   it('renders the restaurant heading and router outlet', async () => {
+```
+
+Planned closing entry
+
+```diff
++### M3a.TEST r1
++<UTC, actual paths and hashes, exits, warnings, xUnit and Jasmine totals,
++observed assertions by ID, unrun cases, discrepancies and next owner.>
+```
+
+**Test boundaries**
+
+- Follow the [M3a plan](plans/M3a.md) with synthetic R1A, C, W and A, frozen UTC `2030-01-07T10:00:00Z`, redacted diagnostics and isolated resets. Preserve linked signup, sign-in and profile reads and deliberate reloads.
+- Call `APIHandler.Function.FunctionHandler` through REST proxy requests. Check casing, status, JSON shape, content type, CORS, validation boundaries, provider order, duplicate and partial writes, tokens, claims, paginated filtered lookups, subject agreement, warm isolation, role precedence and prohibited effects. Compare attempts, accepted writes and identity snapshots.
+- Use the default Lambda directly for the first mismatch assertion. For provider tests, use a test-only runtime `DispatchProxy` for the future `IAmazonCognitoIdentityProvider` behind real handlers. A public Function overload accepting that client and pool and app client IDs is proposed for separate BUILD approval. Missing support must fail fixture setup explicitly.
+- Use App, router and appConfig providers with the synthetic stage and HTTP testing backend. Inspect the DOM, navigation, storage and requests. Retain guards and interception with later destination fixtures. Supply a five-minute retry instant through a proposed public login fixture input. Leave the live lockout signal unresolved. Use written presentation rules and record unsupported native keyboard, 1440 × 900 and 390 × 844 scrolling and visual evidence as pending.
+
+**Commands and effects**
+
+Repeat this root PowerShell inventory at opening, handoff and close. Only the approval entry may change at handoff. Compare individual hash rows at close and hash additions separately.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+[DateTime]::UtcNow.ToString('o')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g diff --name-status
+git @g diff --cached --name-status
+$files = @(git @g ls-files -- AGENTS.md .codex/agents/restaurant-tests.toml .agents/skills/propose-diff .agents/skills/restaurant-contract .agents/skills/restaurant-ui-contract 'docs/build-plan/*.md' docs/design/U0-plan.md docs/design/manifest.md docs/plans/M3a.md docs/acceptance-ledger.md service web)
+$files += @('web/node_modules/@angular/build/src/builders/unit-test/schema.json','web/node_modules/@angular/build/src/builders/unit-test/options.js','web/node_modules/@angular/build/src/builders/unit-test/runners/karma/executor.js')
+$rows = foreach ($p in $files) { "$((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)  $p" }
+$files.Count
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/plans/M3a.md,docs/acceptance-ledger.md,docs/build-progress.md,web/src/app/app.spec.ts | Format-List Path,Hash
+```
+
+After patching, expect 65 distinct IDs comprising 21 API, 42 U1 and two reused U0 observations. Expect no differences or whitespace defects.
+
+```powershell
+$tests = @(
+  'service/tests/Restaurant.Tests/AccountSessionTests.cs',
+  'web/src/app/core/account-fixture.spec.ts',
+  'web/src/app/features/account/signup/signup.spec.ts',
+  'web/src/app/features/account/login/login.spec.ts',
+  'web/src/app/core/account-session.spec.ts',
+  'web/src/app/core/account-guards.spec.ts',
+  'web/src/app/core/account-interceptor.spec.ts',
+  'web/src/app/shared/header/header.spec.ts',
+  'web/src/app/shared/dialog/dialog.spec.ts',
+  'web/src/app/app.spec.ts'
+)
+git @g diff --check
+git @g diff -- web/src/app/app.spec.ts
+Get-FileHash -Algorithm SHA256 -LiteralPath $tests | Format-List Path,Hash
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+$pattern = 'API-M3A-[A-Z0-9-]+|ACCT-U1-[A-Z0-9-]+|VISUAL-U0-(HEADER|DIALOG-FOCUS)'
+$expected = (Select-String -LiteralPath docs/acceptance-ledger.md -Pattern $pattern -AllMatches).Matches.Value | Sort-Object -Unique
+$actual = (Select-String -LiteralPath $tests -Pattern $pattern -AllMatches).Matches.Value | Sort-Object -Unique
+$expected.Count
+$actual.Count
+Compare-Object $expected $actual
+```
+
+Use SDK `10.0.404` and existing restore outputs. Expect one failing `API-M3A-REGISTER-MISMATCH` case, exit 1. The default unbound route should return 500 where 400 is required. Only that observed assertion permits the browser run.
+
+```powershell
+dotnet --version
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-restore --filter "FullyQualifiedName=Restaurant.Tests.AccountSessionTests.RegistrationMismatchThroughDefaultLambda" --logger "console;verbosity=normal"
+```
+
+Pass this LF-normalized block to `C:\Program Files\Git\bin\bash.exe --noprofile --norc -s` from the root. Expect both compilers to exit 0. Expect one failing Jasmine case `ACCT-U1-LOGIN-OPEN`, exit 1, because direct `/login` lacks the Sign In overlay. Handle only the known unmatched route to observe that assertion.
+
+```bash
+set -euo pipefail
+export PATH=/usr/bin:$PATH
+nodebin=/c/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64
+if test -f "$nodebin/node.exe"; then export PATH="$nodebin:$PATH"; fi
+export NG_CLI_ANALYTICS=false
+export CHROME_BIN='C:\Program Files\Google\Chrome\Application\chrome.exe'
+node --version
+test "$(node --version)" = v24.16.0
+test -f "$(cygpath -u "$CHROME_BIN")"
+cd web
+node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+node node_modules/typescript/bin/tsc -p tsconfig.spec.json --noEmit
+node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/login/login.spec.ts --filter=ACCT-U1-LOGIN-OPEN
+```
+
+Allow service `bin/`, `obj/`, possible `TestResults/`, SDK temporary files, `web/.angular/cache/`, `web/dist/test-out/` and temporary Karma and Chrome profile data. No deletions, product, ledger, dependency, lockfile or test configuration changes, generated source, restore, install, production build, downloads, AWS calls, exports, staging, commit, push or deployment.
+
+Stop on changed inputs, extra paths, command changes, interruption or unexpected results. Toolchain, fixture and compilation failures, empty selections and different assertions leave behavioral checks pending. Preserve unrun cases, M7e reconciliation and deployed and visual evidence for later steps. Independent TEST-REVIEW needs its own request and approval before BUILD.
 
 ### Approved M3a.PLAN-REVIEW r1
 
@@ -11173,6 +11842,247 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3a.TEST-REVIEW r2
+
+**BUILD remains blocked.** Under the [approved review](#approved-m3atest-review-r2) and [REVIEW-01](#review-01), `restaurant_reviewer` checked the [TEST r8 corrections](#m3atest-r8) and affected helper callers. Inspection resolved [r1 findings](#m3atest-review-r1) 1, 2, 3, 5 and 8. Findings 4, 6 and 7 remain open. The counterexamples below follow from the assertions. No runtime tests ran.
+
+**Remaining findings**
+
+4. **Field errors and pending announcements.** The [ledger](acceptance-ledger.md#u1-registration-and-sign-in) and [presentation rules](build-plan/experience.md#5-shared-presentation-and-assets) require visible inline errors and accessible progress.
+   - `ACCT-U1-SIGNUP-INVALID` — [account-fixture.spec.ts:143–165](../web/src/app/core/account-fixture.spec.ts#L143) accepts any new visible text in a single-input wrapper. In [signup.spec.ts:64–79](../web/src/app/features/account/signup/signup.spec.ts#L64), changing `Jo-Anne` to `A` could change a sibling counter from `7/50` to `1/50`. Blocking the POST would then pass the check without any first-name error. Require evidence of a validation failure for that field and exclude ordinary counter and hint changes.
+   - `ACCT-U1-SIGNUP-PENDING` and `ACCT-U1-LOGIN-PENDING` — [account-fixture.spec.ts:168–187](../web/src/app/core/account-fixture.spec.ts#L168) checks the region and its ancestors but takes all its `innerText`. Adding `<span aria-hidden="true">Signing in</span>` inside an empty `role="status"` changes the snapshot without exposing the announcement. “Creating account” has the same effect for signup. The new wording filter also rejects a live “Verifying credentials” update in the login form. Check the change in accessible submission content, exclude hidden descendants and allow equivalent progress messages.
+
+6. **Dialog visibility.** `ACCT-U1-LOGIN-OPEN`, `ACCT-U1-SIGNUP-OK` and `ACCT-U1-NAV-SIGNED-LOGIN` require [Sign In over home or no displayed dialog for signed-in entry](build-plan/experience.md#1-routes-navigation-and-overlays). The home comparison covers direct, header and signup entry. [account-fixture.spec.ts:68–77](../web/src/app/core/account-fixture.spec.ts#L68) checks opacity only on the dialog. Inside a wrapper with `opacity:0` and `pointer-events:none`, the retained dialog can have a layout box and its own opacity of 1. It counts as visible at [login.spec.ts:18](../web/src/app/features/account/login/login.spec.ts#L18) and wrongly fails [account-guards.spec.ts:17](../web/src/app/core/account-guards.spec.ts#L17). Check effective visibility through ancestors for both presence and absence.
+
+7. **Stale identity.** `ACCT-U1-LOGIN-PROFILE-FAIL` requires a [visitor header without stale identity before retry](plans/M3a.md#entry-and-forms). [account-session.spec.ts:9–21](../web/src/app/core/account-session.spec.ts#L9) selects `img[alt]`, but [account-fixture.spec.ts:99–103](../web/src/app/core/account-fixture.spec.ts#L99) searches for a descendant image. A loaded avatar with `alt="Alex Winter"` beside the visitor controls exposes the seeded Admin while both the header text and collected names omit it. Include the visible image's own accessible name in the [pre-retry check](../web/src/app/core/account-session.spec.ts#L104).
+
+**Resolved by inspection**
+
+| Finding | Evidence |
+|---|---|
+| 1 | [AccountSessionTests.cs:96–110](../service/tests/Restaurant.Tests/AccountSessionTests.cs#L96) and [196–237](../service/tests/Restaurant.Tests/AccountSessionTests.cs#L196) distinguish handled duplicate and password complexity errors from unexpected faults. JSON, redaction, provider calls and write checks remain. |
+| 2 | [AccountSessionTests.cs:304–324](../service/tests/Restaurant.Tests/AccountSessionTests.cs#L304) requires a non-2xx error-only response without profile values. It checks the lookup, zero writes and unchanged identity state. |
+| 3 | [signup.spec.ts:30–39](../web/src/app/features/account/signup/signup.spec.ts#L30) and [129–140](../web/src/app/features/account/signup/signup.spec.ts#L129) check all five values, uncertainty, absence of success and zero further requests before and after the visible submit action for both faults. |
+| 5 | [account-fixture.spec.ts:135–141](../web/src/app/core/account-fixture.spec.ts#L135) and [login.spec.ts:87–110](../web/src/app/features/account/login/login.spec.ts#L87) and [134–150](../web/src/app/features/account/login/login.spec.ts#L134) check writable inputs, no early request and one exact anonymous request for correction or deliberate retry. |
+| 8 | [dialog.spec.ts:4–24](../web/src/app/shared/dialog/dialog.spec.ts#L4) retains initial focus, backdrop exclusion, dismissal and focus restoration. Native activation and Tab and Shift+Tab traversal remain pending under the [U0 procedure](design/U0-plan.md#shared-controls). |
+
+**Verification and effects**
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 09:36:47–48 and 09:37:21 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Reviewer handoff and inspection | 09:37:38 and 09:37:43–09:38:03 | Inventory, scoped reads, shell diff and both whitespace checks exited 0. No whitespace defects. |
+| Reviewer close | 09:38:28–29 | Inventory and progress diff exited 0. All hashes matched the handoff. |
+| Coordinator close before results | 09:38:59–09:39:00 | Inventory, `git @g diff --check` and `git @g diff -- docs/build-progress.md` exited 0. The approval entry matched. |
+
+HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked paths with nothing staged. Git issued LF-to-CRLF notices for this log. The three [opening group digests](#approved-m3atest-review-r2) and ten individual test hashes matched through close. The handoff and closing SHA-256 for this log was `629E61E2C7625B6978DE86E87A60F09A359F7758E8AEA3B7A140DCCA328195F5` before the result entry.
+
+The reviewer found no other directly introduced regressions and skipped the conditional ID comparison because blockers remain. Zero xUnit and zero Jasmine cases ran. Preserve the [TEST r2 registration mismatch](#m3atest-r2), [verified r7 login failure](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed M3a observations remain pending. Live lockout recognition, native keyboard, viewport and missing visual evidence remain with their existing owners.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer edited, generated and downloaded zero files. The incremental source diff was empty. No fixes or ledger updates were made.
+
+### M3a.TEST r8
+
+**The approved checks passed.** Under [TEST r8](#approved-m3atest-r8), `restaurant_tests` edited seven existing test files for the [eight findings](#m3atest-review-r1). The coordinator alone edited `docs/build-progress.md` for approval and results. These were the only eight authored paths. There were no additions, deletions, retries or discrepancies.
+
+| Edited test | Closing SHA-256 |
+|---|---|
+| `service/tests/Restaurant.Tests/AccountSessionTests.cs` | `5FF16CB60B728A4EC185917FD494A8C9D3AC77C245CCA7133F41D462E4DC9591` |
+| `web/src/app/core/account-fixture.spec.ts` | `FF3E13B9F596B2FF630DDB5EAB041BC3F1E08F1FCD94026E39E78ABD7F7BBAA1` |
+| `web/src/app/features/account/signup/signup.spec.ts` | `ED93A87B6EAC1BAE0C600990216EE7ABCE7AB3475B00D5D8FB8ED3F0B93B93FD` |
+| `web/src/app/features/account/login/login.spec.ts` | `69E936669AB4D23D630FEB5E2CC24F8E546B48741AB11AF48E3AC34227F57D8D` |
+| `web/src/app/core/account-session.spec.ts` | `531559E5A7FB16E41E7E5C05E34F9307E463695F673F262BCB9EA7B44FF78C4C` |
+| `web/src/app/core/account-guards.spec.ts` | `4DCE2AE19E0E9FB903D3EEC307FE070B8113FAF91479AD360EE242F8D740F697` |
+| `web/src/app/shared/dialog/dialog.spec.ts` | `08E7948B6306AA724EB1B83969A626844C5CD555521A149CE6DE539B8190F97A` |
+
+- **API findings 1–2.** `API-M3A-REGISTER-DUPLICATE` and `API-M3A-REGISTER-SIGNUP` distinguish handled 500 errors from unexpected faults and require redaction. `API-M3A-ME-CUSTOMER` checks the mismatched subject for an error-only response, no leaked profile values and unchanged provider state.
+- **Browser findings 3–5.** `ACCT-U1-SIGNUP-UNCERTAIN` checks preserved values and zero repeated mutations before and after the visible submit action for both faults. `SIGNUP-INVALID`, `SIGNUP-PENDING` and `LOGIN-PENDING` check field feedback and changed accessible progress. `LOGIN-400`, `LOGIN-INVALID` and `LOGIN-RETRY` check writable inputs and the resulting request.
+- **Browser findings 6–8.** `ACCT-U1-LOGIN-OPEN`, `ACCT-U1-SIGNUP-OK` and `ACCT-U1-NAV-SIGNED-LOGIN` check visible dialog state and home content where applicable. `ACCT-U1-LOGIN-PROFILE-FAIL` checks visitor controls, header text and accessible names before retry. `VISUAL-U0-DIALOG-FOCUS` retains initial focus and dismissal checks. Native Tab and Shift+Tab traversal remains pending under the [U0 keyboard procedure](design/U0-plan.md#shared-controls).
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 09:28:48 and 09:29:21 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Test agent handoff | 09:29:43–44 | All five Git commands exited 0. The expected paths and hashes matched. |
+| Test comparison and whitespace | 09:32:17–22 | The in-memory comparison found seven scoped edits. Both sets contained 65 distinct IDs, 21 API, 42 U1 and two U0, with zero differences. Both whitespace checks passed. Git diff checks exited 0. The shell diff was unchanged. |
+| Service compilation | 09:32:25 and 09:32:31–44 | SDK `10.0.404` and the nonincremental build without restore exited 0. Four projects built in 11.35 seconds with zero warnings and zero errors. Local build outputs used the service `bin/` and `obj/` directories. |
+| Browser spec compilation | 09:32:50–52 | Node `v24.16.0` and TypeScript `--noEmit` exited 0 with no diagnostics. |
+| Test agent close | 09:32:55–56 | All five Git commands exited 0. The expected paths and hashes matched. |
+| Coordinator close before results | 09:33:19–20 | Exit 0. The inventory and seven changed hashes matched the agent's report. Both whitespace checks passed and the ID comparison found zero differences. |
+
+HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked paths with nothing staged. Git issued LF-to-CRLF notices for this log. The ten-test closing digest was `2299E3293279FC313C8BBDD1DEAF789098EABB19439EEBBA4E57BD62045D2B77`. The 94 inputs, eight compiler inputs, shell, interceptor and header specs retained their opening hashes. This log's SHA-256 from handoff through closing inventory was `ACE9533D6298D03B51C6D355F0CF58A0B987ABC1086209F3AF231A67FC717CB6`.
+
+Zero xUnit and zero Jasmine cases ran. Preserve the [r2 HTTP 500 versus 400 failure](#m3atest-r2) for `API-M3A-REGISTER-MISMATCH`, the [verified r7 missing Sign In overlay](#m3averify-r1) for `ACCT-U1-LOGIN-OPEN`, the r6 rejection and all earlier unknown outcomes. All 63 local and 55 deployed M3a observations remain pending. Live lockout recognition, native keyboard, viewport and missing visual evidence remain open. No product or ledger edits were made. Independent recheck and BUILD each need separate approval.
+
+### M3a.TEST-REVIEW r1
+
+**BUILD blocked by eight test findings.** Under the [approved review](#approved-m3atest-review-r1) and [REVIEW-01](#review-01), `restaurant_reviewer` inspected all ten [TEST r1 files](#m3atest-r1). The reviewer traced 21 API, 42 U1 and two reused U0 IDs to test bodies. The inspection covered all three Lambda operations, provider calls and state, session storage, credential handling and guard destinations. The shell still checks the heading and router outlet. The two deployed-only M3a rows remain separate.
+
+**API findings** in [AccountSessionTests.cs](../service/tests/Restaurant.Tests/AccountSessionTests.cs)
+
+1. **API-M3A-REGISTER-DUPLICATE and API-M3A-REGISTER-SIGNUP** — lines 81–88, 182, 191–208 and [426–441](../service/tests/Restaurant.Tests/AccountSessionTests.cs#L426-L441). The helper requires `Internal server error` for every 500. The [API contract](plans/M3a.md#api-contract) specifies that message for unexpected exceptions. A handled duplicate or password complexity rejection with status 500, `{"error":"Registration failed"}` and unchanged state would fail. Distinguish handled registration errors from unexpected faults. Retain the status, shape, redaction and effect checks.
+2. **API-M3A-ME-CUSTOMER** — [lines 288–294](../service/tests/Restaurant.Tests/AccountSessionTests.cs#L288-L294). The [current-user contract](plans/M3a.md#read-the-current-user) requires subject agreement before exposing a profile. A non-2xx response could disclose another subject's `id`, `lastName` and `role` while omitting the email and first name checked here. Require a safe error without profile data. Leave the exact mismatch status open.
+
+**Browser findings**
+
+3. **ACCT-U1-SIGNUP-UNCERTAIN** — [signup.spec.ts:113–129](../web/src/app/features/account/signup/signup.spec.ts#L113-L129). The [ledger](acceptance-ledger.md#u1-registration-and-sign-in) forbids a repeat mutation before reconciliation. Optional `form?.requestSubmit()` can skip the action or bypass a click handler. A working Create Account button could repeat the POST undetected. Exercise the user action after each fault, verify that the form is preserved and require zero repeat mutations.
+4. **ACCT-U1-SIGNUP-INVALID, ACCT-U1-SIGNUP-PENDING and ACCT-U1-LOGIN-PENDING** — [signup.spec.ts:62–79](../web/src/app/features/account/signup/signup.spec.ts#L62-L79), [login.spec.ts:65–75](../web/src/app/features/account/login/login.spec.ts#L65-L75) and [account-fixture.spec.ts:109–113](../web/src/app/core/account-fixture.spec.ts#L109-L113). The [presentation rules](build-plan/experience.md#5-shared-presentation-and-assets) require inline errors and pending announcements. An `aria-invalid` flag or unrelated live text can satisfy the error check. Unchanged text with `aria-live="off"` can satisfy the pending check. Require visible feedback associated with the invalid field and an accessible state change tied to the submission.
+5. **ACCT-U1-LOGIN-400, ACCT-U1-LOGIN-INVALID and ACCT-U1-LOGIN-RETRY** — [login.spec.ts:83–100](../web/src/app/features/account/login/login.spec.ts#L83-L100) and [125–140](../web/src/app/features/account/login/login.spec.ts#L125-L140), [account-fixture.spec.ts:98–103](../web/src/app/core/account-fixture.spec.ts#L98-L103) and [177–183](../web/src/app/core/account-fixture.spec.ts#L177-L183). The [ledger](acceptance-ledger.md#u1-registration-and-sign-in) requires correction or retry. A read-only password field still accepts programmatic assignments and synthetic events. Verify enabled, writable inputs before correction or deliberate retry and assert the resulting request.
+6. **ACCT-U1-LOGIN-OPEN, ACCT-U1-SIGNUP-OK and ACCT-U1-NAV-SIGNED-LOGIN** — [login.spec.ts:17–36](../web/src/app/features/account/login/login.spec.ts#L17-L36), [signup.spec.ts:85–93](../web/src/app/features/account/signup/signup.spec.ts#L85-L93) and [account-guards.spec.ts:14–19](../web/src/app/core/account-guards.spec.ts#L14-L19). The [navigation rules](build-plan/experience.md#1-routes-navigation-and-overlays) require Sign In over home. A standalone login view with a header and dialog passes. A closed dialog left in the DOM can fail the signed-in check. Check the home fixture beneath the overlay and use visible dialog state consistently.
+7. **ACCT-U1-LOGIN-PROFILE-FAIL** — [account-session.spec.ts:79–101](../web/src/app/core/account-session.spec.ts#L79-L101). The [login plan](plans/M3a.md#entry-and-forms) forbids a stale authenticated header after profile failure. An icon-only menu could expose the seeded Admin through its accessible name while passing the `innerText` check. Assert visitor controls and absence of authenticated actions and stale identity before retry.
+8. **VISUAL-U0-DIALOG-FOCUS** — [dialog.spec.ts:16–34](../web/src/app/shared/dialog/dialog.spec.ts#L16-L34). A synthetic `keydown` cannot perform native Tab traversal. The forced immediate focus jump rejects a working trap that wraps when browser focus reaches a boundary sentinel. Separate synthetic checks from native traversal, retain verifiable focus and dismissal checks and leave Tab and Shift+Tab evidence pending for the [U0 keyboard procedure](design/U0-plan.md#shared-controls).
+
+**Verification and limits**
+
+| Check on 2026-12-23 | UTC | Result |
+|---|---|---|
+| Coordinator opening and handoff | 09:19:44 and 09:20:13 | Exit 0. The approved baseline matched. Only the approval entry changed at handoff. |
+| Reviewer handoff and inspection | 09:20:32 | Inventory, SHA-256 checks, scoped reads, shell diff and both whitespace checks exited 0. No whitespace defects. |
+| Reviewer close | 09:22:02–03 | Inventory and progress diff exited 0. The display abbreviated the historical diff. The complete file hash matched. |
+| Coordinator close before results | 09:22:34 | Inventory, `git @g diff --check` and `git @g diff -- docs/build-progress.md` exited 0. The approval entry matched. |
+
+HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked additions with nothing staged. Git issued LF-to-CRLF notices for the progress log. The three [opening group digests](#approved-m3atest-review-r1) and all ten individual test hashes matched through close. The progress SHA-256 from handoff through closing inventory was `AFCB0639A6A8B44AD9C89EE5D510D10CA5995153680508A0870AB56A923A40AF`.
+
+The reviewer skipped the conditional ID comparison because the inspection found blockers. Zero xUnit and zero Jasmine cases ran. Preserve the [r2 registration mismatch](#m3atest-r2), [verified r7 login failure](#m3averify-r1) and earlier unknown outcomes. All 63 local and 55 deployed M3a observations remain pending. Live lockout recognition, missing account references, native keyboard and viewport evidence remain open. Additional provider SDK variants, future destination features and speculative defensive tests exceed the assigned observations and are deferred.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer edited and generated zero files. The incremental source diff was empty. No fixes or ledger updates were made.
+
+### M3a.VERIFY r1
+
+**Passed for the developer's TEST r7 evidence.** Under the [approved verification](#approved-m3averify-r1), `restaurant_reviewer` found no blocking discrepancies between the PowerShell handoff, the supplied transcript, the repository inputs and the [planned first browser failure](plans/M3a.md). The reviewer reconstructed the SHA-256 of 30 browser inputs in memory. The command exited 0 and returned `BE7D8F317B558DD2DD66E359431DCFCD27D0A9D45E301384164646A78612A905`, matching the handoff and transcript.
+
+The developer supplied these results from the isolated workspace on 2026-12-23. The UTC markers were in order from `09:02:46.6116906Z` to `09:02:57.7062607Z`. The transcript reported `CI=true` and Chrome `159.0.8154.112`.
+
+| Operator command under Node | Exit | Reported observation |
+|---|---:|---|
+| `--version` | 0 | `v24.16.0` |
+| `node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit` | 0 | Empty stdout and stderr. |
+| `node_modules/typescript/bin/tsc -p tsconfig.spec.json --noEmit` | 0 | Empty stdout and stderr. |
+| `node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/login/login.spec.ts --filter=ACCT-U1-LOGIN-OPEN` | 1 | Karma `6.4.4` connected to Chrome Headless `159.0.0.0`. Jasmine executed 1 of 9, with 1 failed, 0 passed and 8 skipped. |
+
+- **ACCT-U1-LOGIN-OPEN** — “Expected the Sign In overlay on direct /login: Expected false to be true.” The reported location [login.spec.ts:19:80](../web/src/app/features/account/login/login.spec.ts#L19) matches the assertion and the empty router explains the missing overlay. The early return on line 20 left the field and header-entry checks unexercised. Garbled build progress symbols did not obscure the failure. No compiler, setup or browser launch failure appeared.
+- **API-M3A-REGISTER-MISMATCH** — the [r2 observation](#m3atest-r2) of HTTP 500 where 400 was expected stands. The r1 service, r2 browser, r3 query, r4 combined request and r5 query outcomes remain unknown.
+
+**Actual changes and limits.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer made no edits, generated no files and reran no tests. The review establishes the consistency of the supplied transcript. The reviewer did not independently observe the historical runtime, temporary workspace contents or installed dependency bytes.
+
+The coordinator's opening and handoff inventories at 09:07:38 and 09:08:16 UTC exited 0. Reviewer handoff at 09:08:36 and close at 09:08:51–52 UTC and coordinator close before results at 09:09:08 UTC also exited 0. HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked additions with nothing staged. All ten test hashes and other input hashes remained unchanged. The progress SHA-256 from handoff through closing inventory was `2E7C1FA9E515956D0290997C01FD0B8A1D2D6DD17ECA5E526AD732207F798D3F`. Both closing Git diff checks exited 0. Git issued LF-to-CRLF notices for the log. The incremental source diff was empty.
+
+All 63 local and 55 deployed acceptance observations remain pending. Independent TEST-REVIEW requires separate approval before BUILD.
+
+### M3a.TEST r5
+
+**Stopped during the read-only process check.** Under the [approved recovery](#approved-m3atest-r5), `restaurant_tests` announced the first request separately. The coordinator received no permission decision, launch confirmation, shell output, session ID, process classification or exit code. Whether the query ran is unknown. The first request could not start tests. The required clear snapshot was unavailable, so the second request was never reached.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 16:19:00 and 16:19:34 | Exit 0. Opening matched the proposal. Only the approved entry changed at handoff. |
+| Agent handoff | 16:19:51 | Exit 0. The agent confirmed the handoff and reported an LF-to-CRLF notice for this log. |
+| Read-only owner-context process snapshot | 16:20:09 intent, 16:21:54 latest start, 16:22:09 cutoff | No launch evidence or result by the cutoff. The coordinator checked the time at 16:22:13 and interrupted the running agent. Its status changed to interrupted. |
+| Coordinator closing inventory before results | 16:22:22 | Exit 0. Inventory matched handoff. Both `git diff --check` and the progress diff exited 0. Git issued LF-to-CRLF notices for this log. |
+
+- **ACCT-U1-LOGIN-OPEN** — outstanding r2 or r4 browser work remains unresolved. No r5 Node or Chrome preflight, TypeScript checks or Jasmine cases ran. The missing Sign In overlay on direct `/login` remains unverified.
+- **API-M3A-REGISTER-MISMATCH** — the [r2 observation](#m3atest-r2) of HTTP 500 where 400 was expected stands. No service rerun. The r1 service, r2 browser, r3 query and r4 combined request outcomes remain unknown.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The incremental source diff was empty. HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked [r1 additions](#m3atest-r1), with nothing staged. The 94-input, ten-test and three-launcher digests, individual test hashes, SDK pin, plan and ledger matched the opening baseline. The progress SHA-256 from handoff through closing inventory was `AE41FAA61D80E180BC4E9B44DDC11F93ED1994D720AFFB950F796527D27F40B1`.
+
+No retry was started. All 63 applicable local and 55 applicable deployed observations remain pending. A recovery proposal from `restaurant_tests` requires a separate developer request and approval. Independent TEST-REVIEW remains a separate step before BUILD.
+
+### M3a.TEST r4
+
+**Stopped on interruption.** Under the [approved recovery](#approved-m3atest-r4), `restaurant_tests` announced one owner-context request to check for outstanding r2 processes and conditionally run the browser checks. The coordinator received no launch confirmation, shell output, session ID, process classification or exit code by the cutoff. Whether any part of the request ran is unknown.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 16:11:11 and 16:11:52 | Exit 0. Opening matched the proposal. Only the approved entry changed at handoff. |
+| Agent handoff | 16:12:11 | The agent confirmed the inventory, test hashes and approval hash. |
+| Process check and conditional browser run | 16:12:33 intent, 16:14:18 latest permitted start, 16:14:33 cutoff | The coordinator checked the time at 16:14:34 and interrupted the running agent. Its status changed to interrupted. No permission decision or command result reached the coordinator. |
+| Coordinator closing inventory before results | 16:14:41 | Exit 0. Inventory matched handoff. Both `git diff --check` and the progress diff exited 0. Git issued an LF-to-CRLF notice for this log. |
+
+- **ACCT-U1-LOGIN-OPEN** — outstanding r2 or r4 work cannot be ruled out. Node and Chrome preflight, both TypeScript exits, Jasmine totals, temporary outputs and the missing Sign In overlay on direct `/login` remain unknown. No behavioral failure was confirmed for this case.
+- **API-M3A-REGISTER-MISMATCH** — the [r2 observation](#m3atest-r2) of HTTP 500 where 400 was expected stands. No service rerun. The r1 service outcome and r3 process-query outcome remain unknown.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The incremental source diff was empty. HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked [r1 additions](#m3atest-r1), with nothing staged. The 94-input, ten-test and three-launcher digests, individual test hashes, SDK pin, plan and ledger matched the opening baseline. The progress SHA-256 from handoff through closing inventory was `B5A16E4B3CF3A0B12928CCBAF0EC10257FF5811F90DFDEAE582EE2E917FAEB87`.
+
+No retry was started. All 63 applicable local and 55 applicable deployed observations remain pending. A recovery proposal from `restaurant_tests` requires a separate developer request and approval. Independent TEST-REVIEW remains a separate step before BUILD.
+
+### M3a.TEST r3
+
+**Stopped during process reconciliation.** Under the [approved recovery](#approved-m3atest-r3), `restaurant_tests` could not establish whether r2 browser work was still active. The condition for a fresh browser run remained unmet.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 16:04:32 and 16:05:10 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Agent handoff | 16:05:29 | Inventory matched, including the ten test hashes and progress log. |
+| Browser process snapshot | 16:05:33 | `Get-Process` exited 0. Chrome start times were unreadable. The snapshot could not rule out an r2 process. |
+| Read-only owner-context CIM query | 16:05:36 intent, 16:06:36 cutoff | No launch confirmation, session ID, query result or exit code reached the coordinator by the cutoff. The coordinator checked the time at 16:06:39 and interrupted the running agent. Whether the query executed is unknown. |
+| Coordinator closing inventory before results | 16:06:48 | Exit 0. Inventory matched handoff. Both `git diff --check` and the progress diff exited 0. Git issued an LF-to-CRLF notice for this log. |
+
+- **ACCT-U1-LOGIN-OPEN** — the agent did not reach the approved browser run. No r3 Node or Chrome preflight, TypeScript result, Jasmine execution or overlay assertion was reported. The r2 browser outcome remains unknown.
+- **API-M3A-REGISTER-MISMATCH** — the [r2 observation](#m3atest-r2) of HTTP 500 where 400 was expected stands. No service rerun. The interrupted r1 service outcome remains unknown.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The incremental source diff was empty. HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. Git listed the same two unstaged edits and nine untracked [r1 additions](#m3atest-r1), with nothing staged. The 94-input and ten-test digests, individual test hashes, SDK pin, plan and ledger matched the opening baseline. The progress SHA-256 from handoff through closing inventory was `38907005B076867F33B81CC618E2F279F4DD304E7FE7EB96B6458600287D6F79`.
+
+No command was resubmitted. All 63 applicable local and 55 applicable deployed observations remain pending. On developer request, `restaurant_tests` can propose M3a.TEST r4 to resolve outstanding browser work and recover the browser evidence under separate approval. Independent TEST-REVIEW still needs separate approval before BUILD.
+
+### M3a.TEST r2
+
+**Stopped at the browser request.** Under the [approved recovery](#approved-m3atest-r2), `restaurant_tests` observed the expected registration failure. The browser outcome is unknown. This run does not resolve the [r1](#m3atest-r1) xUnit outcome.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 15:56:06 and 15:56:45 | Exit 0. Opening matched the proposal. Only the approved log entry changed at handoff. |
+| Agent handoff and source checks | 15:56:56 and 15:57:02 | Inventory matched. All 65 distinct IDs matched and the whitespace checks were clean. |
+| Prior service run | 15:57:07 | No candidate process. No owner-context CIM query was needed. No process was terminated. |
+| SDK | 15:57:10 | `dotnet --version` exited 0 with `10.0.404`. |
+| Nonincremental service build without restore | 15:57:10–33 | Owner access requested. Launch confirmed at 15:57:26. Exit 0. Four projects built in 13.44 seconds with zero warnings or errors. |
+| Filtered xUnit run without build | 15:57:33–43 | Owner access requested. Exit 1. One failed, zero passed and zero skipped in 1.3263 seconds. |
+| Browser block | 15:57:54 intent, 15:58:54 cutoff | The agent requested owner access for portable Node and the ChromeHeadless temporary profile. No launch evidence or result reached the coordinator by the cutoff. The coordinator interrupted the agent after checking the time at 15:58:57. |
+| Coordinator closing inventory before results | 15:59:05 | Exit 0. The inventory and all hashes matched handoff. The progress diff command exited 0. Git issued an LF-to-CRLF notice for this log. |
+
+- **API-M3A-REGISTER-MISMATCH** — the default Lambda returned HTTP 500 for anonymous R1A with mismatched confirmation on `POST /register`. The assertion expected 400 at `AccountSessionTests.cs` lines 74 and 97. This satisfies the pre-implementation failure check. The separate provider-effects test was outside this run.
+- **ACCT-U1-LOGIN-OPEN** — the browser tool reported `aborted by user after 58.6s` following the coordinator's interruption. The 60-second limit ran from the agent's dispatch notice. No shell output, session ID or exit code was returned. Node and Chrome preflight, both TypeScript checks, Jasmine totals, temporary outputs and any still-running browser work are unknown. The missing Sign In overlay remains unverified.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The service build produced local assemblies. Git still listed this log and `web/src/app/app.spec.ts` as unstaged, the same nine untracked [r1 files](#m3atest-r1) and nothing staged. The incremental source diff was empty. HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. The 94-input and ten-test digests, individual test hashes, SDK pin, plan and ledger matched the opening baseline. The progress SHA-256 from handoff through closing inventory was `078883BB8C1718D4975B7BDB5333E7FC9A1146987E1FEF23DCB3A100D5C89CDA`.
+
+The other 61 local M3a IDs and two reused U0 observations were outside the focused checks. All 63 applicable local and 55 applicable deployed acceptance observations remain pending. No command was resubmitted. On developer request, `restaurant_tests` can propose M3a.TEST r3 to check for outstanding browser work and recover only the browser evidence. Preserve the r2 service result. Independent TEST-REVIEW still needs separate approval before BUILD.
+
+### M3a.TEST r1
+
+**Stopped on interruption.** `restaurant_tests` applied the [approved test patches](#approved-m3atest-r1). The case ID inventory and whitespace checks passed. Both expected behavioral failures remain pending.
+
+| Check on 2026-12-22 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 14:42:20 and 14:43:06 | Exit 0. Clean opening baseline. Only the approved progress entry changed at handoff. |
+| Test agent handoff | 14:43:19 | Exit 0. HEAD, 94 inputs, progress hash and inventory matched. |
+| Test agent path, ID and whitespace checks | 14:48:15 | Exit 0. All 65 expected IDs matched the 65 distinct test IDs with zero differences. No whitespace defects. |
+| SDK | 14:48:18 | `dotnet --version` exited 0 with `10.0.404`. |
+| Coordinator inventory and ID confirmation | 15:16:28–37 | Exit 0. The proposed paths, hashes and case IDs matched. |
+| Coordinator closing inventory before results | 15:50:27 | Exit 0. The test hashes and inventory still matched. Git issued LF-to-CRLF notices for the progress log. |
+
+The last agent tool request sought owner access to the existing NuGet cache and SDK temporary files for the approved filtered `dotnet test` command. After three unanswered status requests, the coordinator interrupted the stalled agent. The tool reported `aborted by user after 3699.0s`. The coordinator initiated that interruption. The request returned no shell output, exit code or session ID. Whether the command started, finished, generated files or remained active is unknown.
+
+- **API-M3A-REGISTER-MISMATCH** — xUnit totals, compilation results, warnings and HTTP response are unknown. No evidence established the expected 500 versus 400 assertion.
+- **ACCT-U1-LOGIN-OPEN** — the browser block was unreached. Neither TypeScript check ran. Zero Jasmine cases ran. The missing Sign In overlay was unverified.
+- The other 61 local M3a IDs and both reused U0 observations were outside the focused run. All 63 applicable local M3a observations and 55 applicable deployed observations remain pending. The ID comparison establishes only the set of labels present.
+
+**Actual changes.** The coordinator alone edited `docs/build-progress.md` for approval and results. The test agent added nine untracked files and edited one tracked test. Nothing was staged. The plan, ledger, product files, dependency and lock files and test configuration were unchanged.
+
+| Action | Test path | SHA-256 at close |
+|---|---|---|
+| Add | `service/tests/Restaurant.Tests/AccountSessionTests.cs` | `E5D099713318EAFAE5923A983D98BD4E5ECEDB7F8FCCB60791B5E9675075C781` |
+| Add | `web/src/app/core/account-fixture.spec.ts` | `4FDF8B658E940162735C5A4F9C9824FB4B36A77E1A49A048223CDCE4A964A5E4` |
+| Add | `web/src/app/features/account/signup/signup.spec.ts` | `0750F1EF433F0B2D69DF72FE3F569F897541CC6D3D6AC247156F665C19FB58A3` |
+| Add | `web/src/app/features/account/login/login.spec.ts` | `0D6EABFEBB8B06177CB36C6675FDE61E953F5052D37C8BE31F6A2B065A0D0902` |
+| Add | `web/src/app/core/account-session.spec.ts` | `68AE06ABA8D5089F44388449A5250C69161AE103BF0ED6C3D1BDDDEE313B839E` |
+| Add | `web/src/app/core/account-guards.spec.ts` | `4DECD3B78693393B75DD71DA378661C52C84520B9CD2C3B5C45B0519BE49A19F` |
+| Add | `web/src/app/core/account-interceptor.spec.ts` | `0644FEC17FEE7BAF5338423B4491E6CA4EDF9F26D3A109E7571DFED9FD2DACAC` |
+| Add | `web/src/app/shared/header/header.spec.ts` | `00839D897035779CF11A78493800297748DD2A269A02BD1275C2E1EA768845B1` |
+| Add | `web/src/app/shared/dialog/dialog.spec.ts` | `8D3575DF8985320BDE49EB10B69AC365A134E7352666627EE20851693F2210ED` |
+| Edit | `web/src/app/app.spec.ts` | `48C666BA2AE303642E695AE1A09510A588C3BE810AB6052BF79BE987DD474108` |
+
+HEAD remained `74d6a3d2320d3159e5f719cf67ecfaa1b5d826ed`. The 94-input digest after patching and at close was `DB571F50CB00FA65ED5F9CE68A8AA64D6E27ACC5E25EA3E203D3B0A941CAAAB8`. Only `web/src/app/app.spec.ts` changed in that set. The progress SHA-256 from handoff through closing inventory was `6ED01BA8AECACEE40D8467F71A1777B25EED742D26C84463BD8B3BC6445DF619`.
+
+No retry, fix or review was started. On developer request, `restaurant_tests` can propose M3a.TEST r2 to preserve these tests, check for any outstanding run and recover the focused evidence under separate approval. Independent TEST-REVIEW is still required before BUILD.
+
 ### M3a.PLAN-REVIEW r1
 
 **Passed with no blocking findings.** `restaurant_reviewer` completed the [approved review](#approved-m3aplan-review-r1) under [REVIEW-01](#review-01). No planner corrections are required. The [ledger](acceptance-ledger.md#m3a--account-session) contains all 65 IDs in the approved order across nine groups. Each row has eight populated columns. The reviewer found no duplicates, missing IDs or changes to earlier evidence.
@@ -16169,7 +17079,7 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M3a / PLAN-REVIEW | [M3a.PLAN-REVIEW r1](#m3aplan-review-r1) passed with no blocking findings. | All 63 applicable local and 55 applicable deployed observations remain pending. | On developer request, `restaurant_tests` can propose M3a.TEST r1. No test agent was contacted. |
+| M3a / TEST | [TEST-REVIEW r2](#m3atest-review-r2) left findings 4, 6 and 7 open. The TEST r2 and verified r7 failures stand. | BUILD is blocked. All acceptance observations remain pending. | On developer request, `restaurant_tests` can propose M3a.TEST r9 for these three findings under [REVIEW-01](#review-01). Require separate approval for corrections, independent recheck and BUILD. |
 | M3a / U1 | Which response identifies a live lockout separately from incorrect credentials? Account visual references remain unavailable. | A fixture can show the five-minute retry time. Live recognition and visual comparisons remain pending. | The developer owns the lockout signal. Retain the written [U1 behavior](plans/M3a.md#u1-browser-behavior) and track visual evidence with U0 and M9e. |
 | U0 / REVIEW | [U0.REVIEW r1](#u0review-r1) passed. The standard M10 fixture alone cannot distinguish a saved reward from an identical preview. | All 23 local and deployed observations remain pending, including M7e reconciliation and M9e comparisons. | At M5e, `restaurant_tests` should check the stored award with a different preview. |
 | U0 / design evidence | [U0.PLAN r1](#u0plan-r1) records 15 supplied crops. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. | Visual comparison remains pending for uncovered screens and viewports. | The planner records new evidence under separate approval. M3g owns asset and font installation. M7e and M9e own local reconciliation and deployed comparisons. |
