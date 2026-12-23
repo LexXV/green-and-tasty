@@ -195,6 +195,18 @@
   On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r2 for an independent recheck under [REVIEW-01](#review-01). BUILD remains blocked.
 - [M3a.TEST-REVIEW r2](#m3atest-review-r2) resolved findings 1, 2, 3, 5 and 8 by inspection. Findings 4, 6 and 7 still block BUILD.
   On developer request, `restaurant_tests` can propose M3a.TEST r9 for field errors and pending announcements, dialog visibility and stale identity. Corrections, independent recheck and BUILD each require separate approval.
+- [M3a.TEST r9](#m3atest-r9) changed the shared account fixture for findings 4, 6 and 7. Spec compilation, whitespace and the 65-ID comparison passed. The r2 and verified r7 failures stand.
+  On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r3 for an independent recheck under [REVIEW-01](#review-01). BUILD remains blocked.
+- [M3a.TEST-REVIEW r3](#m3atest-review-r3) resolved findings 6 and 7 by inspection. Finding 4 still blocks BUILD. The fixture rejects a linked inline error and a valid progress announcement. It also accepts a password error as progress.
+  On developer request, `restaurant_tests` can propose M3a.TEST r10 for finding 4. Correction, independent recheck and BUILD each require separate approval.
+- [M3a.TEST r10](#m3atest-r10) changed the shared account fixture for finding 4. Spec compilation, whitespace and the 65-ID comparison passed. The r2 and verified r7 failures stand.
+  On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r4 for an independent recheck under [REVIEW-01](#review-01). BUILD remains blocked.
+- [M3a.TEST-REVIEW r4](#m3atest-review-r4) confirmed the linked field error. Finding 4 still blocks BUILD. The fixture rejects genuine progress with a negated instruction and accepts a failure with a retry delay.
+  On developer request, `restaurant_tests` can propose M3a.TEST r11 for the two pending cases. Correction, independent recheck and BUILD each require separate approval.
+- [M3a.TEST r11](#m3atest-r11) changed how the shared fixture interprets negation and retry instructions. The author’s inspection, 65-ID comparison, whitespace checks and spec compilation passed. The r2 and verified r7 failures stand.
+  On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r5 to recheck the two pending announcements under [REVIEW-01](#review-01). BUILD remains blocked.
+- [M3a.TEST-REVIEW r5](#m3atest-review-r5) passed independent static review. Finding 4 is closed for both pending announcements. All 65 case IDs matched. The r2 and verified r7 failures stand.
+  On developer request, `restaurant_builder` can propose M3a.BUILD r1. BUILD requires separate developer approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -395,6 +407,264 @@
 | M3a / M3a.TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-23T09:19:44.1589756Z / APPROVE M3a.TEST-REVIEW r1 | blocked | [PLAN-REVIEW r1](#m3aplan-review-r1), [TEST r2](#m3atest-r2) and [VERIFY r1](#m3averify-r1). | [Proposal](#approved-m3atest-review-r1) | [Eight findings](#m3atest-review-r1). Only the coordinator edited this log. |
 | M3a / M3a.TEST / r8 | restaurant_tests / 2026-12-23T09:28:48.8169077Z / APPROVE M3a.TEST r8 | passed | [PLAN-REVIEW r1](#m3aplan-review-r1), [TEST r2](#m3atest-r2), [VERIFY r1](#m3averify-r1) and [TEST-REVIEW r1](#m3atest-review-r1). | [Proposal](#approved-m3atest-r8) | [Seven test edits, ID comparison and compilation](#m3atest-r8). The coordinator updated this log. Independent recheck pending. |
 | M3a / M3a.TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-23T09:36:47.7897149Z / APPROVE M3a.TEST-REVIEW r2 | blocked | [TEST r8](#m3atest-r8) corrected the [eight r1 findings](#m3atest-review-r1). | [Proposal](#approved-m3atest-review-r2) | [Five findings resolved and three open](#m3atest-review-r2). Only the coordinator edited this log. |
+| M3a / M3a.TEST / r9 | restaurant_tests / 2026-12-23T10:09:36.2510390Z / APPROVE M3a.TEST r9 | passed | [TEST-REVIEW r2](#m3atest-review-r2) findings 4, 6 and 7. | [Proposal](#approved-m3atest-r9) | [Shared fixture edit, ID comparison and spec compilation](#m3atest-r9). The coordinator updated this log. Independent recheck pending. |
+| M3a / M3a.TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-23T10:20:05.2252179Z / APPROVE M3a.TEST-REVIEW r3 | blocked | [TEST r9](#m3atest-r9) corrected [r2 findings 4, 6 and 7](#m3atest-review-r2). | [Proposal](#approved-m3atest-review-r3) | [Findings 6 and 7 resolved, 4 open](#m3atest-review-r3). Only the coordinator edited this log. |
+| M3a / M3a.TEST / r10 | restaurant_tests / 2026-12-23T10:27:12.0381611Z / APPROVE M3a.TEST r10 | passed | [TEST-REVIEW r3](#m3atest-review-r3) finding 4. | [Proposal](#approved-m3atest-r10) | [Shared fixture edit, ID comparison and spec compilation](#m3atest-r10). The coordinator updated this log. Independent recheck pending. |
+| M3a / M3a.TEST-REVIEW / r4 | restaurant_reviewer / 2026-12-23T10:32:44.2283222Z / APPROVE M3a.TEST-REVIEW r4 | blocked | [TEST r10](#m3atest-r10) addressed [r3 finding 4](#m3atest-review-r3). | [Proposal](#approved-m3atest-review-r4) | [Field error resolved, pending announcements still open](#m3atest-review-r4). Only the coordinator edited this log. |
+| M3a / M3a.TEST / r11 | restaurant_tests / 2026-12-23T10:38:46.5137374Z / APPROVE M3a.TEST r11 | passed | [TEST-REVIEW r4](#m3atest-review-r4) finding 4. | [Proposal](#approved-m3atest-r11) | [Shared fixture edit, inspection, ID comparison and spec compilation](#m3atest-r11). The coordinator updated this log. Independent recheck pending. |
+| M3a / M3a.TEST-REVIEW / r5 | restaurant_reviewer / 2026-12-23T10:44:17.1862764Z / APPROVE M3a.TEST-REVIEW r5 | passed | [TEST r11](#m3atest-r11) passed its author checks. | [Proposal](#approved-m3atest-review-r5) | [Finding 4 resolved, 65 IDs matched](#m3atest-review-r5). Only the coordinator edited this log. |
+
+### Approved M3a.TEST-REVIEW r5
+
+The developer approved **`APPROVE M3a.TEST-REVIEW r5`** for `restaurant_reviewer` only. Under [REVIEW-01](#review-01), independently recheck the two pending announcements in [TEST-REVIEW r4 finding 4](#m3atest-review-r4) and regressions directly introduced by [TEST r11](#m3atest-r11). The linked field error and findings 1–3 and 5–8 stay closed.
+
+The coordinator verified `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:44:17.1862764Z` to `2026-12-23T10:44:17.8132443Z`. The two unstaged edits were this log and `web/src/app/core/account-fixture.spec.ts`. Nothing was staged or untracked.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 [TEST r1 inputs](#approved-m3atest-r1) | `A439925161D7E4153DF2ADA21DFEEEB365B6F426D87D5EA1493FA7AE795FE5F3` |
+| Ten files in TEST r1 `$tests` order | `8A3CFE407A211277E7B19F621D732C63B3ABB921BD106B030A09AFEF8C5C37F3` |
+| Three [r3 reviewer inputs](#approved-m3atest-review-r3) | `89B108E129364BC58B277709B2EF64CD28D61827EDEC30EC7DBFEF3FD0FB217B` |
+| `web/src/app/core/account-fixture.spec.ts` | `1F111DEE23FF90CC22A0543B40ABDED31A890B492C3C9D3ABC202AAD1851520C` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `8C4FF1A2C2CE38CCFB7776A881410EB47CEA1211D67913D3B4AF2AF6A3AE694E` |
+
+**Static inspection.** Trace `describesSubmission` and the signup and login callers against the [M3a plan](plans/M3a.md#u1-browser-behavior), [feedback requirements](build-plan/experience.md#L114), account contract and [ledger](acceptance-ledger.md#u1-registration-and-sign-in).
+
+- `ACCT-U1-SIGNUP-PENDING` must accept “Creating your account, please do not close this tab” and require one anonymous `POST /register` with all five fields.
+- `ACCT-U1-LOGIN-PENDING` must accept “Verifying credentials, please do not close this tab” and require one anonymous `POST /signin` with email and password.
+- Both must reject “Submission failed. Please wait before retrying.”, “Submission is not in progress” and “There was an error validating your password”. Preserve “Submission in progress”, “Submission is in progress”, “Verifying credentials” and standalone in-form “Please wait”.
+- Check changed accessible text against its original value, hidden-content exclusions, disabled repeat submission, signed-out state and zero early profile calls while the first request remains outstanding. Preserve the existing synthetic visitor, clock, resets and HTTP fixtures.
+
+**Commands and effects.** Repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) at opening, handoff and close. Record UTCs and Git inventory. Apply the UTF-8 `$rows` SHA-256 calculation to each ordered group and compare individual test hashes. Permit only this approval entry at handoff and retain its log hash through reviewer close. Use [r3’s scoped reads and in-memory comparisons](#approved-m3atest-review-r3).
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath $tests | Format-List Path,Hash
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff --check
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+git @g diff -- docs/build-progress.md
+```
+
+Expect successful commands, declared diffs only and clean whitespace. Record line-ending notices. Only if inspection finds no blocker, repeat TEST r1’s `$pattern`, `$expected`, `$actual`, count and `Compare-Object` block. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences. Report both dispositions in chat. For blockers cite the case, requirement, path and line, counterexample, impact and correction. Explain deferrals of speculative wording variants and additional defensive tests.
+
+**Proposed diff.** Expect an empty incremental source diff. Only the coordinator edits this log twice using `apply_patch`. Record approval and the active attempt before handoff. At close update Session attempts, Check results, Current handoff and Open work with case dispositions, evidence, ID comparison or skip, UTCs, exits, warnings, hashes, actual paths, discrepancies and next owner. Preserve earlier attempts, the TEST r2 and verified r7 failures, r6 rejection and unknown outcomes. All 63 local and 55 deployed observations remain pending.
+
+Stop on changed inputs, extra paths, command or scope changes, interruption, rejection or unexpected execution results. No downloads, generated files, caches, builds, runtime tests, fixes, ledger changes, staging, commits, pushes or deployment. BUILD requires a recorded independent pass and separate approval.
+
+### Approved M3a.TEST r11
+
+The developer approved **`APPROVE M3a.TEST r11`** for `restaurant_tests` only. Address negation and retry context in [TEST-REVIEW r4 finding 4](#m3atest-review-r4) under [REVIEW-01](#review-01). Keep the linked field error and findings 1–3 and 5–8 closed.
+
+The coordinator verified `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:38:46.5137374Z` to `2026-12-23T10:38:47.3953446Z`. Git listed two unstaged edits, this log and `web/src/app/core/account-fixture.spec.ts`. Nothing was staged or untracked.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 [TEST r1 inputs](#approved-m3atest-r1) | `4FDED481ABACFB3D7FF018BC3DD6F510540DA03EB52EF8DE57911E3440D6BA56` |
+| Ten files in TEST r1 `$tests` order | `BF9524C21F2F07847ECEE8EDA46276C5D2FD0B350CAC41D9CDBD5AE08A62B3A1` |
+| Three [TEST r10 compiler inputs](#approved-m3atest-r10) | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `web/src/app/core/account-fixture.spec.ts` | `1AAAD0219AB9EF8337B4CD12653818A09F47407FB2E197C047691DFF2C4E2314` |
+| `web/src/app/features/account/signup/signup.spec.ts` | `ED93A87B6EAC1BAE0C600990216EE7ABCE7AB3475B00D5D8FB8ED3F0B93B93FD` |
+| `web/src/app/features/account/login/login.spec.ts` | `69E936669AB4D23D630FEB5E2CC24F8E546B48741AB11AF48E3AC34227F57D8D` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `764ED5FB7B18D4F2DA59D799D19F2AC578EE23E390614056405FA61AF5AAC2B3` |
+
+**Manual edits.** Use `apply_patch` only in `describesSubmission` in the shared fixture.
+
+```diff
+-  return text.split(/[.!?;]+/).some(part => {
++  const retryContext = failure.test(text) || /\b(?:retry(?:ing)?|try(?:ing)? again)\b/i.test(text);
++  const evidence = retryContext ? text.replace(/\bplease wait\b/gi, ' ') : text;
++  return evidence.split(/[.!?;]+|,\s*(?=(?:please\s+)?(?:do not|don['’]t)\b)/i).some(part => {
+```
+
+- `ACCT-U1-SIGNUP-PENDING` — Accept “Creating your account, please do not close this tab”. Keep one anonymous `POST /register` with all five fields.
+- `ACCT-U1-LOGIN-PENDING` — Accept “Verifying credentials, please do not close this tab”. Keep one anonymous `POST /signin` with email and password.
+- Both cases must reject “Submission failed. Please wait before retrying.”, “Submission is not in progress” and “There was an error validating your password”. Continue accepting “Submission in progress”, “Submission is in progress”, “Verifying credentials” and a standalone “Please wait” in the form.
+
+Preserve the accessible before-and-after comparison, hidden-content exclusions, disabled repeat action, signed-out state and zero early profile calls. Keep the synthetic visitor, frozen clock, isolated resets, HTTP fixtures and both callers unchanged. Defer broader wording variants and additional defensive tests per r4.
+
+Only the coordinator edits this log with two `apply_patch` operations. Record approval and the active attempt before handoff. At close update Session attempts, Current handoff, Check results and Open work with actual paths, UTCs, hashes, exits, warnings, results by case, discrepancies and next owner. Preserve earlier attempts, the TEST r2 and verified r7 failures, r6 rejection and unknown outcomes. Keep all 63 local and 55 deployed observations pending.
+
+**Commands and effects.** Repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) at opening, handoff and close. Apply its UTF-8 SHA-256 calculation to all three ordered groups and compare individual rows. Only the approval entry may change at handoff. Keep the handoff log hash through author close. Expect only the fixture’s two rows to change. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String` for scoped reads. Trace the examples by inspection. Repeat TEST r1’s `$pattern`, `$expected`, `$actual`, count and `Compare-Object` block. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$compiler = @($node,'web/node_modules/typescript/bin/tsc','web/node_modules/typescript/lib/_tsc.js')
+Get-FileHash -Algorithm SHA256 -LiteralPath $tests | Format-List Path,Hash
+git @g diff --check
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff -- docs/build-progress.md
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+& $node --version
+& $node web/node_modules/typescript/bin/tsc -p web/tsconfig.spec.json --noEmit
+```
+
+Expect only declared diffs, clean whitespace, Node `v24.16.0` and successful spec compilation without diagnostics or emitted files. Record line-ending notices. No runtime tests, installs, downloads, generation, product, dependency, lockfile or ledger changes, staging, commits, pushes or deployment.
+
+Stop on changed inputs, extra paths, command or scope changes, interruption, rejection or unexpected results. Independent recheck by `restaurant_reviewer` and BUILD each require separate proposals and approval.
+
+### Approved M3a.TEST-REVIEW r4
+
+The developer approved **`APPROVE M3a.TEST-REVIEW r4`** for `restaurant_reviewer` only. [TEST r10](#m3atest-r10) passed its author checks. Apply [REVIEW-01](#review-01) to [TEST-REVIEW r3 finding 4](#m3atest-review-r3) and regressions directly introduced by r10. Leave findings 1–3 and 5–8 closed.
+
+The coordinator verified `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:32:44.2283222Z` to `2026-12-23T10:32:44.8412250Z`. The two unstaged edits were this log and `web/src/app/core/account-fixture.spec.ts`. Nothing was staged or untracked.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 [TEST r1 inputs](#approved-m3atest-r1) | `4FDED481ABACFB3D7FF018BC3DD6F510540DA03EB52EF8DE57911E3440D6BA56` |
+| Ten files in TEST r1 `$tests` order | `BF9524C21F2F07847ECEE8EDA46276C5D2FD0B350CAC41D9CDBD5AE08A62B3A1` |
+| Three [r3 reviewer inputs](#approved-m3atest-review-r3) | `89B108E129364BC58B277709B2EF64CD28D61827EDEC30EC7DBFEF3FD0FB217B` |
+| `web/src/app/core/account-fixture.spec.ts` | `1AAAD0219AB9EF8337B4CD12653818A09F47407FB2E197C047691DFF2C4E2314` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `48FEAAA3A10900B78A51FA2D11ECB34FE6B7F81876B13390CFC0F16DDD90C9D4` |
+
+**Static inspection.** Trace the fixture and affected signup and login callers against the [M3a plan](plans/M3a.md#u1-browser-behavior), [ledger](acceptance-ledger.md#u1-registration-and-sign-in) and applicable account and UI requirements.
+
+- `ACCT-U1-SIGNUP-INVALID` — Check a changed, visible alert linked by `aria-describedby` to an invalid first name, including “First name is shorter than 2 characters.” Exclude unchanged rules, hints, unrelated messages and `1/50`. Preserve mismatch feedback, zero requests and signed-out state.
+- `ACCT-U1-SIGNUP-PENDING` and `ACCT-U1-LOGIN-PENDING` — Accept “Submission in progress”, “Submission is in progress” and “Verifying credentials”. Reject negated progress and failure alone, including “There was an error validating your password”. Preserve changed accessible content, hidden-descendant exclusions, disabled repeat action, one anonymous POST and zero early profile calls.
+
+**Commands and effects.** Repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) at opening, handoff and close. Record UTCs, Git inventory and the UTF-8 SHA-256 `$rows` calculation for all three ordered groups. Compare individual test hashes. Only this approval entry may change at handoff. Keep the handoff log hash through reviewer close. Use [r3's scoped reads](#approved-m3atest-review-r3) and in-memory comparisons.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath $tests | Format-List Path,Hash
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff --check
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+git @g diff -- docs/build-progress.md
+```
+
+Expect only declared diffs, clean whitespace and successful commands. Record line-ending notices. If inspection finds no blocker, repeat TEST r1's `$pattern`, `$expected`, `$actual`, count and `Compare-Object` block. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences. Report blockers in chat with case, requirement, path and line, counterexample, impact and correction. Explain deferrals.
+
+**Proposed diff.** Expect an empty incremental source diff. Only the coordinator edits this log twice using `apply_patch`. Record approval and the active attempt before handoff. At close update Session attempts, Check results, Current handoff and Open work with case dispositions, ID comparison or skip, UTCs, exits, warnings, hashes, actual paths, discrepancies and next owner. Preserve earlier attempts, the TEST r2 and verified r7 failures, r6 rejection and unknown outcomes. All 63 local and 55 deployed observations remain pending.
+
+Stop on changed inputs, extra paths, command or scope changes, interruption, rejection or unexpected execution results. No downloads, generated files, caches, builds, runtime tests, fixes, ledger changes, staging, commits, pushes or deployment. BUILD requires an independent pass and separate approval.
+
+### Approved M3a.TEST r10
+
+The developer approved **`APPROVE M3a.TEST r10`** for `restaurant_tests` only. Address [TEST-REVIEW r3 finding 4](#m3atest-review-r3) under [REVIEW-01](#review-01). Preserve r9's fixes for findings 6 and 7.
+
+The coordinator verified `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:27:12.0381611Z` to `2026-12-23T10:27:12.8796085Z`. The two unstaged edits were this log and `web/src/app/core/account-fixture.spec.ts`. Nothing was staged or untracked.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 [TEST r1 inputs](#approved-m3atest-r1) | `6BA83649732BE208BFFC1762759D5AFD239CEA094F78C63BFD6432E93FDDE8CA` |
+| Ten files in TEST r1 `$tests` order | `353D49D025BCAE1C989A2143588283EB502310AB1327A1DDA49CFE9EB33A0642` |
+| Three [TEST r9 compiler inputs](#approved-m3atest-r9) | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `web/src/app/core/account-fixture.spec.ts` | `E8509D8FF74F01DE42E0FD61D810F8A84C1167DA8130BF5D83C05CF7017BFF72` |
+| `web/src/app/features/account/signup/signup.spec.ts` | `ED93A87B6EAC1BAE0C600990216EE7ABCE7AB3475B00D5D8FB8ED3F0B93B93FD` |
+| `web/src/app/features/account/login/login.spec.ts` | `69E936669AB4D23D630FEB5E2CC24F8E546B48741AB11AF48E3AC34227F57D8D` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `E71B493B9432A80C68447EA3E7D7095C544A0C5C554466823A13FEBA9D7036CB` |
+
+**Manual edits.** Use `apply_patch` on the shared account fixture only. Preserve callers, synthetic visitor, frozen clock, isolated storage resets, HTTP fixtures and redacted assertions.
+
+- `ACCT-U1-SIGNUP-INVALID` — Capture visible candidate text on the valid form. Accept a new visible alert linked to an invalid field by `aria-describedby`, including “First name is shorter than 2 characters.” Preserve explicit error links, validation wording, mismatch feedback, zero requests and signed-out state. Exclude unchanged rules, hints, counters such as `1/50` and unrelated messages.
+- `ACCT-U1-SIGNUP-PENDING` and `ACCT-U1-LOGIN-PENDING` — Check clauses for failure and negation before recognizing progress in context. Accept “Submission in progress”, “Submission is in progress” and “Verifying credentials”. Reject failure alone, including “There was an error validating your password”. Preserve comparisons of exposed content and accessible names, hidden-descendant exclusions, disabled repeat submission, one anonymous POST and zero early profile calls.
+
+Only the coordinator edits this log with two `apply_patch` operations. Record approval and the active attempt before handoff. At close update the attempt, Current handoff and Open work. Record actual paths, UTCs, hashes, exits, warnings, results by ID, discrepancies and next owner. Preserve earlier attempts, the [r2 registration mismatch](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and unknown outcomes. All 63 local and 55 deployed observations remain pending.
+
+**Commands and effects.** Repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) at opening, handoff and close. Apply its UTF-8 SHA-256 calculation to all three ordered groups and compare individual rows. Only the approval entry may change at handoff. Keep the handoff log hash through author close. Expect only the fixture to change in both source groups. Use `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String` for scoped reads. Repeat TEST r1's case-ID extraction, counts and `Compare-Object`. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$compiler = @($node,'web/node_modules/typescript/bin/tsc','web/node_modules/typescript/lib/_tsc.js')
+git @g diff --check
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff -- docs/build-progress.md
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+& $node --version
+& $node web/node_modules/typescript/bin/tsc -p web/tsconfig.spec.json --noEmit
+```
+
+Expect only the declared diffs, clean whitespace, Node `v24.16.0` and successful spec compilation without diagnostics or emitted files. Record line-ending notices. No runtime tests, installs, downloads, generation, product or ledger edits, staging, commits, pushes or deployment.
+
+Stop on changed inputs, extra paths, changed commands or scope, rejection, interruption or unexpected results. Independent recheck by `restaurant_reviewer` and BUILD each require separate proposals and approval.
+
+### Approved M3a.TEST-REVIEW r3
+
+The developer approved **`APPROVE M3a.TEST-REVIEW r3`** for `restaurant_reviewer` only. [TEST r9](#m3atest-r9) passed its author checks. Apply [REVIEW-01](#review-01) to [TEST-REVIEW r2 findings 4, 6 and 7](#m3atest-review-r2) and regressions directly introduced by the r9 fixture changes. Leave 1, 2, 3, 5 and 8 closed.
+
+The coordinator verified `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:20:05.2252179Z` to `2026-12-23T10:20:05.8599178Z`. The two unstaged edits were this log and `web/src/app/core/account-fixture.spec.ts`. Nothing was staged or untracked.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 [TEST r1 inputs](#approved-m3atest-r1) | `6BA83649732BE208BFFC1762759D5AFD239CEA094F78C63BFD6432E93FDDE8CA` |
+| Ten files in TEST r1 `$tests` order | `353D49D025BCAE1C989A2143588283EB502310AB1327A1DDA49CFE9EB33A0642` |
+| `.codex/agents/restaurant-reviewer.toml`, `.agents/skills/restaurant-ui-proof/SKILL.md`, `global.json` | `89B108E129364BC58B277709B2EF64CD28D61827EDEC30EC7DBFEF3FD0FB217B` |
+| `web/src/app/core/account-fixture.spec.ts` | `E8509D8FF74F01DE42E0FD61D810F8A84C1167DA8130BF5D83C05CF7017BFF72` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `docs/build-progress.md` | `B0905512919819188F9E9F698B55F5AFFD2E1BCDBC8D5C161E98F387DE25205A` |
+
+**Inspection.** Trace the fixture diff and affected callers against the [M3a plan](plans/M3a.md#u1-browser-behavior), [ledger](acceptance-ledger.md#u1-registration-and-sign-in), relevant build-plan contracts, U0 plan and manifest. Case suffixes use `ACCT-U1-`.
+
+- **4.** Check visible field errors and zero invalid submissions in `SIGNUP-INVALID`. Counters and hints alone must fail. Check changed accessible announcements in `SIGNUP-PENDING` and `LOGIN-PENDING`. Exclude hidden descendants, retain exposed screen-reader content and allow equivalent progress such as “Verifying credentials”. Keep duplicate prevention, single anonymous requests and no early profile call.
+- **6.** Check dialog presence and absence for `LOGIN-OPEN`, `SIGNUP-OK` and `NAV-SIGNED-LOGIN`. Distinguish Sign In over home from a closed dialog or one hidden by ancestor opacity. Check direct, header, registration and signed-in entry. Preserve route, request and storage assertions.
+- **7.** Check that `LOGIN-PROFILE-FAIL` detects stale Admin identity in a visible avatar's own alternative text before retry. Preserve visitor controls, no authenticated actions or stale landing, one ID-token profile retry and Customer landing.
+
+Consolidate all three dispositions in chat. For blockers cite the case, requirement, path and line, counterexample, impact and correction. Explain deferrals.
+
+**Commands and effects.** At opening, handoff and close repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) with UTC, command-scoped Git and SHA-256 checks. Apply its UTF-8 `$rows` calculation to each ordered group. Compare individual test hashes. Only this approval entry may change at handoff. Hold the handoff log hash through reviewer close. Use `Get-Content -Encoding UTF8 -LiteralPath`, `Select-Object -Skip … -First …`, `Select-String -Encoding UTF8 -CaseSensitive -AllMatches` and in-memory comparisons for scoped reads.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath $tests | Format-List Path,Hash
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff --check
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+git @g diff -- docs/build-progress.md
+```
+
+Expect only the existing fixture and log diffs plus this entry, successful commands and no whitespace defects. Record line-ending notices. Only if inspection finds no blocker, repeat TEST r1's `$pattern`, `$expected`, `$actual`, count and `Compare-Object` block. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences.
+
+**Proposed diff.** Expect an empty incremental source diff. Only the coordinator edits this log twice using `apply_patch`. Record approval and the active attempt before handoff. At close update the attempt, Check results, Current handoff and Open work with UTCs, exits, warnings, hashes, case dispositions, ID comparison or skip, actual paths, discrepancies and next owner. Preserve earlier attempts, the TEST r2 and verified r7 failures, r6 rejection and unknown outcomes. All 63 local and 55 deployed observations remain pending.
+
+Stop on changed inputs, extra paths, changed commands or scope, interruption, rejection or unexpected execution results. No downloads, generated files, caches, builds, runtime tests, process queries, fixes, ledger changes, staging, commits, pushes or deployment. BUILD requires a recorded independent pass and separate approval.
+
+### Approved M3a.TEST r9
+
+The developer approved **`APPROVE M3a.TEST r9`** for `restaurant_tests` only. Correct findings 4, 6 and 7 from [TEST-REVIEW r2](#m3atest-review-r2) under [REVIEW-01](#review-01). Preserve the [TEST r2 registration mismatch](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes.
+
+The coordinator verified a clean `main...origin/main` at `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` from `2026-12-23T10:09:36.2510390Z` to `2026-12-23T10:09:37.0738411Z`. The [TEST r1 inventory](#approved-m3atest-r1) now includes the nine previously untracked additions.
+
+| Input in manifest order | Opening SHA-256 |
+|---|---|
+| 103 TEST r1 inputs | `E7C4300C09DEA598887AEE8B2CE711CFFA6EAC233216A5CD9CADB6617A3878ED` |
+| Ten files in TEST r1 `$tests` order | `2299E3293279FC313C8BBDD1DEAF789098EABB19439EEBBA4E57BD62045D2B77` |
+| Three compiler inputs below | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `web/src/app/core/account-fixture.spec.ts` | `FF3E13B9F596B2FF630DDB5EAB041BC3F1E08F1FCD94026E39E78ABD7F7BBAA1` |
+| `docs/build-progress.md` | `ABAFF285D12A9A978FB8AF1A54C3E507E7F9B7A31E3AC80F264267688F3A58F6` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+
+**Manual edits.** Use `apply_patch` on `web/src/app/core/account-fixture.spec.ts` only. Preserve caller signatures, synthetic aliases, frozen clock, isolated resets, HTTP fixtures and redacted assertions.
+
+- **4.** For `ACCT-U1-SIGNUP-INVALID`, require changed, visible field errors. Exclude ordinary counters and hints. For `ACCT-U1-SIGNUP-PENDING` and `ACCT-U1-LOGIN-PENDING`, compare accessible submission announcements. Exclude hidden descendants, retain screen-reader text and accept equivalent progress such as “Verifying credentials”. Keep request and duplicate prevention checks.
+- **6.** For `ACCT-U1-LOGIN-OPEN`, `ACCT-U1-SIGNUP-OK` and `ACCT-U1-NAV-SIGNED-LOGIN`, check dialog visibility through ancestors, including zero opacity. Preserve closed-dialog exclusion, direct overlay assertion, home, route, storage and request checks.
+- **7.** For `ACCT-U1-LOGIN-PROFILE-FAIL`, include a visible image's own alternative text in the name fallback. Check for stale Admin identity before the single profile retry. Preserve the Customer landing.
+
+Only the coordinator edits this log with two `apply_patch` operations. Record approval and the active attempt before handoff. At close record actual paths, hashes, UTCs, exits, warnings, results, discrepancies and next owner. Update the attempt, Current handoff and Open work. Preserve earlier attempts.
+
+**Commands and effects.** Repeat the [TEST r1 PowerShell inventory](#approved-m3atest-r1) at opening, handoff and close. Compare individual hashes and the three ordered groups using its UTF-8 SHA-256 row calculation. Only this approval entry may change at handoff. Hold the handoff log hash through author close. Expect only the fixture to change in both source groups. Read scoped files with `Get-Content -Encoding UTF8 -LiteralPath` and `Select-String`. Repeat TEST r1's case-ID extraction, counts and `Compare-Object`. Expect 65 distinct IDs per side, 21 API, 42 U1 and two U0, with zero differences.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$compiler = @($node,'web/node_modules/typescript/bin/tsc','web/node_modules/typescript/lib/_tsc.js')
+git @g diff --check
+git @g diff -- web/src/app/core/account-fixture.spec.ts
+git @g diff -- docs/build-progress.md
+Select-String -LiteralPath $tests -Pattern '[ \t]+$'
+& $node --version
+& $node web/node_modules/typescript/bin/tsc -p web/tsconfig.spec.json --noEmit
+```
+
+Expect clean whitespace, only the declared diffs, Node `v24.16.0` and successful spec compilation without diagnostics or emitted files. Record line-ending notices. No other edits, additions, deletions, downloads, installs, caches, service build, runtime tests, browser investigation, remote actions, staging, commit, push or deployment.
+
+Stop on changed inputs, extra paths, changed commands or scope, rejection, interruption or unexpected results. Keep behavioral observations pending. Independent recheck by `restaurant_reviewer` and BUILD each require separate approval.
 
 ### Approved M3a.TEST-REVIEW r2
 
@@ -11842,6 +12112,202 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3a.TEST-REVIEW r5
+
+**Independent static review passed.** Under the [approved proposal](#approved-m3atest-review-r5) and [REVIEW-01](#review-01), `restaurant_reviewer` closed [r4 finding 4](#m3atest-review-r4) for both pending announcements. The reviewer found no regression directly introduced by [TEST r11](#m3atest-r11). The linked field error and findings 1–3 and 5–8 remain closed.
+
+| Case | Evidence from inspection |
+|---|---|
+| [ACCT-U1-SIGNUP-PENDING](acceptance-ledger.md#L801) | [Signup lines 83–96](../web/src/app/features/account/signup/signup.spec.ts#L83) accept “Creating your account, please do not close this tab” and require one anonymous `POST /register` with all five fields. |
+| [ACCT-U1-LOGIN-PENDING](acceptance-ledger.md#L808) | [Login lines 69–84](../web/src/app/features/account/login/login.spec.ts#L69) accept “Verifying credentials, please do not close this tab” and require one anonymous `POST /signin` with email and password. |
+
+[Fixture lines 233–248](../web/src/app/core/account-fixture.spec.ts#L233) separate the trailing instruction from the progress clause. In failure or retry messages, “please wait” no longer counts as evidence of progress. Both cases reject “Submission failed. Please wait before retrying.”, “Submission is not in progress” and “There was an error validating your password”. Both retain “Submission in progress”, “Submission is in progress”, “Verifying credentials” and standalone in-form “Please wait”.
+
+[Lines 203–230](../web/src/app/core/account-fixture.spec.ts#L203) and [251–264](../web/src/app/core/account-fixture.spec.ts#L251) preserve hidden-content exclusions, the comparison of accessible text before and after submission, and disabled repeat submission. Both callers click again while the first request is outstanding, verify signed-out state and [exclude extra requests](../web/src/app/core/account-fixture.spec.ts#L336), including early profile calls. The frozen clock, synthetic visitor, isolated resets and HTTP fixtures remain intact. Broader wording variants and additional defensive tests remain deferred because no demonstrated regression warrants expanding this review.
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:44:17 and 10:44:48–49 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Coordinator progress diff and whitespace | 10:44:54 | Exit 0. The entry matched the approved change. No whitespace defects. |
+| Reviewer handoff | 10:45:11 | Exit 0. Inventory and hashes matched. |
+| Reviewer test hashes, fixture diff and whitespace | 10:45:16 | Exit 0. No whitespace defects. |
+| Reviewer scoped source and contract reads, progress diff | 10:45:22–33 | Exit 0. Approval entry and scope matched. |
+| Reviewer conditional ID comparison | 10:45:38 | Exit 0. The ledger and tests each contained 65 distinct IDs, 21 API, 42 U1 and two U0. Zero differences. |
+| Reviewer close | 10:45:41 | Exit 0. Inventory and hashes matched the handoff. |
+| Coordinator close before results | 10:45:58–59 and 10:46:02 | Exit 0. Inventory, hashes and progress diff matched the handoff. The whitespace check passed. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` on `main...origin/main`. Git listed the same two unstaged edits and zero staged or untracked paths. Git issued LF-to-CRLF notices for both files. The [opening group, fixture, plan and ledger hashes](#approved-m3atest-review-r5) and all ten individual test hashes matched through close. The handoff and closing SHA-256 for this log was `A507C99250FE15769489AD170B9ABB23A81342A24F90443796D29F1594150D5F` before the result entry.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer edited, generated and downloaded zero files. The incremental source diff was empty. There were no execution discrepancies, fixes or ledger updates.
+
+Zero Jasmine and zero xUnit cases ran. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed observations remain pending. On developer request, `restaurant_builder` can propose M3a.BUILD r1 for separate approval.
+
+### M3a.TEST r11
+
+**The approved author checks passed.** Under [TEST r11](#approved-m3atest-r11), `restaurant_tests` changed only `describesSubmission` in `web/src/app/core/account-fixture.spec.ts`. Only the coordinator edited `docs/build-progress.md` for approval and results. These were the only changed paths. There were no additions, deletions, retries, downloads, generated files or execution discrepancies.
+
+**Results by inspection.** The fixture separates a trailing “please do not” instruction from the preceding progress statement. When the announcement includes failure or retry wording, the matcher ignores “please wait” as evidence of progress. It retains the original accessible text for the before-and-after comparison.
+
+| Case | Observed logic |
+|---|---|
+| `ACCT-U1-SIGNUP-PENDING` | Accepts “Creating your account, please do not close this tab”. The unchanged caller checks one anonymous `POST /register` with all five fields. |
+| `ACCT-U1-LOGIN-PENDING` | Accepts “Verifying credentials, please do not close this tab”. The unchanged caller checks one anonymous `POST /signin` with email and password. |
+
+Both cases reject “Submission failed. Please wait before retrying.”, “Submission is not in progress” and “There was an error validating your password”. Both retain “Submission in progress”, “Submission is in progress”, “Verifying credentials” and standalone in-form “Please wait”. Hidden-content exclusions, disabled repeat submission, signed-out state and zero early profile calls remain in place.
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:38:46–47 and 10:39:22–23 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. All 116 input rows matched. |
+| Coordinator approval diff and whitespace | 10:39:28–29 | Exit 0. Approval matched the declared edit. No whitespace defects. |
+| Test agent handoff | 10:39:43 | Exit 0. HEAD, two unstaged edits, three manifests and progress hash matched. |
+| Fixture and caller inspection | 10:39:53–54 | Exit 0. The author traced the examples and retained assertions above. |
+| Test agent case IDs | 10:39:59–10:40:00 | Exit 0. Both sets contained 65 distinct IDs, 21 API, 42 U1 and two U0, with zero differences. |
+| Test hashes, diffs and whitespace | 10:40:04 and 10:40:07–08 | Exit 0. Clean whitespace. A scoped read confirmed the approval entry after the tool abbreviated the cumulative progress diff. |
+| Browser spec compilation | 10:40:10 and 10:40:13–14 | Node `v24.16.0` and TypeScript `--noEmit` exited 0 without diagnostics or emitted files. |
+| Test agent close | 10:40:19–20 | Exit 0. Only the fixture’s two entries changed across 116 rows. |
+| Coordinator close before results | 10:40:36–37 and 10:40:44–45 | Exit 0. Inventory and hashes matched the author report. Both scoped diffs and whitespace checks passed. Both sets of 65 IDs matched. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844` on `main...origin/main`. Git listed the two unstaged edits above, zero staged or untracked paths and LF-to-CRLF notices for both files.
+
+| Closing input | SHA-256 |
+|---|---|
+| `web/src/app/core/account-fixture.spec.ts` | `1F111DEE23FF90CC22A0543B40ABDED31A890B492C3C9D3ABC202AAD1851520C` |
+| 103 inputs | `A439925161D7E4153DF2ADA21DFEEEB365B6F426D87D5EA1493FA7AE795FE5F3` |
+| Ten tests | `8A3CFE407A211277E7B19F621D732C63B3ABB921BD106B030A09AFEF8C5C37F3` |
+| Three compiler inputs | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `docs/build-progress.md` from handoff through close before results | `502F3258ACC616B967BC4B246DDE796057FF73A4FB88DF03BE95E093B8F068E3` |
+
+Zero Jasmine and zero xUnit cases ran. Runtime evidence and all 63 local and 55 deployed observations remain pending, including live lockout and visual evidence. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. No product or ledger edits. BUILD requires an independent pass by `restaurant_reviewer` and separate developer approval.
+
+### M3a.TEST-REVIEW r4
+
+**Finding 4 still blocks BUILD for two pending cases.** Under the [approved review](#approved-m3atest-review-r4) and [REVIEW-01](#review-01), `restaurant_reviewer` inspected the [TEST r10 fixture changes](#m3atest-r10) and affected callers. The linked field error is resolved. Findings 1–3 and 5–8 remain closed. The reviewer found no other regressions directly introduced by r10. The examples below follow from static inspection.
+
+**Pending announcements.** [ACCT-U1-SIGNUP-PENDING](acceptance-ledger.md#L801) and [ACCT-U1-LOGIN-PENDING](acceptance-ledger.md#L808) require [an announcement of pending work](build-plan/experience.md#L114). In [signup lines 83–96](../web/src/app/features/account/signup/signup.spec.ts#L83) or [login lines 69–84](../web/src/app/features/account/login/login.spec.ts#L69), start with an empty in-form `role="status"`. Disable repeat submission and leave one anonymous POST outstanding. Keep the other assertions satisfied. Change the status as follows.
+
+- “Creating your account, please do not close this tab” or “Verifying credentials, please do not close this tab” announces genuine progress. The [clause filter at lines 233–246](../web/src/app/core/account-fixture.spec.ts#L233) keeps the comma-separated instruction with the progress text. Line 243 discards both because the instruction contains “not”. The [assertion at lines 258–261](../web/src/app/core/account-fixture.spec.ts#L258) rejects the announcement.
+- “Submission failed. Please wait before retrying.” reports failure and a retry delay. The filter excludes the first sentence, then accepts the second through `^please wait` in the form. Both tests can pass without an announcement of work underway.
+
+Limit negation to the action it modifies. Retain the failure context when evaluating generic wait instructions. Preserve explicit progress, hidden-content exclusions and the accessible before-and-after comparison. Defer broader wording variants and additional defensive tests because they exceed the demonstrated failures.
+
+**Resolved by inspection**
+
+- `ACCT-U1-SIGNUP-INVALID` — [Fixture lines 149–200](../web/src/app/core/account-fixture.spec.ts#L149) and [signup lines 64–79](../web/src/app/features/account/signup/signup.spec.ts#L64) recognize the changed alert “First name is shorter than 2 characters.” linked through `aria-describedby`. They exclude `1/50`, unchanged candidate text and labeled hints. Mismatch feedback, zero requests and signed-out checks remain.
+- Both pending cases recognize “Submission in progress”, “Submission is in progress” and “Verifying credentials”. They exclude “There was an error validating your password” and directly negated progress. Both callers retain duplicate prevention, exact anonymous request bodies, no extra requests including early profile calls, and signed-out state.
+
+**Verification and effects**
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:32:44 and 10:33:14 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Coordinator progress diff and whitespace | 10:33:19 | Exit 0. The entry matched the approval. No whitespace defects. |
+| Reviewer handoff and inspection | 10:33:38 and 10:33:44–10:34:00 | Inventory, scoped reads, fixture diff and both whitespace checks exited 0. No whitespace defects. |
+| Reviewer progress diff and close | 10:34:08 and 10:34:14–16 | Exit 0. Inventory and hashes matched the handoff. |
+| Coordinator close before results | 10:34:35 and 10:34:39 | Inventory, `git @g diff --check` and `git @g diff -- docs/build-progress.md` exited 0. Inventory and progress diff matched the handoff. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844`. Git listed the same two unstaged edits and zero staged or untracked paths. Git issued LF-to-CRLF notices for both files. The [three opening group hashes, fixture hash](#approved-m3atest-review-r4) and all ten individual test hashes matched through close. The handoff and closing SHA-256 for this log was `83E6A5313D7D6C09FFF9049698B2B82126E7C83C5299EA9DC28BCF6B0D65D521` before the result entry.
+
+The reviewer skipped the conditional ID comparison because finding 4 remains open. Zero Jasmine and zero xUnit cases ran. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed observations remain pending.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer edited, generated and downloaded zero files. The incremental source diff was empty. There were no execution discrepancies, fixes or ledger updates. On developer request, `restaurant_tests` can propose M3a.TEST r11 for the pending announcement checks.
+
+### M3a.TEST r10
+
+**The approved author checks passed.** Under [TEST r10](#approved-m3atest-r10), `restaurant_tests` edited `web/src/app/core/account-fixture.spec.ts` for [TEST-REVIEW r3 finding 4](#m3atest-review-r3). Only the coordinator edited `docs/build-progress.md` for approval and results. These were the only two changed paths. There were no additions, deletions, retries, downloads, generated files or discrepancies.
+
+| Case | Fixture change |
+|---|---|
+| `ACCT-U1-SIGNUP-INVALID` | Capture visible candidate text on the valid form before checking for changed errors. Recognize an alert linked to an invalid field by `aria-describedby`. Keep counter and hint exclusions, mismatch feedback, zero requests and the signed-out state. |
+| `ACCT-U1-SIGNUP-PENDING`, `ACCT-U1-LOGIN-PENDING` | Check for failure and negation in each clause before matching progress. Recognize “Submission in progress”, “Submission is in progress” and “Verifying credentials”. Exclude “There was an error validating your password” as evidence of progress. Preserve exposed-content comparisons, disabled repeat action, one anonymous POST and zero early profile calls. |
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:27:12 and 10:27:43–44 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Coordinator progress diff and whitespace | 10:27:49 | Exit 0. The entry matched the approval. No whitespace defects. |
+| Test agent handoff | 10:28:12–13 | Exit 0. HEAD, two unstaged paths, three ordered groups and log hash matched. |
+| Test agent case IDs | 10:28:34 | Exit 0. Both sets contained 65 distinct IDs, 21 API, 42 U1 and two U0, with zero differences. |
+| Test agent diffs and whitespace | 10:28:38 | Exit 0. Both diffs matched the scope. Both whitespace checks passed. |
+| Browser spec compilation | 10:28:41 and 10:28:44–45 | Node `v24.16.0` and TypeScript `--noEmit` exited 0. No diagnostics or emitted files. |
+| Test agent close | 10:28:49–50 | Exit 0. Only the fixture's two entries changed across 116 input rows. |
+| Coordinator close before results | 10:29:04–05 and 10:29:08 | Exit 0. Inventory and hashes matched the author report. Both scoped diffs and whitespace checks passed. Both sets of 65 IDs matched. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844`. Git listed the same two unstaged edits and zero staged or untracked paths. Git issued LF-to-CRLF notices for both files.
+
+| Closing input | SHA-256 |
+|---|---|
+| `web/src/app/core/account-fixture.spec.ts` | `1AAAD0219AB9EF8337B4CD12653818A09F47407FB2E197C047691DFF2C4E2314` |
+| 103 inputs | `4FDED481ABACFB3D7FF018BC3DD6F510540DA03EB52EF8DE57911E3440D6BA56` |
+| Ten tests | `BF9524C21F2F07847ECEE8EDA46276C5D2FD0B350CAC41D9CDBD5AE08A62B3A1` |
+| Three compiler inputs | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `docs/build-progress.md` from handoff through close before results | `60CCF738776F932950E93400FDAC13B498016CCE656881439E23CA3D6C863E7B` |
+
+Zero Jasmine and zero xUnit cases ran. The fixture uses DOM evidence and wording patterns. Independent confirmation and runtime behavior remain pending. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed observations remain pending, including live lockout, native keyboard, viewport and visual evidence. There were no product or ledger edits. BUILD remains blocked pending an independent pass and separate approval.
+
+### M3a.TEST-REVIEW r3
+
+**Finding 4 still blocks BUILD.** Under the [approved review](#approved-m3atest-review-r3) and [REVIEW-01](#review-01), `restaurant_reviewer` inspected the [TEST r9 fixture changes](#m3atest-r9) and affected callers. Findings 6 and 7 are resolved by inspection. Findings 1, 2, 3, 5 and 8 remain closed. The reviewer found no other regressions directly introduced by the changes. The examples below follow from the assertions. No runtime tests ran.
+
+**Finding 4 — field errors and pending announcements**
+
+- `ACCT-U1-SIGNUP-INVALID` requires [inline feedback and zero POSTs](acceptance-ledger.md#L800). The filter now excludes the `1/50` counter. It also rejects a valid error for the [two-character minimum](build-plan/api-contract.md#L69). In [signup.spec.ts lines 64–79](../web/src/app/features/account/signup/signup.spec.ts#L64), change the valid first name to `A`. Give the input `aria-invalid="true"` and `aria-describedby="first-error"`, display `<span id="first-error" role="alert">First name is shorter than 2 characters.</span>` and block the POST. [The fixture at lines 147–191](../web/src/app/core/account-fixture.spec.ts#L147) collects the description but recognizes only `aria-errormessage` as a direct error link. The wording matches none of its patterns. The list of changed errors stays empty. Accept changed visible error evidence associated with the invalid field, including a linked alert. Keep the counter and hint exclusions.
+- `ACCT-U1-SIGNUP-PENDING` and `ACCT-U1-LOGIN-PENDING` require [signup](acceptance-ledger.md#L801) and [login](acceptance-ledger.md#L808) to [announce pending work](build-plan/experience.md#L114). The fixture now excludes the hidden descendants from r2 and accepts “Verifying credentials”. Change an empty in-form `role="status"` to “Submission in progress”. [The fixture at lines 225–245](../web/src/app/core/account-fixture.spec.ts#L225) requires “in progress” at the start of the message and does not recognize “Submission” as an action or account term. Both [signup lines 83–96](../web/src/app/features/account/signup/signup.spec.ts#L83) and [login lines 69–84](../web/src/app/features/account/login/login.spec.ts#L69) reject the announcement. Conversely, an alert reading “There was an error validating your password” satisfies the check through “validating” and “password” alone. Accept genuine submission progress in context and exclude messages that only report a failure. Preserve the exposed-content comparison, disabled repeat action, one anonymous POST and zero early profile calls.
+
+**Resolved by inspection**
+
+| Finding | Evidence |
+|---|---|
+| 6 | [Fixture lines 68–81](../web/src/app/core/account-fixture.spec.ts#L68) check ancestor opacity and exclude closed native dialogs. [Login lines 9–40](../web/src/app/features/account/login/login.spec.ts#L9), [signup lines 99–109](../web/src/app/features/account/signup/signup.spec.ts#L99) and [guards lines 9–20](../web/src/app/core/account-guards.spec.ts#L9) retain the dialog presence and absence checks, home comparison, routes, storage and request assertions for `ACCT-U1-LOGIN-OPEN`, `ACCT-U1-SIGNUP-OK` and `ACCT-U1-NAV-SIGNED-LOGIN`. |
+| 7 | [Fixture lines 102–107](../web/src/app/core/account-fixture.spec.ts#L102) read a visible image's own alternative text. For `ACCT-U1-LOGIN-PROFILE-FAIL`, [session lines 9–21](../web/src/app/core/account-session.spec.ts#L9) and [93–116](../web/src/app/core/account-session.spec.ts#L93) detect the seeded `Alex Winter` avatar before retry and retain visitor controls, no stale landing or authenticated actions, one ID-token profile retry and the Customer landing. |
+
+**Verification and effects**
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:20:05 and 10:20:38 | Exit 0. Opening matched the proposal. Only the approval entry changed at handoff. |
+| Coordinator progress diff and whitespace | 10:20:51 | Exit 0. The approval entry matched. No whitespace defects. |
+| Reviewer handoff and inspection | 10:20:56–57 and 10:21:02–22 | Inventory, scoped reads, fixture diff and both whitespace checks exited 0. No whitespace defects. |
+| Reviewer progress diff and close | 10:21:32 and 10:21:34–35 | Exit 0. Inventory and hashes matched the handoff. |
+| Coordinator close before results | 10:22:05–06 | Inventory, `git @g diff --check` and `git @g diff -- docs/build-progress.md` exited 0. The progress diff matched the handoff. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844`. Git listed the same two unstaged edits and zero staged or untracked paths. Git issued LF-to-CRLF notices for both files. The [three opening group hashes, fixture hash](#approved-m3atest-review-r3) and all ten individual test hashes matched through close. The handoff and closing SHA-256 for this log was `10F7462CAF75824D2BA3A7F7B408B415E2843854F0A0F0058BEAC735E08DE0C7` before the result entry.
+
+The reviewer skipped the conditional ID comparison because finding 4 remains open. Zero xUnit and zero Jasmine cases ran. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed M3a observations remain pending. Live lockout recognition, native keyboard, viewport and missing visual evidence require separate inputs or runtime observation.
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` for approval and results. The reviewer edited, generated and downloaded zero files. The incremental source diff was empty. There were no execution discrepancies, fixes or ledger updates.
+
+### M3a.TEST r9
+
+**The approved author checks passed.** Under [TEST r9](#approved-m3atest-r9), `restaurant_tests` edited `web/src/app/core/account-fixture.spec.ts` for [TEST-REVIEW r2 findings 4, 6 and 7](#m3atest-review-r2). The coordinator alone edited `docs/build-progress.md` for approval and results. These were the only two changed paths. There were no additions, deletions, retries, downloads, generated files or discrepancies.
+
+| Finding | Cases | Change to the shared fixture |
+|---|---|---|
+| 4 | `ACCT-U1-SIGNUP-INVALID` | Compare visible feedback with the valid baseline. Filter counters and hints and check for linked error messages or wording that describes a validation failure. |
+| 4 | `ACCT-U1-SIGNUP-PENDING`, `ACCT-U1-LOGIN-PENDING` | Compare exposed announcement text and accessible names. Exclude hidden descendants and recognize progress such as “Verifying credentials”. |
+| 6 | `ACCT-U1-LOGIN-OPEN`, `ACCT-U1-SIGNUP-OK`, `ACCT-U1-NAV-SIGNED-LOGIN` | Check opacity through ancestors when testing for dialog presence and absence. |
+| 7 | `ACCT-U1-LOGIN-PROFILE-FAIL` | Include the visible avatar's own alternative text in the stale identity check before retry. |
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening and handoff | 10:09:36–37 and 10:10:10–11 | Exit 0. The baseline matched. Only the approval entry changed at handoff. |
+| Test agent handoff | 10:10:29–30 | Five Git commands exited 0. HEAD, all three input groups and the log hash matched. |
+| Test agent case IDs | 10:11:38 | Exit 0. Both sets contained 65 distinct IDs, 21 API, 42 U1 and two U0, with zero differences. |
+| Test agent diffs and whitespace | 10:11:42–43 | Exit 0. The two scoped diffs matched the proposal. Both whitespace checks passed. |
+| Browser spec compilation | 10:11:46 and 10:11:49–51 | Node `v24.16.0` and TypeScript `--noEmit` exited 0. No diagnostics or emitted files. |
+| Test agent close | 10:11:54–55 | Exit 0. Only the fixture changed in the two groups that include it. |
+| Coordinator close before results | 10:12:11 and 10:12:20 | Exit 0. The inventory and hashes matched the agent's report. Both scoped diffs and whitespace checks passed. The two sets of 65 IDs matched. |
+
+HEAD remained `2b4bf4786a4e29cd2b100c92e21fb7fd5962a844`. Git showed two unstaged edits and zero staged or untracked paths. Git issued LF-to-CRLF notices for both files. Across 116 input rows, only the fixture's two entries changed.
+
+| Closing input | SHA-256 |
+|---|---|
+| `web/src/app/core/account-fixture.spec.ts` | `E8509D8FF74F01DE42E0FD61D810F8A84C1167DA8130BF5D83C05CF7017BFF72` |
+| 103 inputs | `6BA83649732BE208BFFC1762759D5AFD239CEA094F78C63BFD6432E93FDDE8CA` |
+| Ten tests | `353D49D025BCAE1C989A2143588283EB502310AB1327A1DDA49CFE9EB33A0642` |
+| Three compiler inputs | `1715CB098DF838B9DE2B0FFB67A837DA14C554BB01A579ED6EB62273CE3EEAA9` |
+| `docs/build-progress.md` from handoff through close before results | `668A4785672F9D8AC8FA0FFBB5518F1EB052FA455734CC0E304A1C0D63C5BFB2` |
+
+Zero Jasmine and zero xUnit cases ran. The fixture uses DOM evidence and wording patterns. Independent confirmation and runtime behavior remain pending. Preserve the [TEST r2 HTTP 500 versus 400 failure](#m3atest-r2), [verified r7 missing Sign In overlay](#m3averify-r1), r6 rejection and earlier unknown outcomes. All 63 local and 55 deployed M3a observations remain pending, including outstanding live lockout, native keyboard, viewport and visual evidence. No product or ledger edits were made. BUILD remains blocked pending an independent pass and separate approval.
+
 ### M3a.TEST-REVIEW r2
 
 **BUILD remains blocked.** Under the [approved review](#approved-m3atest-review-r2) and [REVIEW-01](#review-01), `restaurant_reviewer` checked the [TEST r8 corrections](#m3atest-r8) and affected helper callers. Inspection resolved [r1 findings](#m3atest-review-r1) 1, 2, 3, 5 and 8. Findings 4, 6 and 7 remain open. The counterexamples below follow from the assertions. No runtime tests ran.
@@ -17079,7 +17545,7 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M3a / TEST | [TEST-REVIEW r2](#m3atest-review-r2) left findings 4, 6 and 7 open. The TEST r2 and verified r7 failures stand. | BUILD is blocked. All acceptance observations remain pending. | On developer request, `restaurant_tests` can propose M3a.TEST r9 for these three findings under [REVIEW-01](#review-01). Require separate approval for corrections, independent recheck and BUILD. |
+| M3a / BUILD | [TEST-REVIEW r5](#m3atest-review-r5) passed. Finding 4 is closed. The TEST r2 and verified r7 failures stand. | Independent test review is complete. All 63 local and 55 deployed observations remain pending. | On developer request, `restaurant_builder` can propose M3a.BUILD r1. BUILD requires separate developer approval. |
 | M3a / U1 | Which response identifies a live lockout separately from incorrect credentials? Account visual references remain unavailable. | A fixture can show the five-minute retry time. Live recognition and visual comparisons remain pending. | The developer owns the lockout signal. Retain the written [U1 behavior](plans/M3a.md#u1-browser-behavior) and track visual evidence with U0 and M9e. |
 | U0 / REVIEW | [U0.REVIEW r1](#u0review-r1) passed. The standard M10 fixture alone cannot distinguish a saved reward from an identical preview. | All 23 local and deployed observations remain pending, including M7e reconciliation and M9e comparisons. | At M5e, `restaurant_tests` should check the stored award with a different preview. |
 | U0 / design evidence | [U0.PLAN r1](#u0plan-r1) records 15 supplied crops. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. | Visual comparison remains pending for uncovered screens and viewports. | The planner records new evidence under separate approval. M3g owns asset and font installation. M7e and M9e own local reconciliation and deployed comparisons. |

@@ -66,8 +66,11 @@ export function expectStored(actor: Actor) {
 }
 
 export function visible(element: HTMLElement) {
-  const style = getComputedStyle(element);
-  return !!element.getClientRects().length && style.visibility !== 'hidden' && style.opacity !== '0';
+  if (!element.getClientRects().length || getComputedStyle(element).visibility !== 'visible') return false;
+  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+    if (getComputedStyle(node).opacity === '0') return false;
+  }
+  return true;
 }
 
 const dialogSelector = 'dialog, [role="dialog"], [role="alertdialog"]';
@@ -99,8 +102,9 @@ export function expectHomeUnderlay(underlay: string[], home: string[]) {
 export function nameOf(element: HTMLElement) {
   const labels = element.getAttribute('aria-labelledby')?.split(/\s+/)
     .map(id => document.getElementById(id)?.textContent).join(' ');
+  const image = element instanceof HTMLImageElement ? element : element.querySelector('img');
   return (element.getAttribute('aria-label') || labels || element.innerText ||
-    element.querySelector('img')?.alt || element.title || '').replace(/\s+/g, ' ').trim();
+    image?.alt || element.title || '').replace(/\s+/g, ' ').trim();
 }
 
 export function action(scope: ParentNode, name: RegExp): HTMLElement {
@@ -140,7 +144,38 @@ export function expectEditableLogin(dialog: HTMLElement) {
   }
 }
 
-export function fieldFeedback(input: HTMLInputElement) {
+type FeedbackMode = 'snapshot' | 'errors';
+
+function validationMessages(input: HTMLInputElement, el: HTMLElement, mode: FeedbackMode) {
+  const references = (attr: string) =>
+    !!el.id && !!input.getAttribute(attr)?.split(/\s+/).includes(el.id);
+  const linked = references('aria-errormessage') ||
+    (input.matches('[aria-invalid="true"], :invalid') &&
+      references('aria-describedby') && el.matches('[role~="alert"]'));
+  // Inspect sibling messages separately so a changing counter cannot refresh a static rule.
+  const ownText = Array.from(el.childNodes)
+    .some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+  if (mode === 'errors' && !linked && !ownText) return [];
+  const parts: string[] = [];
+  const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+    const parent = node.parentElement;
+    if (parent && visible(parent) && !parent.closest('button, [role="button"]')) parts.push(node.textContent ?? '');
+  }
+  const text = parts.join(' ')
+    .replace(/\b\d+\s*(?:\/|of)\s*\d+(?:\s+characters?)?\b/gi, '')
+    .replace(/\b\d+\s*(?:characters?\s*)?(?:remaining|left|used)\b/gi, '')
+    .replace(/\s+/g, ' ').trim();
+  if (!/[a-z]/i.test(text) || /^(?:hint|tip|example)\b/i.test(text)) return [];
+  // Capture visible candidates before invalidity or a new error link can change their meaning.
+  if (mode === 'snapshot') return [text];
+  const failure = /\b(invalid|incorrect|required|error|too (short|long|many|few)|mismatch|different|not allowed)\b/i;
+  const rule = /\b(must|cannot|can't|at least|at most|no more than|minimum|maximum|only (use )?letters)\b/i;
+  const correction = /\b(enter (a |an )?valid|letters only|doesn't match|does not match|do(n't| not) match|not (a |an )?valid)\b/i;
+  return linked || failure.test(text) || rule.test(text) || correction.test(text) ? [text] : [];
+}
+
+export function fieldFeedback(input: HTMLInputElement, mode: FeedbackMode = 'snapshot') {
   const messages = new Set<HTMLElement>();
   for (const attr of ['aria-errormessage', 'aria-describedby']) {
     for (const id of input.getAttribute(attr)?.split(/\s+/) ?? []) {
@@ -156,13 +191,61 @@ export function fieldFeedback(input: HTMLInputElement) {
         !el.closest('button, [role="button"]')) messages.add(el);
     }
   }
-  return Array.from(messages).filter(visible).map(el => el.innerText.trim()).filter(Boolean);
+  return Array.from(messages).filter(visible).flatMap(el => validationMessages(input, el, mode));
 }
 
 export function expectInlineError(input: HTMLInputElement, before: string[]) {
-  const changed = fieldFeedback(input).filter(text => !before.includes(text));
+  const changed = fieldFeedback(input, 'errors').filter(text => !before.includes(text));
   expect(changed.length).withContext('Expected a visible error for the invalid field').toBeGreaterThan(0);
   return changed;
+}
+
+function exposedForAnnouncement(el: Element) {
+  if (el.closest('[aria-live="off"], [aria-hidden="true"], [hidden], [inert]')) return false;
+  // Clipped or off-screen text can still be announced.
+  for (let node: Element | null = el; node; node = node.parentElement) {
+    const style = getComputedStyle(node);
+    if (style.display === 'none' || style.visibility !== 'visible' || style.contentVisibility === 'hidden') return false;
+  }
+  return true;
+}
+
+function accessibleSubmissionContent(region: HTMLElement) {
+  const content: string[] = [];
+  function read(node: Node, followLabels: boolean): string {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? '';
+    if (!(node instanceof Element) || !exposedForAnnouncement(node)) return '';
+    if (followLabels) {
+      const labels = node.getAttribute('aria-labelledby')?.split(/\s+/).map(id => {
+        const label = document.getElementById(id);
+        return label ? read(label, false) : '';
+      }).join(' ').trim();
+      const name = labels || node.getAttribute('aria-label') || node.getAttribute('alt');
+      if (name) content.push(name);
+    }
+    return Array.from(node.childNodes, child => read(child, followLabels)).join(' ');
+  }
+  // Keep names separate so an unrelated text change cannot refresh a static progress label.
+  content.push(read(region, true));
+  return content.map(text => text.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+function describesSubmission(text: string, inForm: boolean) {
+  const action = /\b(signing (you )?(in|up)|logging (you )?in|creating (an |your )?account|registering|submitting|authenticating)\b/i;
+  const account = /\b(credentials|login|account|registration|sign[ -]?(in|up)|password)\b/i;
+  const checking = /\b(verifying|checking|validating|processing|confirming|pending|in progress|please wait)\b/i;
+  const progress = /^(please wait|loading|processing|pending|in progress|working|one moment)\b/i;
+  const submissionProgress = /\bsubmission (?:is )?(?:in progress|pending|underway|being processed)\b/i;
+  const failure = /\b(errors?|failed|failure|unable|unsuccessful|invalid|incorrect|rejected|denied|cancelled|canceled|timed out|problem|trouble)\b/i;
+  const negated = /\b(no|not|never|cannot|\w+n['’]t)\b/i;
+  const retryContext = failure.test(text) || /\b(?:retry(?:ing)?|try(?:ing)? again)\b/i.test(text);
+  const evidence = retryContext ? text.replace(/\bplease wait\b/gi, ' ') : text;
+  return evidence.split(/[.!?;]+|,\s*(?=(?:please\s+)?(?:do not|don['’]t)\b)/i).some(part => {
+    const message = part.trim();
+    if (failure.test(message) || negated.test(message)) return false;
+    return action.test(message) || (account.test(message) && checking.test(message)) ||
+      (inForm && (progress.test(message) || submissionProgress.test(message)));
+  });
 }
 
 export function pendingSnapshot(scope: HTMLElement, button: HTMLElement) {
@@ -170,15 +253,8 @@ export function pendingSnapshot(scope: HTMLElement, button: HTMLElement) {
     'progress, [role="status"], [role="alert"], [role="progressbar"], [aria-live="polite"], [aria-live="assertive"]',
   );
   const form = button.closest('form, [role="form"]') ?? scope;
-  const submission = /signing (in|up)|creating (an |your )?account|registering|submitting|authenticating|logging in/i;
-  const progress = /loading|processing|pending|please wait|in progress|working/i;
   return Array.from(regions)
-    .filter(el => !el.closest('[aria-live="off"], [aria-hidden="true"], [hidden], [inert]') &&
-      el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden')
-    .map(el => {
-      const text = (nameOf(el) + ' ' + el.innerText).trim().replace(/\s+/g, ' ');
-      return submission.test(text) || (form.contains(el) && progress.test(text)) ? text : '';
-    }).filter(Boolean);
+    .flatMap(el => accessibleSubmissionContent(el).filter(text => describesSubmission(text, form.contains(el))));
 }
 
 export function expectPending(scope: HTMLElement, button: HTMLElement, before: string[]) {
