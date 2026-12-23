@@ -23,6 +23,15 @@
           "Amazon.Lambda.Core": "2.1.0"
         }
       },
+      "AWSSDK.CognitoIdentityProvider": {
+        "type": "Direct",
+        "requested": "[4.0.1.4, )",
+        "resolved": "4.0.1.4",
+        "contentHash": "8y0Stg4xAPaMgLkOmvkRoVQSmKVAqX2JRJaEDc3DSnSAGQ6XslzCt6aJrh/7+IlJ/VQtG8NfDbq3MAE64vst/Q==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.0.8, 5.0.0)"
+        }
+      },
       "AWSSDK.Core": {
         "type": "Direct",
         "requested": "[4.0.101, )",
@@ -37,6 +46,20 @@
         "dependencies": {
           "AWSSDK.Core": "[4.0.0.9, 5.0.0)"
         }
+      },
+      "Microsoft.Extensions.DependencyInjection": {
+        "type": "Direct",
+        "requested": "[10.0.12, )",
+        "resolved": "10.0.12",
+        "contentHash": "lXyK2O5GoYvfxW8eCFcD16JFbcoSTM1sJkAM0UHS1jZyl9NYMW64Tqm6OQFT0IDBjZi+xHt95/Zg+nxZhGFhZg==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.12"
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.12",
+        "contentHash": "9/qymSh7hVDMGTGwrLz8MRp5zRyXy9adGDOs4HwRdnLil3oZGYuWeZjbmHgCQ9BL1qBroVfgUK3U/nb61617Cw=="
       }
     },
     "net10.0/linux-x64": {}

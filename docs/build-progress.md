@@ -207,6 +207,14 @@
   On developer request, `restaurant_reviewer` can propose M3a.TEST-REVIEW r5 to recheck the two pending announcements under [REVIEW-01](#review-01). BUILD remains blocked.
 - [M3a.TEST-REVIEW r5](#m3atest-review-r5) passed independent static review. Finding 4 is closed for both pending announcements. All 65 case IDs matched. The r2 and verified r7 failures stand.
   On developer request, `restaurant_builder` can propose M3a.BUILD r1. BUILD requires separate developer approval.
+- [M3a.BUILD r1](#m3abuild-r1) stopped during the API restore. The API project and lock changed. The restore exit and process state are unknown. The test lock, C# implementation and local verification remain pending.
+  Keep the edits. On developer request, `restaurant_builder` can propose M3a.BUILD r2 with a read-only check of the interrupted restore and lock state before any further work. Require separate approval.
+- [M3a.BUILD r2](#m3abuild-r2) stopped at the workspace credit limit. The locked restores and build succeeded. The saved suite result shows 795 passes with zero failures or skips. The builder's closing checks and per-case reconciliation remain unconfirmed.
+  Preserve the r2 files, logs and TRX. The next proposal is M3a.BUILD r3 from `restaurant_builder` to finish the checks under separate approval.
+- [M3a.BUILD r3](#m3abuild-r3) passed for the service. The retained r2 run has 795 unique passing results. All 22 account tests matched the 21 API cases. The coordinator updated their local results and evidence.
+  On developer request, `restaurant_reviewer` can propose M3a.REVIEW r1 for the service. U1 implementation and browser checks remain separate.
+- [M3a.REVIEW r1](#m3areview-r1) passed the independent service inspection and fresh replay. All 795 tests passed, including 22 account tests covering 21 API cases. No findings.
+  On developer request, `restaurant_builder` can propose the M3a U1 browser implementation. Require separate approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -413,6 +421,348 @@
 | M3a / M3a.TEST-REVIEW / r4 | restaurant_reviewer / 2026-12-23T10:32:44.2283222Z / APPROVE M3a.TEST-REVIEW r4 | blocked | [TEST r10](#m3atest-r10) addressed [r3 finding 4](#m3atest-review-r3). | [Proposal](#approved-m3atest-review-r4) | [Field error resolved, pending announcements still open](#m3atest-review-r4). Only the coordinator edited this log. |
 | M3a / M3a.TEST / r11 | restaurant_tests / 2026-12-23T10:38:46.5137374Z / APPROVE M3a.TEST r11 | passed | [TEST-REVIEW r4](#m3atest-review-r4) finding 4. | [Proposal](#approved-m3atest-r11) | [Shared fixture edit, inspection, ID comparison and spec compilation](#m3atest-r11). The coordinator updated this log. Independent recheck pending. |
 | M3a / M3a.TEST-REVIEW / r5 | restaurant_reviewer / 2026-12-23T10:44:17.1862764Z / APPROVE M3a.TEST-REVIEW r5 | passed | [TEST r11](#m3atest-r11) passed its author checks. | [Proposal](#approved-m3atest-review-r5) | [Finding 4 resolved, 65 IDs matched](#m3atest-review-r5). Only the coordinator edited this log. |
+| M3a / BUILD / r1 | restaurant_builder / 2026-12-23T10:57:44.7803261Z / APPROVE M3a.BUILD r1 | stopped | [TEST-REVIEW r5](#m3atest-review-r5) passed. | [Proposal](#approved-m3abuild-r1) | [API restore interrupted](#m3abuild-r1). APIHandler.csproj, API packages.lock.json and this log changed. |
+| M3a / BUILD / r2 | restaurant_builder / 2026-12-23T11:47:47.6071760Z / APPROVE M3a.BUILD r2 | stopped | [TEST-REVIEW r5](#m3atest-review-r5) passed. [BUILD r1](#m3abuild-r1) stopped during restore. | [Proposal](#approved-m3abuild-r2) | [Suite completed, builder interrupted](#m3abuild-r2). Five C# files, test lock and this log changed. |
+| M3a / BUILD / r3 | restaurant_builder / 2026-12-23T11:55:15.6901005Z / APPROVE M3a.BUILD r3 | passed | [BUILD r2 retained evidence](#m3abuild-r2) | [Proposal](#approved-m3abuild-r3) | [All 21 API cases passed](#m3abuild-r3). Only the progress log and ledger changed. |
+| M3a / REVIEW / r1 | restaurant_reviewer / 2026-12-23T12:32:58.5255954Z / APPROVE M3a.REVIEW r1 | passed | [BUILD r3](#m3abuild-r3) passed. | [Proposal](#approved-m3areview-r1) | [Independent inspection and 795 passing tests](#m3areview-r1). Only the coordinator edited this log. |
+
+### Approved M3a.REVIEW r1
+
+The developer approved **`APPROVE M3a.REVIEW r1`** for `restaurant_reviewer` only. Independently review the service after [TEST-REVIEW r5](#m3atest-review-r5) and [BUILD r3](#m3abuild-r3). Preserve all earlier attempts and [BUILD r2 evidence](#m3abuild-r2).
+
+The coordinator verified `main...origin/main` at `8cc545f6316d39075b0a50481c2cf34f8e189763` from `2026-12-23T12:32:58.5255954Z` to `2026-12-23T12:32:59.4211457Z`. The seven unstaged edits were this log, the ledger, API `APIHandler.csproj`, `Function.cs`, `RouteDispatcher.cs`, `packages.lock.json` and test `packages.lock.json`. The three untracked API files were `Accounts/AccountHandlers.cs`, `Accounts/AccountService.cs` and `Accounts/CognitoIdentityRepository.cs`. Nothing was staged. Both review output directories were absent and the local package source was present.
+
+| Input | Opening SHA-256 |
+|---|---|
+| [67-file BUILD r1 manifest](#approved-m3abuild-r1) | `60B24F4AED71146AD9D6A794A14061BFAA8CA54A033FF7BF9F37A1950D1CE752` |
+| [22-file BUILD r3 supplemental manifest](#approved-m3abuild-r3) | `9F5B2BAD08474287F3F0B181D0D14411334857937E7C8B94AFD688BD8D9E5606` |
+| `docs/build-progress.md` | `5F30A117DF7F3913924323FD52A987B935176718F6A9C6023DD7739BC1340939` |
+| `docs/acceptance-ledger.md` | `FEEB4F6B37F8C43B6EDDCAB582AC2E6497360A6DE62ABD09C6CF80B6A96A8347` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+
+Repeat the linked root PowerShell Git and SHA-256 inventories at opening, handoff and close. Verify the replacement log hash and remove only this approval insertion in memory to reproduce the opening bytes. Preserve both manifests and all four locks.
+
+**Inspection.** Compare [BUILD r1](#approved-m3abuild-r1) through r3, including the additions, reviewed tests and retained evidence, with the [M3a plan](plans/M3a.md), packet contracts and [ledger](acceptance-ledger.md#registration-through-the-api). Use `Get-Content -Raw -Encoding UTF8`, `Select-String`, `ConvertFrom-Json`, in-memory XML and regex parsing and `Compare-Object`.
+
+- Check lazy dependency injection, runtime bindings, request isolation, asynchronous dispatch, existing constructors, route matching, preflight, CORS, JSON casing and safe errors. Check Cognito 4.0.1.4, DI and abstractions 10.0.12, Core 4.0.101, dependency edges and content hashes. Preserve worker locks and the Linux target.
+- Trace ten registration IDs through anonymous validation and 400 with zero calls, ordered signup, confirmation and Customer membership, 200 success, duplicate and injected 500 failures with exact partial state and no replay.
+- Trace five sign-in IDs through validation, USER_PASSWORD_AUTH, distinct tokens on 200 and 400, 401 and 500 without tokens or mutations.
+- Trace six current-user IDs through ID-token claims, 401 before lookup, username-filtered pagination, subject agreement, 200 profile, Admin over Waiter over Customer, warm isolation and safe 500 without writes.
+- Check the fixed clock at `2030-01-07T10:00:00Z`, provider resets, separate C, W and A identities, the linked R1A session, both mismatch facts against the recorded pre-BUILD failure and zero external effects.
+
+Apply [REVIEW-01](#review-01). Complete the inspection and consolidate concrete blockers by case, requirement, observed behavior, file, line and correction. Defer speculative additions with reasons. Skip replay if a blocker remains.
+
+**Commands.** Use the linked BUILD r1 `$g` and inventory commands with these checks.
+
+```powershell
+$api = 'service/dnapp/lambdas/api-handler'
+$t = 'service/tests/Restaurant.Tests'
+$r = Join-Path (Get-Location).Path 'service/obj/M3a.REVIEW-r1'
+$out = "$t/TestResults/M3a.REVIEW-r1"
+Test-Path -LiteralPath $r
+Test-Path -LiteralPath $out
+Test-Path -LiteralPath 'C:\Users\Admin\.nuget\packages' -PathType Container
+git @g diff --check
+git @g diff -- service docs/build-progress.md docs/acceptance-ledger.md
+Get-ChildItem -LiteralPath "$api/Accounts" -File | Get-FileHash -Algorithm SHA256
+Select-String -Path "$api/Accounts/*.cs" -Pattern '[ \t]+$'
+Get-FileHash -Algorithm SHA256 -LiteralPath .codex/agents/restaurant-reviewer.toml
+```
+
+After inspection passes, use the [M2b.BUILD r8 isolated environment and retained handle](#approved-m2bbuild-r8) with `$r` above and the [r6 hidden process wrapper](#approved-m2bbuild-r6) once per .NET command. Use log names `version`, `solution`, `build` and `suite`. Poll every ten seconds and report at 60 and 120 seconds. At 150 seconds stop only the identified review child and end the step. The coordinator interrupts a blocked tool request at 180 seconds from its request marker.
+
+```powershell
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --results-directory $out --logger 'trx;LogFileName=full.trx'
+Get-FileHash -Algorithm SHA256 -LiteralPath "$out/full.trx"
+git @g check-ignore -- "$out/full.trx"
+```
+
+Expect SDK 10.0.404, four zero exits, four projects with zero build warnings or errors and 795 unique passes with zero failures or skips. Join TRX definitions and results by test ID. Check account class and methods against traits and ledger IDs. Require 773 prior tests and 22 account facts across 21 IDs. Report results by ID with separate Git line-ending and VSTest temporary-directory notices.
+
+Allow ignored `$r` logs (`.status`, `.out`, `.err`), isolated CLI home and extracted packages, four projects' `obj/` and `bin/`, build assets, assemblies, PDBs, runtime files, temporary test and Python fixtures with normal cleanup and fresh `$out/full.trx`. No downloads, shared cache writes, online audit, credentials, AWS, browser, deployment, commit or push.
+
+**Expected empty reviewer source diff.** Only the coordinator edits this log with `apply_patch` for approval and at close. Update Current handoff, Session attempts, Check results and Open work with actual paths, UTCs, hashes, exits, warnings, results by ID, findings, pending checks and next owner. Preserve ledger results, 42 pending local browser observations and 55 pending deployed observations. Stop on drift, extra paths, denial, missing input, changed command, failed check, ambiguous evidence, timeout, interruption or unexpected result. Report actual state. Fixes, retries and U1 implementation require separate proposals.
+
+### Approved M3a.BUILD r3
+
+The developer approved **`APPROVE M3a.BUILD r3`** for `restaurant_builder` only. Complete the interrupted [service BUILD checks](#m3abuild-r2) after [TEST-REVIEW r5](#m3atest-review-r5). Use the saved r2 files, six command records and test report. Preserve all earlier attempts.
+
+The coordinator verified `main...origin/main` at `8cc545f6316d39075b0a50481c2cf34f8e189763` from `2026-12-23T11:55:15.6901005Z` to `2026-12-23T11:55:16.2509606Z`. The six unstaged edits were this log, API `APIHandler.csproj`, `Function.cs`, `RouteDispatcher.cs`, `packages.lock.json` and test `packages.lock.json`. The three API files under `Accounts/` were untracked. Nothing was staged.
+
+| Opening input | SHA-256 |
+|---|---|
+| [67-file manifest](#approved-m3abuild-r1) | `61BAED1481ACDD1F205E2AEAA0459127694906D926DCFF71A9D65A803485CE94` |
+| 22 supplemental files in the order below | `9F5B2BAD08474287F3F0B181D0D14411334857937E7C8B94AFD688BD8D9E5606` |
+| `docs/build-progress.md` | `BA761364EAAB7FE254F9F0EA7C1E5B2DD1356CF21755B12EBF7E7BB3447C7493` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| Retained `full.trx` | `A7C91F9A85F124E60F1C3153A1C8045F27502ED2E96D6F2EE66D78E5BBF0AA59` |
+
+The plan and account test hashes match [r1](#approved-m3abuild-r1). The six service-file hashes match [r2](#m3abuild-r2). Repeat r1's root PowerShell Git and SHA-256 inventory at opening, handoff and builder close. Apply its manifest calculation separately to the supplemental paths. Only this approval entry may change at handoff. Verify its replacement hash and remove the insertion in memory to reproduce the opening progress bytes.
+
+```powershell
+$api = 'service/dnapp/lambdas/api-handler'
+$t = 'service/tests/Restaurant.Tests'
+$out = "$t/TestResults/M3a.BUILD-r2"
+$r = 'service/obj/M3a.BUILD-r2'
+$extra = @("$api/Accounts/AccountHandlers.cs",
+           "$api/Accounts/AccountService.cs",
+           "$api/Accounts/CognitoIdentityRepository.cs")
+$extra += foreach ($name in 'version','api','tests-lock','solution','build','suite') {
+    foreach ($suffix in 'status','out','err') { "$r/$name.$suffix" }
+}
+$extra += "$out/full.trx"
+
+Get-FileHash -Algorithm SHA256 -LiteralPath "$out/full.trx"
+git @g check-ignore -- "$out/full.trx"
+git @g diff --check
+git @g diff -- service docs/build-progress.md docs/acceptance-ledger.md
+Get-ChildItem -LiteralPath "$api/Accounts" -File | Get-FileHash -Algorithm SHA256
+Select-String -Path "$api/Accounts/*.cs" -Pattern '[ \t]+$'
+```
+
+Use `Get-Content -Raw -Encoding UTF8`, `Select-String`, in-memory regular expressions, XML parsing and `Compare-Object`. Check the six sets of status and output records against r2's exits, SDK, build and test totals. Preserve VSTest temporary-directory and Git line-ending notices. Match the `API-M3A-*` traits and associated methods in `AccountSessionTests.cs` to the ledger. Join TRX definitions and results by test ID and account methods by class and method name. Require 795 passes, zero failures or skips, 773 prior tests and 22 account facts across 21 IDs. Include both mismatch facts, ten registration IDs, five sign-in IDs and six current-user IDs. Report results by ID. Require no unexpected paths or whitespace defects.
+
+**Coordinator-only edits.** Update `docs/build-progress.md` for approval, then status, Current handoff, Open work, UTCs, actual paths, hashes, checks, prior run evidence, results by ID, discrepancies and next owner. Update only supported local results and evidence in `docs/acceptance-ledger.md`. Preserve the definitions, deployed cells, 42 local browser and 55 deployed observations. Verify final document diffs, inventory, hashes and whitespace.
+
+```diff
+-AccountSessionTests.cs | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) |
++AccountSessionTests.cs | Passed | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) · [BUILD r3](build-progress.md#m3abuild-r3) |
+```
+
+Stop on drift, missing or ambiguous evidence, extra paths, failed checks, interruption or unexpected outcomes. No builder writes, additions, deletions, generated outputs, restores, builds, test replay, implementation, review, download, cleanup, browser or cloud action, commit, push or deployment.
+
+### Approved M3a.BUILD r2
+
+The developer approved **`APPROVE M3a.BUILD r2`** for `restaurant_builder` only. Resume the service portion of [M3a](plans/M3a.md) after [r1](#m3abuild-r1). PLAN-REVIEW r1 and TEST-REVIEW r5 passed. TEST r2 returned HTTP 500 for mismatched passwords where 400 is required. Preserve the earlier attempts and the unknown r1 restore outcome. U1 implementation and independent review require separate approval.
+
+The coordinator verified `main...origin/main` at `8cc545f6316d39075b0a50481c2cf34f8e189763` from `2026-12-23T11:47:47.6071760Z` to `2026-12-23T11:47:48.0885768Z`. The log, API project and API lock were the only unstaged edits. Nothing was staged or untracked. API `Accounts/`, `service/obj/M3a.BUILD-r2/` and test `TestResults/M3a.BUILD-r2/` were absent.
+
+| Opening input | SHA-256 |
+|---|---|
+| 67 files in [r1 manifest order](#approved-m3abuild-r1) | `8BF8B632D734F18DD4BF6619AF5A6E113031235A398BA651278050EB5A31E5CD` |
+| `docs/build-progress.md` | `5E4BC03C64AB893D55770B2015D8233AD20A7EE5565372096C5B6BAD04D4C0B7` |
+| API `APIHandler.csproj` | `696C63A256230C67C6CAF946DC1DF6D0E8A07FEC2347722FC3C38ED8789C64AA` |
+| API `packages.lock.json` | `448A0EB93B7B2B437F9AB43BDF1FF598D7041813957FDD1033C2F4CED10F13C0` |
+| Test `packages.lock.json` | `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E` |
+
+The plan, ledger and account test hashes match [r1](#approved-m3abuild-r1). Repeat its inventory at opening, handoff and close. Check individual hashes and additions. Only this approval entry may change at handoff. Verify the replacement log hash and remove the insertion in memory to reproduce the original bytes.
+
+**Recovery.** Apply the [M2b.BUILD r7 process check](#approved-m2bbuild-r7) before any restore. Use the second command once with owner-context read permission only for candidates started since `2026-12-23T10:57:44Z` or with unknown start times.
+
+```powershell
+Get-Process -ErrorAction Stop | Where-Object ProcessName -eq 'dotnet' | Select-Object Id,StartTime
+Get-CimInstance -ClassName Win32_Process -Filter "Name='dotnet.exe'" -Property ProcessId,CreationDate,CommandLine -OperationTimeoutSec 15 -ErrorAction Stop
+```
+
+Classify in memory. Report only relevant PIDs, UTC starts and classifications. Stop on a matching restore, unresolved candidate, failed query or denial. Never terminate earlier processes.
+
+Use root PowerShell and r1's `$g`, `$api` and `$t`. Set `$out = "$t/TestResults/M3a.BUILD-r2"` and `$r = Join-Path (Get-Location).Path 'service/obj/M3a.BUILD-r2'`. Check the three absent directories with `Test-Path -LiteralPath`. Use the [M2b.BUILD r8 isolated environment block](#approved-m2bbuild-r8) with this root, ordinary sandbox permissions, a read-only offline source, isolated home and packages, and no certificate generation, global tools PATH modification, telemetry or workload notifications.
+
+Use the [r6 hidden process wrapper](#approved-m2bbuild-r6) with the [r8 retained handle](#approved-m2bbuild-r8) once per .NET command. Use `version`, `api`, `tests-lock`, `solution`, `build` and `suite` under `$r`. Record UTC, PID, start, exit and code in `<step>.status` and streams in `<step>.out` and `<step>.err`. Poll every ten seconds and report at 60 and 120 seconds. At 150 seconds stop only the identified r2 child and end the step. The coordinator interrupts a blocked tool call at 180 seconds from its request marker, including permission waits. No duplicate requests or inferred outcomes.
+
+```powershell
+git @g diff -- "$api/APIHandler.csproj" "$api/packages.lock.json" "$t/packages.lock.json"
+dotnet --version
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --locked-mode --force --no-dependencies --source C:\Users\Admin\.nuget\packages
+Get-FileHash -Algorithm SHA256 -LiteralPath "$api/APIHandler.csproj","$api/packages.lock.json","$t/packages.lock.json"
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies --source C:\Users\Admin\.nuget\packages
+git @g diff -- "$t/packages.lock.json"
+dotnet restore service/Restaurant.slnx --locked-mode --source C:\Users\Admin\.nuget\packages
+```
+
+Require SDK 10.0.404. Validate the existing API lock without changes. Check Cognito 4.0.1.4 and DI 10.0.12 direct, DI abstractions 10.0.12 transitive, Core 4.0.101 and the Linux target unchanged. Regenerate only `service/tests/Restaurant.Tests/packages.lock.json` to include the missing API dependency edges and their graph. Match versions and content hashes. Check all four locks after each restore. Require locked solution success before C# edits.
+
+**Production changes.** Apply the five [r1 C# changes and representative hunks](#approved-m3abuild-r1) under `service/dnapp/lambdas/api-handler/` with `apply_patch`. Use the r1 test-lock hunk. Preserve the API project, API and worker locks, reviewed tests, registry and wire contracts. No deletions.
+
+| Action | Path | Purpose |
+|---|---|---|
+| Edit | `Function.cs` | Warm Microsoft DI composition, lazy identity settings and client, injected-client constructor. Keep existing constructors and CORS. |
+| Edit | `RouteDispatcher.cs` | Await three account routes inside existing exception handling. Preserve synchronous injection, catalog fallback, matching, captures, preflight and 404. |
+| Add | `Accounts/AccountHandlers.cs` | Bind register, signin and me requests and serialize existing wire records. |
+| Add | `Accounts/AccountService.cs` | Validate before provider calls, order mutations, check subject agreement and role priority. Keep identity per invocation. |
+| Add | `Accounts/CognitoIdentityRepository.cs` | Async signup, confirmation, Customer membership, password authentication and paginated username lookup with the r1 runtime bindings or injected equivalents. |
+
+```powershell
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --results-directory $out --logger 'trx;LogFileName=full.trx'
+Get-FileHash -Algorithm SHA256 -LiteralPath "$out/full.trx"
+git @g check-ignore -- "$out/full.trx"
+git @g diff --check
+git @g diff -- service docs/build-progress.md docs/acceptance-ledger.md
+Get-ChildItem -LiteralPath "$api/Accounts" -File | Get-FileHash -Algorithm SHA256
+Select-String -Path "$api/Accounts/*.cs" -Pattern '[ \t]+$'
+```
+
+Use [r1's expected behavior and comparison procedure](#approved-m3abuild-r1) with the isolated recording provider, frozen clock, reset fixtures, linked R1A sequence and warm caller isolation. Reconcile traits, methods, ledger IDs and TRX results. Expect four clean projects, 773 prior passes and 22 account facts across 21 IDs (ten registration, five sign-in, six current-user), including both mismatch facts. Require 795 passes with zero failures, skips, build warnings or whitespace defects. Record Git line-ending and VSTest temporary-directory notices separately.
+
+Allow ignored logs, CLI home, local package extraction, four projects' `obj/` and `bin/`, build assets, assemblies, PDBs, runtime files, temporary test and Python fixtures with normal cleanup and fresh `$out/full.trx`. No downloads, shared cache writes, online audit, manual cleanup, browser run, AWS calls, storage, queue or mail effects, commit, push or deployment.
+
+The coordinator edits `docs/build-progress.md` for approval and again at close for status, Current handoff, Open work, actual paths, hashes, process evidence, UTCs, exits, warnings, results by ID, discrepancies and next owner. In `docs/acceptance-ledger.md`, update only supported local results and evidence for the 21 API cases. Use the [r1 result-cell hunk](#approved-m3abuild-r1) with the BUILD r2 link. Preserve definitions and deployed cells. Leave unobserved evidence, 42 local browser and 55 deployed observations pending.
+
+Stop on drift, refusal, missing cache inputs, extra paths, lock discrepancy, changed command, timeout, interruption, missing exit, ambiguous evidence or unexpected outcome. Preserve work and report actual state. Any retry, fix, further implementation or independent review requires separate approval.
+
+### Approved M3a.BUILD r1
+
+The developer approved **`APPROVE M3a.BUILD r1`** for `restaurant_builder` only. Implement the service portion of the [account session plan](plans/M3a.md) under the [mixed-slice rule](build-plan/README.md#delivery-sequence). PLAN r1 and PLAN-REVIEW r1 passed. [TEST r2](#m3atest-r2) returned 500 for mismatched passwords where 400 was required. [VERIFY r1](#m3averify-r1) confirmed the separate TEST r7 browser failure. [TEST-REVIEW r5](#m3atest-review-r5) passed after TEST r11. Preserve the earlier attempts and [REVIEW-01](#review-01). U1 implementation, browser checks and independent review need separate approval.
+
+The coordinator verified `main...origin/main` at `8cc545f6316d39075b0a50481c2cf34f8e189763` from `2026-12-23T10:57:44.7803261Z` to `2026-12-23T10:57:45.2457267Z`. The two prior edits were committed. There were zero staged, unstaged or untracked paths. Both the API `Accounts/` directory and the fresh results directory were absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 67 files in the manifest below | `46CA8DD342A69BA2F62B7DDFA3E4EC3FC77DA125A047DEA4590634FCA4CD9B70` |
+| `docs/build-progress.md` | `7AEC31A29D558773B825E1F6351592B727CA382B053B7CB0F7526311AAAF5483` |
+| `docs/plans/M3a.md` | `CD4F4398DC10C5679E43AF8925239043B3F731A7930DEE3192B66C5717C47821` |
+| `docs/acceptance-ledger.md` | `E1FD9A476C08E63901E16CCA84EFC5EDF348D6AFA1D5564AC4BF4FD146CDB208` |
+| `service/tests/Restaurant.Tests/AccountSessionTests.cs` | `5FF16CB60B728A4EC185917FD494A8C9D3AC77C245CCA7133F41D462E4DC9591` |
+
+**Proposed paths.** API paths are relative to `service/dnapp/lambdas/api-handler/`. Use `apply_patch` for manual edits.
+
+| Action | File | Intended effect |
+|---|---|---|
+| Edit | `APIHandler.csproj` | Add the two pinned platform packages below. |
+| Edit | `Function.cs` | Compose a warm stateless dispatcher via Microsoft DI. Resolve the real identity client and settings lazily after validation. Add the public injection overload. Preserve the delegate and dictionary constructors, OPTIONS and CORS. |
+| Edit | `RouteDispatcher.cs` | Await account handlers within the existing error boundary. Preserve synchronous injected handlers, catalog fallback, matching, captures, body binding, 404 and generic 500. |
+| Add | `Accounts/AccountHandlers.cs` | Bind the three route keys. Read Registration, SignIn or invocation claims and serialize Message, SignInResult, User and safe errors with existing wire helpers. |
+| Add | `Accounts/AccountService.cs` | Validate before provider access, sequence identity operations, check subject agreement and select Admin over Waiter over Customer. Keep caller state per invocation. |
+| Add | `Accounts/CognitoIdentityRepository.cs` | Implement async signup, confirmation, membership, password authentication and paginated username lookup. Use REGION, COGNITO_USER_POOL_ID and COGNITO_USER_POOL_CLIENT_ID or the injected client and IDs. |
+| Generate edit | `packages.lock.json` | Resolve both direct dependencies and required transitives. Preserve existing pins and the Linux target. |
+| Generate edit | `service/tests/Restaurant.Tests/packages.lock.json` | Reflect the API dependency edges and their transitive graph. |
+| Coordinator edit | `docs/build-progress.md` | Record approval and proposal before handoff. At close update the attempt, Current handoff and Open work with actual paths, UTCs, hashes, checks, warnings, results by ID, discrepancies and next owner. |
+| Coordinator edit | `docs/acceptance-ledger.md` | Update only supported local results and approval/evidence cells for the 21 API-M3A cases. Preserve definitions, PLAN links and deployment columns. Leave missing, ambiguous or blocked evidence pending. |
+
+No deletions, authored test changes, browser files, registry, wire contract, IAM, infrastructure or other lock edits.
+
+**Representative hunks.** Include associated imports, the Compose factory, lazy singleton identity access and a frozen async map for the three operations only. The existing dictionary constructor has an empty account map. NuGet supplies hashes and transitive entries including DI abstractions.
+
+```diff
+# APIHandler.csproj
+     <PackageReference Include="AWSSDK.DynamoDBv2" Version="4.0.1.5" />
++    <PackageReference Include="AWSSDK.CognitoIdentityProvider" Version="4.0.1.4" />
++    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+
+# Function.cs
+-    public Function() : this(RouteDispatcher.Default.DispatchAsync)
++    private static readonly Lazy<RouteDispatcher> Default = new(() => Compose());
++
++    public Function() : this(Default.Value.DispatchAsync)
+     {
+     }
++
++    public Function(IAmazonCognitoIdentityProvider client, string poolId, string clientId)
++        : this(Compose(client, poolId, clientId).DispatchAsync) { }
+
+# RouteDispatcher.cs
+-    internal static RouteDispatcher Default { get; } = new(CatalogBindings);
++    // Function composes the default dispatcher and its account bindings.
+@@
+-    internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>
+-        Task.FromResult(Dispatch(request));
+-
+-    private APIGatewayProxyResponse Dispatch(APIGatewayProxyRequest request)
++    internal async Task<APIGatewayProxyResponse> DispatchAsync(
++        APIGatewayProxyRequest request, ILambdaContext context)
+@@
+             var key = $"{operation.Method} {operation.Template}";
++            if (accounts.TryGetValue(key, out var account))
++            {
++                request.PathParameters = captures;
++                return await account(request, WireResponse.Bind(request, operation.BodyType));
++            }
+
+# API packages.lock.json, net10.0
++      "AWSSDK.CognitoIdentityProvider": {
++        "type": "Direct",
++        "requested": "[4.0.1.4, )",
++        "resolved": "4.0.1.4",
+@@
++      "Microsoft.Extensions.DependencyInjection": {
++        "type": "Direct",
++        "requested": "[10.0.12, )",
++        "resolved": "10.0.12",
+
+# Restaurant.Tests/packages.lock.json, apihandler.dependencies
++          "AWSSDK.CognitoIdentityProvider": "[4.0.1.4, )",
+@@
++          "Microsoft.Extensions.DependencyInjection": "[10.0.12, )"
+
+# docs/build-progress.md
++| M3a / BUILD / r1 | restaurant_builder / <UTC> / APPROVE M3a.BUILD r1 | active | TEST-REVIEW r5 | <proposal link> | Pending |
++### Approved M3a.BUILD r1
++<Exact approval, baseline, service scope, hunks, commands and effects>
+@@
++### M3a.BUILD r1
++<UTCs, actual paths, hashes, checks, warnings, results by ID, discrepancies and next owner>
+
+# docs/acceptance-ledger.md, example result-cell suffix for REGISTER-MISMATCH
+-AccountSessionTests.cs | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) |
++AccountSessionTests.cs | <observed local result> | Pending · M9a | [PLAN r1](build-progress.md#approved-m3aplan-r1) · [BUILD r1](build-progress.md#m3abuild-r1) |
+```
+
+**Expected behavior.** Use the [reviewed Lambda fixture](../service/tests/Restaurant.Tests/AccountSessionTests.cs) at `2030-01-07T10:00:00Z` with R1A, C, W and A. Reset the recording provider and history between independent cases. Preserve the linked account sequence and warm-user isolation checks.
+
+- Ten `API-M3A-REGISTER-*` IDs exercise anonymous `POST /register`. Validate firstName, lastName, email, password and confirmPassword per the plan. Invalid fields or mismatch give 400 before any SDK call. Sign up with email as username and email, given_name and family_name attributes. Capture the subject, confirm and then assign Customer. Return 200 with message only after success. Duplicate, complexity and injected failures give safe 500. Preserve accepted writes without later mutation, rollback or replay.
+- Five `API-M3A-SIGNIN-*` IDs exercise anonymous `POST /signin`. Invalid email or blank password gives 400 before authentication. Use USER_PASSWORD_AUTH. Return 200 with message, idToken and accessToken, 401 for invalid credentials or 500 for unexpected failure. No writes or error tokens.
+- Six `API-M3A-ME-*` IDs exercise `GET /me` using ID-token claims. Missing sub or cognito:username gives 401 before lookup. Follow username-filtered ListUsers pagination and reject subject mismatch without disclosure. Return 200 with id, firstName, lastName, email and role. Check role priority, isolation and lookup failure 500. No writes.
+
+Require JSON, CORS and generic `{"error":"Internal server error"}` for unexpected faults. Exclude raw provider details, credentials and personal data from evidence. No live AWS, DynamoDB, S3, queue or mail effects.
+
+**Commands.** Use root PowerShell. Repeat the inventory at opening, handoff and close. Verify the handoff hash and compare the original progress bytes after removing only this insertion in memory. Compare individual rows at close, accounting for proposed edits and hashing additions separately.
+
+```powershell
+$g = @('-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty','--no-optional-locks')
+[DateTime]::UtcNow.ToString('o')
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g diff --name-status
+git @g diff --cached --name-status
+$files = @(git @g ls-files -- AGENTS.md .gitignore global.json .codex/agents/restaurant-builder.toml .agents/skills/propose-diff .agents/skills/restaurant-contract .agents/skills/restaurant-ui-contract 'docs/build-plan/*.md' docs/plans/M3a.md docs/acceptance-ledger.md service)
+$files += 'python/tools/python3.11','python/tools/python3.11.exe','python/tools/python311.dll' | ForEach-Object {"service/obj/M2c.BUILD-r3/$_"}
+$rows = foreach ($p in $files) { "$((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)  $p" }
+$files.Count
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/build-progress.md,docs/plans/M3a.md,docs/acceptance-ledger.md,service/tests/Restaurant.Tests/AccountSessionTests.cs
+```
+
+Check SDK 10.0.404 and absent directories. Patch the API project, refresh the two locks in sequence and examine each diff and resolved graph before proceeding.
+
+```powershell
+$api = 'service/dnapp/lambdas/api-handler'
+$t = 'service/tests/Restaurant.Tests'
+$out = "$t/TestResults/M3a.BUILD-r1"
+Test-Path -LiteralPath "$api/Accounts"
+Test-Path -LiteralPath $out
+dotnet --version
+dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --no-dependencies
+git @g diff -- "$api/APIHandler.csproj" "$api/packages.lock.json"
+dotnet restore service/tests/Restaurant.Tests/Restaurant.Tests.csproj --force-evaluate --no-dependencies --source C:\Users\Admin\.nuget\packages
+git @g diff -- "$t/packages.lock.json"
+```
+
+Apply the five C# changes. Run locked verification and the full suite once, using retained Python for renderer fixtures.
+
+```powershell
+dotnet restore service/Restaurant.slnx --locked-mode
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+$env:PATH = "$PWD\service\obj\M2c.BUILD-r3\python\tools;$env:PATH"
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --results-directory $out --logger 'trx;LogFileName=full.trx'
+Get-FileHash -Algorithm SHA256 -LiteralPath "$out/full.trx"
+git @g check-ignore -- "$out/full.trx"
+git @g diff --check
+git @g diff -- service docs/build-progress.md docs/acceptance-ledger.md
+Get-ChildItem -LiteralPath "$api/Accounts" -File | Get-FileHash -Algorithm SHA256
+Select-String -Path "$api/Accounts/*.cs" -Pattern '[ \t]+$'
+```
+
+Use `Get-Content -Raw -Encoding UTF8`, `Select-String`, in-memory JSON/XML parsing and `Compare-Object` to reconcile lock graphs, source traits and method names, ledger IDs and TRX definitions/results by test ID. Expect four clean projects and 795 passing xUnit tests, including 773 prior tests and 22 account facts for 21 distinct IDs. Both mismatch facts must pass. Require zero skips, failures, build warnings or whitespace defects. Record known Git line-ending and VSTest temporary-directory notices separately.
+
+Allow configured NuGet package and metadata downloads, NuGet and .NET caches, four projects' `obj/` and `bin/` outputs including assets, runtime files, assemblies and PDBs, ignored `$out/full.trx` and existing `restaurant-gateway-*` temporary fixtures with normal cleanup. No external actions beyond package retrieval. No manual cleanup, browser run, deployment, commit or push. Keep 42 local browser and 55 deployed observations pending.
+
+Stop on refusal, input drift, extra paths, changed commands, lock discrepancies, failed checks, interruption, ambiguous evidence or unexpected results. Preserve work and report actual state. Fixes, retries, review and subsequent implementation need separate proposals and approval.
 
 ### Approved M3a.TEST-REVIEW r5
 
@@ -12112,6 +12462,150 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3a.REVIEW r1
+
+**Independent service review passed.** Under the [approved proposal](#approved-m3areview-r1), `restaurant_reviewer` found no blockers or discrepancies. The fresh run passed 795 tests with zero failures or skips. All 795 unique TRX definitions matched their results. The 773 prior tests and 22 account tests cover the existing suite and all 21 local M3a API IDs.
+
+| Check on 2026-12-23 | UTC | PID | Observation |
+|---|---|---:|---|
+| Coordinator opening and handoff | 12:32:58.526–59.421 and 12:33:36.015–36.750 | — | Exit 0. Both manifests matched. Removing the approval insertion reproduced the opening log hash. |
+| Reviewer handoff | 12:34:00.024–00.619 | — | Inventory, hashes and original log bytes matched. |
+| Inspection | 12:34:07.140–38.571 | — | Approved changes, new files, tests, locks and retained r2 evidence matched. No whitespace defects. |
+| SDK | 12:34:53.999–54.192 | 8768 | Exit 0. Version 10.0.404. |
+| Offline locked restore | 12:34:59.487–12:35:02.602 | 15728 | Exit 0. All four projects restored. |
+| Nonincremental build | 12:35:09.382–27.890 | 13940 | Exit 0. Four projects built in 17.50 seconds with zero warnings or errors. |
+| Full suite | 12:35:33.649–12:36:11.923 | 17024 | Exit 0. All 795 tests passed in 35 seconds. |
+| Fresh TRX and whitespace | 12:36:19.242–19.647 | — | Ignore and whitespace checks passed. Test IDs, account methods, traits and ledger cases matched. |
+| Reviewer close | 12:36:21.735–22.280 | — | Inventory and hashes matched the handoff. |
+| Coordinator close before result edits | 12:36:43.226–44.085 | — | Exit 0. Inventory, manifests, approval reversal, TRX hash, ignore and whitespace checks passed. |
+
+**Inspection.** The reviewer confirmed warm composition, lazy provider resolution, asynchronous error handling, injected routes, preflight, CORS and catalog behavior in [Function.cs](../service/dnapp/lambdas/api-handler/Function.cs#L15-L60) and [RouteDispatcher.cs](../service/dnapp/lambdas/api-handler/RouteDispatcher.cs#L25-L94). Account handlers, service and repository matched the identity bindings, wire responses and provider flow. Cognito 4.0.1.4, DI and abstractions 10.0.12, Core 4.0.101, project dependencies, content hashes, Linux target and worker locks matched. The recording provider used the fixed clock at `2030-01-07T10:00:00Z`, preserved the linked R1A session and isolated C, W and A. There were no external effects.
+
+**Fresh results by case.** Every ID below passed with the same method mapping as the [BUILD r3 table](#m3abuild-r3).
+
+| Case IDs | Verified behavior |
+|---|---|
+| `API-M3A-REGISTER-OK` | Ordered signup, confirmation and Customer membership before 200. Linked session agreed on the subject. |
+| `API-M3A-REGISTER-FIRST`, `API-M3A-REGISTER-LAST`, `API-M3A-REGISTER-EMAIL`, `API-M3A-REGISTER-PASSWORD`, `API-M3A-REGISTER-MISMATCH` | 400 before provider access. Both mismatch tests passed, including the default Lambda case that returned 500 in [TEST r2](#m3atest-r2). |
+| `API-M3A-REGISTER-DUPLICATE`, `API-M3A-REGISTER-SIGNUP`, `API-M3A-REGISTER-CONFIRM`, `API-M3A-REGISTER-GROUP` | 500 with the expected retained state and no replay. |
+| `API-M3A-SIGNIN-OK`, `API-M3A-SIGNIN-EMAIL`, `API-M3A-SIGNIN-BLANK`, `API-M3A-SIGNIN-BAD`, `API-M3A-SIGNIN-FAULT` | USER_PASSWORD_AUTH and two distinct tokens on 200. No tokens or writes on 400, 401 or 500. |
+| `API-M3A-ME-CUSTOMER`, `API-M3A-ME-WAITER`, `API-M3A-ME-ADMIN` | Successful profiles, pagination, subject agreement and mismatch rejection, role priority and warm request isolation. |
+| `API-M3A-ME-NO-SUB`, `API-M3A-ME-NO-USERNAME`, `API-M3A-ME-FAULT` | 401 before lookup for missing claims and safe 500 on lookup failure. No writes. |
+
+**Actual paths and evidence.** Only the coordinator edited `docs/build-progress.md`. The reviewer made no authored changes. Ignored `service/obj/M3a.REVIEW-r1/` contains the isolated home, packages and `version`, `solution`, `build` and `suite` records with `.status`, `.out` and `.err` suffixes. The build used all four projects' ignored `obj/` and `bin/Debug/net10.0/` outputs. The ignored `service/tests/Restaurant.Tests/TestResults/M3a.REVIEW-r1/full.trx` had SHA-256 `F97C1405C1D0B5895667CDF6ECE394C1686717012CB9A69BFCD0EF5D01526B7E`. VSTest used a private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was absent.
+
+HEAD remained `8cc545f6316d39075b0a50481c2cf34f8e189763`. The same seven unstaged and three untracked files remained, with nothing staged. The handoff log SHA-256 was `A40C2C04E4381C8DEED3ECC898E753AE29E970E3AF08C2C3033E4E096C1F96F5` through reviewer close. Both manifest hashes, the reviewer definition, the ledger, all four locks and the retained BUILD r2 evidence matched the [opening inventory](#approved-m3areview-r1). Git issued LF-to-CRLF notices for both documents, Function.cs and RouteDispatcher.cs.
+
+No downloads, browser or AWS actions, commit, push or deployment occurred. The 42 local browser and 55 deployed observations remain pending, including live identity and gateway checks. On developer request, `restaurant_builder` can propose the M3a U1 browser implementation under separate approval.
+
+### M3a.BUILD r3
+
+**Service BUILD passed.** Under the [approved proposal](#approved-m3abuild-r3), `restaurant_builder` matched all 795 test definitions to unique passing results in the [r2 run](#m3abuild-r2). The 773 prior tests and 22 account tests passed with zero failures or skips. The account tests cover all 21 API cases, including two tests for registration password mismatch. There were no missing or ambiguous matches and no discrepancies. This step ran no builds or tests.
+
+| Check on 2026-12-23 | UTC | Observation |
+|---|---|---|
+| Coordinator opening and handoff | 11:55:15–16 and 11:55:43 | Exit 0. Both manifests matched. Removing only the approval insertion reproduced the opening log hash. |
+| Builder handoff | 11:55:59.283–11:56:00.053 | Exit 0. Inventory, hashes and original log bytes matched. |
+| TRX, source diff and whitespace | 11:56:06.665–07.027 | Exit 0. TRX hash and ignore check passed. Expected diff and three addition hashes. Zero tracked whitespace defects or trailing whitespace in added C# files. |
+| Retained command logs | 11:56:10.779–10.849 | Exit 0. All six r2 commands exited 0. SDK 10.0.404, four projects built with zero warnings or errors and 795 passing tests. |
+| Test and ledger reconciliation | 11:56:29.682–29.975 | Exit 0. Traits, class and method names, TRX definitions and results matched. Zero ID differences. |
+| Builder close | 11:56:33.976–34.788 | Exit 0. All 89 file hashes and both manifest hashes matched the handoff. |
+| Coordinator close before result edits | 11:56:53.318–53.947 | Exit 0. Inventory, input hashes, handoff log hash and whitespace matched. |
+| Ledger diff and hashes | 11:57:14.864–15.534 | Exit 0. Exactly 21 local result and evidence updates. Reversing them in memory reproduced the opening ledger and 67-file manifest hashes. |
+
+**Results by case.** Each method below passed in `Restaurant.Tests.AccountSessionTests` in the retained `service/tests/Restaurant.Tests/TestResults/M3a.BUILD-r2/full.trx`. Its SHA-256 matched the [opening table](#approved-m3abuild-r3). The [ledger](acceptance-ledger.md#registration-through-the-api) records ten registration, five sign-in and six current-user cases.
+
+| Case ID | Passing method or methods |
+|---|---|
+| `API-M3A-REGISTER-OK` | `RegistrationBoundariesAndLinkedSession` |
+| `API-M3A-REGISTER-FIRST` | `FirstNameValidation` |
+| `API-M3A-REGISTER-LAST` | `LastNameValidation` |
+| `API-M3A-REGISTER-EMAIL` | `RegistrationEmailValidation` |
+| `API-M3A-REGISTER-PASSWORD` | `BothPasswordsAreRequiredAndBounded` |
+| `API-M3A-REGISTER-MISMATCH` | `RegistrationMismatchThroughDefaultLambda` and `MismatchHasNoProviderEffects` |
+| `API-M3A-REGISTER-DUPLICATE` | `DuplicatePreservesExistingIdentity` |
+| `API-M3A-REGISTER-SIGNUP` | `RejectedSignup` |
+| `API-M3A-REGISTER-CONFIRM` | `RejectedConfirmation` |
+| `API-M3A-REGISTER-GROUP` | `RejectedMembership` |
+| `API-M3A-SIGNIN-OK` | `SignInReturnsBothTokens` |
+| `API-M3A-SIGNIN-EMAIL` | `SignInEmailValidation` |
+| `API-M3A-SIGNIN-BLANK` | `SignInNeedsPassword` |
+| `API-M3A-SIGNIN-BAD` | `WrongPassword` |
+| `API-M3A-SIGNIN-FAULT` | `AuthenticationFault` |
+| `API-M3A-ME-CUSTOMER` | `CustomerOnLaterPageAndSubjectAgreement` |
+| `API-M3A-ME-WAITER` | `WaiterPriority` |
+| `API-M3A-ME-ADMIN` | `AdminPriorityAndWarmRequestIsolation` |
+| `API-M3A-ME-NO-SUB` | `MissingSubject` |
+| `API-M3A-ME-NO-USERNAME` | `MissingUsername` |
+| `API-M3A-ME-FAULT` | `FailedLookup` |
+
+**Actual changes.** Only the coordinator edited `docs/build-progress.md` and `docs/acceptance-ledger.md`. The builder wrote, generated and downloaded zero files. HEAD remained `8cc545f6316d39075b0a50481c2cf34f8e189763`. The handoff log SHA-256 was `318694E9F8242DE6766A440EF5E2DB78B1D1FF0753C2F7B815635812B7AD2D51` through builder close. Git showed the same six unstaged edits and three untracked additions before the ledger edit. The ledger became the seventh unstaged edit. No paths were staged.
+
+The updated ledger SHA-256 was `FEEB4F6B37F8C43B6EDDCAB582AC2E6497360A6DE62ABD09C6CF80B6A96A8347`. The 67-file manifest including that ledger was `60B24F4AED71146AD9D6A794A14061BFAA8CA54A033FF7BF9F37A1950D1CE752`. The supplemental manifest remained unchanged. Git issued LF-to-CRLF notices for the two documents, Function.cs and RouteDispatcher.cs. The r2 VSTest record shows a private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was absent.
+
+Case definitions, deployed cells and prior attempts remain intact. All 42 local browser and 55 deployed observations remain pending. No review, browser or cloud action, commit, push or deployment occurred. On developer request, `restaurant_reviewer` can propose M3a.REVIEW r1 for independent service review. U1 implementation needs separate approval.
+
+### M3a.BUILD r2
+
+**Stopped at the builder handoff after the test run.** The workspace credit limit ended the builder's turn before it returned its closing checks and per-case results. On the developer's request to continue, the coordinator inspected the [approved run](#approved-m3abuild-r2) records. All six .NET commands have recorded exit code 0. The suite reported **795 passed, zero failed and zero skipped**. The aggregate result alone does not establish the mapping to the 21 ledger cases.
+
+| Check on 2026-12-23 | UTC | PID | Observed result |
+|---|---|---|---|
+| Coordinator opening and handoff | 11:47:47–48 and 11:48:30–31 | — | Exit 0. Baseline matched. Removing only the approval insertion reproduced the opening log SHA-256. |
+| Builder handoff | 11:48:49 | — | Handoff matched. |
+| Earlier restore check | 11:48:54 | — | Zero candidates. No CIM query or process termination. The r1 exit remains unknown. |
+| Project and lock inspection | 11:49:00–01 | — | The builder confirmed the expected starting graph. |
+| `version` | 11:49:21.788–22.014 | 11312 | SDK 10.0.404. |
+| `api` | 11:49:26.691–29.417 | 20200 | Offline locked API verification passed. The project and all four lock hashes stayed unchanged. |
+| `tests-lock` | 11:49:37.343–40.293 | 3852 | The test lock gained two API dependency edges and three transitive records. Versions, dependency requests and content hashes matched. |
+| `solution` | 11:49:45.980–48.390 | 10952 | Offline locked restore passed with no further project or lock changes. |
+| `build` | 11:51:12.043–21.005 | 13368 | Four projects built in 8.69 seconds. Zero warnings and zero errors. |
+| `suite` | 11:51:27.645–52.548 | 14448 | One test assembly, 795 passes in 21 seconds. VSTest reported that it used a private temporary directory because VSTEST_ARTIFACTS_DIRECTORY was absent. |
+| Coordinator recovery and close before results | 11:52:35–11:53:02 | — | Read the retained status and output records. Closing inventory, progress insertion comparison and tracked whitespace check exited 0. |
+
+**Actual changes.** API paths below are relative to `service/dnapp/lambdas/api-handler/`. The builder reported the five production files in place before the build. The coordinator observed these files and the test lock at close.
+
+| Action | Path | SHA-256 |
+|---|---|---|
+| Edited | `Function.cs` | `4743EF477E6078C182D8EF96113B05DB4EB854EBAE53C9F8660C179F56314FF0` |
+| Edited | `RouteDispatcher.cs` | `FC553CE90BEC7D2E6EC71CD8E1CF78FEDDF6B16B26AC4F5640BBC8D0172C8AA8` |
+| Added | `Accounts/AccountHandlers.cs` | `F3DEAC1F63F614BFA85A5158309DB38D2CB8DA470A17C3C28FA939FD670784E6` |
+| Added | `Accounts/AccountService.cs` | `5988C16F4526ABBF34C89976BC1806EA2FAB6B6CDA4C7EFFF70296AC86672998` |
+| Added | `Accounts/CognitoIdentityRepository.cs` | `84A5C3D9B33E8AB089F1AB1AF9A80B0C20D532C8F276492050B9014D697448A3` |
+| Regenerated | `service/tests/Restaurant.Tests/packages.lock.json` | `9E8A429151463F2581AEAB7350AB4FA3E96C46C5FB9C0D3D3632DA93B6A95D28` |
+| Coordinator edit | `docs/build-progress.md` | `5022C048CEBEF6EE6CA2E9758EBE2D19425A2E170B2E6FC243612C84AC4496B4` at handoff and before this result |
+
+HEAD stayed at `8cc545f6316d39075b0a50481c2cf34f8e189763`. The 67-file closing manifest was `61BAED1481ACDD1F205E2AEAA0459127694906D926DCFF71A9D65A803485CE94`. Git listed six unstaged edits including the two preserved r1 API files, three untracked additions and zero staged paths. The API project and lock retained their [opening hashes](#approved-m3abuild-r2). Both worker locks, the plan, ledger and account test hashes matched. Git issued LF-to-CRLF notices for this log, Function.cs and RouteDispatcher.cs.
+
+Retain the six sets of `.status`, `.out` and `.err` files under `service/obj/M3a.BUILD-r2/` and `service/tests/Restaurant.Tests/TestResults/M3a.BUILD-r2/full.trx` with SHA-256 `A7C91F9A85F124E60F1C3153A1C8045F27502ED2E96D6F2EE66D78E5BBF0AA59`. No command was replayed. The builder's TRX ignore check, closing diff and whitespace checks including additions, inventory and reconciliation of traits, methods, ledger IDs and TRX results are unconfirmed. Keep all 21 API cases pending until the evidence is reconciled, including both mismatch facts. No ledger edit, browser run, review, commit, push or deployment occurred. The 42 local browser and 55 deployed observations remain pending.
+
+The next step is a separate `restaurant_builder` proposal for M3a.BUILD r3 to complete the remaining checks using the retained r2 evidence. Require separate developer approval.
+
+### M3a.BUILD r1
+
+**Stopped during the API lock refresh.** The [approved service step](#approved-m3abuild-r1) reached `dotnet restore service/dnapp/lambdas/api-handler/APIHandler.csproj --force-evaluate --no-dependencies`. The owner-context tool returned no process output, start or end timestamps, or exit code. The API lock changed on disk. The command outcome, any remaining process, package downloads and cache effects are unknown.
+
+| Check on 2026-12-23 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening | 10:57:44–45 | Exit 0. HEAD, clean inventory and all opening hashes matched. Both proposed directories were absent. |
+| Coordinator handoff | 10:58:45–46 | Exit 0. Only the approved log insertion changed. Removing it in memory reproduced the opening hash. The whitespace check passed. |
+| Builder handoff | 10:59:05 | All hashes matched. Both directories were absent. |
+| Builder SDK | 10:59:10 | `dotnet --version` exited 0 with `10.0.404`. The builder then applied both approved package references. |
+| API lock refresh | Exact command times unknown | The coordinator saw the API project and lock edits by 11:02:50. The builder did not return a command result or answer status requests. The developer reported no visible permission prompt. After more than 40 minutes the coordinator interrupted the agent because the result was uncertain. The tool reported an interruption after 2,472.4 seconds. The builder confirmed that no tool remained pending in its session. |
+| Coordinator closing inventory and diff before results | 11:40:46–47 | Exit 0. The whitespace check passed. Git issued LF-to-CRLF notices for this log. Only the two API files differed in the 67-file manifest. No staged or untracked paths. |
+
+**Actual changes.** HEAD remained `8cc545f6316d39075b0a50481c2cf34f8e189763` on `main...origin/main`. The closing manifest was `8BF8B632D734F18DD4BF6619AF5A6E113031235A398BA651278050EB5A31E5CD`.
+
+| Unstaged path | Observed change | SHA-256 before the result entry |
+|---|---|---|
+| `service/dnapp/lambdas/api-handler/APIHandler.csproj` | Added AWSSDK.CognitoIdentityProvider 4.0.1.4 and Microsoft.Extensions.DependencyInjection 10.0.12. | `696C63A256230C67C6CAF946DC1DF6D0E8A07FEC2347722FC3C38ED8789C64AA` |
+| `service/dnapp/lambdas/api-handler/packages.lock.json` | The diff showed both direct versions and Microsoft.Extensions.DependencyInjection.Abstractions 10.0.12 as transitive. AWSSDK.Core remained 4.0.101 and the Linux target remained present. Locked verification is pending. | `448A0EB93B7B2B437F9AB43BDF1FF598D7041813957FDD1033C2F4CED10F13C0` |
+| `docs/build-progress.md` | Coordinator approval and proposal at handoff, followed by this result and updated handoff. | `0BC76F1508424C1FF7F87A8384DB2BCF021562ABCF54872A0B3AF0AEFF55380D` |
+
+The builder never requested the test-project restore. Its lock remained at `00432D970FCAE5AB047850535317B68323D740E9471636CF4D8A8FF6B105136E`. There were no C# edits. The API `Accounts/` directory and `service/tests/Restaurant.Tests/TestResults/M3a.BUILD-r1/` remained absent. The locked solution restore, build and test commands did not run. Build warnings are unknown. Zero xUnit and zero Jasmine tests ran. No ledger cells changed. All 21 API, 42 local browser and 55 deployed observations remain pending. The TEST r2 and verified TEST r7 failures stand.
+
+No retry, cleanup, review, commit, push or deployment occurred. Preserve the edits and reconcile the interrupted restore under a new developer-approved proposal before continuing.
+
 ### M3a.TEST-REVIEW r5
 
 **Independent static review passed.** Under the [approved proposal](#approved-m3atest-review-r5) and [REVIEW-01](#review-01), `restaurant_reviewer` closed [r4 finding 4](#m3atest-review-r4) for both pending announcements. The reviewer found no regression directly introduced by [TEST r11](#m3atest-r11). The linked field error and findings 1–3 and 5–8 remain closed.
@@ -17545,7 +18039,7 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M3a / BUILD | [TEST-REVIEW r5](#m3atest-review-r5) passed. Finding 4 is closed. The TEST r2 and verified r7 failures stand. | Independent test review is complete. All 63 local and 55 deployed observations remain pending. | On developer request, `restaurant_builder` can propose M3a.BUILD r1. BUILD requires separate developer approval. |
+| M3a / service | [REVIEW r1](#m3areview-r1) passed all 21 local API cases. Live identity and gateway behavior remain unverified. | The 42 local browser and 55 deployed observations remain pending. | On developer request, `restaurant_builder` can propose the U1 browser implementation under separate approval. Keep deployed checks with their assigned owners. |
 | M3a / U1 | Which response identifies a live lockout separately from incorrect credentials? Account visual references remain unavailable. | A fixture can show the five-minute retry time. Live recognition and visual comparisons remain pending. | The developer owns the lockout signal. Retain the written [U1 behavior](plans/M3a.md#u1-browser-behavior) and track visual evidence with U0 and M9e. |
 | U0 / REVIEW | [U0.REVIEW r1](#u0review-r1) passed. The standard M10 fixture alone cannot distinguish a saved reward from an identical preview. | All 23 local and deployed observations remain pending, including M7e reconciliation and M9e comparisons. | At M5e, `restaurant_tests` should check the stored award with a different preview. |
 | U0 / design evidence | [U0.PLAN r1](#u0plan-r1) records 15 supplied crops. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. | Visual comparison remains pending for uncovered screens and viewports. | The planner records new evidence under separate approval. M3g owns asset and font installation. M7e and M9e own local reconciliation and deployed comparisons. |

@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
+using APIHandler.Accounts;
 
 namespace APIHandler;
 
@@ -17,8 +18,6 @@ internal sealed class RouteDispatcher
                     "180g", "100", "2g", "4g", "10g", "C", null, "Available")
             })
         }.ToFrozenDictionary(StringComparer.Ordinal);
-
-    internal static RouteDispatcher Default { get; } = new(CatalogBindings);
 
     private static readonly string[] ProductMethods = RouteRegistry.Operations
         .Select(operation => operation.Method).Distinct().ToArray();
@@ -45,16 +44,22 @@ internal sealed class RouteDispatcher
     }
 
     private readonly FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers;
+    private readonly FrozenDictionary<string, AccountHandler> accounts;
 
     internal RouteDispatcher(IReadOnlyDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers)
     {
         this.handlers = handlers.ToFrozenDictionary(StringComparer.Ordinal);
+        accounts = FrozenDictionary<string, AccountHandler>.Empty;
     }
 
-    internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>
-        Task.FromResult(Dispatch(request));
+    internal RouteDispatcher(AccountHandlers accountHandlers)
+    {
+        handlers = CatalogBindings;
+        accounts = accountHandlers.Routes;
+    }
 
-    private APIGatewayProxyResponse Dispatch(APIGatewayProxyRequest request)
+    internal async Task<APIGatewayProxyResponse> DispatchAsync(
+        APIGatewayProxyRequest request, ILambdaContext context)
     {
         try
         {
@@ -62,6 +67,12 @@ internal sealed class RouteDispatcher
             if (operation == null) return WireResponse.Json(404, new ErrorBody("Not Found"));
 
             var key = $"{operation.Method} {operation.Template}";
+            if (accounts.TryGetValue(key, out var account))
+            {
+                request.PathParameters = captures;
+                return await account(request, WireResponse.Bind(request, operation.BodyType));
+            }
+
             if (!handlers.TryGetValue(key, out var handler) && !CatalogBindings.TryGetValue(key, out handler))
                 return InternalServerError();
 
