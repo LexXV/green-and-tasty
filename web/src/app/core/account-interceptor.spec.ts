@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  AccountPage, action, credentials, expectContext, expectStored, guestBearer, openAccountApp,
-  registration, saveContext, stage, tokens,
+  AccountPage, action, credentials, expectContext, expectSignedOut, expectStored, guestBearer, openAccountApp,
+  profiles, registration, saveContext, stage, tokens,
 } from './account-fixture.spec';
 
 const owner = 'Bearer ' + tokens('C').idToken;
@@ -116,6 +116,40 @@ describe('Outgoing account requests', () => {
     expect(page.router.url).not.toBe('/login');
     expectStored('C');
   });
+
+  for (const next of ['visitor', 'W'] as const) {
+    it('ACCT-U1-HTTP-FORBIDDEN ignores a late 403 after ACCT-U1-NAV-SIGNOUT for ' + next, async () => {
+      const page = await start();
+      const held = issue(page, 'GET', group + '/sessions', null, owner);
+      await page.click(/^Account menu$/i, page.header);
+      await page.click(/^Sign Out$/i, page.header);
+      expectSignedOut();
+      page.expectVisitorHeader();
+      expect(page.router.url).toBe('/main');
+      expectContext();
+      if (next === 'W') {
+        await page.click(/^Sign In$/i, page.header);
+        await page.submitLogin(profiles.W.email, registration.password);
+        page.request('POST', '/signin', { email: profiles.W.email, password: registration.password })
+          .flush({ message: 'Signed in', ...tokens('W') });
+        await page.render();
+        page.request('GET', '/me', null, 'Bearer ' + tokens('W').idToken).flush(profiles.W);
+        await page.render();
+      }
+      const checkCurrent = () => {
+        expect(/permission|forbidden|not allowed|access denied/i.test(document.body.innerText)).toBeFalse();
+        expect(page.router.url).toBe(next === 'W' ? '/waiter-reservations' : '/main');
+        if (next === 'W') { expectStored('W'); page.expectRoleHeader('W'); }
+        else { expectSignedOut(); page.expectVisitorHeader(); }
+        expectContext();
+        page.expectNoRequests();
+      };
+      checkCurrent();
+      held.request.flush({ error: 'Forbidden' }, { status: 403, statusText: 'Forbidden' });
+      await page.render();
+      checkCurrent();
+    });
+  }
 
   it('ACCT-U1-HTTP-ORDER-404 passes the missing order to its caller without a toast', async () => {
     const page = await start();

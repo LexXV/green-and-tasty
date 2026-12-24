@@ -43,8 +43,13 @@ nav a:hover, nav a.active {
   min-width: 0;
 }
 
-.actions > div { min-width: 0; }
-.nav-button, .nav-close { display: none; }
+.actions > div {
+  min-width: 0;
+}
+
+.nav-button, .nav-close {
+  display: none;
+}
 
 .identity {
   max-width: min(16vw, 180px);
@@ -86,7 +91,9 @@ svg {
   box-shadow: 0 8px 24px #2323231a;
 }
 
-.popover a { margin: 16px 0 8px; }
+.popover a {
+  margin: 16px 0 8px;
+}
 
 @media (max-width: 768px) {
   header {
@@ -95,7 +102,11 @@ svg {
     padding: 12px;
   }
 
-  .nav-button { display: block; justify-self: start; font-size: 13px; }
+  .nav-button {
+    display: block;
+    justify-self: start;
+    font-size: 13px;
+  }
 
   nav {
     grid-area: 2 / 1 / 3 / -1;
@@ -113,10 +124,16 @@ svg {
     background: white;
   }
 
-  .expanded .nav-close { display: block; }
-  .primary { padding-inline: 12px; }
+  .expanded .nav-close {
+    display: block;
+  }
+  .primary {
+    padding-inline: 12px;
+  }
 }
 
 @media (max-width: 360px) {
-  .brand { width: 72px; }
+  .brand {
+    width: 72px;
+  }
 }

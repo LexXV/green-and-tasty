@@ -18,33 +18,51 @@ export class Signup {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly pending = signal(false);
-  protected readonly uncertain = signal(false);
+  protected uncertain() {
+    return !this.pending() && this.client.registrationUnresolved(this.form.controls.email.value);
+  }
   protected readonly error = signal('');
-  protected readonly form = inject(FormBuilder).nonNullable.group({
-    firstName: ['', nameRules],
-    lastName: ['', nameRules],
-    email: ['', [Validators.required, Validators.maxLength(254), Validators.pattern(emailPattern)]],
-    password: ['', [
-      Validators.required,
-      Validators.minLength(8),
-      Validators.maxLength(16),
-      Validators.pattern(/[A-Z]/),
-      Validators.pattern(/[a-z]/),
-      Validators.pattern(/[0-9]/),
-      Validators.pattern(/[^A-Za-z0-9\s]/),
-    ]],
-    confirmPassword: ['', Validators.required],
-  }, {
-    validators: group => group.get('password')?.value === group.get('confirmPassword')?.value
-      ? null : { mismatch: true },
-  });
+  protected readonly form = inject(FormBuilder).nonNullable.group(
+    {
+      firstName: ['', nameRules],
+      lastName: ['', nameRules],
+      email: [
+        '',
+        [Validators.required, Validators.maxLength(254), Validators.pattern(emailPattern)],
+      ],
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(16),
+          Validators.pattern(/[A-Z]/),
+          Validators.pattern(/[a-z]/),
+          Validators.pattern(/[0-9]/),
+          Validators.pattern(/[^A-Za-z0-9\s]/),
+        ],
+      ],
+      confirmPassword: ['', Validators.required],
+    },
+    {
+      validators: (group) =>
+        group.get('password')?.value === group.get('confirmPassword')?.value
+          ? null
+          : { mismatch: true },
+    },
+  );
 
   protected readonly fields = [
     { key: 'firstName', label: 'First name', type: 'text', autocomplete: 'given-name' },
     { key: 'lastName', label: 'Last name', type: 'text', autocomplete: 'family-name' },
     { key: 'email', label: 'Email', type: 'email', autocomplete: 'email' },
     { key: 'password', label: 'Password', type: 'password', autocomplete: 'new-password' },
-    { key: 'confirmPassword', label: 'Confirm password', type: 'password', autocomplete: 'new-password' },
+    {
+      key: 'confirmPassword',
+      label: 'Confirm password',
+      type: 'password',
+      autocomplete: 'new-password',
+    },
   ] as const;
 
   protected fieldError(key: keyof typeof this.form.controls): string {
@@ -67,16 +85,17 @@ export class Signup {
     }
 
     this.pending.set(true);
-    this.client.register(this.form.getRawValue()).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => void this.router.navigateByUrl('/login'),
-      error: (response: HttpErrorResponse) => {
-        this.pending.set(false);
-        if (response.status === 400 || response.status === 422) {
-          this.error.set(validationText(response));
-        } else {
-          this.uncertain.set(true);
-        }
-      },
-    });
+    this.client
+      .register(this.form.getRawValue())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => void this.router.navigateByUrl('/login'),
+        error: (response: HttpErrorResponse) => {
+          this.pending.set(false);
+          if (response.status === 400 || response.status === 422) {
+            this.error.set(validationText(response));
+          }
+        },
+      });
   }
 }

@@ -7,10 +7,23 @@ main {
   gap: clamp(20px, 6vw, 80px);
 }
 
-section { width: min(100%, 440px); justify-self: center; }
-section h2 { margin: 0 0 24px; }
-section > p { text-align: center; }
-#password-rules { margin-top: 6px; color: #555; }
+section {
+  width: min(100%, 440px);
+  justify-self: center;
+}
+
+section h2 {
+  margin: 0 0 24px;
+}
+
+section > p {
+  text-align: center;
+}
+
+#password-rules {
+  margin-top: 6px;
+  color: #555;
+}
 
 aside {
   display: grid;
@@ -35,5 +48,7 @@ aside h2 {
 }
 
 @media (max-width: 768px) {
-  main { grid-template-columns: minmax(0, 1fr); }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

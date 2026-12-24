@@ -1,9 +1,10 @@
 <header>
   <a class="brand" routerLink="/main" aria-label="Green & Tasty">Green &amp; Tasty</a>
   <button #navButton type="button" class="nav-button" aria-controls="primary-nav"
-    [attr.aria-expanded]="expanded()" (click)="openNavigation()">Navigation</button>
+          [attr.aria-expanded]="expanded()" (click)="openNavigation()">Navigation
+  </button>
   <nav id="primary-nav" aria-label="Main" [class.expanded]="expanded()"
-    (keydown)="cycleNavigation($event)" (click)="expanded.set(false)">
+       (keydown)="cycleNavigation($event)" (click)="expanded.set(false)">
     <button #navClose class="nav-close" type="button" (click)="closeMenus()">Close menu</button>
     @switch (user()?.role) {
       @case ('Admin') {
@@ -11,7 +12,7 @@
       }
       @case ('Waiter') {
         <a routerLink="/waiter-reservations" routerLinkActive="active"
-          ariaCurrentWhenActive="page">Reservations</a>
+           ariaCurrentWhenActive="page">Reservations</a>
         <a routerLink="/menu" routerLinkActive="active" ariaCurrentWhenActive="page">Menu</a>
       }
       @default {
@@ -19,7 +20,7 @@
         <a routerLink="/tables" routerLinkActive="active" ariaCurrentWhenActive="page">Book a Table</a>
         @if (user()) {
           <a routerLink="/reservations" routerLinkActive="active"
-            ariaCurrentWhenActive="page">Reservations</a>
+             ariaCurrentWhenActive="page">Reservations</a>
         }
       }
     }
@@ -28,20 +29,20 @@
     @if (user(); as profile) {
       @if (profile.role === 'Customer') {
         <button type="button" class="icon" aria-label="Cart" disabled>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 3h3l3 13h11l3-10H6M9 20h1m8 0h1"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 3h3l3 13h11l3-10H6M9 20h1m8 0h1" />
           </svg>
         </button>
       } @else if (profile.role === 'Waiter') {
         <button type="button" class="icon" aria-label="Notifications" disabled>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3Zm5 10q2 3 4 0"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3Zm5 10q2 3 4 0" />
           </svg>
         </button>
       }
       <div #account>
         <button #accountButton type="button" class="identity" aria-label="Account menu"
-          [attr.aria-expanded]="accountOpen()" (click)="accountOpen.set(!accountOpen())">
+                [attr.aria-expanded]="accountOpen()" (click)="accountOpen.set(!accountOpen())">
           {{ profile.firstName }}
         </button>
         @if (accountOpen()) {

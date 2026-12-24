@@ -25,9 +25,13 @@ export class Login implements OnDestroy {
   readonly retryAt = input<number>();
   protected readonly retryTime = computed(() => {
     const instant = this.retryAt();
-    return instant ? new Date(instant).toLocaleTimeString([], {
-      hour: '2-digit', minute: '2-digit', hour12: false,
-    }) : '';
+    return instant
+      ? new Date(instant).toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        })
+      : '';
   });
   protected readonly visible = signal(false);
   protected readonly pending = signal(false);
@@ -46,30 +50,38 @@ export class Login implements OnDestroy {
       return;
     }
     this.pending.set(true);
-    this.client.signIn(this.form.getRawValue()).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => this.loadProfile(),
-      error: (response: HttpErrorResponse) => {
-        this.pending.set(false);
-        if (response.status === 400) this.error.set(validationText(response));
-        else if (response.status === 401) this.error.set('Incorrect email or password.');
-        else this.error.set('Unable to sign in. Please try again.');
-      },
-    });
+    this.client
+      .signIn(this.form.getRawValue())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.loadProfile(),
+        error: (response: HttpErrorResponse) => {
+          this.pending.set(false);
+          if (response.status === 400) this.error.set(validationText(response));
+          else if (response.status === 401) this.error.set('Incorrect email or password.');
+          else this.error.set('Unable to sign in. Please try again.');
+        },
+      });
   }
 
   protected loadProfile() {
     this.pending.set(true);
     this.error.set('');
-    this.client.loadProfile().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      error: (response: HttpErrorResponse) => {
-        this.pending.set(false);
-        const expired = response.status === 401;
-        this.retryProfile.set(!expired);
-        this.error.set(expired
-          ? 'Your session expired. Please sign in again.'
-          : 'Unable to load your profile. Please try again.');
-      },
-    });
+    this.client
+      .loadProfile()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: (response: HttpErrorResponse) => {
+          this.pending.set(false);
+          const expired = response.status === 401;
+          this.retryProfile.set(!expired);
+          this.error.set(
+            expired
+              ? 'Your session expired. Please sign in again.'
+              : 'Unable to load your profile. Please try again.',
+          );
+        },
+      });
   }
 
   protected close() {

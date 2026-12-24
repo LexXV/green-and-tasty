@@ -127,6 +127,30 @@ describe('Create an Account', () => {
   });
 
   for (const fault of ['500', 'lost response']) {
+    it('ACCT-U1-SIGNUP-UNCERTAIN blocks replay across navigation after ' + fault, async () => {
+      const page = await submit();
+      const request = page.request('POST', '/register', registration);
+      if (fault === '500') request.flush({ error: 'Internal server error' }, { status: 500, statusText: 'Fault' });
+      else request.error(new ProgressEvent('error'));
+      await page.render();
+      expectUncertain(page);
+      await page.click(/^Sign In$/i, page.root.querySelector('main')!);
+      expect(page.router.url).toBe('/login');
+      await page.click(/^Create an Account$/i, page.dialog);
+      expect(page.router.url).toBe('/signup');
+      for (const label of [labels.password, labels.confirmPassword]) {
+        expect(field(page.root, label).value === '').toBeTrue();
+      }
+      page.expectNoRequests();
+      await fill(page);
+      await page.click(submitName);
+      page.expectNoRequests();
+      expectSignedOut();
+      expect(page.router.url).toBe('/signup');
+      const success = /^\s*((your )?account (was |has been )?(successfully )?created|registration successful)\b/im;
+      expect(success.test(page.root.innerText)).toBeFalse();
+    });
+
     it('ACCT-U1-SIGNUP-UNCERTAIN preserves the form without replay after ' + fault, async () => {
       const page = await submit();
       const request = page.request('POST', '/register', registration);

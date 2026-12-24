@@ -50,19 +50,32 @@ function readStorage(key: string): unknown {
 
 function validTokens(value: unknown): value is Tokens {
   const tokens = value as Partial<Tokens> | null;
-  return typeof tokens?.idToken === 'string' && tokens.idToken.length > 0 &&
-    typeof tokens.accessToken === 'string' && tokens.accessToken.length > 0;
+  return (
+    typeof tokens?.idToken === 'string' &&
+    tokens.idToken.length > 0 &&
+    typeof tokens.accessToken === 'string' &&
+    tokens.accessToken.length > 0
+  );
 }
 
 function validProfile(value: unknown): value is User {
   const profile = value as Partial<User> | null;
-  return !!profile && (profile.role === 'Customer' || profile.role === 'Waiter' ||
-    profile.role === 'Admin') && [profile.id, profile.firstName, profile.lastName, profile.email]
-    .every(field => typeof field === 'string' && field.length > 0);
+  return (
+    !!profile &&
+    (profile.role === 'Customer' || profile.role === 'Waiter' || profile.role === 'Admin') &&
+    [profile.id, profile.firstName, profile.lastName, profile.email].every(
+      (field) => typeof field === 'string' && field.length > 0,
+    )
+  );
 }
 
 @Injectable({ providedIn: 'root' })
 export class AccountSession {
+  private generation = 0;
+  get sessionGeneration() {
+    return this.generation;
+  }
+
   private readonly router = inject(Router);
   private readonly profile = signal<User | null>(null);
   readonly user = this.profile.asReadonly();
@@ -101,6 +114,7 @@ export class AccountSession {
   }
 
   clear() {
+    this.generation++;
     this.profile.set(null);
     this.tokens = null;
     this.notice.set('');
@@ -121,20 +135,40 @@ export class AccountSession {
 
 @Injectable({ providedIn: 'root' })
 export class AccountClient {
+  private readonly unresolved = new Set<string>();
+
+  registrationUnresolved(email: string) {
+    return this.unresolved.has(email);
+  }
+
   private readonly api = inject(ApiClient);
   private readonly session = inject(AccountSession);
 
   register(fields: Registration) {
-    return this.api.post<{ message: string }>('/register', fields);
-  }
-
-  signIn(credentials: Credentials) {
-    return this.api.post<Tokens & { message: string }>('/signin', credentials).pipe(
-      tap(auth => this.session.begin(auth)),
+    const key = fields.email;
+    this.unresolved.add(key);
+    return this.api.post<{ message: string }>('/register', fields).pipe(
+      tap({
+        next: () => this.unresolved.delete(key),
+        error: (response: HttpErrorResponse) => {
+          if (response.status === 400 || response.status === 422) this.unresolved.delete(key);
+        },
+      }),
     );
   }
 
+  signIn(credentials: Credentials) {
+    return this.api
+      .post<Tokens & { message: string }>('/signin', credentials)
+      .pipe(tap((auth) => this.session.begin(auth)));
+  }
+
   loadProfile() {
-    return this.api.get<User>('/me').pipe(tap(user => this.session.complete(user)));
+    return this.api.get<User>('/me').pipe(
+      tap((user) => {
+        this.session.complete(user);
+        this.unresolved.delete(user.email);
+      }),
+    );
   }
 }

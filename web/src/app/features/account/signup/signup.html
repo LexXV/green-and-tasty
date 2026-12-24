@@ -6,10 +6,10 @@
         <div>
           <label [for]="field.key">{{ field.label }}</label>
           <input [id]="field.key" [type]="field.type" [formControlName]="field.key"
-            [attr.autocomplete]="field.autocomplete" [readOnly]="pending() || uncertain()"
-            [attr.aria-describedby]="field.key === 'password' ? 'password-rules' : null"
-            [attr.aria-invalid]="!!fieldError(field.key)"
-            [attr.aria-errormessage]="fieldError(field.key) ? field.key + '-error' : null" />
+                 [attr.autocomplete]="field.autocomplete" [readOnly]="pending()"
+                 [attr.aria-describedby]="field.key === 'password' ? 'password-rules' : null"
+                 [attr.aria-invalid]="!!fieldError(field.key)"
+                 [attr.aria-errormessage]="fieldError(field.key) ? field.key + '-error' : null" />
           @if (field.key === 'password') {
             <p id="password-rules">Use 8–16 characters with an uppercase letter, a lowercase letter,
               a digit and a symbol.</p>
@@ -23,8 +23,12 @@
         <p class="error" role="alert">We could not confirm registration. Try signing in to check
           your account. If you cannot sign in, contact support before registering again.</p>
       }
-      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-      <div role="status">@if (pending()) { Creating your account… }</div>
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      <div role="status">@if (pending()) {
+        Creating your account…
+      }</div>
       <button class="primary" type="submit" [disabled]="pending() || uncertain()">Sign Up</button>
     </form>
     <p>Already have an account? <a routerLink="/login">Sign In</a></p>

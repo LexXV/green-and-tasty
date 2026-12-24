@@ -48,23 +48,27 @@ export const accountInterceptor: HttpInterceptorFn = (request, next) => {
   }
 
   const path = url.pathname.slice(stage.length);
-  const account = accountRoutes[request.method]?.some(pattern => pattern.test(path));
+  const account = accountRoutes[request.method]?.some((pattern) => pattern.test(path));
   const guest = /^\/guest\/sessions\/[^/]+(?:\/(?:menu|dishes|submit))?$/.test(path);
   const session = inject(AccountSession);
   const token = session.idToken;
-  const outgoing = account && token
-    ? request.clone({ setHeaders: { Authorization: 'Bearer ' + token } })
-    : request;
+  const generation = session.sessionGeneration;
+  const outgoing =
+    account && token
+      ? request.clone({ setHeaders: { Authorization: 'Bearer ' + token } })
+      : request;
 
-  return next(outgoing).pipe(tap({
-    error: (error: HttpErrorResponse) => {
-      if (error.status === 401 && account && token === session.idToken) {
-        session.expire();
-      } else if (error.status === 401 && guest) {
-        session.notice.set('Please reopen your invitation to continue.');
-      } else if (error.status === 403) {
-        session.notice.set('You do not have permission to perform this action.');
-      }
-    },
-  }));
+  return next(outgoing).pipe(
+    tap({
+      error: (error: HttpErrorResponse) => {
+        if (error.status === 401 && account && token === session.idToken) {
+          session.expire();
+        } else if (error.status === 401 && guest) {
+          session.notice.set('Please reopen your invitation to continue.');
+        } else if (error.status === 403 && (!account || generation === session.sessionGeneration)) {
+          session.notice.set('You do not have permission to perform this action.');
+        }
+      },
+    }),
+  );
 };

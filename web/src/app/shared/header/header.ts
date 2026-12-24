@@ -1,5 +1,13 @@
 import {
-  afterNextRender, Component, ElementRef, inject, Injector, input, output, signal, viewChild,
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -27,12 +35,14 @@ export class Header {
   private readonly navClose = viewChild.required<ElementRef<HTMLButtonElement>>('navClose');
 
   constructor() {
-    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
-      if (event instanceof NavigationStart) {
-        this.expanded.set(false);
-        this.accountOpen.set(false);
-      }
-    });
+    inject(Router)
+      .events.pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.expanded.set(false);
+          this.accountOpen.set(false);
+        }
+      });
   }
 
   protected openNavigation() {

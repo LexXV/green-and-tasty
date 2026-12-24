@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, ElementRef, input, OnDestroy, output, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  input,
+  OnDestroy,
+  output,
+  ViewChild,
+} from '@angular/core';
 
 @Component({
   selector: 'app-dialog',

@@ -23,9 +23,21 @@ import { Signup } from './features/account/signup/signup';
       padding: clamp(3rem, 12vw, 11rem) clamp(1rem, 6vw, 6rem);
       background: #d6e5d5;
     }
-    p { text-transform: uppercase; letter-spacing: .08em; color: var(--green); }
-    h2 { font-size: clamp(32px, 6vw, 48px); line-height: 1.09; margin: 16px 0 32px; }
-    div { display: flex; gap: 1rem; flex-wrap: wrap; }
+    p {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+    }
+    h2 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.09;
+      margin: 16px 0 32px;
+    }
+    div {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
   `,
 })
 class Home {}
@@ -44,8 +56,8 @@ class Home {}
 })
 class Destination {
   protected readonly route = inject(ActivatedRoute);
-  protected readonly missingReservation = this.route.snapshot.routeConfig?.path === 'waiter-pre-order'
-    && !this.reservationId();
+  protected readonly missingReservation =
+    this.route.snapshot.routeConfig?.path === 'waiter-pre-order' && !this.reservationId();
 
   private reservationId(): string | undefined {
     const state = inject(Location).getState() as { reservationId?: string } | null;
