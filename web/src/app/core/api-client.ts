@@ -12,4 +12,9 @@ export class ApiClient {
     const resource = path.replace(/^\/+/, '');
     return this.http.get<T>(`${this.baseUrl}/${resource}`);
   }
+
+  post<T>(path: string, body: unknown): Observable<T> {
+    const resource = path.replace(/^\/+/, '');
+    return this.http.post<T>(`${this.baseUrl}/${resource}`, body);
+  }
 }

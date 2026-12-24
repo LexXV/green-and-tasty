@@ -1,0 +1,42 @@
+<app-dialog title="Sign In" (dismiss)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="account-form">
+    <div>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" formControlName="email" autocomplete="username"
+        [readOnly]="pending() || retryProfile()" aria-describedby="login-email-error" />
+      <div id="login-email-error" class="error">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          Enter a valid email address.
+        }
+      </div>
+    </div>
+    <div>
+      <label for="login-password">Password</label>
+      <div class="password">
+        <input id="login-password" [type]="visible() ? 'text' : 'password'" formControlName="password"
+          autocomplete="current-password" [readOnly]="pending() || retryProfile()"
+          aria-describedby="login-password-error" />
+        <button type="button" class="link" [attr.aria-label]="visible() ? 'Hide password' : 'Show password'"
+          (click)="visible.set(!visible())">{{ visible() ? 'Hide' : 'Show' }}</button>
+      </div>
+      <div id="login-password-error" class="error">
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          Enter your password.
+        }
+      </div>
+    </div>
+    @if (retryTime(); as time) {
+      <p class="error" role="alert">Sign-in is temporarily locked. Try again at {{ time }}.</p>
+    }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    <div role="status">@if (pending()) { Signing in… }</div>
+    @if (retryProfile()) {
+      <button class="primary" type="button" [disabled]="pending()" (click)="loadProfile()">
+        Retry profile
+      </button>
+    } @else {
+      <button class="primary" type="submit" [disabled]="pending() || !!retryAt()">Sign In</button>
+    }
+  </form>
+  <a routerLink="/signup">Create an Account</a>
+</app-dialog>

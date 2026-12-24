@@ -1,0 +1,39 @@
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 52px);
+  gap: clamp(20px, 6vw, 80px);
+}
+
+section { width: min(100%, 440px); justify-self: center; }
+section h2 { margin: 0 0 24px; }
+section > p { text-align: center; }
+#password-rules { margin-top: 6px; color: #555; }
+
+aside {
+  display: grid;
+  place-content: center;
+  padding: 28px;
+  border-radius: 24px;
+  background: #d6e5d5;
+  color: var(--green);
+}
+
+aside p {
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+aside h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+@media (max-width: 768px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}

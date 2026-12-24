@@ -1,2 +1,9 @@
-<h1>Green &amp; Tasty Restaurants</h1>
+<app-header [user]="session.user()" (signOut)="session.signOut()" />
+<h1 class="visually-hidden">Green &amp; Tasty Restaurants</h1>
+@if (session.notice(); as notice) {
+  <div class="notice" role="alert">
+    {{ notice }}
+    <button type="button" class="link" (click)="session.notice.set('')">Dismiss</button>
+  </div>
+}
 <router-outlet />

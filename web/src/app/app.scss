@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  color: var(--error);
+  background: #fff3ef;
+}

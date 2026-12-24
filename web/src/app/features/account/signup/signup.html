@@ -1,0 +1,36 @@
+<main>
+  <section>
+    <h2>Create an Account</h2>
+    <form class="account-form" [formGroup]="form" (ngSubmit)="submit()">
+      @for (field of fields; track field.key) {
+        <div>
+          <label [for]="field.key">{{ field.label }}</label>
+          <input [id]="field.key" [type]="field.type" [formControlName]="field.key"
+            [attr.autocomplete]="field.autocomplete" [readOnly]="pending() || uncertain()"
+            [attr.aria-describedby]="field.key === 'password' ? 'password-rules' : null"
+            [attr.aria-invalid]="!!fieldError(field.key)"
+            [attr.aria-errormessage]="fieldError(field.key) ? field.key + '-error' : null" />
+          @if (field.key === 'password') {
+            <p id="password-rules">Use 8–16 characters with an uppercase letter, a lowercase letter,
+              a digit and a symbol.</p>
+          }
+          @if (fieldError(field.key); as message) {
+            <p class="error" role="alert" [id]="field.key + '-error'">{{ message }}</p>
+          }
+        </div>
+      }
+      @if (uncertain()) {
+        <p class="error" role="alert">We could not confirm registration. Try signing in to check
+          your account. If you cannot sign in, contact support before registering again.</p>
+      }
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <div role="status">@if (pending()) { Creating your account… }</div>
+      <button class="primary" type="submit" [disabled]="pending() || uncertain()">Sign Up</button>
+    </form>
+    <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+  </section>
+  <aside aria-label="Food and brand">
+    <p>Green &amp; Tasty</p>
+    <h2>Seasonal bowls.<br />Georgian flavours.</h2>
+  </aside>
+</main>
