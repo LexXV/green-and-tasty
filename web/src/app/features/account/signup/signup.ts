@@ -19,7 +19,9 @@ export class Signup {
   private readonly destroyRef = inject(DestroyRef);
   protected readonly pending = signal(false);
   protected uncertain() {
-    return !this.pending() && this.client.registrationUnresolved(this.form.controls.email.value);
+    return (
+      !this.pending() && this.client.registrationUnresolved(this.form.controls.email.value) === true
+    );
   }
   protected readonly error = signal('');
   protected readonly form = inject(FormBuilder).nonNullable.group(
@@ -84,18 +86,22 @@ export class Signup {
       return;
     }
 
+    const request = this.client.register(this.form.getRawValue());
+    if (!request) {
+      this.error.set(
+        'Registration was not sent. Check that browser storage is available and try again.',
+      );
+      return;
+    }
     this.pending.set(true);
-    this.client
-      .register(this.form.getRawValue())
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: () => void this.router.navigateByUrl('/login'),
-        error: (response: HttpErrorResponse) => {
-          this.pending.set(false);
-          if (response.status === 400 || response.status === 422) {
-            this.error.set(validationText(response));
-          }
-        },
-      });
+    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => void this.router.navigateByUrl('/login'),
+      error: (response: HttpErrorResponse) => {
+        this.pending.set(false);
+        if (response.status === 400 || response.status === 422) {
+          this.error.set(validationText(response));
+        }
+      },
+    });
   }
 }

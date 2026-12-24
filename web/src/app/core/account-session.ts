@@ -137,8 +137,26 @@ export class AccountSession {
 export class AccountClient {
   private readonly unresolved = new Set<string>();
 
+  private registrationKey(email: string) {
+    return `green-and-tasty:pending-registration:${email}`;
+  }
+
   registrationUnresolved(email: string) {
-    return this.unresolved.has(email);
+    if (this.unresolved.has(email)) return true;
+    try {
+      return sessionStorage.getItem(this.registrationKey(email)) === '1';
+    } catch {
+      return null;
+    }
+  }
+
+  private resolveRegistration(email: string) {
+    this.unresolved.delete(email);
+    try {
+      sessionStorage.removeItem(this.registrationKey(email));
+    } catch {
+      // The marker may remain until the tab session ends.
+    }
   }
 
   private readonly api = inject(ApiClient);
@@ -146,12 +164,18 @@ export class AccountClient {
 
   register(fields: Registration) {
     const key = fields.email;
+    if (this.registrationUnresolved(key) !== false) return null;
+    try {
+      sessionStorage.setItem(this.registrationKey(key), '1');
+    } catch {
+      return null;
+    }
     this.unresolved.add(key);
     return this.api.post<{ message: string }>('/register', fields).pipe(
       tap({
-        next: () => this.unresolved.delete(key),
+        next: () => this.resolveRegistration(key),
         error: (response: HttpErrorResponse) => {
-          if (response.status === 400 || response.status === 422) this.unresolved.delete(key);
+          if (response.status === 400 || response.status === 422) this.resolveRegistration(key);
         },
       }),
     );
@@ -167,7 +191,7 @@ export class AccountClient {
     return this.api.get<User>('/me').pipe(
       tap((user) => {
         this.session.complete(user);
-        this.unresolved.delete(user.email);
+        this.resolveRegistration(user.email);
       }),
     );
   }

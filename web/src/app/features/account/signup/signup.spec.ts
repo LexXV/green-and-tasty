@@ -1,6 +1,6 @@
 import {
   AccountPage, action, disabled, enter, expectHomeUnderlay, expectInlineError, expectPending, expectSignedOut,
-  field, fieldFeedback, homeContent, openAccountApp, pendingSnapshot, registration, visible,
+  field, fieldFeedback, homeContent, openAccountApp, pendingSnapshot, registration, reloadAccountApp, stage, visible,
 } from '../../../core/account-fixture.spec';
 
 const labels = {
@@ -36,6 +36,28 @@ function expectUncertain(page: AccountPage) {
   expectPreservedForm(page);
   expectSignedOut();
   page.expectNoRequests();
+}
+
+function expectReloadState(page: AccountPage, phase: string) {
+  const repeats = page.http.match(req => req.method === 'POST' && req.url === stage + '/register');
+  expect(repeats.length).withContext(phase + ' — unexpected POST /register').toBe(0);
+  page.expectNoRequests();
+  expect(page.router.url).toBe('/signup');
+  page.expectVisitorHeader();
+  const success = /^\s*((your )?account (was |has been )?(successfully )?created|registration successful)\b/im;
+  expect(success.test(page.root.innerText)).toBeFalse();
+  for (const storage of [localStorage, sessionStorage]) {
+    const snapshot = JSON.stringify(storage);
+    for (const secret of [registration.password, registration.confirmPassword]) {
+      expect(snapshot.includes(secret)).withContext(phase + ' — persisted credential').toBeFalse();
+    }
+  }
+}
+
+function expectUncertaintyMessage(page: AccountPage) {
+  expect(field(page.root, labels.email).value === registration.email).toBeTrue();
+  expect(/uncertain|may have|could not confirm|unable to confirm|check (your|whether)|unknown/i
+    .test(page.root.innerText)).toBeTrue();
 }
 
 async function submit() {
@@ -127,6 +149,29 @@ describe('Create an Account', () => {
   });
 
   for (const fault of ['500', 'lost response']) {
+    it('ACCT-U1-SIGNUP-UNCERTAIN blocks replay across full-page reload after ' + fault, async () => {
+      const original = await submit();
+      const request = original.request('POST', '/register', registration);
+      if (fault === '500') request.flush({ error: 'Internal server error' }, { status: 500, statusText: 'Fault' });
+      else request.error(new ProgressEvent('error'));
+      await original.render();
+      expectReloadState(original, 'after fault');
+      expectPreservedForm(original);
+      expectUncertaintyMessage(original);
+
+      const fresh = await reloadAccountApp('/signup');
+      expectReloadState(fresh, 'on reload');
+      for (const label of [labels.password, labels.confirmPassword]) {
+        expect(field(fresh.root, label).value === '').toBeTrue();
+      }
+      await fill(fresh);
+      expectPreservedForm(fresh);
+      expectReloadState(fresh, 'after reentry');
+      await fresh.click(submitName);
+      expectReloadState(fresh, 'after attempted resubmission');
+      expectUncertaintyMessage(fresh);
+    });
+
     it('ACCT-U1-SIGNUP-UNCERTAIN blocks replay across navigation after ' + fault, async () => {
       const page = await submit();
       const request = page.request('POST', '/register', registration);

@@ -231,6 +231,15 @@
 - [U1.TEST r4](#u1test-r4) corrected the shared signup assertion. The approval reversal and all four Node message checks passed. On request, `restaurant_reviewer` can propose U1.TEST-REVIEW r2 for [finding 1](#finding-1-signup-success-messages) and directly introduced regressions under [REVIEW-01](#review-01). Separate approval is required.
 - [U1.TEST-REVIEW r2](#u1test-review-r2) passed. The independent reviewer resolved [finding 1](#finding-1-signup-success-messages) and found no regression from the assertion correction. All four message checks passed. The next step is a separate production correction proposal from `restaurant_builder` for the [U1.REVIEW r2 findings](#u1review-r2). Implementation and independent recheck each need separate approval.
 - [U1.BUILD r9](#u1build-r9) applied the registration, stale 403 and header icon corrections. Both TypeScript checks and the SVG checks passed. Full-page reload remains unresolved for `ACCT-U1-SIGNUP-UNCERTAIN`. The missing reconciliation tests, browser verification and independent recheck need separate proposals and approvals.
+- [U1.VERIFY r1](#u1verify-r1) stopped after 180 seconds without a process or listener result. The execution outcome remains unknown. All 18 focused browser tests remain pending. A verification retry requires separate approval.
+- [U1.VERIFY r2](#u1verify-r2) passed. The developer ran the two focused specs and `restaurant_reviewer` independently verified the evidence. All 18 cases passed with exit 0. The independent recheck of [U1.BUILD r9](#u1build-r9) and the four missing profile-reconciliation tests each require a separate proposal and approval. Full-page reload remains unresolved.
+- [U1.REVIEW r3](#u1review-r3) is blocked. The navigation, delayed 403 and header sizing corrections passed static inspection. Reloading signup after a lost response or HTTP 500 can still permit another registration before reconciliation. A separate proposal is needed for recovery across reload. The 44-ID comparison, four profile tests and remaining browser and visual checks are pending.
+- [U1.TEST r5](#u1test-r5) reproduced the [U1.REVIEW r3 blocker](#u1review-r3) after both HTTP 500 and a lost response. The developer ran both focused specs. All 18 original cases passed and only the two new cases failed as expected. The next step is a separate U1.TEST-REVIEW r3 proposal from `restaurant_reviewer` before correction.
+- [U1.TEST-REVIEW r3](#u1test-review-r3) passed. Both reload tests detect the repeat registration after reentry. [U1.REVIEW r3](#u1review-r3) remains blocked. The next step is a separate production correction proposal from `restaurant_builder` for signup recovery across reload.
+- [U1.BUILD r10](#u1build-r10) stopped during the builder's opening inventory. PowerShell rejected the `param` declaration. Both production files and the reviewed tests are unchanged. [U1.REVIEW r3](#u1review-r3) remains blocked. A retry requires a separate U1.BUILD r11 proposal from `restaurant_builder` and developer approval.
+- [U1.BUILD r11](#u1build-r11) applied the signup correction for reloads in the same tab. Both TypeScript checks passed. [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804) still needs browser verification and independent review. On developer request, seek a separate U1.VERIFY r3 proposal from `restaurant_reviewer` for the 20 focused cases. Keep the four profile-reconciliation regressions separate.
+- [U1.VERIFY r3](#u1verify-r3) passed all 20 focused local browser cases, including HTTP 500 and lost response across same-tab application reload. The developer run exited 0 and `restaurant_reviewer` verified the evidence. [U1.REVIEW r3](#u1review-r3) remains blocked pending a separately approved independent recheck of [U1.BUILD r11](#u1build-r11). Keep the four profile-reconciliation regressions separate.
+- [U1.REVIEW r4](#u1review-r4) passed the independent static recheck of [U1.BUILD r11](#u1build-r11). The same-tab reload blocker is resolved. All 42 U1 and two selected U0 IDs matched across ten specs. On developer request, seek a separate `restaurant_tests` proposal for the four profile-reconciliation regressions.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -456,6 +465,534 @@
 | M3a / U1.TEST / r4 | restaurant_tests / 2026-12-24T10:13:19.3308922Z / APPROVE U1.TEST r4 | passed | U1.TEST-REVIEW r1 and r3 stop | [Assertion correction](#approved-u1test-r4) | [Four message checks passed](#u1test-r4). Independent recheck pending. |
 | M3a / U1.TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-24T10:18:56.9631855Z / APPROVE U1.TEST-REVIEW r2 | passed | U1.TEST r4 and r1 finding 1 | [Independent recheck](#approved-u1test-review-r2) | [Finding 1 resolved](#u1test-review-r2). All four message checks passed. Only the coordinator edited this log. |
 | M3a / U1.BUILD / r9 | restaurant_builder / 2026-12-24T10:53:24.1678071Z / APPROVE U1.BUILD r9 | applied | U1.REVIEW r2 and U1.TEST-REVIEW r2 | [Production corrections](#approved-u1build-r9) | [Five production files changed](#u1build-r9). Both TypeScript and SVG checks passed. Browser verification remains pending. |
+| M3a / U1.VERIFY / r1 | restaurant_reviewer / 2026-12-24T12:13:55.4120402Z / APPROVE U1.VERIFY r1 | stopped | U1.TEST-REVIEW r2 and U1.BUILD r9 | [Focused browser verification](#approved-u1verify-r1) | [No process or listener result](#u1verify-r1) within 180 seconds. All 18 browser tests remain pending. |
+| M3a / U1.VERIFY / r2 | restaurant_reviewer / 2026-12-24T12:31:19.9079428Z / APPROVE U1.VERIFY r2 | passed | U1.TEST-REVIEW r2 and U1.BUILD r9 | Developer-run browser verification and independent evidence review | [18 of 18 passed](#u1verify-r2) with exit 0. Independent evidence review passed. Only the coordinator edited this log. |
+| M3a / U1.REVIEW / r3 | restaurant_reviewer / 2026-12-24T12:41:08.1659922Z / APPROVE U1.REVIEW r3 | blocked | U1.REVIEW r2, U1.TEST-REVIEW r2, U1.BUILD r9 and U1.VERIFY r2 | [Independent correction review](#approved-u1review-r3) | [Blocked after static inspection](#u1review-r3). Reload can allow a second registration before reconciliation. Only the coordinator edited this log. |
+| M3a / U1.TEST / r5 | restaurant_tests / 2026-12-24T12:59:48.7382416Z / APPROVE U1.TEST r5 | passed | U1.REVIEW r3 and U1.VERIFY r2 | [Two signup reload regressions](#approved-u1test-r5) | [Expected failures verified](#u1test-r5). Developer run recorded 18 passes, two failures and exit 1. Independent test review pending. |
+| M3a / U1.TEST-REVIEW / r3 | restaurant_reviewer / 2026-12-24T13:07:27.7758866Z / APPROVE U1.TEST-REVIEW r3 | passed | U1.TEST r5 | [Independent reload test review](#approved-u1test-review-r3) | [Both cases passed independent static review](#u1test-review-r3). Only the coordinator edited this log. The production blocker remains open. |
+| M3a / U1.BUILD / r10 | restaurant_builder / 2026-12-24T13:30:25.7992412Z / APPROVE U1.BUILD r10 | stopped | U1.REVIEW r3, U1.TEST r5 and U1.TEST-REVIEW r3 | [Signup recovery across reload](#approved-u1build-r10) | [PowerShell diagnostic before production edits](#u1build-r10). Only the coordinator edited this log. Neither compiler ran. |
+| M3a / U1.BUILD / r11 | restaurant_builder / 2026-12-24T13:37:54.8525543Z / APPROVE U1.BUILD r11 | applied | U1.REVIEW r3, U1.TEST r5 and U1.TEST-REVIEW r3 | [Signup recovery across reload](#approved-u1build-r11) | [Two production edits and both TypeScript checks completed](#u1build-r11). Browser verification and independent recheck remain pending. |
+| M3a / U1.VERIFY / r3 | restaurant_reviewer / 2026-12-24T13:44:50.2290523Z / APPROVE U1.VERIFY r3 | passed | U1.TEST r5, U1.TEST-REVIEW r3 and U1.BUILD r11 | [20 focused browser cases](#approved-u1verify-r3) | [20 of 20 passed](#u1verify-r3) with exit 0. Independent evidence review passed. Only the coordinator edited this log. |
+| M3a / U1.REVIEW / r4 | restaurant_reviewer / 2026-12-24T13:55:45.0646375Z / APPROVE U1.REVIEW r4 | passed | U1.REVIEW r3, U1.TEST r5, U1.TEST-REVIEW r3, U1.BUILD r11 and U1.VERIFY r3 | [Same-tab signup recheck](#approved-u1review-r4) | [Same-tab blocker resolved](#u1review-r4). All 44 IDs matched. Only the coordinator edited this log. |
+
+### Approved U1.REVIEW r4
+
+The developer sent **`APPROVE U1.REVIEW r4`** for one independent static correction review by `restaurant_reviewer`. The coordinator recorded approval at `2026-12-24T13:55:45.0646375Z`. Apply [REVIEW-01](#review-01) to the [r3 reload blocker](#u1review-r3) and regressions directly introduced by [U1.BUILD r11](#u1build-r11). [U1.TEST r5](#u1test-r5) reproduced both failures. [U1.TEST-REVIEW r3](#u1test-review-r3) passed, r11 passed both TypeScript checks and [U1.VERIFY r3](#u1verify-r3) recorded 20 focused passes.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T13:55:07.3637968Z` to `2026-12-24T13:55:08.2067186Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. The first four paths had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `7DE8387737221487CE1C50B9CAEF49EA3B05675CA7032DAB9A578591BF4CA88A` |
+| `web/src/app/core/account-session.ts` | `5EE5D5FC5F8FB1B7367245C50FB09CBCFA380113930C0BC728AD2CF6762DF6D6` |
+| `web/src/app/features/account/signup/signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| `web/src/app/features/account/signup/signup.ts` | `6097AFFE29DFA7C7727C52F5267E21247F48CCF81DD1361626A0D2B8DC594FB9` |
+| [14 project inputs](#u1review-r2) | `4406087107BF99591E0836F7590990247969D8B896F7B56BF86435679C826070` |
+| 51 web files | `43A329FEDF4E76956BA8AA7261DC7B0A9B4CA562B875BC99300A347ECCB4F209` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+#### Independent checks
+
+1. Compare both production diffs with [Approved U1.BUILD r11](#approved-u1build-r11), the signup spec with [Approved U1.TEST r5](#approved-u1test-r5) and the hashes with U1.VERIFY r3. Check fixtures, dependencies, lockfile, ledger and other paths for unexpected changes.
+2. Trace one anonymous five-field `POST /register` through HTTP 500 and lost response, same-tab reload at `/signup`, blank passwords, identical valid reentry, continued uncertainty and zero repeat requests before reconciliation. Check visitor state, route, validation, pending protection, false success, unrelated traffic and password exclusion.
+3. Check that the exact-email marker precedes dispatch and survives ambiguity or interruption. Inspect unavailable storage, failed removal, case isolation and removal only on success, 400, 422 or valid matching ID-token `GET /me` completion. Trace directly affected sign-in, sign-out, credential separation, context restoration, retry, keyboard, focus and narrow layouts. Record same-origin email visibility and tab lifetime limits. Keep the four profile-reconciliation regressions separate.
+4. Compare the earlier 18 passes and two expected failures with 20 passes and exit 0. Distinguish application recreation from an actual document reload and the aggregate transcript from individual observations. Consolidate findings in chat with requirement, case, path and line, reproduction, effect and correction. Defer speculative concerns.
+5. Only if no blocker remains, compare 42 U1 and two selected U0 IDs across ten specs. Expect 44 distinct IDs and zero differences. ID presence alone cannot prove behavior.
+
+#### Commands and effects
+
+At the repository root set `$ErrorActionPreference = 'Stop'`. Prefix each argument list with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Repeat the first seven at coordinator opening, both handoff checks and both closing checks before result recording. Capture the fifth command's paths as `$web`. Run the eighth during review.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- docs/build-progress.md
+diff -- web docs/acceptance-ledger.md
+```
+
+Record UTC, native exits and warnings. Expect zero exits and unchanged inventories, allowing LF-to-CRLF notices. Use `Get-FileHash -Algorithm SHA256 -LiteralPath $path` and the [r2 manifest convention](#u1review-r2) for the 14 project and 51 web inputs. Sort paths ordinally. Hash UTF-8 without BOM, with an uppercase SHA-256 digest, two spaces, a forward-slash relative path and LF per row. Relay the approval and inserted text, offset, length, insertion digest and handoff log digest. Both parties verify the insertion, reverse it in memory to recover the opening digest and retain the handoff log digest through close.
+
+```powershell
+Get-Content -Encoding UTF8 -LiteralPath ($web | Where-Object {
+  $_ -match '^web/src/app/(app\.(config\.ts|routes\.ts|html|scss|ts)|core/account-.*\.ts|features/account/(signup|login)/.*|shared/(dialog|header)/.*)$|^web/(package\.json|src/styles\.scss)$'
+})
+Select-String -Encoding UTF8 -LiteralPath docs/plans/M3a.md,docs/acceptance-ledger.md,docs/build-plan/experience.md,docs/build-plan/acceptance.md,docs/build-plan/api-contract.md,docs/design/U0-plan.md,docs/design/manifest.md -Pattern 'ACCT-U1-SIGNUP|/register|/signup|/me\b|uncertain|ambiguous|reconcil|storage|visitor|focus|narrow' -Context 2,3
+Select-String -Encoding UTF8 -LiteralPath docs/build-progress.md -Pattern '^#+ (REVIEW-01|(Approved )?U1\.(REVIEW r3|TEST r5|TEST-REVIEW r3|BUILD r11|VERIFY r3)|Developer browser evidence for U1\.TEST r5)$' -Context 0,55
+
+# Only if no blocker remains
+$specs = @($web | Where-Object { $_ -like '*.spec.ts' })
+$pattern = '\b(?:ACCT-U1-[A-Z0-9-]+|VISUAL-U0-HEADER|VISUAL-U0-DIALOG-FOCUS)\b'
+$expected = (Select-String -LiteralPath docs/acceptance-ledger.md -Pattern ('^\| `(' + $pattern + ')`') -AllMatches -CaseSensitive).Matches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique -CaseSensitive
+$actual = (Select-String -LiteralPath $specs -Pattern $pattern -AllMatches -CaseSensitive).Matches.Value | Sort-Object -Unique -CaseSensitive
+$specs.Count
+@($expected -clike 'ACCT-U1-*').Count
+@($expected -clike 'VISUAL-U0-*').Count
+$actual.Count
+Compare-Object $expected $actual -CaseSensitive
+```
+
+The expected incremental source, test, dependency and lockfile diff is empty. The coordinator alone edits `docs/build-progress.md` for approval, attempt, Current handoff, Check results and Open work. After close, record actual paths, times, hashes, exits, findings, skipped checks and next action. Preserve earlier attempts and unknown outcomes. Verify the final log diff, inventory and whitespace.
+
+No installs, downloads, generation, caches, browser runs, builds, ledger edits, remote operations, staging, commits, pushes or deployment. Wider browser gates, missing visual references, live lockout, Lambda and deployed evidence remain separate. Stop on changed inputs, extra paths, scope drift, unexpected command results or interruption. No automatic fix, retry or further handoff.
+
+### Approved U1.VERIFY r3
+
+The developer sent **`APPROVE U1.VERIFY r3`** for one developer-run local browser check and independent evidence review by `restaurant_reviewer`. The coordinator recorded approval at `2026-12-24T13:44:50.2290523Z`. The [U1.TEST r5 developer run](#developer-browser-evidence-for-u1test-r5) recorded 18 passes, two expected failures after reload and exit 1. [U1.TEST-REVIEW r3](#u1test-review-r3) passed. [U1.BUILD r11](#u1build-r11) applied the same-tab signup correction and passed both TypeScript checks.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T13:44:19.7518117Z` to `2026-12-24T13:44:20.7027006Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. The first four files in the table had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `6AE1B8878D47CE88B79527EC46D1A1021FF79D38F4D37997C6992E0C5A8CFF67` |
+| `web/src/app/core/account-session.ts` | `5EE5D5FC5F8FB1B7367245C50FB09CBCFA380113930C0BC728AD2CF6762DF6D6` |
+| `web/src/app/features/account/signup/signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| `web/src/app/features/account/signup/signup.ts` | `6097AFFE29DFA7C7727C52F5267E21247F48CCF81DD1361626A0D2B8DC594FB9` |
+| 13 project inputs | `81C5E192605CA1BF61EDE64276657B01615D46D910CFE0E58573E3EEE294A226` |
+| 51 web files | `43A329FEDF4E76956BA8AA7261DC7B0A9B4CA562B875BC99300A347ECCB4F209` |
+| Eight local tool inputs | `67370E16A0E85C305DD6558C87E8B3DA4BA12DA7E4B5F6E48ADB86C4AD368A9B` |
+| `web/src/app/core/account-interceptor.spec.ts` | `437B6E9B4A6EF0BCC52A2B752E16B6FF0A58A9D0D47B87BFBEACC797F468735E` |
+| `web/src/app/core/account-fixture.spec.ts` | `1F111DEE23FF90CC22A0543B40ABDED31A890B492C3C9D3ABC202AAD1851520C` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+#### Commands and evidence
+
+Use the [r1 input sets and manifest method](#approved-u1verify-r1) at opening, handoff and close. The coordinator verifies the opening inventory before recording approval. Both coordinator and reviewer check the handoff and closing inventories. Use `Get-FileHash -Algorithm SHA256 -LiteralPath` and ordinal path sorting with UTF-8 without BOM. Each row contains an uppercase SHA-256 digest, two spaces, a forward-slash path and LF. Verify the approval insertion's offset, length and digest. Reverse only that insertion in memory to recover the opening log digest. Keep the handoff log hash through both closing checks before recording results.
+
+From the repository root prefix each argument list with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Record UTC and every exit. Expect zero exits, unchanged inventories and a clean whitespace check. Record any LF-to-CRLF notices.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- web/src/app/core/account-session.ts web/src/app/features/account/signup/signup.spec.ts web/src/app/features/account/signup/signup.ts docs/build-progress.md
+```
+
+After verified handoff, the developer alone runs the [U1.VERIFY r2 PowerShell block](#approved-u1verify-r2) once in a fresh window, changing only `U1.VERIFY r2 browser exit code` to `U1.VERIFY r3 browser exit code`. Keep the working directory, absolute Node and Chrome paths, disabled analytics and compile cache, UTC and PID, HEAD, executable and CLI checks, Node `v24.16.0` exit 0 and TCP port 9876 listener check. Stop if a conflicting run is known. The browser invocation and immediate exit capture remain as follows.
+
+```powershell
+& $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/signup/signup.spec.ts --include=src/app/core/account-interceptor.spec.ts
+$browserExit = $LASTEXITCODE
+"U1.VERIFY r3 browser exit code = $browserExit"
+"UTC $([DateTime]::UtcNow.ToString('o'))"
+```
+
+The developer returns the full console output in chat, including preflight, times, both spec bundles, Karma and Chrome versions and connection, counts, warnings, failures with assertions and locations and the immediate exit. Expect 20 executed, 20 passed, zero failed or skipped and exit 0. The reviewer compares the transcript with the ten signup and ten interceptor cases, M3a plan, acceptance ledger and pre-fix evidence. Distinguish aggregate evidence from directly printed observations.
+
+For HTTP 500 and lost response, check coverage of one anonymous registration, preserved form and uncertainty, a fresh application at `/signup` with storage retained and blank password fields, then identical valid reentry with zero repeat registrations before reconciliation. Check continuing uncertainty, visitor state and route, absence of false success, unrelated requests and stored passwords. The fixture recreates the application in the same tab. Retain the original 18 cases including navigation replay and late 403 after sign-out for a visitor or W.
+
+Only the coordinator edits this log for the approval and attempt row, then the actual status, paths, times, hashes, browser evidence, discrepancies and next action under Current handoff, Session attempts, Check results and Open work. Preserve all prior attempts and unknown outcomes. Expect an empty incremental source, test, dependency and lockfile diff. Allow ignored `web/.angular/cache/`, `web/dist/test-out/`, temporary Karma and Chrome profile files and localhost traffic. No downloads, installs, agent browser launch, process inventory, production build, ledger edit, remote action, staging, commit, push or deployment.
+
+Stop on changed inputs, extra paths, missing tools, port conflict, unavailable preflight, denial, unexpected results or interruption. If no result is available within 180 seconds of invocation, record pending with unknown exit. No termination or retry. [U1.REVIEW r3](#u1review-r3) remains blocked pending a separately approved implementation recheck. Keep the four profile-reconciliation regressions, broader browser gates, visual comparisons and deployed evidence separate.
+
+### Approved U1.BUILD r11
+
+The developer sent **`APPROVE U1.BUILD r11`** for one production correction by `restaurant_builder`. The coordinator recorded approval at `2026-12-24T13:37:54.8525543Z`. [U1.REVIEW r3](#u1review-r3) identified a repeat registration after reload. The [U1.TEST r5 developer run](#developer-browser-evidence-for-u1test-r5) recorded 18 passes and the two expected failures. [U1.TEST-REVIEW r3](#u1test-review-r3) passed. [U1.BUILD r10](#u1build-r10) stopped during its opening inventory before any production edits or compilation.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T13:37:24.6070888Z` to `2026-12-24T13:37:25.8355890Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Preserve the two unstaged edits to `docs/build-progress.md` and `web/src/app/features/account/signup/signup.spec.ts`. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| Opening log | `73E09C05D1A3B22D1B1C489C822FF4AE4CEA71349D398FA0F7BA4B9A36322295` |
+| [11 project inputs](#approved-u1build-r9) | `AA25EC2C573CD73B023AFA043010239B4D3D134321EBB43F55920CAE12FCE36A` |
+| 51 web files | `C6C588F015C6D2C6479967B32922D024C457B2C6EA7EF27290738D4F6639C67A` |
+| 49 web files outside the two production targets | `6FD55AAEFBC075E82BD9BBFEC2079D27E46F1C9DC1F23F80398DDA8DD2837E80` |
+| [Four local tool inputs](#approved-u1build-r9) | `94CD97B895CB8AFE8AD6256D1785BC0719AC58F517F197A7A4BBEC066BE625C8` |
+| `web/src/app/core/account-session.ts` | `5D08F4522A5578B35C7689C4D209314EA0AFCFC3523C52E793B7300338F8634A` |
+| `web/src/app/features/account/signup/signup.ts` | `5F2771EA7AF21A6BADF6B0D278215BF8C38E7564B3381E68D4F23D45EAC77A61` |
+| `signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+#### Approved changes
+
+- In `web/src/app/core/account-session.ts`, retain the in-memory set and check a tab session marker for [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804). Write `1` under `green-and-tasty:pending-registration:` followed by the exact case-sensitive email in `sessionStorage` before the anonymous five-field `POST /register`. Same-origin code in this tab can read the email from the key. Store no names, passwords, confirmation, tokens or form payload in this marker. Return null from registration if the email is unresolved or the marker cannot be checked or saved. Keep the marker after HTTP 500, lost response or interruption. Remove only the matching marker on success, HTTP 400 or 422, or valid profile completion after ID-token `GET /me`. Failed sign-in, failed profile reads, sign-out and other emails leave this marker intact. A failed removal may leave a stale marker until the tab session ends. Protection across tabs or beyond the tab session is outside scope.
+- In `web/src/app/features/account/signup/signup.ts`, show uncertainty only for a confirmed unresolved email when idle. Block repeat submission on reentry at `/signup`. If registration returns null, show `Registration was not sent. Check that browser storage is available and try again.` in the existing error area and send no request. Set pending only for an available request. Keep the written M3a behavior, existing visitor header, editable validation feedback and navigation to `/login` on success without automatic authentication. Preserve validation, blank passwords on reload, other emails, sign-in, guest credentials and reservation and invitation context.
+- The coordinator inserts this approval and attempt row. After execution record actual changes, times, hashes, checks and discrepancies under Check results. Update the attempt, Current handoff and Open work. Preserve previous attempts. No additions, deletions, test, fixture, template, dependency, lock, ledger, service or infrastructure changes.
+
+#### Commands and evidence
+
+For the coordinator opening and handoff, builder opening and both closing inventories before result recording, set `$ErrorActionPreference = 'Stop'` first. Use an ordinary `$Closing = $false` assignment at opening and handoff and `$Closing = $true` at close. Omit the `param` declaration. Check each native exit before continuing.
+
+Use `Get-FileHash -Algorithm SHA256 -LiteralPath` and the [r9 manifest method](#approved-u1build-r9). Verify the offset, length and SHA-256 of the inserted text. Reverse only the approval insertion in memory. Confirm the opening log digest, retain the handoff log hash through the closing checks and verify the 49 unchanged files and both production diffs. From the repository root prefix each argument list with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- web/src/app/core/account-session.ts web/src/app/features/account/signup/signup.ts web/src/app/features/account/signup/signup.spec.ts docs/build-progress.md
+```
+
+From `web/`, run each command once.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$env:NODE_DISABLE_COMPILE_CACHE = '1'
+& $node --version
+& $node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+& $node node_modules/typescript/bin/tsc -p tsconfig.spec.json --noEmit
+```
+
+Expect Node `v24.16.0`, zero exits, no diagnostics, a clean whitespace check and only the four named unstaged paths. Record line-ending notices. Stop on changed inputs, extra paths, unexpected diagnostics even on exit 0, other unexpected results or interruption. No retry, downloads, installs, generated files, browser launch, production build, remote actions, staging or commit. Keep the 20 focused browser cases, independent recheck, four profile-reconciliation regressions, remaining browser gates and deployed evidence separate. Compilation leaves `ACCT-U1-SIGNUP-UNCERTAIN` unverified. Account visual comparisons remain pending.
+
+### Approved U1.BUILD r10
+
+The developer sent **`APPROVE U1.BUILD r10`** for one production correction by `restaurant_builder`. The coordinator recorded approval at `2026-12-24T13:30:25.7992412Z`. [U1.REVIEW r3](#u1review-r3) identified a repeat registration after reload. The [U1.TEST r5 developer run](#developer-browser-evidence-for-u1test-r5) recorded 18 passes and the two expected failures. [U1.TEST-REVIEW r3](#u1test-review-r3) passed.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T13:29:51.5863340Z` to `2026-12-24T13:29:52.6746393Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Preserve the two unstaged edits to `docs/build-progress.md` and `web/src/app/features/account/signup/signup.spec.ts`. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| Opening log | `1D4E398D8DAD66100F9157095FD841F82E78EE1000DDAAA61F9792E736210114` |
+| [11 project inputs](#approved-u1build-r9) | `AA25EC2C573CD73B023AFA043010239B4D3D134321EBB43F55920CAE12FCE36A` |
+| 51 web files | `C6C588F015C6D2C6479967B32922D024C457B2C6EA7EF27290738D4F6639C67A` |
+| 49 web files outside the two production targets | `6FD55AAEFBC075E82BD9BBFEC2079D27E46F1C9DC1F23F80398DDA8DD2837E80` |
+| [Four local tool inputs](#approved-u1build-r9) | `94CD97B895CB8AFE8AD6256D1785BC0719AC58F517F197A7A4BBEC066BE625C8` |
+| `web/src/app/core/account-session.ts` | `5D08F4522A5578B35C7689C4D209314EA0AFCFC3523C52E793B7300338F8634A` |
+| `web/src/app/features/account/signup/signup.ts` | `5F2771EA7AF21A6BADF6B0D278215BF8C38E7564B3381E68D4F23D45EAC77A61` |
+| `signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+#### Approved changes
+
+- In `web/src/app/core/account-session.ts`, retain the in-memory set and check a tab session marker for [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804). Write `1` under `green-and-tasty:pending-registration:` followed by the exact case-sensitive email in `sessionStorage` before the anonymous five-field `POST /register`. Store no names, passwords, confirmation, tokens or form payload in this marker. Return null from registration if the email is unresolved or the marker cannot be checked or saved. Keep the marker after HTTP 500, lost response or interruption. Remove only the matching marker on success, HTTP 400 or 422, or valid profile completion after ID-token `GET /me`. A failed removal may leave a stale marker until the tab session ends. Protection across tabs or beyond the tab session is outside scope.
+- In `web/src/app/features/account/signup/signup.ts`, show uncertainty only for a confirmed unresolved email when idle. Block repeat submission on reentry at `/signup`. If registration returns null, show `Registration was not sent. Check that browser storage is available and try again.` in the existing error area and send no request. Set pending only for an available request. Preserve validation, blank passwords on reload, other emails, sign-in, guest credentials and reservation and invitation context.
+- The coordinator inserts this approval and attempt row. After execution record actual changes, times, hashes, checks and discrepancies under Check results. Update the attempt, Current handoff and Open work. Preserve previous attempts. No additions, deletions, test, fixture, template, dependency, lock, ledger, service or infrastructure changes.
+
+#### Commands and evidence
+
+At opening, handoff and close use `Get-FileHash -Algorithm SHA256 -LiteralPath` and the [r9 manifest method](#approved-u1build-r9). Reverse only the approval insertion in memory. Confirm the opening log digest, retain the handoff log hash through the closing checks and verify the 49 unchanged files and both production diffs. From the repository root prefix each argument list with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- web/src/app/core/account-session.ts web/src/app/features/account/signup/signup.ts web/src/app/features/account/signup/signup.spec.ts docs/build-progress.md
+```
+
+From `web/`, run each command once.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$env:NODE_DISABLE_COMPILE_CACHE = '1'
+& $node --version
+& $node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+& $node node_modules/typescript/bin/tsc -p tsconfig.spec.json --noEmit
+```
+
+Expect Node `v24.16.0`, zero exits, no diagnostics, a clean whitespace check and only the four named unstaged paths. Record line-ending notices. Stop on changed inputs, extra paths, unexpected results or interruption. No retry, downloads, installs, generated files, browser launch, production build, remote actions, staging or commit. Keep the 20 focused browser cases, independent recheck, four profile-reconciliation regressions, remaining browser gates and deployed evidence separate.
+
+### Approved U1.TEST-REVIEW r3
+
+The developer sent **`APPROVE U1.TEST-REVIEW r3`** for one independent static review by `restaurant_reviewer`. The coordinator recorded approval at `2026-12-24T13:07:27.7758866Z`. The [developer's focused run](#developer-browser-evidence-for-u1test-r5) satisfies the [U1.TEST r5](#u1test-r5) prerequisite with 18 passes, two expected failures, zero skips and exit 1. [U1.REVIEW r3](#u1review-r3) remains blocked.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T13:06:55.3753021Z` to `2026-12-24T13:06:56.0866895Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Only `docs/build-progress.md` and `web/src/app/features/account/signup/signup.spec.ts` had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| Opening log | `F28417B694AC6EA1F7E85E972C0F6C01C82FCE1FDEA01029AAD3BBABDB6A643B` |
+| [11 review inputs](#approved-u1test-review-r1) | `D5DBDDACBCC0812FE5A5C4B9A00524C286C1CBD9B25622D309D606C45331680E` |
+| 51 web files | `C6C588F015C6D2C6479967B32922D024C457B2C6EA7EF27290738D4F6639C67A` |
+| `signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| `account-fixture.spec.ts` | `1F111DEE23FF90CC22A0543B40ABDED31A890B492C3C9D3ABC202AAD1851520C` |
+| `account-interceptor.spec.ts` | `437B6E9B4A6EF0BCC52A2B752E16B6FF0A58A9D0D47B87BFBEACC797F468735E` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+#### Review scope and commands
+
+1. Compare the three signup spec hunks to [Approved U1.TEST r5](#approved-u1test-r5). Remove the additions in memory at offsets 6546, 1624 and 202 with lengths 1049, 1097 and 25 respectively. Require the r5 opening spec and web digests. Check preservation of existing coverage, fixtures and dependencies.
+2. Trace the HTTP 500 and lost-response cases for [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804). Check one anonymous five-field registration, the retained form and uncertainty, a fresh application at `/signup` with both storage areas preserved, cleared passwords, same-email valid reentry and attempted submission before reconciliation. Inspect fixture isolation, request matching and cleanup. Check for repeat registrations, other HTTP activity, visitor state, route, false success, uncertainty for the same email and secrets in both storage areas without assuming keys.
+3. Match each recorded failure to its assertion and caller. Distinguish automatic replay from another POST after reentry. Check that the tests detect the defect and allow compliant behavior. Apply [REVIEW-01](#review-01). Report the result in chat with case, source location, reproduction, impact and correction for each concrete finding. Defer speculative concerns.
+
+At opening, handoff and close, use the [seven r5 Git argument lists](#approved-u1test-r5) with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Expect exit 0 and allow the two existing LF-to-CRLF notices. Use `Get-FileHash -Algorithm SHA256 -LiteralPath` and in-memory SHA-256. Sort relative paths ordinally. Hash UTF-8 rows without BOM containing uppercase SHA-256, two spaces, forward-slash path and LF. Reverse the approval insertion in memory to confirm the opening log. Preserve the handoff log hash through the closing check.
+
+```powershell
+Get-Content -Encoding UTF8 -LiteralPath web/src/app/features/account/signup/signup.spec.ts,web/src/app/core/account-fixture.spec.ts
+Select-String -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md,docs/plans/M3a.md,docs/build-plan/experience.md,docs/build-plan/acceptance.md,docs/build-plan/api-contract.md,docs/design/U0-plan.md -Pattern 'ACCT-U1-SIGNUP-UNCERTAIN|/register|/signup|uncertain|ambiguous|reconcil|visitor' -Context 2,3
+Select-String -Encoding UTF8 -LiteralPath docs/build-progress.md -Pattern '^#+ (REVIEW-01|Approved U1\.TEST r5|U1\.TEST r5|Developer browser evidence for U1\.TEST r5|U1\.REVIEW r3|U1\.VERIFY r2)$' -Context 0,40
+```
+
+Expect an empty incremental source diff. Only the coordinator edits this log for approval, attempt status, Current handoff, Check results and Open work. Preserve prior attempts. No new or deleted files, generated outputs, caches, installs, downloads, browser runs, builds, ledger edits, remote actions, commits, pushes or deployment. Keep the four profile-reconciliation scenarios, production correction, other browser gates and visual checks separate. Stop on changed inputs, extra paths, interruption or unexpected command results. No automatic fixes, retries or handoffs.
+
+### Approved U1.TEST r5
+
+The developer sent **`APPROVE U1.TEST r5`** for `restaurant_tests` only. The coordinator recorded the approval at `2026-12-24T12:59:48.7382416Z`. [U1.REVIEW r3](#u1review-r3) identified a repeat registration after full-page reload under [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804). [U1.VERIFY r2](#u1verify-r2) passed all eight existing signup and ten interceptor cases. Preserve those cases and all prior attempts.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T12:59:16.7547397Z` to `2026-12-24T12:59:17.6407433Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Only this log had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `9F48BF40808FB2CB22EF34F0198B6155B021F0B3B80D6396494E0D47765D7E26` |
+| Ten project inputs | `26CC6141AD3668278F16A54B31C3415E066E55EE81F3B7222DFB7235E6C3D220` |
+| 51 web files | `A3D11CE3FCA82DE80515614E333F4E3E33CD5343C52230BECA9F58029A733B42` |
+| Eight local tool inputs | `67370E16A0E85C305DD6558C87E8B3DA4BA12DA7E4B5F6E48ADB86C4AD368A9B` |
+| `signup.spec.ts` | `64373DF3ECDD61BEC55143A064AD2C3383E02332512DEBDEEAD95883D9E57AB0` |
+| `account-fixture.spec.ts` | `1F111DEE23FF90CC22A0543B40ABDED31A890B492C3C9D3ABC202AAD1851520C` |
+| `account-interceptor.spec.ts` | `437B6E9B4A6EF0BCC52A2B752E16B6FF0A58A9D0D47B87BFBEACC797F468735E` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+At opening, handoff and close use `Get-FileHash -Algorithm SHA256 -LiteralPath` and the [U1.TEST r3 project inputs](#approved-u1test-r3) and [U1.VERIFY r1 web and tool manifests](#approved-u1verify-r1). Reverse the approval insertion and spec changes in memory to verify the opening hashes. Keep the approved log unchanged until the coordinator records the result. At the repository root prefix these arguments with `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- web/src/app/features/account/signup/signup.spec.ts docs/build-progress.md
+```
+
+#### Test changes and browser check
+
+Edit only `web/src/app/features/account/signup/signup.spec.ts` in the browser workspace. Extend fixture imports with `reloadAccountApp` and `stage`. Add local state and uncertainty assertions and one case per existing fault, HTTP 500 and lost response. Submit the five synthetic fields anonymously once. Check preserved input and uncertainty after the fault. Recreate the application with `reloadAccountApp('/signup')` and preserved browser storage. Require empty password and confirmation inputs. Reenter identical valid data and try to submit again before reconciliation. Check zero repeat registrations before the final uncertainty assertion for the unresolved email. At each checkpoint check for other requests, false success, departure from signup, loss of the visitor header and either secret in local or session storage. Report counts and booleans without credential values. Avoid assumptions about storage keys or implementation.
+
+After verified edits the developer alone runs the [U1.VERIFY r2 PowerShell block](#approved-u1verify-r2) once in a fresh window, changing only the exit label to `U1.TEST r5 browser exit code`. Keep the HEAD, installed CLI, Node v24.16.0, Chrome and port 9876 preflight. Use the same two spec includes. Return full console output with UTC times, bundles, Karma and Chrome connection, counts, both case names, assertions, locations, warnings and immediate exit. Expect 20 executed, 18 passed, two failed, zero skipped and exit 1. Both new cases should observe one unexpected POST /register after reentry. Missing uncertainty feedback can also fail within those cases.
+
+Allow only ignored `web/.angular/cache/`, `web/dist/test-out/`, temporary Karma and Chrome profile files and localhost traffic. Stop on changed inputs, extra paths, missing tools, port conflict, interruption or unexpected results. After 180 seconds from invocation without a result record pending with unknown exit. No termination or retry.
+
+Only the coordinator edits this log for approval, attempt status, Current handoff, Check results and Open work with actual paths, hashes, evidence and discrepancies. No agent browser invocation, downloads, installs, production, fixture, interceptor, ledger, configuration, dependency or lock changes, commits, pushes or deployment. Keep all four profile-reconciliation scenarios, independent test review and any correction separate.
+
+### Approved U1.REVIEW r3
+
+The developer sent **`APPROVE U1.REVIEW r3`** for one independent static correction review by `restaurant_reviewer`. The coordinator recorded approval at `2026-12-24T12:41:08.1659922Z`. Use [REVIEW-01](#review-01) for the [r2 findings](#u1review-r2) and regressions directly introduced by the corrections. [U1.TEST-REVIEW r2](#u1test-review-r2) passed, [U1.BUILD r9](#u1build-r9) applied the corrections and [U1.VERIFY r2](#u1verify-r2) verified 18 focused passes from the developer's output.
+
+#### Opening inputs
+
+The coordinator checked the inventory at `2026-12-24T12:40:03.3836256Z` to `12:40:04.0322254Z` and verified it with the hashes at `12:40:32.5014539Z` to `12:40:33.2320879Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Only `docs/build-progress.md` had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `AA587EA6F949825FE2ACDED2DD7A088F3867A31925F2EFFE20DB91F77ADD052D` |
+| 16 project inputs | `BAB5DE2F02CD33D21B5CFD721DAE2F64BA357D9258F4547B2615C846EC9FDBD3` |
+| 51 web files | `A3D11CE3FCA82DE80515614E333F4E3E33CD5343C52230BECA9F58029A733B42` |
+| Five correction files | `0FF443EE256039024E4749CF3B4001A1EAEEE07CF3CEE93416316BC49C2BC087` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+| `account-session.ts` | `5D08F4522A5578B35C7689C4D209314EA0AFCFC3523C52E793B7300338F8634A` |
+
+Use the [14 r2 inputs and manifest convention](#u1review-r2) plus `foundation/identity.tf` and `service/dnapp/lambdas/api-handler/Accounts/CognitoIdentityRepository.cs`. The first five paths in the historical diff below are the correction files. The session digest matches VERIFY r2 and differs from BUILD r9's `42F90009F29D79875828FAF3A3D56960B60ED35FC466463F1721478B12EC37BC`. Compare the committed implementation with the approved correction. Identify relevant differences without attributing the full commit to r9.
+
+#### Independent checks
+
+1. Trace lost responses and HTTP 500 across signup navigation and reentry, guarded anonymous submission, exact-email matching, profile reconciliation, validation, password handling and storage. Assess full-page reload separately against `ACCT-U1-SIGNUP-UNCERTAIN`. Keep the four missing profile tests separate.
+2. Check delayed account 403s after sign-out and replacement sign-in, current 403s, 401s, guest requests, error propagation, context and navigation against `ACCT-U1-NAV-SIGNOUT` and `ACCT-U1-HTTP-FORBIDDEN`.
+3. Check both header SVGs for 24 by 24 px, viewBox, 2 px stroke, labels, disabled state and directly affected keyboard, focus and narrow-layout behavior.
+4. Consolidate findings in chat with case, requirement, path and line, reproduction, effect and correction. Only if no blocker remains, compare the ledger's 42 U1 and two selected U0 IDs with ten specs. Expect no missing or extra IDs. Presence alone cannot prove behavior.
+
+At the root prefix each line with `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Repeat the first seven at opening, handoff and close. Use `Get-FileHash -Algorithm SHA256 -LiteralPath $path`, in-memory SHA-256 manifests and `Get-Content -Encoding UTF8 -LiteralPath $path` for the scoped inputs, related source, styles and specs. Use the web inventory for `$web`.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- docs/build-progress.md
+diff -- web docs/acceptance-ledger.md
+diff 7fda13d867be741f0f0852c158e7cff9039c0692 HEAD -- web/src/app/core/account-session.ts web/src/app/core/account-interceptor.ts web/src/app/features/account/signup/signup.ts web/src/app/features/account/signup/signup.html web/src/app/shared/header/header.html web/src/app/features/account/signup/signup.spec.ts web/src/app/core/account-interceptor.spec.ts web/package.json web/package-lock.json
+```
+
+```powershell
+Select-String -LiteralPath web/src/app/shared/header/header.html -SimpleMatch '<svg width="24" height="24" viewBox="0 0 24 24"'
+Select-String -LiteralPath web/src/app/shared/header/header.scss -SimpleMatch 'stroke-width: 2;'
+# Only if no blocker remains
+$specs = $web | Where-Object { $_ -like '*.spec.ts' }
+$pattern = '\b(?:ACCT-U1-[A-Z0-9-]+|VISUAL-U0-HEADER|VISUAL-U0-DIALOG-FOCUS)\b'
+$expected = (Select-String -LiteralPath docs/acceptance-ledger.md -Pattern ('^\| `(' + $pattern + ')`') -AllMatches -CaseSensitive).Matches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique -CaseSensitive
+$actual = (Select-String -LiteralPath $specs -Pattern $pattern -AllMatches -CaseSensitive).Matches.Value | Sort-Object -Unique -CaseSensitive
+Compare-Object $expected $actual -CaseSensitive
+```
+
+The coordinator edits only this log. Relay the exact approval and insertion, offset, length and hashes. Both parties reverse the insertion in memory to recover the opening digest and verify the handoff digest through close. Record actual paths, times, exits, warnings, findings, skipped checks and remaining evidence in the attempt row, Current handoff, Check results and Open work. Preserve prior attempts and unknown outcomes. Verify the final diff and whitespace.
+
+Expect an empty incremental source diff. No reviewer edits, additions, deletions, ledger changes, installs, downloads, generation, caches, builds, browser runs, process queries, remote operations, commits, fixes, retries or further handoff. Keep broader browser gates, live lockout, visual comparisons, Lambda and deployed evidence separate. Stop on changed inputs, extra paths, scope drift, interruption or unexpected command results.
+
+### Approved U1.VERIFY r2
+
+The developer sent **`APPROVE U1.VERIFY r2`** for one developer-run local browser check and independent evidence review by `restaurant_reviewer`. The coordinator recorded the approval at `2026-12-24T12:31:19.9079428Z`. [U1.TEST-REVIEW r2](#u1test-review-r2) passed. [U1.BUILD r9](#u1build-r9) applied the corrections and passed both TypeScript checks and SVG checks. The [manual run](#u1test-manual-browser-evidence) recorded 14 passes and four expected failures before correction. [U1.VERIFY r1](#u1verify-r1) stopped without a listener result. Its outcome and the interrupted U1.TEST r2 and U1.BUILD r7 outcomes remain unknown.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T12:30:39.1654511Z` to `2026-12-24T12:30:40.0572750Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Only `docs/build-progress.md` had unstaged changes. Staged and untracked counts were zero.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `CE4B8600A895BEF731D4DA86E60ACD0E5B69DC66C692FF88E3B6F05DDB1985E7` |
+| 13 project inputs | `81C5E192605CA1BF61EDE64276657B01615D46D910CFE0E58573E3EEE294A226` |
+| 51 web files | `A3D11CE3FCA82DE80515614E333F4E3E33CD5343C52230BECA9F58029A733B42` |
+| Eight local tool inputs | `67370E16A0E85C305DD6558C87E8B3DA4BA12DA7E4B5F6E48ADB86C4AD368A9B` |
+| `signup.spec.ts` | `64373DF3ECDD61BEC55143A064AD2C3383E02332512DEBDEEAD95883D9E57AB0` |
+| `account-interceptor.spec.ts` | `437B6E9B4A6EF0BCC52A2B752E16B6FF0A58A9D0D47B87BFBEACC797F468735E` |
+| `account-session.ts` | `5D08F4522A5578B35C7689C4D209314EA0AFCFC3523C52E793B7300338F8634A` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+Use [the r1 input sets and manifest procedure](#approved-u1verify-r1) at opening, handoff and close. Reverse only the r2 approval insertion in memory. Keep the approved handoff hash unchanged until the coordinator records the result. At the repository root use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` with each argument list below.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- docs/build-progress.md
+```
+
+#### Developer commands
+
+Only the developer runs this block once in a fresh PowerShell window after baseline confirmation. Stop before starting if a conflicting run is known. The lightweight listener check reports the state of TCP port 9876 at that instant. It cannot reserve the port or establish the outcome of prior attempts.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+
+    Set-Location -LiteralPath 'C:\Users\Admin\IdeaProjects\green-and-tasty\web'
+
+    $node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+    $env:CHROME_BIN = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+    $env:NG_CLI_ANALYTICS = 'false'
+    $env:NODE_DISABLE_COMPILE_CACHE = '1'
+
+    "UTC $([DateTime]::UtcNow.ToString('o'))  PowerShell PID $PID  $PWD"
+
+    # Confirm the approved commit.
+    $head = git rev-parse HEAD
+    if ($LASTEXITCODE -ne 0 -or $head -ne 'ebc6956ca435f0e94e8e327025583dc51c3247d6') {
+        throw "Unexpected or unavailable HEAD $head"
+    }
+    "HEAD $head"
+
+    # Confirm existing executables and installed Angular CLI.
+    foreach ($file in @($node, $env:CHROME_BIN, 'node_modules/@angular/cli/bin/ng.js')) {
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+            throw "Missing $file"
+        }
+    }
+
+    $version = & $node --version
+    $nodeExit = $LASTEXITCODE
+    "Node $version  exit $nodeExit"
+
+    if ($nodeExit -ne 0 -or $version -ne 'v24.16.0') {
+        throw 'Unexpected Node version or exit'
+    }
+
+    # Lightweight Karma port availability check.
+    $listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+
+    if ($null -eq $listeners) {
+        throw 'TCP listener check unavailable'
+    }
+
+    if ($listeners | Where-Object { $_.Port -eq 9876 }) {
+        throw 'Karma TCP port 9876 is occupied'
+    }
+
+    "UTC $([DateTime]::UtcNow.ToString('o'))  No TCP listener on 9876"
+
+    # Exact Angular CLI command from the previous manual run.
+    & $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/signup/signup.spec.ts --include=src/app/core/account-interceptor.spec.ts
+    $browserExit = $LASTEXITCODE
+    "U1.VERIFY r2 browser exit code = $browserExit"
+    "UTC $([DateTime]::UtcNow.ToString('o'))"
+}
+```
+
+#### Independent evidence review
+
+The developer returns the complete console output in chat, including preflight, UTC times, bundle summary, Karma and Chrome versions, executed count, test totals, warnings, failures with assertions and locations, and the immediate exit code. The reviewer compares the supplied evidence with the two current specs, M3a plan, acceptance ledger and previous four failures. Require Node v24.16.0 with exit 0, port 9876 available, ChromeHeadless connected, 18 executed, 18 passed, zero failed or skipped and browser exit 0. Check the coverage of duplicate registration and false success across navigation after a lost response or HTTP 500 and of stale 403 notices after sign-out for a visitor or W. Distinguish aggregate evidence from individual observations.
+
+Stop on changed inputs, extra paths, missing tools, denial, unavailable preflight, a port conflict, unexpected output or interruption. If no result arrives within 180 seconds of invocation, report pending with unknown exit. Preserve unknown outcomes. No process termination or retry. A concrete conflict can justify a separate proposal for targeted investigation.
+
+Expect an empty source, test, dependency and lockfile diff. Allow ignored `web/.angular/cache/`, `web/dist/test-out/`, temporary Karma and Chrome profile files and local test-server traffic. Only the coordinator edits this log for approval and then the attempt status, Current handoff, Check results and Open work with actual paths, results and discrepancies. Match exact unindented headings and preserve prior attempts.
+
+No agent browser run, broad process inventory, npm bootstrap, installs, downloads, production build, fixes, ledger changes, remote actions, commit, push or deployment. Full browser gates, four missing reconciliation cases, full-page reload, independent correction review, visual comparisons and deployed evidence remain separate.
+
+### Approved U1.VERIFY r1
+
+The developer sent **`APPROVE U1.VERIFY r1`** for `restaurant_reviewer` only. The coordinator recorded the approval at `2026-12-24T12:13:55.4120402Z`. [U1.TEST-REVIEW r2](#u1test-review-r2) passed. [U1.BUILD r9](#u1build-r9) applied the corrections and passed the TypeScript and SVG checks. The [manual run](#u1test-manual-browser-evidence) recorded 14 passes and four failures before correction. Verify the same 18 cases once on the current commit with local fixtures.
+
+#### Opening inputs
+
+The coordinator checked the baseline from `2026-12-24T12:13:19.7876414Z` to `2026-12-24T12:13:20.4606748Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main` with zero unstaged, staged or untracked paths. Both focused specs retain their recorded hashes. Only the digest of `account-session.ts` differs in the 51-file manifest from the r9 working copy. Substituting its historical digest in memory reproduces the r9 manifest. Use the committed version.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `5CA15B7CA470924F73E574308ACBE7B4CCC5939C88319B3D9A91AD3FE9301F84` |
+| 13 project inputs | `81C5E192605CA1BF61EDE64276657B01615D46D910CFE0E58573E3EEE294A226` |
+| 51 web files | `A3D11CE3FCA82DE80515614E333F4E3E33CD5343C52230BECA9F58029A733B42` |
+| Eight local tool inputs | `67370E16A0E85C305DD6558C87E8B3DA4BA12DA7E4B5F6E48ADB86C4AD368A9B` |
+| `web/src/app/core/account-session.ts` | `5D08F4522A5578B35C7689C4D209314EA0AFCFC3523C52E793B7300338F8634A` |
+| `web/package-lock.json` | `95E41D104FAF0DCD5986062EF3DE3E98593CF8CB5F2732B5A361804B4737CE6D` |
+
+The project inputs are `AGENTS.md`, `.codex/agents/restaurant-reviewer.toml`, `.agents/skills/{propose-diff,restaurant-ui-proof}/SKILL.md`, `docs/build-plan/{README,scaffold,experience,api-contract,acceptance}.md`, `docs/plans/M3a.md`, `docs/acceptance-ledger.md` and `docs/design/{U0-plan,manifest}.md`. The tools are the absolute Node and Chrome paths below and `web/node_modules/{.package-lock.json,typescript/bin/tsc,typescript/lib/_tsc.js,@angular/cli/bin/ng.js,@angular/build/src/builders/unit-test/schema.json,@angular/build/src/builders/unit-test/runners/karma/executor.js}`.
+
+At opening, handoff and close use `Get-FileHash -Algorithm SHA256 -LiteralPath` and in-memory SHA-256 over ordinally sorted string paths. Use UTF-8 without BOM and rows of uppercase SHA-256, two spaces, forward-slash path and LF. Reverse only the approval insertion in memory. Keep the handoff hash through close before recording results. At the repository root use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` with each argument list below.
+
+```text
+rev-parse HEAD
+status --short --branch --untracked-files=all
+diff --name-status
+diff --cached --name-status
+ls-files --cached --others --exclude-standard -- web
+diff --check
+diff -- docs/build-progress.md
+```
+
+#### Reconciliation and browser command
+
+Inspect [U1.TEST r2](#u1test-r2) and [U1.BUILD r7](#u1build-r7) before Chrome. Take one read-only process and listener snapshot. Keep command lines in memory and report only relevant PIDs, UTC times, classifications and uncertainties.
+
+```powershell
+$filter = "Name='node.exe' OR Name='esbuild.exe' OR Name='chrome.exe' OR Name='chrome-headless-shell.exe'"
+$seen = @(Get-CimInstance -ClassName Win32_Process -Filter $filter `
+  -Property Name,ProcessId,ParentProcessId,CreationDate,ExecutablePath,CommandLine `
+  -OperationTimeoutSec 15 -ErrorAction Stop)
+$listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+$karmaBusy = @($listeners | Where-Object Port -eq 9876).Count -gt 0
+```
+
+Check for the private r7 npm prefix, the npm 11.19.1 bootstrap, the r2 Angular or Karma command and related children. Stop on query failure, a conflicting or unclassifiable relevant runner or an occupied port 9876. Preserve prior processes and workspaces. Historical exits remain unknown.
+
+Only on a clear snapshot, run once in foreground PowerShell from `web/`, with browser tool permission as needed. Require Node `v24.16.0` and exit 0 before the browser command.
+
+```powershell
+$node = 'C:/Users/Admin/AppData/Local/Temp/m1a1-r2-b35b7618703a4cf59180eadf86551826/node-v24.16.0-win-x64/node.exe'
+$env:CHROME_BIN = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+$env:NG_CLI_ANALYTICS = 'false'
+$env:NODE_DISABLE_COMPILE_CACHE = '1'
+& $node --version
+& $node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --include=src/app/features/account/signup/signup.spec.ts --include=src/app/core/account-interceptor.spec.ts
+```
+
+Expect exit 0, 18 passes and zero failures or skips. Check that lost responses and HTTP 500 block repeat registration and false success after navigation. A late 403 after sign-out must leave the visitor or W unaffected. Record UTC intent, entry, PID, output, immediate exits, bundle size, versions, totals, warnings and any failing case, assertion and path. Stop on denial, changed inputs, extra paths, interruption, unexpected results or 180 seconds without a result. Report unknown launch or exit explicitly. No resubmission or termination.
+
+Allow ignored `web/.angular/cache/`, `web/dist/test-out/`, temporary Karma and Chrome profile files and local server traffic. Expect an empty source diff. Only the coordinator edits this log for approval and then actual results, paths, discrepancies, Current handoff and Open work. Preserve earlier attempts. No installs, npm bootstrap, downloads, production build, authored additions or deletions, source, test, ledger, dependency or lock changes, service checks, remote actions, commit, push or deployment. Keep full browser gates, four missing profile-reconciliation tests, full-page reload, independent correction review, visual comparisons and deployed evidence separate.
 
 ### Approved U1.BUILD r9
 
@@ -13181,6 +13718,305 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### U1.REVIEW r4
+
+**Passed for same-tab recovery.** `restaurant_reviewer` completed the [approved static recheck](#approved-u1review-r4). The [r3 blocker](#u1review-r3) for [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804) is resolved within this scope. The reviewer found no direct regression under [REVIEW-01](#review-01). All approved checks ran.
+
+#### Findings and limits
+
+- The [account client](../web/src/app/core/account-session.ts#L140) saves a `sessionStorage` marker for the exact email before dispatching one anonymous five-field `POST /register`. HTTP 500, lost response and interruption leave the marker in place. After a same-tab reload, entering the same email shows uncertainty and [disables submission](../web/src/app/features/account/signup/signup.html#L22). The [handler](../web/src/app/features/account/signup/signup.ts#L79) also blocks a repeat request before reconciliation. Password fields start blank. The marker contains no passwords or form payload. Failed reads or writes prevent dispatch and show storage guidance.
+- Successful registration, HTTP 400 or HTTP 422 clear only that email. A [completed session](../web/src/app/core/account-session.ts#L108) with a valid matching [profile](../web/src/app/core/account-session.ts#L190) also clears it. Failed sign-in, failed profile reads, sign-out, another email and a case variant preserve the original marker. Same-origin code can read the email from the key. Failed removal may block that email until the tab session ends. Cross-tab and later-session recovery were outside scope.
+- Static inspection found no direct regression in validation, pending state, visitor routing, anonymous, ID-token or guest credentials, context restoration, retry, keyboard controls, focus or responsive rules.
+- The [two reload cases](../web/src/app/features/account/signup/signup.spec.ts#L151) use a [fixture](../web/src/app/core/account-fixture.spec.ts#L336) that recreates Angular within the same document. An actual document reload was untested. [U1.TEST r5](#developer-browser-evidence-for-u1test-r5) recorded 18 passes and two expected failures with exit 1. Both faults produced a second registration and missing guidance. [U1.VERIFY r3](#u1verify-r3) recorded 20 passes, zero failures or skips and exit 0 across ten signup and ten interceptor cases. The transcript showed both bundles and aggregate counts. It omitted the CLI invocation and individual passing names. No browser ran in r4.
+- The deferred comparison found all **42 U1 and two selected U0 IDs** in ten specs. There were 44 distinct matches, zero missing IDs and zero extra IDs. This establishes ID presence only.
+
+#### Checks and actual changes
+
+| Check on 2026-12-24 | UTC interval | Exit |
+|---|---|---:|
+| Coordinator opening | 13:55:07.3637968 to 13:55:08.2067186 | 0 |
+| Approval and reversal | 13:55:45.0146987 to 13:55:45.2520658 | 0 |
+| Coordinator handoff | 13:55:49.6452333 to 13:55:50.4088247 | 0 |
+| Reviewer handoff and reversal | 13:56:22.3062665 to 13:56:23.1304013 | 0 |
+| Web and ledger diff | 13:56:29.5693111 to 13:56:29.6405616 | 0 |
+| Source, fixtures, styles and specs | 13:56:29.6405616 to 13:56:30.4340077 | 0 |
+| Requirements and design inputs | 13:56:37.8233157 to 13:56:38.0817265 | 0 |
+| Prior approvals and evidence | 13:56:38.0817265 to 13:56:38.1099793 | 0 |
+| Conditional ID comparison | 13:56:54.9816374 to 13:56:55.1077543 | 0 |
+| Reviewer close and reversal | 13:56:58.4129627 to 13:56:59.2766419 | 0 |
+| Coordinator close before result recording | 13:57:18.3685439 to 13:57:19.1744155 | 0 |
+
+All seven Git commands exited 0 at each inventory. HEAD remained `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. The [four opening paths](#approved-u1review-r4) remained unstaged, with zero staged or untracked paths. Whitespace checks passed with LF-to-CRLF notices for the four paths. Both production diffs matched r11 and the signup spec matched r5. The 14 project and 51 web file manifests and individual source, spec and lock hashes retained their opening values. Fixtures, packages, lockfile and ledger were unchanged.
+
+The handoff log retained SHA-256 `0378C1A1A3370888C61E747936CFA1A07AC0B4A97CCBC5AED161529674B03499` through both closing checks. Removing the 7,129-character approval insertion at offset 150697 with SHA-256 `4C2F6FF2EF92DC5D5E5CFE56922C0622772D81B9919C2C7D0F3376CF072CF373` in memory recovered the opening digest for both parties.
+
+Only the coordinator edited `docs/build-progress.md` for the approval, attempt, Current handoff, Check results and Open work. Results recorded at `2026-12-24T13:57:54.8550403Z`. The reviewer edited no files. The incremental source, test, dependency and lockfile diff was empty. No discrepancies, retries, downloads, generation, builds or remote actions occurred. U1.TEST r2, U1.BUILD r7 and U1.VERIFY r1 retain their unknown outcomes.
+
+On developer request, seek a separate proposal from `restaurant_tests` for the [four profile-reconciliation regressions](#u1build-r9). Wider browser gates, live lockout recognition, missing visual references, Lambda and deployed evidence remain separate.
+
+### U1.VERIFY r3
+
+**Passed.** The developer ran the [approved focused browser check](#approved-u1verify-r3) once. Karma reported `Executed 20 of 20 SUCCESS` and `TOTAL: 20 SUCCESS`. All 20 passed, zero failed or skipped, and the immediate browser exit was 0. The independent evidence review found no discrepancy.
+
+| Check on 2026-12-24 | UTC interval or time | Result |
+|---|---|---|
+| Coordinator opening | 13:44:19.7518117 to 13:44:20.7027006 | HEAD, paths and hashes matched. |
+| Approval and reversal | 13:44:50.0797397 to 13:44:50.2908882 | Coordinator verified the approval insertion. |
+| Coordinator handoff | 13:44:56.1092367 to 13:44:57.1127046 | Inventory and reversal matched. |
+| Reviewer handoff | 13:45:30.8392862 to 13:45:31.7489674 | Inventory and reversal matched. |
+| Developer preflight | 13:46:45.9986210 to 13:46:46.0790313 | PowerShell PID 22472 in `web/`. HEAD matched. Node `v24.16.0` exited 0. No TCP listener on 9876 at the check. |
+| Angular bundle | 13:46:50.320 | 3.17 MB in 2.924 seconds, including the signup (10.84 kB) and interceptor (8.33 kB) spec bundles. |
+| Browser result | 13:46:52.2423200 | Karma 6.4.4 on localhost port 9876 connected Chrome Headless 159.0.0.0 on Windows 10. Execution took 0.63 seconds with 0.599 seconds of test time. No browser warnings appeared. |
+| Reviewer evidence inspection | Started 13:47:28.6162298 | `restaurant_reviewer` matched both spec bundles and totals to the M3a plan, acceptance ledger, current tests and pre-fix evidence. |
+| Reviewer close | 13:48:02.9080175 to 13:48:03.8083959 | All approved inventories, hashes and reversal matched. |
+| Coordinator close before result recording | 13:48:17.9862653 to 13:48:18.9165887 | Closing checks matched the reviewer’s findings. |
+
+The transcript showed the two bundles and aggregate results. It omitted the CLI invocation and individual passing names. The reviewer counted ten [signup cases](../web/src/app/features/account/signup/signup.spec.ts) and ten [interceptor cases](../web/src/app/core/account-interceptor.spec.ts). The original 18 include navigation replay, credential separation, active-account permission feedback and late 403 responses after sign-out for a visitor or W.
+
+The [two reload cases](../web/src/app/features/account/signup/signup.spec.ts#L151) previously reported an extra registration and missing uncertainty feedback in [U1.TEST r5](#developer-browser-evidence-for-u1test-r5). Both are covered by this passing run. For HTTP 500 and a lost response, the tests check one anonymous registration, preserved input and uncertainty. The fixture recreates the application at `/signup` with same-tab storage retained. The tests check blank password fields after reload, zero repeat registrations before reconciliation after identical reentry, continued uncertainty, the visitor header and route, no false success or unrelated requests and neither password field in browser storage.
+
+All seven Git commands exited 0 at each inventory. HEAD remained `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. Git showed the same four [unstaged paths](#approved-u1verify-r3), zero staged and zero untracked paths. Whitespace checks passed with LF-to-CRLF notices for the four paths. All 13 project inputs, 51 web files, eight tools and individually listed web hashes retained their opening values.
+
+The handoff log retained SHA-256 `A0EC184E9C763FB9AD878DB7308DCB48293D0160E31B6F4FBA278401ED1F78F3` through both closing checks. Removing the 6485-character approval insertion at offset 149955 with SHA-256 `D490EA8892A10F39DC8BFAD96CCB399EB43A9C122178B86FAAB61918888725D2` in memory recovered the opening digest `6AE1B8878D47CE88B79527EC46D1A1021FF79D38F4D37997C6992E0C5A8CFF67`.
+
+The coordinator edited only `docs/build-progress.md` for the approval, attempt, Current handoff, Check results and Open work. Results recorded at `2026-12-24T13:48:54.6480873Z`. The incremental source, test, dependency and lockfile diff was empty. The reviewer made no edits and ran no browser. [U1.REVIEW r3](#u1review-r3) remains blocked pending a separate independent recheck of [U1.BUILD r11](#u1build-r11). Four profile-reconciliation regressions, broader browser gates, visual comparisons and deployed evidence remain separate.
+
+### U1.BUILD r11
+
+**Applied.** `restaurant_builder` made both [approved production edits](#approved-u1build-r11). Each inventory set error handling first and used the ordinary `$Closing` assignment. The [r10 PowerShell diagnostic](#u1build-r10) did not recur.
+
+| Check on 2026-12-24 | UTC interval or time | Result |
+|---|---|---|
+| Coordinator opening | 13:37:24.6070888 to 13:37:25.8355890 | Opening paths, HEAD and hashes matched. |
+| Coordinator approval and reversal | 13:37:54.6441878 to 13:37:54.9037954 | Approval recorded and verified. |
+| Coordinator handoff | 13:38:01.0659379 to 13:38:01.9717852 | Inventory, hashes and reversal matched. |
+| Builder opening | 13:38:39.8653289 to 13:38:40.8011081 | Inventory, hashes and reversal matched. |
+| Production edits | 13:38:50 | The patch applied to both approved files. |
+| Node version | 13:38:58.4433204 to 13:38:58.4930577 | `v24.16.0`, exit 0. |
+| Application TypeScript check with `--noEmit` | 13:38:58.4930577 to 13:38:59.6450544 | Exit 0 without diagnostics. |
+| Spec TypeScript check with `--noEmit` | 13:38:59.6450544 to 13:39:00.9369426 | Exit 0 without diagnostics. |
+| Builder close | 13:39:04.1506213 to 13:39:05.1468542 | Production diffs, unchanged files and approval matched. |
+| Coordinator close before result recording | 13:39:22.3151591 to 13:39:23.3464565 | Both production diffs and all closing hashes matched the builder's report. |
+
+| Builder path | Lines added / removed | Closing SHA-256 |
+|---|---:|---|
+| `web/src/app/core/account-session.ts` | 28 / 4 | `5EE5D5FC5F8FB1B7367245C50FB09CBCFA380113930C0BC728AD2CF6762DF6D6` |
+| `web/src/app/features/account/signup/signup.ts` | 7 / 3 | `6097AFFE29DFA7C7727C52F5267E21247F48CCF81DD1361626A0D2B8DC594FB9` |
+
+The account client now saves a marker keyed by the exact email in `sessionStorage` before sending registration. It retains the marker on HTTP 500, lost response or interruption. Success, HTTP 400 or 422, or completion of a valid matching profile clears the marker. It stores neither password field. The form shows the existing uncertainty guidance for a known pending email when idle and blocks dispatch if the marker cannot be checked or saved. The key exposes the email to same-origin code in this tab. A failed removal may keep the email blocked until the tab session ends.
+
+All seven Git commands exited 0 at each inventory. HEAD remained `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. The two production files joined the two existing unstaged paths, `docs/build-progress.md` and `web/src/app/features/account/signup/signup.spec.ts`. Staged and untracked counts were zero. Whitespace checks passed. Git issued LF-to-CRLF notices for the two opening and four closing paths.
+
+The 51-file closing web manifest was `43A329FEDF4E76956BA8AA7261DC7B0A9B4CA562B875BC99300A347ECCB4F209`. The 11 project inputs, four tool inputs and 49 other web files, including the signup spec and npm lock, retained their [opening hashes](#approved-u1build-r11). The handoff log retained SHA-256 `9C75BDE350CF749C357B70572C32ED67351F48D0217C5E7BCDA17973284B293A` through both closing checks. Removing the 6386-character insertion at offset 149197 with SHA-256 `0A6E55FBF3163F367F242343A4FFF06B311C288930133AC58BD538622B9FB226` in memory recovered the opening log digest.
+
+The coordinator edited only `docs/build-progress.md` for the approval, attempt, Current handoff, Check results and Open work. Results recorded at `2026-12-24T13:39:55.9299159Z`. All approved checks ran once per scheduled invocation. No discrepancies, retries, downloads, generated files, browser runs, staging, commits or remote actions occurred. [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804) awaits browser evidence and independent recheck. Seek a separate U1.VERIFY r3 proposal for the 20 focused cases. Keep all four profile-reconciliation tests separate.
+
+### U1.BUILD r10
+
+**Stopped before production edits.** During the [approved correction](#approved-u1build-r10), PowerShell treated the builder's opening `param([bool]$Closing = $false)` declaration as an unknown command. It emitted `CommandNotFoundException` before the script set its error handling. The shell continued through the read-only inventory and exited 0. The builder stopped on receipt of the unexpected diagnostic.
+
+| Check on 2026-12-24 | UTC interval | Observation |
+|---|---|---|
+| Coordinator opening | 13:29:51.5863340 to 13:29:52.6746393 | Baseline matched. |
+| Coordinator approval and reversal | 13:30:25.6834801 to 13:30:25.9318242 | Approval recorded and verified. |
+| Coordinator handoff | 13:30:31.2808734 to 13:30:32.6289784 | Inventory, hashes and reversal matched. |
+| Builder opening inventory | 13:31:10.0000317 to 13:31:10.9867742 | Inventory and reversal matched. Unexpected PowerShell diagnostic. |
+| Coordinator close before result recording | 13:31:23.3359172 to 13:31:24.3125341 | Inventory, hashes and reversal matched. No production diff. |
+
+All seven Git checks exited 0 at each inventory. HEAD and branch matched the opening baseline. The log and the existing [U1.TEST r5](#u1test-r5) signup spec remained the only two unstaged paths. Staged and untracked counts were zero. The whitespace check passed. Git printed LF-to-CRLF notices for both paths.
+
+The handoff log retained SHA-256 `B85654EC8188298C16967B0255C063B2F40098C7EA9B7B8812D8BE9B428AB721` through the closing checks. Removing the 5428-character approval insertion at offset 148526 with SHA-256 `688EEC08A6E902884948A3963876D403782212FB626A774307C9DB6B8E834E71` in memory recovered the opening log digest. All 11 project inputs, four local tool inputs and 51 web files retained their [opening hashes](#approved-u1build-r10), including both production targets, the signup spec and the lockfile.
+
+The coordinator edited only `docs/build-progress.md` for approval, attempt status, Current handoff, Check results and Open work. Results recorded at `2026-12-24T13:31:48.0793496Z`. The builder changed zero files. Node version and both TypeScript checks were unreached. No downloads, generated files, browser runs, remote actions or retries occurred. [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804) remains blocked after both HTTP 500 and a lost response. Keep the four profile-reconciliation cases separate.
+
+### U1.TEST-REVIEW r3
+
+**Passed.** Under [REVIEW-01](#review-01), `restaurant_reviewer` found no blocking defect in the two [U1.TEST r5 cases](../web/src/app/features/account/signup/signup.spec.ts#L151). The [production blocker](#u1review-r3) remains open for [ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804). [M3a](plans/M3a.md#L65) and [experience section 8](build-plan/experience.md#L362) require reconciliation before a retry.
+
+Each case sends one anonymous registration with five fields. After HTTP 500 or a lost response it checks form retention and uncertainty. The [fixture](../web/src/app/core/account-fixture.spec.ts#L375) verifies outstanding requests, resets the Angular test module and creates a fresh application at `/signup` with both storage areas preserved. Cleanup restores the original storage snapshots. Both cases check blank password and confirmation inputs, reenter the same valid details and attempt submission before reconciliation.
+
+The [state checks](../web/src/app/features/account/signup/signup.spec.ts#L41) count repeat registrations before checking other traffic, route, visitor header, false success and serialized storage. The [developer's run](#developer-browser-evidence-for-u1test-r5) executed 20 cases with 18 passes, two expected failures, zero skips and exit 1. Both failures show the same sequence.
+
+1. The run reported no automatic replay on reload. After the second click each case observed one additional `POST /register` at [43:78](../web/src/app/features/account/signup/signup.spec.ts#L43) from [171:7](../web/src/app/features/account/signup/signup.spec.ts#L171).
+2. The same email was still present. The uncertainty message was missing at [60:33](../web/src/app/features/account/signup/signup.spec.ts#L60) from [172:7](../web/src/app/features/account/signup/signup.spec.ts#L172).
+
+The evidence covers local HTTP fixtures. The fixture recreates the Angular application within the current browser document. Message assertions cover selected wording. Storage checks cover literal secret values at four checkpoints. The reviewer found no concrete acceptance failure requiring broader test assertions. Deployed behavior remains unverified.
+
+| [Approved checks](#approved-u1test-review-r3) on 2026-12-24 | UTC interval | Exit |
+|---|---|---:|
+| Coordinator opening inventory and hashes | 13:06:55.3753021 to 13:06:56.0866895 | 0 |
+| Coordinator approval insertion and verification | 13:07:27.6383183 to 13:07:27.8028608 | 0 |
+| Coordinator handoff inventory, hashes and approval reversal | 13:07:33.2053152 to 13:07:33.9531342 | 0 |
+| Reviewer handoff inventory, hashes and approval reversal | 13:08:03.9726651 to 13:08:04.8041962 | 0 |
+| Reviewer `Get-Content` for the signup spec and fixture | 13:08:12.7486615 to 13:08:12.9485417 | 0 |
+| Reviewer `Select-String` for the contract and plan inputs | 13:08:21.1726208 to 13:08:21.3206764 | 0 |
+| Reviewer `Select-String` for the progress evidence | 13:08:21.3206764 to 13:08:21.3895765 | 0 |
+| Reviewer closing inventory, hashes and approval reversal | 13:08:27.8514045 to 13:08:28.6788674 | 0 |
+| Reviewer in-memory spec reversal and web manifest reconstruction | 13:08:28.6788674 to 13:08:28.7655429 | 0 |
+| Coordinator closing inventory, hashes and approval reversal before results | 13:08:49.8108313 to 13:08:50.5399847 | 0 |
+
+All seven Git commands exited 0 at each inventory. HEAD and branch matched the opening baseline. Git reported the same unstaged log and signup spec with zero staged and untracked paths. The whitespace check passed. Git issued the expected LF-to-CRLF notices for both files. All 11 review inputs, 51 web files, the signup and interceptor specs, account fixture and web lock retained their [opening hashes](#approved-u1test-review-r3).
+
+The handoff log retained SHA-256 `E0561030C16121311A15D7FFC1B9865665856E8A76C8C28E8D6283B0AEB9BE3A` through close. Reversing the 4819-character approval entry at offset 147907 with SHA-256 `0D925042BACBDBEE48A85F953D42A1AE9C5B33C284DBA34DBBA8DB6C7ADA3D2B` recovered the opening log digest. Reversing all three test hunks in memory recovered the [r5 opening](#approved-u1test-r5) spec SHA-256 `64373DF3ECDD61BEC55143A064AD2C3383E02332512DEBDEEAD95883D9E57AB0` and web manifest SHA-256 `A3D11CE3FCA82DE80515614E333F4E3E33CD5343C52230BECA9F58029A733B42`.
+
+The coordinator edited only `docs/build-progress.md` for approval, attempt status, Current handoff, Check results and Open work. Results recorded at `2026-12-24T13:09:24.8357634Z`. The reviewer made zero edits and ran zero tests. The incremental source diff was empty. There were no downloads, generated files, remote actions or scope discrepancies. The production correction requires a separate proposal from `restaurant_builder` and developer approval. Keep the four profile-reconciliation cases separate.
+
+### U1.TEST r5
+
+**Expected failures verified in the developer's focused browser run.** Under the [approved scope](#approved-u1test-r5), `restaurant_tests` edited [signup.spec.ts](../web/src/app/features/account/signup/signup.spec.ts#L151) (+46/-1). The coordinator updated only `docs/build-progress.md` for approval, attempt status, Current handoff, Check results and Open work.
+
+The new cases cover HTTP 500 and a lost response. Each submits one valid anonymous registration, checks the original uncertain form and calls `reloadAccountApp('/signup')` to recreate the application with both storage areas intact. The cases check empty password and confirmation inputs at reload, reenter the same valid details and attempt another submission before reconciliation. They count repeat registration requests before checking the final uncertainty feedback for the same email. The [state assertions](../web/src/app/features/account/signup/signup.spec.ts#L41) check other HTTP activity, the visitor header, route, false success and the absence of the synthetic password and confirmation in serialized local and session storage without assuming storage keys.
+
+| Check on 2026-12-24 | UTC interval | Result |
+|---|---|---|
+| Coordinator opening | 12:59:16.7547397 to 12:59:17.6407433 | Opening inventory and hashes matched. |
+| Coordinator approval and handoff | 12:59:48.7382416 to 12:59:49.5966976 | Approval verified and reversed in memory. |
+| Test author handoff | 13:00:02.0639859 to 13:00:02.1550501 and 13:00:26.2217200 to 13:00:27.0587890 | Approval, inventory and hashes matched. |
+| Test author edit and close | 13:00:38 to 13:00:40 and 13:00:49.6660203 to 13:00:50.7588536 | Three approved hunks applied. Both reversals and inventory passed. |
+| Coordinator close before result recording | 13:01:14.3550646 to 13:01:15.3213565 | Inventory, scoped diff, hashes and both reversals matched. |
+
+All seven Git commands exited 0 at each inventory, including the whitespace check. Git printed LF-to-CRLF notices for the log and edited spec. HEAD and branch were unchanged. Only the two stated paths had unstaged changes. Staged and untracked counts were zero. The ten project inputs, eight tool inputs, fixture, interceptor spec and web lock retained their [opening hashes](#approved-u1test-r5).
+
+| Closing input | SHA-256 |
+|---|---|
+| `signup.spec.ts` | `A77F0883577D74FD9909A0B94D9F5C561EB029C67D9775DA1E018811ECFB7148` |
+| 51 web files | `C6C588F015C6D2C6479967B32922D024C457B2C6EA7EF27290738D4F6639C67A` |
+| Approval log through close | `25BBE5CC67FDEB70A75533E912B8D920D31845E42270E70AD33EA0335286D1BE` |
+
+Removing the three spec additions in memory at offsets 6546, 1624 and 202 with lengths 1049, 1097 and 25 restored the opening spec digest. The author also reproduced the original web manifest. The approval insertion at offset 147246 measured 4949 characters with SHA-256 `E12613DCB2BE7831069020ADD1EE77C331FA7C22EE812C093FAC40AC47E19485`. Reversing it in memory recovered the opening log digest. No scope discrepancies were found.
+
+The coordinator recorded the edits at `2026-12-24T13:02:04.8469258Z` and supplied the approved developer command in chat. The expected result before correction is 18 passes and two failures, zero skips and exit 1. Both new cases should report a second POST /register after reentry. The [18 passes from U1.VERIFY r2](#u1verify-r2) cover the original cases only. The [reload blocker](#u1review-r3) remains open.
+
+#### Developer browser evidence for U1.TEST r5
+
+The developer supplied the console output from one run on 2026-12-24. The run matched the approved pre-correction result. Karma executed all 20 cases in 0.668 seconds (0.63 seconds of test time). It reported `TOTAL: 2 FAILED, 18 SUCCESS` and `U1.TEST r5 browser exit code = 1`. No cases were skipped. The two failures were confined to the new cases. All 18 original cases passed.
+
+| Observation | Evidence |
+|---|---|
+| PowerShell | PID 22472 in `web/`, from `13:02:10.1156517Z` to `13:02:16.2649693Z`. HEAD matched `ebc6956ca435f0e94e8e327025583dc51c3247d6`. Node v24.16.0 exited 0. No TCP listener was present on port 9876 at `13:02:10.2007244Z`. |
+| Angular | 3.17 MB initial bundle completed in 3.133 seconds at `13:02:14.490Z`. The output included `spec-app-features-account-signup-signup.spec.js` (10.84 kB) and `spec-app-core-account-interceptor.spec.js` (8.33 kB). |
+| Browser | Karma 6.4.4 started on localhost port 9876. Chrome Headless 159.0.0.0 on Windows 10 connected. The transcript showed no browser warnings. |
+
+Both failures appeared under Create an Account.
+
+- `ACCT-U1-SIGNUP-UNCERTAIN blocks replay across full-page reload after 500`
+- `ACCT-U1-SIGNUP-UNCERTAIN blocks replay across full-page reload after lost response`
+
+Both cases reported the same two assertions after the visitor reentered the original details and attempted to submit again.
+
+1. `after attempted resubmission — unexpected POST /register: Expected 1 to be 0.` The [request count at 43:78](../web/src/app/features/account/signup/signup.spec.ts#L43) failed from [171:7](../web/src/app/features/account/signup/signup.spec.ts#L171). Each attempt sent one additional registration before reconciliation. No automatic replay was reported on reload.
+2. `Expected false to be true.` The [uncertainty message check at 60:33](../web/src/app/features/account/signup/signup.spec.ts#L60) failed from [172:7](../web/src/app/features/account/signup/signup.spec.ts#L172). The same email was present and the expected feedback was missing.
+
+The transcript showed no other failed assertions, including the empty password fields, visitor state, false success and credential storage checks. The two failures reproduce the outstanding behavior with local HTTP fixtures. The result satisfies the test step. Independent review and the production correction remain pending.
+
+The coordinator rechecked the spec reversal at `13:02:56.3884153Z` and the inventory from `13:02:56.3884153Z` to `13:02:57.1160214Z`. All seven Git commands exited 0. The closing spec, web, tool and project hashes matched. The log before recording the developer evidence had SHA-256 `876D655DA004E2441138E76F08ACACCCEC0842A322CCEF800189F473A80DD225`. Only the log and signup spec were changed. Evidence recorded at `2026-12-24T13:03:26.6550055Z`.
+
+No agent ran browser tests, installed packages, downloaded files, changed production code or dependencies, committed, pushed or deployed. Keep the four profile-reconciliation tests, independent test review and correction separate.
+
+### U1.REVIEW r3
+
+**Blocked by signup after a full-page reload.** `restaurant_reviewer` completed the [approved static recheck](#approved-u1review-r3). The two original [r2 reproductions](#u1review-r2) and the SVG sizing discrepancy are resolved. One path still permits a repeat submission before reconciliation.
+
+#### Remaining blocker
+
+[ACCT-U1-SIGNUP-UNCERTAIN](acceptance-ledger.md#L804), [M3a](plans/M3a.md#L65) and [experience section 8](build-plan/experience.md#L362) require reconciliation before a retry. The reviewer traced this sequence in source.
+
+1. Submit valid registration details and lose the response or receive HTTP 500.
+2. Reload `/signup` without signing in. The new [root client](../web/src/app/core/account-session.ts#L136) starts with an empty set. The [visitor guard](../web/src/app/core/account-guards.ts#L5) permits entry.
+3. Enter the same details and submit again. The [uncertainty check](../web/src/app/features/account/signup/signup.ts#L21) is false. The [form](../web/src/app/features/account/signup/signup.ts#L79) can send a second [POST /register](../web/src/app/core/account-session.ts#L147) before the first outcome is known.
+
+This is the known limitation of the memory-only correction. The [existing cases](../web/src/app/features/account/signup/signup.spec.ts#L129) keep the same application instance. The [18 focused passes](#u1verify-r2) remain valid for those cases. A separate proposal should define how to retain or recover the unresolved identity across reload without storing passwords. Cover both faults with a fresh application instance and require zero repeat requests before reconciliation. Keep the four missing profile-reconciliation cases separate.
+
+#### Resolved findings and limits
+
+- Navigating to sign-in and back now preserves the block for the exact email. The client records the email before dispatch. Success, HTTP 400, HTTP 422 or valid session completion with a matching `GET /me` profile removes the entry. Failed login, failed profile reads, a different email, a case variant and sign-out preserve the original block. The form retains validation, pending protection and anonymous submission of five fields.
+- [Session clear](../web/src/app/core/account-session.ts#L116) advances the account generation on sign-out and replacement sign-in. The [interceptor](../web/src/app/core/account-interceptor.ts#L55) suppresses delayed account 403 notices for visitors and replacement accounts. Active accounts still receive permission feedback. The reviewer found no direct regression in 401 handling, guest requests, error propagation, context or navigation. This resolves the r2 finding for `ACCT-U1-NAV-SIGNOUT` and `ACCT-U1-HTTP-FORBIDDEN`.
+- [Cart and Notifications](../web/src/app/shared/header/header.html#L31) keep accessible labels, disabled buttons, decorative artwork and a 24-unit viewBox. Both 24 by 24 px SVG checks matched at lines 32 and 38. The [2 px stroke](../web/src/app/shared/header/header.scss#L72) matched once. Static inspection found no direct regression in focus, keyboard navigation or narrow-layout rules. Runtime and visual comparisons remain pending.
+
+The working web and ledger diff was empty. The historical comparison against `7fda13d867be741f0f0852c158e7cff9039c0692` showed the [five production paths](#u1build-r9) and the two focused specs, with no package or lock changes. The [current session digest](#approved-u1review-r3) matches VERIFY r2. Neither LF nor CRLF normalization alone reproduced the BUILD r9 digest. The current implementation follows the approved session behavior. Formatting and intervening edits prevent this comparison from isolating the exact change since the r9 working copy.
+
+#### Checks and actual changes
+
+| Check on 2026-12-24 | UTC interval | Exit |
+|---|---|---|
+| Coordinator opening inventory and baseline | 12:40:03.3836256 to 12:40:04.0322254 and 12:40:32.5014539 to 12:40:33.2320879 | 0 |
+| Coordinator approval and reversal | 12:41:07.9758626 to 12:41:08.2365673 | 0 |
+| Coordinator handoff | 12:41:13.7343290 to 12:41:14.4289283 | 0 |
+| Reviewer handoff and reversal | 12:41:45.5332226 to 12:41:46.1983006 | 0 |
+| Working and historical diffs and source | 12:41:53.9253668 to 12:41:54.1568704 | 0 |
+| Written requirements and identity inputs | 12:42:01.1336988 to 12:42:01.2695878 | 0 |
+| Session, signup and interceptor traces | 12:42:06.7197942 to 12:42:06.9574294 | 0 |
+| Header, dialog and SVG checks | 12:42:12.0943587 to 12:42:12.2934023 | 0 |
+| Session hash, fixture and reload evidence | 12:42:18.8335919 to 12:42:19.1518117 | 0 |
+| Reviewer close and reversal | 12:42:21.3336813 to 12:42:21.9835806 | 0 |
+| Coordinator close before result recording | 12:42:42.4678928 to 12:42:43.3213360 | 0 |
+
+All seven [inventory commands](#approved-u1review-r3) exited 0 at each inventory. HEAD, branch, all three manifests, session and lock hashes matched. Both parties verified the approval and reversed the 5,968-character insertion at offset 146,473 in memory to recover the opening digest. The insertion had SHA-256 `92805F0CABA7729DB46B28A5D9638460A991CC08744CD20AB5EB5A52133B28A0`. The handoff log retained SHA-256 `96E4CC31318C189F2AC4091F0FD85FDF0865330DD61982D93AD1D2002CDE3F37` through close.
+
+Only the coordinator edited `docs/build-progress.md` for approval, attempt status, Current handoff, Check results and Open work. Results recorded at `2026-12-24T12:43:26.1276285Z`. Git reported this sole unstaged path, zero staged or untracked paths and an LF-to-CRLF notice for the log. The reviewer edited no files. The incremental source and dependency diffs were empty.
+
+Under [REVIEW-01](#review-01) the blocker precluded comparison of the 42 U1 and two U0 IDs. No tests, builds, browser launches, installs, downloads, generation, remote actions, fixes or retries occurred. Wider browser gates, live lockout recognition, unavailable visual references and deployed observations remain separate. The outcomes of U1.TEST r2, U1.BUILD r7 and U1.VERIFY r1 remain unknown.
+
+### U1.VERIFY r2
+
+**Passed for the 18 focused local browser cases.** The developer supplied the console output from one run of the [approved PowerShell block](#approved-u1verify-r2). `restaurant_reviewer` independently checked the evidence against the current specs, M3a plan, acceptance ledger and [four pre-correction failures](#u1test-manual-browser-evidence). The earlier run recorded 14 passes and four failures. This run reported `TOTAL: 18 SUCCESS` and `U1.VERIFY r2 browser exit code = 0`.
+
+| Developer observation on 2026-12-24 | Evidence |
+|---|---|
+| Environment | PowerShell PID 22472 in `web/`, from `12:33:18.5980679Z` to `12:33:26.2128618Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6`. Node v24.16.0 exited 0. No TCP listener was present on 9876 at `12:33:18.7358121Z`. |
+| Angular | The 3.17 MB initial bundle completed in 3.236 seconds at `12:33:24.143Z`. It included `spec-app-features-account-signup-signup.spec.js` (8.51 kB) and `spec-app-core-account-interceptor.spec.js` (8.33 kB). |
+| Browser | Karma 6.4.4 started on localhost port 9876 and connected Chrome Headless 159.0.0.0 on Windows 10. All 18 cases executed successfully in 0.69 seconds (0.664 seconds of test time). Zero failed or skipped. The supplied output showed no browser warnings. |
+
+The approved CLI command matches the previous manual command. The transcript shows both spec bundles and an aggregate result. It does not echo the CLI line or individual case names. The reviewer counted eight signup and ten interceptor cases and matched the four previous failures to the passing suite.
+
+- [Signup cases](../web/src/app/features/account/signup/signup.spec.ts#L129-L163) cover a lost response and HTTP 500. Returning to signup and resubmitting must issue no duplicate request, show no false success and create no session. Both earlier failures occurred at line 147.
+- [Interceptor cases](../web/src/app/core/account-interceptor.spec.ts#L110-L152) cover a late 403 after sign-out for a visitor and W. The checks at line 140 previously failed. The cases require the route, session, header and context to remain intact without a stale permission notice. An active account still receives its 403 notice.
+
+| Repository check on 2026-12-24 | UTC | Result |
+|---|---|---|
+| Coordinator opening | 12:30:39.1654511 to 12:30:40.0572750 | Approved inventory and all hashes matched. |
+| Coordinator approval and reversal | 12:31:19.9079428 to 12:31:19.9745896 | Only the r2 approval entry changed. |
+| Coordinator handoff | 12:31:25.6628418 to 12:31:26.5772689 | Inventory, hashes and reversal matched. |
+| Reviewer handoff | 12:31:40 and 12:32:01 to 12:32:02 | Independent reversal, inventory and hashes matched. |
+| Reviewer close | 12:34:20.4755204 to 12:34:20.7775664 and 12:34:54.7467990 to 12:34:55.6108137 | Reversal and all handoff checks matched. |
+| Coordinator close before result recording | 12:35:10.1172821 to 12:35:11.0612021 | Inventory, hashes and reversal matched. |
+
+Removing the 6,832-character insertion at offset 145,774 in memory recovered the opening log. The insertion had SHA-256 `BE720770BCE30DA0F5EC1676228EFEA050F14F13B9FD4AB2A6E0ACBB1944E364`. The handoff log retained SHA-256 `ED49B16586A595674EFA6B28BD3A3B787450EEC77D329860E6D379589EC53B52` through close.
+
+All seven Git commands exited 0 at each inventory. HEAD, the three input manifests, both specs, account session and npm lock matched. The source and dependency diffs were empty. Git reported only the unstaged edit to `docs/build-progress.md`, zero staged or untracked paths and an LF-to-CRLF notice for the log. At `2026-12-24T12:35:38.4530111Z` the coordinator recorded the result, attempt status, Current handoff and Open work. The reviewer edited no files. The transcript did not inventory ignored output paths. No agent launched a browser or retried the npm bootstrap.
+
+**Remaining work.** Full-page reload can still lose the unresolved signup email. The four profile-reconciliation cases, independent correction review, remaining browser gates, visual comparisons and deployed evidence remain separate. The outcomes of U1.TEST r2, U1.BUILD r7 and U1.VERIFY r1 remain unknown.
+
+### U1.VERIFY r1
+
+**Stopped at the process and listener check.** The reviewer reported intent to request the read-only check at `2026-12-24T12:14:54Z`. No result reached the coordinator within 180 seconds, by `12:17:54Z`. The coordinator interrupted the reviewer by `12:17:58Z`. The execution outcome remains unknown. There is no confirmation of permission, shell entry, process launch, exit, or the state of port 9876.
+
+**All 18 focused browser tests remain pending.** The reviewer reported no Node or Chrome launch, browser output, versions, exit code or Jasmine totals. The [manual run](#u1test-manual-browser-evidence) recorded 14 passes and four failures before the corrections. The [U1.TEST r2 invocation](#u1test-r2) and [U1.BUILD r7 bootstrap](#u1build-r7) still have unknown outcomes. No retry or process termination command was issued.
+
+| U1.VERIFY r1 check on 2026-12-24 | UTC | Observed result |
+|---|---|---|
+| Coordinator opening | 12:13:19.7876414 to 12:13:20.4606748 | Exit 0. The clean inventory and six opening digests matched. |
+| Coordinator approval and reversal | 12:13:55.4120402 to 12:13:55.4680891 | Exit 0. Only the approval insertion changed the log. |
+| Coordinator handoff | 12:14:08.8562546 to 12:14:09.7085710 | Exit 0. Inventory, hashes and reversal matched. |
+| Reviewer reversal and handoff | 12:14:24.2997725 to 12:14:24.4824207 and 12:14:44.0452657 to 12:14:44.8640658 | The reviewer confirmed the approval reversal, all handoff hashes and seven Git commands. |
+| Coordinator close before result recording | 12:17:58.5563376 to 12:17:59.3910202 | Exit 0. The handoff inventory, hashes and reversal matched. No reviewer closing report was available. |
+
+The coordinator inserted 6,049 characters at offset 145,237 with SHA-256 `3DA00976494851D108D2AEE0F9084A623B34D82DBFD5732DB8354FBB70BC4402`. Removing the insertion in memory reproduced the [opening log hash](#approved-u1verify-r1). The log retained SHA-256 `D9173330B5D8C833D8F75136420F20CC8A027C5F23289D52F9845D0CF544E0B6` from handoff through close.
+
+HEAD remained `ebc6956ca435f0e94e8e327025583dc51c3247d6`. All seven coordinator Git commands exited 0 at opening, handoff and close. Git reported only the coordinator's unstaged edit to `docs/build-progress.md` after approval, zero staged or untracked paths and an LF-to-CRLF notice for the log. The 13 project inputs, 51 web files, eight tool inputs, account session and npm lock matched their opening hashes. The source and lockfile diffs were empty. No generated outputs were reported.
+
+#### Progress recording recovery
+
+The original results command exited 1 before writing. Its heading selector also matched indented copies of `## Check results` in historical Markdown examples. The approval remained intact and the attempt still showed `active`.
+
+#### U1.VERIFY.RECORD r1
+
+The coordinator recorded `APPROVE U1.VERIFY.RECORD r1` at `2026-12-24T12:22:38.2597274Z` for `docs/build-progress.md` only. Complete the existing [U1.VERIFY r1](#approved-u1verify-r1) attempt, Current handoff, Check results and Open work using the evidence already returned. Preserve the original approval and all earlier attempts. Match only unindented, full-line headings and verify the unchanged byte ranges, Git inventory, diff and whitespace. No browser tests, process queries or installations are authorized by this recovery.
+
+The opening checks ran from `2026-12-24T12:22:24.3640522Z` to `2026-12-24T12:22:25.0282989Z`. HEAD was `ebc6956ca435f0e94e8e327025583dc51c3247d6` on `main...origin/main`. The only unstaged file was this log. There were zero staged and zero untracked paths. The 2,199,011-byte log matched SHA-256 `D9173330B5D8C833D8F75136420F20CC8A027C5F23289D52F9845D0CF544E0B6`. The original approval section retained SHA-256 `ADAD8D6D3A30D7FAE461E5DE6E99E7CFE6F42E8C085C73D5E952971AC15055AE`.
+
+The coordinator recorded the stopped result without repeating verification. All six recovery Git commands exited 0 at opening. The approval insertion check exited 0 at `2026-12-24T12:22:38.3904845Z`. Removing its 1,057 characters at offset 1,414,673 in memory recovered the opening log. Each target heading matched once at the start of a line. The coordinator compared the intended edits and unchanged ranges with the opening snapshot and preserved the original approval, prior attempts, UTF-8 encoding without BOM and LF endings. Only this log changed. A browser retry requires a separate proposal and approval.
+
 ### U1.BUILD r9
 
 **Applied.** `restaurant_builder` completed the [approved production corrections](#approved-u1build-r9). Both TypeScript checks and the SVG checks passed. Browser behavior, independent review and visual comparison remain pending.
@@ -19183,11 +20019,18 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
+| M3a / U1.REVIEW r4 | [The independent static recheck passed](#u1review-r4) and closes the r3 same-tab signup blocker. The four profile-reconciliation cases still lack dedicated regression tests. | The fixture recreated Angular in the same document. Wider browser and deployed checks remain separate. | On developer request, obtain a separate `restaurant_tests` proposal for the [four cases](#u1build-r9). |
+| M3a / U1.VERIFY r3 | [All 20 focused browser cases passed](#u1verify-r3), completing the browser verification requested for U1.BUILD r11 below. Independent implementation review remains open. | [U1.REVIEW r3](#u1review-r3) remains blocked for `ACCT-U1-SIGNUP-UNCERTAIN`. | On developer request, seek a separate proposal from `restaurant_reviewer` to recheck [U1.BUILD r11](#u1build-r11). Keep the four profile-reconciliation regressions separate. |
+| M3a / U1.BUILD r11 | [The production changes and compilation checks are complete](#u1build-r11). The two reload cases have only [pre-fix browser results](#developer-browser-evidence-for-u1test-r5). | [U1.REVIEW r3](#u1review-r3) remains blocked pending verification and independent recheck. | Request a separate U1.VERIFY r3 proposal from `restaurant_reviewer` for all 20 focused cases, including HTTP 500 and lost response across reload. Scope the independent recheck and four profile-reconciliation cases separately. |
+| M3a / U1.BUILD r10 | [The builder stopped](#u1build-r10) on a PowerShell `param` diagnostic during opening inventory. | No production correction or TypeScript results. [U1.REVIEW r3](#u1review-r3) remains blocked. | Seek a separate U1.BUILD r11 proposal from `restaurant_builder`. Set error handling first and use an ordinary `$Closing = $false` assignment. Require fresh developer approval before retrying. |
+| M3a / U1.TEST-REVIEW r3 | [Independent review passed](#u1test-review-r3) for both U1.TEST r5 cases. The review requested below is complete. | [U1.REVIEW r3](#u1review-r3) remains blocked by repeat registration after reload. | Seek a separate proposal from `restaurant_builder` to prevent another registration before reconciliation across reload without storing passwords. Keep all four profile-reconciliation cases separate. |
+| M3a / U1.TEST r5 | [The developer run](#u1test-r5) reproduced an extra registration and missing uncertainty feedback after both faults. | The expected failures are verified. [U1.REVIEW r3](#u1review-r3) remains blocked. | Seek a separate U1.TEST-REVIEW r3 proposal from `restaurant_reviewer` before production correction. Keep all four profile-reconciliation scenarios separate. |
+| M3a / U1.VERIFY | [r2](#u1verify-r2) passed all 18 focused local cases. [r1](#u1verify-r1) still has no known execution outcome. | The focused result covers the two selected specs. Other browser gates remain pending. | Preserve both attempts. Scope remaining browser gates separately. |
 | M3a / U1.TEST | [U1.TEST-REVIEW r2](#u1test-review-r2) passed and resolved the signup assertion finding. The [interrupted r2 invocation](#u1test-r2) still has no known outcome. | The [manual run](#u1test-manual-browser-evidence) satisfies expected-failure verification. | Retain the accepted tests. Request a separate `restaurant_tests` proposal for the [four missing reconciliation cases](#u1build-r9). |
 | M3a / U1.BUILD r9 | `ACCT-U1-SIGNUP-UNCERTAIN` retains the exact unresolved email in application memory across route changes. A full-page reload discards that memory and can permit another registration before reconciliation. | This limitation remains open. No additional browser storage is introduced. Matching and nonmatching profile reconciliation lack dedicated regression coverage. | Keep the case pending. |
-| M3a / U1.REVIEW | [r2](#u1review-r2) resolved the r1 approval check. [U1.BUILD r9](#u1build-r9) addressed the two behavioral findings and both SVG dimensions. | The [manual run](#u1test-manual-browser-evidence) predates the corrections. All 18 focused cases and visual comparisons remain pending. | Obtain separate approval for browser verification and for the independent recheck by `restaurant_reviewer`. |
+| M3a / U1.REVIEW | [r3](#u1review-r3) confirmed that full-page reload loses the unresolved signup identity. The r2 navigation and 403 reproductions and both SVG dimensions are resolved. | `ACCT-U1-SIGNUP-UNCERTAIN` remains blocked. The 42 U1 and two U0 ID comparison was skipped. [U1.VERIFY r2](#u1verify-r2) covers the original application instance. | On developer request, obtain a separate proposal for recovery across reload without storing passwords. Cover both faults in fresh application instances. Corrections and independent recheck need separate approvals. |
 | M3a / service | [REVIEW r1](#m3areview-r1) passed all 21 local API cases. Live identity and gateway behavior remain unverified. | The 42 local browser and 55 deployed observations remain pending. | Keep deployed checks with their assigned owners. |
-| M3a / U1.BUILD | [r7](#u1build-r7) resolved the inventory issue but timed out awaiting the npm bootstrap. Permission, launch and exit remain unknown. | Preserve the 22 r1 browser changes and ignored r3, r4, r5 and r7 workspaces. All 42 U1 cases and both U0 observations still need runtime evidence. | [r9](#u1build-r9) did not retry the bootstrap. Address the interrupted browser invocation and unresolved bootstrap in a separate verification proposal before running Chrome. |
+| M3a / U1.BUILD | [r7](#u1build-r7) timed out awaiting the npm bootstrap. Permission, launch and exit remain unknown. | [U1.VERIFY r2](#u1verify-r2) used the installed dependencies for two specs. The full set of U1 and U0 observations remains pending. | Preserve the 22 r1 browser changes and ignored r3, r4, r5 and r7 workspaces. Keep the interrupted outcomes separate from the developer run. |
 | M3a / U1 | Which response identifies a live lockout separately from incorrect credentials? Account visual references remain unavailable. | A fixture can show the five-minute retry time. Live recognition and visual comparisons remain pending. | The developer owns the lockout signal. Retain the written [U1 behavior](plans/M3a.md#u1-browser-behavior) and track visual evidence with U0 and M9e. |
 | U0 / REVIEW | [U0.REVIEW r1](#u0review-r1) passed. The standard M10 fixture alone cannot distinguish a saved reward from an identical preview. | All 23 local and deployed observations remain pending, including M7e reconciliation and M9e comparisons. | At M5e, `restaurant_tests` should check the stored award with a different preview. |
 | U0 / design evidence | [U0.PLAN r1](#u0plan-r1) records 15 supplied crops. Figma child nodes, original capture settings and scale, and additional full-screen and mobile references remain unverified. | Visual comparison remains pending for uncovered screens and viewports. | The planner records new evidence under separate approval. M3g owns asset and font installation. M7e and M9e own local reconciliation and deployed comparisons. |
