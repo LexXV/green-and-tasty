@@ -249,7 +249,14 @@
 - [U1.VERIFY r8](#u1verify-r8) remains **developer-reported PASS with incomplete independent evidence**. The reviewer stopped before the closing inventory. The developer declined U1.VERIFY r9 without execution.
 - [M3a.HANDOFF r1](#m3ahandoff-r1) records decision **M3A-01**. The developer found the UI flows satisfactory and explicitly authorizes proceeding to M3b planning. No further M3a manual testing or individual observations are required before planning. This decision supersedes earlier requests for additional M3a manual evidence.
 - Preserve the accepted service and browser implementation reviews, automated verification and build evidence. Keep unsupported observations pending for local reconciliation at M7e and deployed presentation checks at M9e, as applicable.
-- **Next requested proposal** is `M3b.PLAN r1` from `restaurant_planner`. Follow `AGENTS.md`, `propose-diff` and `restaurant-contract`. Return the proposal for separate developer approval before executing the plan.
+- [M3b.PLAN r1](#m3bplan-r1) stopped after adding `docs/plans/M3b.md`. The ledger patch could not match its context. Preserve the plan. On developer request, ask `restaurant_planner` for a separate `M3b.PLAN r2` proposal to add the missing definitions and complete the documentation checks.
+
+- [M3b.PLAN r2](#m3bplan-r2) passed its documentation checks. The retained [profile plan](plans/M3b.md) and 115 [case definitions](acceptance-ledger.md#m3b--profile) are ready for independent review. The developer will request `M3b.PLAN-REVIEW r1` separately.
+
+- [M3b.PLAN-REVIEW r1](#m3bplan-review-r1) found one blocker in `API-M3B-IMAGE-IDENTICAL`. The contract permits writing identical bytes to the same private key. Test authoring awaits a correction and independent recheck. On developer request, ask `restaurant_planner` for a separate `M3b.PLAN r3` proposal limited to that assertion.
+
+- [M3b.PLAN r3](#m3bplan-r3) passed its documentation checks. The corrected assertion permits writing identical bytes at the existing key. Before test authoring, request a separate `M3b.PLAN-REVIEW r2` proposal from `restaurant_reviewer` for the finding and any regressions introduced by the correction.
+- [M3b.PLAN-REVIEW r2](#m3bplan-review-r2) passed. The sole r1 blocker is resolved. On developer request, ask `restaurant_tests` to propose `M3b.TEST r1` for separate approval.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -495,6 +502,317 @@
 | M3a / U1.VERIFY / r8 | restaurant_reviewer / 2026-12-25T08:46:01.7663870Z / APPROVE U1.VERIFY r8 | stopped | r5 79/79 and accepted r6/r7 evidence | [Manual browser checklist](#approved-u1verify-r8) | [Developer reported all checks passed](#u1verify-r8). Per-case evidence incomplete. Only the coordinator edited this log. |
 | M3a / U1.VERIFY / r9 | restaurant_reviewer / developer declined in chat | declined before execution | [U1.VERIFY r8](#u1verify-r8) and accepted evidence | Proposed targeted manual observations and ledger reconciliation. | No execution, edits, verification or ledger updates. |
 | M3a / M3a.HANDOFF / r1 | Main-session coordinator / 2026-12-25T09:58:56.8839745Z / APPROVE M3a.HANDOFF r1 | passed | Developer decision M3A-01 | [Documentation handoff](#approved-m3ahandoff-r1) | [Documentation checks passed](#m3ahandoff-r1). Only the coordinator edited this log. |
+| M3b / PLAN / r1 | restaurant_planner / 2026-12-25T10:23:48.8476044Z / APPROVE M3b.PLAN r1 | stopped | M3A-01 and opening manifest | [Profile plan and definitions](#approved-m3bplan-r1) | [Plan added, ledger patch failed](#m3bplan-r1). The coordinator edited this log. |
+| M3b / PLAN / r2 | restaurant_planner / 2026-12-25T10:31:32.5668002Z / APPROVE M3b.PLAN r2 | passed | M3A-01 and retained r1 plan | [Proposal](#approved-m3bplan-r2) | [115 definitions and documentation checks](#m3bplan-r2). The coordinator updated this log. |
+| M3b / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-25T10:44:08.7517629Z / APPROVE M3b.PLAN-REVIEW r1 | blocked | [M3b.PLAN r2](#m3bplan-r2) and verified baseline | [Independent profile plan review](#approved-m3bplan-review-r1) | [One blocking assertion](#m3bplan-review-r1) in `API-M3B-IMAGE-IDENTICAL`. Reviewer diff empty. Only the coordinator edited this log. |
+| M3b / PLAN / r3 | restaurant_planner / 2026-12-25T10:50:54.8331133Z / APPROVE M3b.PLAN r3 | passed | [Review finding](#m3bplan-review-r1) and verified baseline | [One ledger correction](#approved-m3bplan-r3) | [One clause removed, all observations preserved](#m3bplan-r3). The coordinator updated this log. |
+| M3b / M3b.PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-25T10:55:28.8272496Z / APPROVE M3b.PLAN-REVIEW r2 | passed | [M3b.PLAN r3](#m3bplan-r3) and [REVIEW-01](#review-01) | [Independent recheck](#approved-m3bplan-review-r2) | [The r1 blocker is resolved](#m3bplan-review-r2). Reviewer diff empty. Only the coordinator edited this log. |
+
+### Approved M3b.PLAN-REVIEW r2
+
+The developer sent **`APPROVE M3b.PLAN-REVIEW r2`** for this independent recheck only. [M3b.PLAN r3](#m3bplan-r3) corrected the [sole r1 finding](#m3bplan-review-r1). Apply [REVIEW-01](#review-01) to that correction and regressions it directly introduced. Retain all earlier attempts, evidence limits and deferrals.
+
+#### Opening inputs
+
+At `2026-12-25T10:55:19.9748106Z` the coordinator matched the proposed baseline. HEAD was `69334d9b4c98cbbc5017ef2ca581490dd817882b` on `main...origin/main`. The ledger and progress log had unstaged edits. The plan was untracked. Nothing was staged.
+
+| Input | SHA-256 |
+|---|---|
+| 13-file manifest in command order | `4BD3D06451D0D884D618307F5FF9E4512DEFDD26D51F26F29113AECBBDC99C84` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `6BF4783E095F827E1C250DBB29B61C1AA3B1E64A6C7E38FA5155BE68F84EE3C7` |
+
+#### Checks and paths
+
+- `restaurant_reviewer` compares `API-M3B-IMAGE-IDENTICAL` at ledger line 918 with the r1 finding, approved correction, contract, storage rules, plan and related browser and deployed cases. Retaining the object and writing identical bytes at the same private key must both be allowed. Require HTTP 200, `{presignedUrl}`, a one-hour signed GET for the existing key, unchanged bytes and mapping, and the unrelated-effect checks.
+- Reconstruct the prior ledger in memory. Confirm the plan is unchanged and the ledger retains eight columns, 115 unique IDs (39 API, 61 U1, 15 live), 100 local pending observations and 75 deployed pending observations.
+- Return a verdict, commands, exits, paths and evidence in chat. For any demonstrated blocker, give the case, path, line, requirement, counterexample, impact and correction. There are no authored M3b tests to replay.
+- Expect an empty reviewer source diff. Only the coordinator edits `docs/build-progress.md` with `apply_patch` for approval before handoff and then for results, actual paths, discrepancies, attempt status, current handoff and open work. No other edits, additions, deletions, generated files, caches, downloads, installs, tests, builds, exports, remote actions, commits, pushes or deployments. Stop on changed inputs, extra paths, an unexpected result, interruption or changed scope. Seek separate approval for any fix, retry or next step.
+
+#### Approved commands
+
+Run from the root at opening, handoff, review close and after recording the outcome. Compare hash rows, allowing only the declared progress edits at the two recording boundaries. Expect clean whitespace with possible LF-to-CRLF notices.
+
+```powershell
+$ErrorActionPreference='Stop'
+[DateTime]::UtcNow.ToString('o')
+$g='--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty'
+git @g rev-parse HEAD
+if ($LASTEXITCODE) {throw 'HEAD'}
+git @g status --short --branch --untracked-files=all
+if ($LASTEXITCODE) {throw 'status'}
+git @g diff --name-status
+if ($LASTEXITCODE) {throw 'diff'}
+git @g diff --cached --name-status
+if ($LASTEXITCODE) {throw 'cached'}
+git @g diff --check
+if ($LASTEXITCODE) {throw 'whitespace'}
+$inputs='AGENTS.md',
+  '.codex/agents/restaurant-reviewer.toml',
+  '.agents/skills/propose-diff/SKILL.md',
+  '.agents/skills/restaurant-contract/SKILL.md',
+  '.agents/skills/restaurant-ui-proof/SKILL.md',
+  'docs/build-plan/README.md',
+  'docs/build-plan/api-contract.md',
+  'docs/build-plan/platform.md',
+  'docs/build-plan/acceptance.md',
+  'docs/build-plan/experience.md',
+  'docs/plans/M3b.md',
+  'docs/acceptance-ledger.md',
+  'docs/build-progress.md'
+$rows=foreach ($f in $inputs) {
+  "$((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash)  $f"
+}
+$rows
+$sha=[Security.Cryptography.SHA256]::Create()
+[BitConverter]::ToString(
+  $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($rows -join "`n")+"`n"))
+).Replace('-','')
+```
+
+Use scoped UTF-8 reads with `Get-Content`, `Select-String` and `Select-Object` on the listed inputs. Repeat the [r1 ledger ID, column and status checks](#approved-m3bplan-review-r1) with `Group-Object` and `Where-Object`. Use `[IO.File]::ReadAllBytes()` and strict UTF-8 decoding preserving any BOM. Insert ` without replacing the object` before the final period of the unique corrected sentence in the target row in memory. Require `$sha.ComputeHash()` to match the pre-r3 ledger SHA-256 `F4AEBE580E22C2DF212F88FB4A74C34F1C1DE06C69A24E8F35C8A17B38F4A729`.
+
+### Approved M3b.PLAN r3
+
+The developer sent **`APPROVE M3b.PLAN r3`**. The coordinator verified the opening baseline at `2026-12-25T10:50:54.8331133Z` and recorded approval for this correction only. [M3b.PLAN r2](#m3bplan-r2) completed the definitions. [M3b.PLAN-REVIEW r1](#m3bplan-review-r1) identified a single blocker under [REVIEW-01](#review-01). Rewriting identical bytes at the same private key satisfies the [profile contract](build-plan/api-contract.md).
+
+`restaurant_planner` may edit only the expected result for `API-M3B-IMAGE-IDENTICAL` in [the ledger](acceptance-ledger.md#m3b--profile), line 918. Preserve all other bytes, including the r2 reference, results, unrelated-effect checks and live cases. Leave [the plan](plans/M3b.md) unchanged.
+
+```diff
+-200 `{presignedUrl}`. Sign a one-hour GET for the existing key. Preserve bytes and mapping without replacing the object.
++200 `{presignedUrl}`. Sign a one-hour GET for the existing key. Preserve bytes and mapping.
+```
+
+The coordinator edits only `docs/build-progress.md` twice. Record the attempt and approval before relaying the exact approval and handoff hash. Then record actual paths, checks, hashes, warnings or stop reason and update the attempt, current handoff and open work. Preserve all prior attempts. Independent recheck remains a separate step before test authoring.
+
+The branch was `main...origin/main` at `69334d9b4c98cbbc5017ef2ca581490dd817882b`. The ledger and progress log had unstaged edits. The plan was untracked. Nothing was staged.
+
+| Opening input | SHA-256 |
+|---|---|
+| `AGENTS.md` | `64965F76F320F4A408EC6FECCA8F9B9A603DC59CB41E45D328E03A1B7788626C` |
+| `.codex/agents/restaurant-planner.toml` | `FC8887EE65BD2C5A9851951DD37A121DF40DF7E3A40AD0EF0987E8F31A7E993D` |
+| `.agents/skills/propose-diff/SKILL.md` | `EF2626705F495EE9350671E4BB485E01015B173DA67F9B807D550D3A50A65EE1` |
+| `.agents/skills/restaurant-contract/SKILL.md` | `6F6FF399A1090FA3823A2C2D4EC46CB032C45F351A58A0845F8941630445CD0A` |
+| `docs/build-plan/README.md` | `5CA66B64DCA590D9E68A446402F91560BD4D83BDA219CD32F0AFAF903850AE43` |
+| `docs/build-plan/api-contract.md` | `6A1027F9C8CDE12791845E70E1CDABCEADDDAE5541B5B7F6F4D3CEE800B810B1` |
+| `docs/build-plan/platform.md` | `C9816605CE918C96E3D38030EFCDE2EB20C0CEB3206E986F6F7341E2555D7A5A` |
+| `docs/build-plan/acceptance.md` | `14490A7EF9F818EC906C5098871CE6170C9EC96F157860D04E3DB9D61ADD05E9` |
+| `docs/build-plan/experience.md` | `AF0E1C9E7A0C583D1379EAA24CA1A9E748D378363668E473E7E7ADB582FFCBF7` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `F4AEBE580E22C2DF212F88FB4A74C34F1C1DE06C69A24E8F35C8A17B38F4A729` |
+| `docs/build-progress.md` | `3233A866759D6B1894BD68268EA0101244D7BFAE6F2CFCDA1798C4D56B47C0A2` |
+
+Use these paths as `$inputs` at opening, handoff and close. Expect the same Git inventory and clean whitespace. LF-to-CRLF notices may recur. Only the approval entry may change at handoff. At close allow only the approved edits.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch
+git diff --name-status
+git diff --cached --name-status
+Get-FileHash -Algorithm SHA256 -LiteralPath $inputs
+git diff --check
+```
+
+Use `apply_patch` for each edit. Retain the original ledger in memory with `[IO.File]::ReadAllBytes()`. Require exactly one target row containing the old cell. Compare the edited bytes with the original minus only the specified phrase in that row using `[Collections.StructuralComparisons]::StructuralEqualityComparer.Equals()`. Preserve 115 case IDs, 100 local pending observations and 75 deployed pending observations. Stop on any mismatch, unexpected change or interruption.
+
+No additions or deletions of files, code, tests, builds, downloads, generation, external actions, commits, pushes or deployments are authorized.
+
+### Approved M3b.PLAN-REVIEW r1
+
+The developer sent **`APPROVE M3b.PLAN-REVIEW r1`**. The coordinator recorded approval at `2026-12-25T10:44:08.7517629Z` for this independent local review only. [M3b.PLAN r2](#m3bplan-r2) completed the definitions for the plan retained from [r1](#m3bplan-r1). Preserve M3A-01, the limits on r8 evidence, the declined r9 and all pending observations.
+
+#### Opening inputs
+
+At `2026-12-25T10:43:35.6963413Z` HEAD was `69334d9b4c98cbbc5017ef2ca581490dd817882b` on `main...origin/main`. Git showed only unstaged edits to the ledger and this log and the untracked profile plan. Nothing was staged. The inventory and manifest matched the proposal. During proposal preparation, initial Git reads in the sandbox failed the ownership check. Repository-scoped reads succeeded without changing Git configuration.
+
+| Input | SHA-256 |
+|---|---|
+| 53 tracked inputs followed by the retained plan | `64EEEA0AD635EF28F7A5BEEA17A9E0B07C4DE1A4D3F6D30D6B4FAB61A3244C9D` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `F4AEBE580E22C2DF212F88FB4A74C34F1C1DE06C69A24E8F35C8A17B38F4A729` |
+| `docs/build-progress.md` | `AA510D62E1E2134808BA9B3D1967F43A92FF9C486C30814D761EB4F1E38AC17D` |
+
+#### Approved review and paths
+
+`restaurant_reviewer` compares the [plan](plans/M3b.md) and [definitions](acceptance-ledger.md#m3b--profile) with both approved attempts, the build packet, decisions, M3a and design evidence. Check dependencies, intended paths, lockfile impact, fixture isolation, clock, initial failures and verification commands.
+
+- Trace `PUT /me`, `PUT /me/change-password`, `GET /users/{id}/profile-image`, `PUT /me/profile-image` and `GET /users/{id}/name`. Check actors, claims, ID bearer and body access token, wire casing, statuses, fallback, anonymous and cross-user reads, validation, dispatch, provider faults and absent effects. Check the private PNG key, `ProfileImages` mapping, both upload forms, replacement, identical bytes, signing and one-hour expiry against ownership and access rules.
+- Trace General information and Change Password at `/profile` through entry, loading, preview, fallback, validation, pending actions, partial or uncertain saves, retry, reconciliation, expiry, authorization, header and session refresh, reopening, real reload, password privacy and sign-in. Check keyboard, focus and narrow layouts. Keep missing visual evidence pending.
+- Check atomic assertions, IDs, sources, owners, fixtures, procedures, effects and environment status. Expect 39 API, 61 U1 and 15 live cases with 100 local and 75 deployed observations pending. Separate local, M7e, M9a, M9e and final reconciliation evidence.
+- Apply REVIEW-01. Report the verdict and evidence in chat. Group demonstrated blockers by path, line, case ID, requirement, gap, acceptance impact and correction. Explain deferred speculative additions.
+
+Expect an empty reviewer diff. Only the coordinator edits `docs/build-progress.md` with `apply_patch` for approval and then for the result, paths, evidence, discrepancies, handoff and open work. Preserve prior attempts. No plan, ledger, source or lockfile changes. No generated files, caches, downloads, installs, tests, builds, exports, credentials, AWS or other remote access, commits, pushes or deployments. Stop on changed inputs, extra paths, changed commands, unexpected execution results or interruption. Scope corrections, retries, rechecks and test authoring separately.
+
+#### Approved commands
+
+Run from the root before the approval entry, at handoff, at review close and after the result entry. Compare hash rows, allowing only the declared progress edits at their respective boundaries. Check Git exits immediately.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+[DateTime]::UtcNow.ToString('o')
+$g = '--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty'
+git @g rev-parse HEAD
+if ($LASTEXITCODE) {throw 'rev-parse'}
+git @g status --short --branch --untracked-files=all
+if ($LASTEXITCODE) {throw 'status'}
+git @g diff --name-status
+if ($LASTEXITCODE) {throw 'diff'}
+git @g diff --cached --name-status
+if ($LASTEXITCODE) {throw 'cached'}
+$p = git @g ls-files -- AGENTS.md .codex/agents/restaurant-reviewer.toml .agents/skills/propose-diff .agents/skills/restaurant-contract .agents/skills/restaurant-ui-proof .agents/skills/restaurant-platform-proof 'docs/build-plan/*.md' docs/build-progress.md docs/acceptance-ledger.md docs/plans/M3a.md docs/design/manifest.md service/dnapp/lambdas/api-handler service/tests/Restaurant.Tests/AccountSessionTests.cs service/tests/Restaurant.Tests/Restaurant.Tests.csproj 'service/**/packages.lock.json' web/package.json web/package-lock.json web/src/app/app.routes.ts web/src/app/core web/src/app/shared/header foundation/.terraform.lock.hcl
+if ($LASTEXITCODE) {throw 'ls-files'}
+$p += 'docs/plans/M3b.md'
+$rows = foreach ($f in $p) {
+  "$((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash)  $f"
+}
+$sha = [Security.Cryptography.SHA256]::Create()
+[BitConverter]::ToString($sha.ComputeHash(
+  [Text.Encoding]::UTF8.GetBytes(($rows -join "`n"))
+)).Replace('-','')
+$p.Count
+$rows
+```
+
+Use scoped UTF-8 reads with `Get-Content`, `Select-String` and `Select-Object` on the listed inputs. Read the untracked plan directly. Repeat whitespace and progress checks after recording the outcome.
+
+```powershell
+git @g diff --check
+if ($LASTEXITCODE) {throw 'diff --check'}
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+if ($LASTEXITCODE) {throw 'documentation diff'}
+Get-Content -Encoding UTF8 -LiteralPath docs/plans/M3b.md
+Select-String -LiteralPath docs/plans/M3b.md -Pattern '[ \t]+$'
+$cases = Select-String -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md -Pattern '^\| `((?:API|ACCT)-M3B-[A-Z0-9-]+)`'
+$ids = $cases | ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+$ids | Group-Object {
+  $_ -replace '^(API-M3B|ACCT-M3B-U1|ACCT-M3B-LIVE)-.*$', '$1'
+} | Select-Object Name,Count
+$cases | Where-Object { ($_.Line -split '\|').Count -ne 10 }
+foreach ($column in 6,7) {
+  $cases | ForEach-Object {
+    ($_.Line -split '\|')[$column].Trim()
+  } | Group-Object | Select-Object Name,Count
+}
+```
+
+### Approved M3b.PLAN r2
+
+The developer sent **`APPROVE M3b.PLAN r2`**. The coordinator recorded approval at `2026-12-25T10:31:32.5668002Z` for this continuation only. [M3a.HANDOFF r1](#m3ahandoff-r1) satisfies M3A-01. Preserve the r8 evidence limits, declined r9, M7e reconciliation and M9e visual checks. The developer will request independent review separately.
+
+#### Opening inputs
+
+At `2026-12-25T10:31:01.8622740Z`, HEAD was `69334d9b4c98cbbc5017ef2ca581490dd817882b` on `main...origin/main`. Git showed only an unstaged edit to `docs/build-progress.md` and the untracked [profile plan](plans/M3b.md) retained from [r1](#m3bplan-r1). The opening inventory matched the proposal.
+
+| Input | SHA-256 |
+|---|---|
+| 45 tracked inputs followed by the retained plan | `9FC14094F6782D9EC2421D10BB1A4DC06114C3D49DA13F7F37DA366FC37435D6` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `FEEB4F6B37F8C43B6EDDCAB582AC2E6497360A6DE62ABD09C6CF80B6A96A8347` |
+| `docs/build-progress.md` | `7A2347D260C3884D52630C0D0B57F9EC8A0308AF0640D7A7CAF962FB6ED7D6A9` |
+
+#### Approved changes
+
+Use `apply_patch` for two edits. The coordinator records this approval in `docs/build-progress.md` and later records the result, actual paths, counts, checks, hashes, discrepancies, handoff and open work. Preserve previous attempts. Only this approval entry may change before planner handoff.
+
+`restaurant_planner` appends eight-column definitions under `## M3b — Profile` in `docs/acceptance-ledger.md`. Use the complete final `ACCT-STAGE-IDENTITY` row from `Get-Content -Encoding UTF8 -LiteralPath docs/acceptance-ledger.md -Tail 1` verbatim as patch context. Keep the plan byte for byte, preserve previous definitions and results, link the plan and approval, and leave all applicable observations pending. Explain inapplicable environments.
+
+| Family | Scope |
+|---|---|
+| `API-M3B-*` | All five operations, claims and tokens, name boundaries and fallback, provider failures, anonymous reads, both uploads, replacement and identical content, private PNG storage, mapping, signed reads, validation, dispatch and absent effects. |
+| `ACCT-M3B-U1-*` | Both profile tabs, entry, identity, email, loading, preview and fallback, validation, pending and duplicate actions, partial saves, retry, uncertain writes, reconciliation, session and header refresh, reopening, document reload, password privacy, new credentials, accessibility and both viewports. |
+| `ACCT-M3B-LIVE-*` | M9a authorization, anonymous reads, Cognito, private object and mapping, unsigned denial, signed bytes and expiry, identical upload and new-password sign-in. |
+
+Use the retained fixtures for P and Q, fixed local UTC, isolated resets, recording dependencies and browser HTTP fixtures. Keep deployed observations separate.
+
+#### Approved commands and expected results
+
+Use the [r1 PowerShell blocks](#approved-m3bplan-r1) from the repository root. Insert `$p += 'docs/plans/M3b.md'` immediately before `$rows = foreach` in the opening block. Expect the plan to exist and 46 inputs. Recheck at handoff and compare unchanged hash rows at close. Use scoped UTF-8 reads and `Select-String`. Run the r1 closing block and these additional checks.
+
+```powershell
+$ids | Group-Object {
+  $_ -replace '^(API-M3B|ACCT-M3B-U1|ACCT-M3B-LIVE)-.*$', '$1'
+} | Select-Object Name,Count
+
+Select-String -LiteralPath docs/acceptance-ledger.md -Encoding UTF8 -Pattern '^\| `(?:API|ACCT)-M3B-' |
+  Where-Object { ($_.Line -split '\|').Count -ne 10 }
+```
+
+Check coverage against the five operations, both tabs, fixtures and deployed procedure. Expect three nonempty families, unique IDs, eight columns, clean whitespace and an unchanged plan hash. Repeat inventory and file hashes after the closing progress entry. Expect only two unstaged edits and the untracked plan. Stop on changed inputs, extra paths, discrepancies, unexpected results or interruption. Exclude tests, builds, downloads, generation, product edits, external actions, commits, pushes and deployments.
+
+
+### Approved M3b.PLAN r1
+
+The developer sent **`APPROVE M3b.PLAN r1`**. The coordinator recorded approval at `2026-12-25T10:23:48.8476044Z` for this combined API and U1 planning step only. [M3a.HANDOFF r1](#m3ahandoff-r1) satisfies the prerequisite under M3A-01. Preserve the limits of the r8 evidence and the outstanding M7e and M9e observations.
+
+#### Opening inputs
+
+At `2026-12-25T10:23:15.3191099Z`, HEAD was `69334d9b4c98cbbc5017ef2ca581490dd817882b` on `main...origin/main`. The tree was clean and `docs/plans/M3b.md` was absent. The 45 tracked inputs below produced SHA-256 `EB848011A7F91120A37F135DF08B5AC5C488E3E26A408860AFCDB43C12F8DCC4`. Opening hashes for the ledger and progress file were `FEEB4F6B37F8C43B6EDDCAB582AC2E6497360A6DE62ABD09C6CF80B6A96A8347` and `E571F52FDEFC57DFB3989223DBBC736264DEF90F49BD58C418D26AFC3864ABA1` respectively.
+
+#### Approved changes
+
+Use `apply_patch` for the three paths below. Only this approval entry may change before planner dispatch.
+
+| Path | Owner and approved change |
+|---|---|
+| Add `docs/plans/M3b.md` | `restaurant_planner` maps five operations and both profile tabs to dependencies, isolated fixtures, proposed test and product paths, initial failures and exact later verification commands. |
+| Edit `docs/acceptance-ledger.md` | `restaurant_planner` appends atomic eight-column definitions under `API-M3B-*`, `ACCT-M3B-U1-*` and `ACCT-M3B-LIVE-*`. Preserve all existing definitions and results. |
+| Edit `docs/build-progress.md` | The coordinator records this approval and later records actual paths, counts, checks, discrepancies, handoff and open work. Preserve earlier attempts. |
+
+Cover `PUT /me`, `PUT /me/change-password`, `GET /users/{id}/profile-image`, `PUT /me/profile-image` and `GET /users/{id}/name`. Specify actors, exact request and response casing, claims, ID-token authorization and the password body's access token. Include anonymous image reads, cross-user name reads, the fallback name, private PNG bytes at `profile-img/user_{sub}`, the `ProfileImages` mapping, both upload forms, identical bytes and one-hour signed reads. Distinguish provider faults, handler validation, absent effects and gateway rejection. Exercise missing IDs directly in the handler.
+
+Plan General information and Change Password at `/profile`, including identity, email, editable names, preview and fallback, saves, header and stored profile, reopening and actual reload. Cover validation, pending and duplicate submission, expiry, permission errors, retry, uncertain mutations and sign-in with the new password. Never persist passwords. Use a fresh confirmed Customer outside C/W/A, a second subject, isolated resets, fixed UTC, recording Cognito, S3, DynamoDB and signing dependencies and browser HTTP fixtures. Separate local handler, storage and browser evidence from live checks at M9a. Retain M7e reconciliation and M9e comparison under the written fallback and design manifest.
+
+Identify later API Accounts, Storage, Function, dispatcher and wire mappings, `AWSSDK.S3` 4.0.1.7 and affected locks, `service/tests/Restaurant.Tests/ProfileTests.cs`, browser routes, session, API client, header, `features/account/profile/` and adjacent specs. Document locked .NET restore, build and test commands, browser installation, TypeScript, production build and ChromeHeadless checks. Expected initial failures are unbound handlers returning 500 and a guarded placeholder without either tab. Setup failures leave evidence pending.
+
+Representative ledger and coordinator hunks follow.
+
+```diff
++## M3b — Profile
++| `API-M3B-IMAGE-EMPTY` · Profile image | M3b.TEST | API Lambda, anonymous GET /users/{id}/profile-image, no mapping | 200 JSON string `"Profile image is not uploaded so far."` No writes or signed URL. | ProfileTests.cs | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3bplan-r1) |
++| `ACCT-M3B-U1-NAME-RELOAD` · Profile and session | M3b.TEST / U1 | Fresh Customer, save both names and reload /profile | Updated identity and email agree with GET /me and the account menu. | Profile browser procedure | Pending | Pending · M9a | [PLAN r1](build-progress.md#approved-m3bplan-r1) |
++| M3b / PLAN / r1 | restaurant_planner / <UTC> / APPROVE M3b.PLAN r1 | In progress | M3A-01 and opening manifest | [Proposal](#approved-m3bplan-r1) | Pending |
++### Approved M3b.PLAN r1
++### M3b.PLAN r1
++<Actual paths, checks, case counts, remaining evidence and next step>
+```
+
+#### Approved commands and expected results
+
+Run the opening checks from the repository root before recording approval. Recheck the inventory and compare unchanged inputs against the original rows. Use `Get-Content -LiteralPath <input> -Encoding UTF8` and `Select-String` for scoped reads.
+
+```powershell
+$g = '--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty'
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+Test-Path -LiteralPath docs/plans/M3b.md
+$p = git @g ls-files -- AGENTS.md .codex/agents/restaurant-planner.toml .agents/skills/propose-diff .agents/skills/restaurant-contract .agents/skills/restaurant-ui-contract 'docs/build-plan/*.md' docs/build-progress.md docs/acceptance-ledger.md docs/plans/M3a.md docs/design/manifest.md service/dnapp/lambdas/api-handler service/tests/Restaurant.Tests/AccountSessionTests.cs web/src/app/app.routes.ts web/src/app/core web/src/app/shared/header
+$rows = foreach ($f in $p) { "$((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash)  $f" }
+$sha = [Security.Cryptography.SHA256]::Create()
+[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($rows -join "`n")))).Replace('-','')
+$p.Count
+```
+
+Run the documentation checks after drafting. Repeat the Git inventory after the closing progress entry.
+
+```powershell
+[DateTime]::UtcNow.ToString('o')
+git @g status --short --branch --untracked-files=all
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g diff --check
+git @g diff -- docs/acceptance-ledger.md docs/build-progress.md
+Get-Content -LiteralPath docs/plans/M3b.md -Encoding UTF8
+Select-String -LiteralPath docs/plans/M3b.md -Pattern '[ \t]+$'
+$ids = Select-String -LiteralPath docs/acceptance-ledger.md -Pattern '^\| `((?:API|ACCT)-M3B-[A-Z0-9-]+)`' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+$ids.Count
+$ids | Group-Object | Where-Object Count -ne 1
+Get-FileHash -Algorithm SHA256 -LiteralPath docs/plans/M3b.md,docs/acceptance-ledger.md,docs/build-progress.md
+```
+
+Expect only the three declared paths, no staged changes, clean whitespace, unique definitions and coverage of five operations and two tabs. Stop on changed inputs, unexpected scope, discrepancies or interruption. No deletions, tests, production edits, installations, downloads, generation, infrastructure changes, external calls, commits, pushes or deployments. The next separate proposal after success is `M3b.PLAN-REVIEW r1` from `restaurant_reviewer`.
 
 ### Approved M3a.HANDOFF r1
 
@@ -14677,6 +14995,93 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3b.PLAN-REVIEW r2
+
+**Passed.** `restaurant_reviewer` confirmed that [M3b.PLAN r3](#m3bplan-r3) resolved the [r1 blocker](#m3bplan-review-r1) and found no regression introduced by the correction.
+
+- At [ledger line 918](acceptance-ledger.md#m3b--profile), `API-M3B-IMAGE-IDENTICAL` allows retaining the object or rewriting identical decoded bytes at `profile-img/user_{sub}`. Both paths still require HTTP 200, `{presignedUrl}`, a one-hour signed GET for the existing key, identical bytes and the same mapping. Lines 873–875 retain the private bucket, fixed expiration, Q’s state and unrelated write, queue and mail checks. These match the [contract](build-plan/api-contract.md) lines 64 and 71, [storage rules](build-plan/platform.md) lines 175 and 193, [acceptance case](build-plan/acceptance.md) line 94 and [plan](plans/M3b.md) lines 28 and 31.
+- `ACCT-M3B-U1-IMAGE-SAME` at line 961 still requires direct display without credentials or a second upload. `ACCT-M3B-LIVE-IMAGE-IDENTICAL` and `ACCT-M3B-LIVE-IMAGE-IDENTICAL-GET` at lines 1038–1039 retain signed URL, mapping, private bytes and anonymous retrieval checks.
+- At `2026-12-25T10:56:33.9860419Z`, restoring only the 29 removed bytes in the unique target row in memory reproduced the 286,280-byte pre-r3 ledger and its [expected SHA-256](#approved-m3bplan-review-r2). The current ledger is 286,251 bytes. All 115 IDs are unique and all rows have eight columns. The 39 API, 61 U1 and 15 live cases retain 100 local and 75 deployed pending observations.
+
+The coordinator verified handoff at `2026-12-25T10:55:53.5237914Z`. The reviewer matched it at `10:56:07.9129118Z` and closed at `10:56:36.3340104Z`. The coordinator matched the closing inventory at `10:56:52.9614721Z`. The 13-file manifest was `1B88E063A48E5DC83761974920D123DCB1F0F9D121EE26D8ADEFA62D01EF028C`. Only the approval entry changed the opening hashes. The progress SHA-256 through review was `3C9C2342C7F899991C8F7ED3D355AD0AAE9A9064695716C60A84255F522DB032`.
+
+All approved inventory commands, hash calculations, scoped reads, definition checks and strict UTF-8 reconstruction exited 0. HEAD, the three existing worktree paths and the empty index matched the opening inventory. `git diff --check` passed with expected LF-to-CRLF notices for the ledger and progress log. The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and this outcome. There were no discrepancies, generated artifacts or remote actions. No M3b tests existed to replay. Earlier evidence limits and deferrals remain.
+
+### M3b.PLAN r3
+
+The [opening baseline](#approved-m3bplan-r3) matched all 12 hashes. At `2026-12-25T10:51:14.9507735Z` the coordinator confirmed only the approval entry changed the progress hash. The planner matched the handoff at `2026-12-25T10:51:44.5601295Z` and located exactly one matching row at `10:51:59.1073951Z`.
+
+`restaurant_planner` edited only [the ledger](acceptance-ledger.md#m3b--profile) at line 918. The expected result for `API-M3B-IMAGE-IDENTICAL` now ends with “Preserve bytes and mapping.” At `10:52:09.6874687Z` the byte comparison confirmed removal of only the approved 29 bytes. The ledger went from 286,280 to 286,251 bytes. All 115 unique IDs, 100 local pending observations and 75 deployed pending observations remain. The profile plan stayed unchanged.
+
+The planner closed at `10:52:14.9684157Z`. The coordinator matched that inventory at `2026-12-25T10:52:25.5509063Z`. The ledger was the only change since handoff. The other 11 hashes matched. The coordinator edited only `docs/build-progress.md` for approval and this outcome.
+
+| File at close before this outcome | SHA-256 |
+|---|---|
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `86F2EC474AB6D5CAE34186BF885545D5140CA3B54D17139B20AF2BC22C0B16F8` |
+
+All commands exited 0. HEAD, both unstaged paths and the untracked plan matched the baseline. Nothing was staged. The whitespace check passed. Git reported the expected LF-to-CRLF notices for the ledger and progress log. No tests, builds, generated files or remote actions occurred. Independent recheck remains pending.
+
+### M3b.PLAN-REVIEW r1
+
+**Blocked under [REVIEW-01](#review-01).** At [ledger line 918](acceptance-ledger.md#m3b--profile), `API-M3B-IMAGE-IDENTICAL` requires preserving the bytes and mapping “without replacing the object.” The recording clients at lines 873–875 can detect a write. A handler can detect identical PNG content, write those bytes again at the same private key, preserve the mapping and return the required one-hour signed GET. The proposed assertion would reject that compliant handler.
+
+The [API contract](build-plan/api-contract.md) at lines 64 and 71, [platform rules](build-plan/platform.md) at line 175 and [profile plan](plans/M3b.md) at line 28 require the resulting key, content, mapping and signed URL. They allow a same-key write of identical bytes. The live cases at ledger lines 1038–1039 already check the required outcome. The reviewer recommends removing only the no-replacement clause and retaining the checks for status 200, `{presignedUrl}`, one-hour GET, key, bytes, mapping and unrelated effects.
+
+`restaurant_reviewer` found no other blockers across the five operations, claim and token placement, direct missing-ID validation versus dispatch, storage and signing, both profile tabs, reconciliation, reload, password flow, accessibility and evidence boundaries. The expected initial failures match the unbound Lambda operation and guarded profile placeholder. The reviewer deferred additional faults between object and mapping writes because the packet leaves rollback behavior unspecified.
+
+| Definition family | Unique IDs | Local pending | Deployed pending |
+|---|---:|---:|---:|
+| API | 39 | 39 | 27 |
+| U1 | 61 | 61 | 33 |
+| Live | 15 | 0 | 15 |
+| Total | 115 | 100 | 75 |
+
+The [opening inventory](#approved-m3bplan-review-r1) matched, exit 0. At `2026-12-25T10:44:13.1611672Z` only the approval entry changed the progress hash. The other 53 inputs matched. The reviewer matched that handoff at `2026-12-25T10:44:27.9721012Z` and closed at `2026-12-25T10:45:55.1730764Z`. The coordinator matched the closing inventory at `2026-12-25T10:46:12.5179746Z`.
+
+| Input from handoff through review close | SHA-256 |
+|---|---|
+| 54-file manifest | `6B0750ADF88B0667D38D0EE779E094154093DB59539DD2D6C9590E7157951B23` |
+| `docs/build-progress.md` before this outcome | `6A2786CF6FA8814487374FA5D758FD3C5DF9AB4AA8D24A267C9FE2E9C0DF8E9E` |
+
+Git inventory, whitespace, document diff, scoped reads and ledger checks exited 0. The ledger diff from PLAN r2 added 179 lines. All 115 definitions had eight columns and unique IDs. Git issued LF-to-CRLF notices for the ledger and progress log. HEAD, the two unstaged edits and the untracked plan matched the opening inventory. Nothing was staged. The plan, ledger, source and all lockfiles retained their opening hashes.
+
+The reviewer made no edits. The coordinator edited only `docs/build-progress.md` for approval and results. No tests, builds, generated files or remote actions occurred. All acceptance observations retain their prior status. A planner correction and independent recheck each need separate approval before test authoring.
+
+### M3b.PLAN r2
+
+The coordinator verified the [opening baseline](#approved-m3bplan-r2), exit 0. At `2026-12-25T10:31:40.3191268Z` the handoff contained only the declared approval entry beyond that baseline. The other 45 input hashes matched. The 46-file manifest was `C70BF6FAEE6299B2A1F6C03F627F273EE49818952F791CF5789511FF4D658223`. The planner matched that handoff at `2026-12-25T10:31:54.9818932Z`.
+
+`restaurant_planner` appended 179 lines to `docs/acceptance-ledger.md` in one patch using the complete final `ACCT-STAGE-IDENTITY` row. This resolved the [r1 patch failure](#m3bplan-r1). The coordinator edited only `docs/build-progress.md` for approval and results. The [retained plan](plans/M3b.md) stayed byte for byte unchanged. All earlier ledger definitions and results remain intact.
+
+| [Profile definitions](acceptance-ledger.md#m3b--profile) | Unique cases | Local pending | Deployed pending |
+|---|---:|---:|---:|
+| `API-M3B-*` | 39 | 39 | 27 |
+| `ACCT-M3B-U1-*` | 61 | 61 | 33 |
+| `ACCT-M3B-LIVE-*` | 15 | 0 | 15 |
+| Total | 115 | 100 | 75 |
+
+The remaining environment cells explain why the observation is inapplicable. The planner started documentation checks at `2026-12-25T10:33:58.4851995Z`. All 115 IDs were unique and each row had eight columns. The definitions cover the five assigned operations and both profile tabs. They distinguish direct missing-ID validation from dispatch 404, record provider faults, storage and signing effects, and separate browser reconciliation and actual reload from deployed observations. The opening, scoped read, documentation checks and closing inventory exited 0. Whitespace checks passed. Git issued LF-to-CRLF notices for both tracked edits.
+
+At `2026-12-25T10:34:06.9799950Z` the planner reported the two expected unstaged edits and untracked plan, with nothing staged. The coordinator matched that inventory and manifest at `2026-12-25T10:34:20.3344871Z`, exit 0. HEAD remained `69334d9b4c98cbbc5017ef2ca581490dd817882b`. Only the ledger changed after planner handoff.
+
+| Input before the closing progress entry | SHA-256 |
+|---|---|
+| 46-file manifest | `54FD0C276D5ECBE2D7800B056C2FCC5EACDC8B42D1A29781C3A61C70439B5865` |
+| `docs/acceptance-ledger.md` | `F4AEBE580E22C2DF212F88FB4A74C34F1C1DE06C69A24E8F35C8A17B38F4A729` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/build-progress.md` | `7D65F0DC3D7E524426DE284E3B936A8443556EA29B238EAC184DE88172A6BEF8` |
+
+No discrepancies or retries occurred. No product tests ran and no acceptance evidence was recorded. The developer will initiate the separate independent plan review. No reviewer was contacted.
+
+### M3b.PLAN r1
+
+The local opening inventory matched the [approved baseline](#approved-m3bplan-r1), exit 0. At `2026-12-25T10:23:56.2655732Z` the coordinator confirmed the approval entry was the only change. The other 44 input hashes matched. The 45-file manifest including that entry was `37F0175E4CF1F0891DEE57C0D2878C8EFA7B8D2F3E67C5A12BD15ED0BF6858B2`. The planner independently matched the handoff inventory, HEAD and hashes at `2026-12-25T10:24:08.9157547Z`, exit 0.
+
+At `2026-12-25T10:27:12.2314065Z` the coordinator recorded a stop. The planner added `docs/plans/M3b.md`. The next `apply_patch` returned `apply_patch verification failed: Failed to find expected lines` for the expected `ACCT-STAGE-IDENTITY` row in `docs/acceptance-ledger.md`. The ledger received zero new definitions. The coordinator edited only `docs/build-progress.md` for approval and the outcome.
+
+The planner stopped without a retry. The plan remains unverified. Coverage, ID counts and uniqueness, whitespace checks and closing file hashes remain pending. No acceptance results changed. Preserve the plan and all earlier evidence for a separately approved continuation.
+
 ### M3a.HANDOFF r1
 
 #### Developer decision M3A-01
@@ -21368,7 +21773,11 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
-| M3b / M3b.PLAN r1 | The developer explicitly authorized progression under [M3A-01](#m3ahandoff-r1). | Planning may proceed with the recorded M3a evidence limitations. | On the next developer request, the coordinator asks `restaurant_planner` for `M3b.PLAN r1`. Separate approval is required before execution. |
+| M3b / M3b.PLAN-REVIEW r2 | [Independent recheck passed](#m3bplan-review-r2). The r1 finding is closed. | The plan and definitions are ready for test authoring. All observations remain pending. | On developer request, ask `restaurant_tests` to propose `M3b.TEST r1`. Obtain separate approval before authoring tests. |
+| M3b / M3b.PLAN r3 | [The assertion was corrected](#m3bplan-r3). Independent recheck is pending. | Test authoring remains blocked. | On developer request, ask `restaurant_reviewer` to propose `M3b.PLAN-REVIEW r2` for the r1 finding and any regressions introduced by the correction. Obtain separate approval. |
+| M3b / M3b.PLAN-REVIEW r1 | [One blocker](#m3bplan-review-r1) in `API-M3B-IMAGE-IDENTICAL` rejects an identical same-key write. | Review complete. Test authoring is blocked. | On developer request, ask `restaurant_planner` to propose `M3b.PLAN r3` to remove only the no-replacement clause. Seek independent recheck under separate approval. |
+| M3b / M3b.PLAN r2 | [The documentation checks passed](#m3bplan-r2) and the missing definitions from r1 are complete. Independent plan review is pending. | The plan and ledger await review before test authoring. All applicable cases remain pending. | The developer will request `M3b.PLAN-REVIEW r1` separately. |
+| M3b / M3b.PLAN r1 | [The ledger patch failed](#m3bplan-r1) at the expected `ACCT-STAGE-IDENTITY` row. | The plan is present. Definitions and documentation checks remain pending before independent review. | On developer request, ask `restaurant_planner` to propose `M3b.PLAN r2` using the current ledger context and retained plan. Obtain separate approval before retrying. |
 | M3a / U1.VERIFY r8 and r9 | [r8](#u1verify-r8) remains developer-reported PASS with incomplete independent evidence. The developer declined r9 without execution. | No further M3a manual observations are required before M3b planning. Unsupported acceptance results stay pending. | Preserve existing evidence. Reconcile applicable local observations at M7e and deployed presentation evidence at M9e. |
 | M3a / U1.VERIFY r7 | [Independent review passed](#u1verify-r7). This resolves the pending r6 evidence checks and the local build checks listed under r5. | Actual document reload, manual accessibility, keyboard and viewport checks, visual comparisons, Lambda, live lockout recognition and deployed verification remain separate. | Preserve r5 and the r6 artifacts. On developer request, the coordinator can ask `restaurant_reviewer` for a scoped proposal for the next browser check. |
 | M3a / U1.VERIFY r6 | [Developer build evidence recorded](#u1verify-r6). Reviewer stream comparison stopped on an empty file. | Direct log, copy and output checks and reviewer closing inventory remain pending. | On developer request, ask `restaurant_reviewer` to propose a read-only continuation with explicit zero-byte handling. Reuse the retained r6 evidence without repeating installs, builds or browser tests. |
