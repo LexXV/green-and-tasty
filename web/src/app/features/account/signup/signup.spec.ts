@@ -1,4 +1,5 @@
 import {
+  expectTokens, profiles, tokens,
   AccountPage, action, disabled, enter, expectHomeUnderlay, expectInlineError, expectPending, expectSignedOut,
   field, fieldFeedback, homeContent, openAccountApp, pendingSnapshot, registration, reloadAccountApp, stage, visible,
 } from '../../../core/account-fixture.spec';
@@ -65,6 +66,106 @@ async function submit() {
   await fill(page);
   await page.click(submitName);
   return page;
+}
+
+function expectNoStoredPassword() {
+  for (const storage of [localStorage, sessionStorage]) {
+    const snapshot = JSON.stringify(storage);
+    for (const secret of [registration.password, registration.confirmPassword]) {
+      expect(snapshot.includes(secret)).withContext('Stored password during reconciliation').toBeFalse();
+    }
+  }
+}
+
+async function failRegistration(page: AccountPage) {
+  const request = page.request('POST', '/register', registration);
+  page.expectNoRequests();
+  request.flush({ error: 'Internal server error' }, { status: 500, statusText: 'Fault' });
+  await page.render();
+  expectUncertain(page);
+  expectReloadState(page, 'after registration failure');
+  expect(disabled(action(page.root, submitName))).toBeTrue();
+}
+
+async function uncertainSignup() {
+  const page = await submit();
+  await failRegistration(page);
+  return page;
+}
+
+async function beginProfileRead(page: AccountPage, actor: 'R1A' | 'C') {
+  await page.click(/^Sign In$/i, page.root.querySelector('main')!);
+  expect(page.router.url).toBe('/login');
+  const credentials = { email: profiles[actor].email, password: registration.password };
+  await page.submitLogin(credentials.email, credentials.password);
+  const signIn = page.request('POST', '/signin', credentials);
+  expectSignedOut();
+  page.expectNoRequests();
+  signIn.flush({ message: 'Signed in', ...tokens(actor) });
+  await page.render();
+  expectTokens(actor);
+  expect(localStorage.getItem('user') === null).toBeTrue();
+  expectNoStoredPassword();
+  expect(page.router.url).toBe('/login');
+  const me = page.request('GET', '/me', null, 'Bearer ' + tokens(actor).idToken);
+  page.expectNoRequests();
+  return me;
+}
+
+async function completeProfileAndSignOut(page: AccountPage, actor: 'R1A' | 'C', profile: typeof profiles.R1A) {
+  const me = await beginProfileRead(page, actor);
+  me.flush(profile);
+  await page.render();
+  expectTokens(actor);
+  const stored = JSON.parse(localStorage.getItem('user') ?? 'null');
+  expect(Object.entries(profile).every(([key, value]) => stored?.[key] === value)).toBeTrue();
+  expectNoStoredPassword();
+  expect(page.router.url).toBe('/main');
+  page.expectRoleHeader('C');
+  await page.click(/^Account menu$/i, page.header);
+  expect(page.header.innerText.includes(profile.email)).toBeTrue();
+  await page.click(/^Sign Out$/i, page.header);
+  expectSignedOut();
+  expect(page.router.url).toBe('/main');
+  page.expectVisitorHeader();
+  page.expectNoRequests();
+  await page.navigate('/signup');
+}
+
+async function checkOriginalEmail(page: AccountPage, blocked: boolean) {
+  expectReloadState(page, 'before original email reentry');
+  expectSignedOut();
+  for (const label of [labels.password, labels.confirmPassword]) {
+    expect(field(page.root, label).value === '').toBeTrue();
+  }
+  await fill(page);
+  expectPreservedForm(page);
+  expectReloadState(page, 'after original email reentry');
+  expect(disabled(action(page.root, submitName))).toBe(blocked);
+  if (blocked) {
+    expectUncertaintyMessage(page);
+    await page.click(submitName);
+    expectReloadState(page, 'blocked original email');
+    expectUncertain(page);
+  } else {
+    expect(/uncertain|may have|could not confirm|unable to confirm|check (your|whether)|unknown/i
+      .test(page.root.innerText)).toBeFalse();
+  }
+}
+
+async function expectOriginalBlocked(page: AccountPage) {
+  await checkOriginalEmail(page, true);
+  const fresh = await reloadAccountApp('/signup');
+  await checkOriginalEmail(fresh, true);
+  return fresh;
+}
+
+async function expectOriginalReleased(page: AccountPage) {
+  await checkOriginalEmail(page, false);
+  const fresh = await reloadAccountApp('/signup');
+  await checkOriginalEmail(fresh, false);
+  await fresh.click(submitName);
+  await failRegistration(fresh);
 }
 
 describe('Create an Account', () => {
@@ -146,6 +247,42 @@ describe('Create an Account', () => {
     page.request('POST', '/register', corrected).flush({ message: 'Created' });
     await page.render();
     expectSignedOut();
+  });
+
+  it('ACCT-U1-SIGNUP-UNCERTAIN releases only after an exact matching profile', async () => {
+    const page = await uncertainSignup();
+    await completeProfileAndSignOut(page, 'R1A', profiles.R1A);
+    await expectOriginalReleased(page);
+  });
+
+  it('ACCT-U1-SIGNUP-UNCERTAIN keeps the original blocked after a different Customer profile', async () => {
+    const page = await uncertainSignup();
+    await completeProfileAndSignOut(page, 'C', profiles.C);
+    await expectOriginalBlocked(page);
+  });
+
+  it('ACCT-U1-SIGNUP-UNCERTAIN keeps the original blocked after a case variant', async () => {
+    const page = await uncertainSignup();
+    await completeProfileAndSignOut(page, 'R1A', { ...profiles.R1A, email: 'Fresh@example.com' });
+    await expectOriginalBlocked(page);
+  });
+
+  it('ACCT-U1-SIGNUP-UNCERTAIN stays blocked after profile failure until a matching profile succeeds', async () => {
+    const page = await uncertainSignup();
+    const me = await beginProfileRead(page, 'R1A');
+    me.flush({ error: 'Internal server error' }, { status: 500, statusText: 'Fault' });
+    await page.render();
+    expect(page.router.url).toBe('/login');
+    page.expectVisitorHeader();
+    expect(localStorage.getItem('user') === null).toBeTrue();
+    expectNoStoredPassword();
+    expect(/failed|unable|could not/i.test(page.dialog.innerText)).toBeTrue();
+    expect(disabled(action(page.dialog, /retry|try again/i))).toBeFalse();
+    page.expectNoRequests();
+    await page.click(/^Create an Account$/i, page.dialog);
+    const fresh = await expectOriginalBlocked(page);
+    await completeProfileAndSignOut(fresh, 'R1A', profiles.R1A);
+    await expectOriginalReleased(fresh);
   });
 
   for (const fault of ['500', 'lost response']) {
