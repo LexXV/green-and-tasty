@@ -188,6 +188,11 @@
         "resolved": "6.5.0",
         "contentHash": "QWINE2x3MbTODsWT1Gh71GaGb5icBz4chS8VYvTgsBnsi8esgN6wtHhydd7fvToWECYGq7T4cgBBDiKD/363fg=="
       },
+      "SixLabors.ImageSharp": {
+        "type": "Transitive",
+        "resolved": "3.1.12",
+        "contentHash": "iAg6zifihXEFS/t7fiHhZBGAdCp3FavsF4i2ZIDp0JfeYeDVzvmlbY1CNhhIKimaIzrzSi5M/NBFcWvZT2rB/A=="
+      },
       "System.Diagnostics.EventLog": {
         "type": "Transitive",
         "resolved": "6.0.0",
@@ -248,7 +253,8 @@
           "Amazon.Lambda.APIGatewayEvents": "[2.4.0, )",
           "Amazon.Lambda.Core": "[2.2.0, )",
           "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",
-          "Microsoft.Extensions.DependencyInjection": "[10.0.12, )"
+          "Microsoft.Extensions.DependencyInjection": "[10.0.12, )",
+          "SixLabors.ImageSharp": "[3.1.12, )"
         }
       },
       "reportsender": {

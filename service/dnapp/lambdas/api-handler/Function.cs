@@ -1,11 +1,13 @@
 using Amazon;
 using Amazon.CognitoIdentityProvider;
 using Amazon.DynamoDBv2;
+using Amazon.DynamoDBv2.DataModel;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using Amazon.Lambda.Serialization.SystemTextJson;
 using Amazon.S3;
 using APIHandler.Accounts;
+using APIHandler.Inventory;
 using APIHandler.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -35,6 +37,13 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
     {
     }
 
+    public Function(IAmazonDynamoDB database, IAmazonS3 objects, IReadOnlyDictionary<string, string> variables,
+        TimeProvider clock, Func<Location[], APIGatewayProxyResponse>? writeLocations = null)
+        : this(Compose(database: database, objects: objects, clock: clock, variables: variables,
+            writeLocations: writeLocations))
+    {
+    }
+
     public Function(IReadOnlyDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers)
         : this(new RouteDispatcher(handlers).DispatchAsync)
     {
@@ -42,9 +51,11 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
 
     private static RouteDispatcher Compose(IAmazonCognitoIdentityProvider? client = null,
         string? poolId = null, string? clientId = null, IAmazonDynamoDB? database = null,
-        IAmazonS3? objects = null, string? table = null, string? bucket = null, TimeProvider? clock = null)
+        IAmazonS3? objects = null, string? table = null, string? bucket = null, TimeProvider? clock = null,
+        IReadOnlyDictionary<string, string>? variables = null,
+        Func<Location[], APIGatewayProxyResponse>? writeLocations = null)
     {
-        static string Setting(string name) =>
+        string Setting(string name) => variables != null ? variables[name] :
             Environment.GetEnvironmentVariable(name) ?? throw new InvalidOperationException($"Missing {name}.");
 
         var services = new ServiceCollection();
@@ -78,18 +89,45 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
             clock ?? TimeProvider.System)));
         services.AddSingleton<AccountService>();
         services.AddSingleton<AccountHandlers>();
-        services.AddSingleton(provider => new RouteDispatcher(provider.GetRequiredService<AccountHandlers>()));
+
+        services.AddSingleton<IDynamoDBContext>(provider => new DynamoDBContextBuilder()
+            .WithDynamoDBClient(() => provider.GetRequiredService<IAmazonDynamoDB>()).Build());
+        services.AddSingleton(_ => new StorageBindings(variables ?? new[]
+        {
+            "locationsTable", "tablesTable", "WaiterListTableName", "reservationsTable", "FEEDBACK_TABLE_NAME",
+            "tableLocationIdIndex", "waitersGlobalIndex", "reservationsTableGlobalIndex", "feedbackGlobalIndex"
+        }.ToDictionary(name => name, Setting, StringComparer.Ordinal)));
+        services.AddSingleton<ILocationRepository, LocationRepository>();
+        services.AddSingleton<ITableRepository, TableRepository>();
+        services.AddSingleton<InventoryDependencies>();
+        services.AddSingleton(provider => new Lazy<CatalogImageStore>(() => new CatalogImageStore(
+            provider.GetRequiredService<IAmazonS3>(), Setting("imagesBucketName"), Setting("REGION"))));
+        services.AddSingleton(clock ?? TimeProvider.System);
+        services.AddSingleton<InventoryService>();
+        services.AddSingleton(provider => new InventoryHandlers(
+            new Lazy<InventoryService>(() => provider.GetRequiredService<InventoryService>()), writeLocations));
+        services.AddSingleton(provider => new RouteDispatcher(provider.GetRequiredService<AccountHandlers>(),
+            provider.GetRequiredService<InventoryHandlers>()));
         return services.BuildServiceProvider().GetRequiredService<RouteDispatcher>();
     }
 
-    private RouteDispatcher AccountRoutes =>
-        routes ?? throw new InvalidOperationException("No account handlers configured.");
+    private RouteDispatcher ConfiguredRoutes =>
+        routes ?? throw new InvalidOperationException("No application handlers configured.");
 
     public Task<APIGatewayProxyResponse> HandleProfileImageReadAsync(APIGatewayProxyRequest request) =>
-        AccountRoutes.DispatchAccountReadAsync(AccountHandlers.ReadImage, request);
+        ConfiguredRoutes.DispatchDirectAsync(AccountHandlers.ReadImage, request);
 
     public Task<APIGatewayProxyResponse> HandleNameReadAsync(APIGatewayProxyRequest request) =>
-        AccountRoutes.DispatchAccountReadAsync(AccountHandlers.ReadName, request);
+        ConfiguredRoutes.DispatchDirectAsync(AccountHandlers.ReadName, request);
+
+    public Task<APIGatewayProxyResponse> HandleLocationReadAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.ReadLocation, request);
+
+    public Task<APIGatewayProxyResponse> HandleTableListAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.ListTables, request);
+
+    public Task<APIGatewayProxyResponse> HandleTableUpdateAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.UpdateTable, request);
 
     public async Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
     {

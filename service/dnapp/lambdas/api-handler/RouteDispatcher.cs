@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using APIHandler.Accounts;
+using APIHandler.Inventory;
 
 namespace APIHandler;
 
@@ -45,46 +46,50 @@ internal sealed class RouteDispatcher
 
     private readonly FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers;
     private readonly FrozenDictionary<string, AccountHandler> accounts;
+    private readonly FrozenDictionary<string, InventoryHandler> inventory;
 
     internal RouteDispatcher(IReadOnlyDictionary<string, Func<APIGatewayProxyRequest, object?, object>> handlers)
     {
         this.handlers = handlers.ToFrozenDictionary(StringComparer.Ordinal);
         accounts = FrozenDictionary<string, AccountHandler>.Empty;
+        inventory = FrozenDictionary<string, InventoryHandler>.Empty;
     }
 
-    internal RouteDispatcher(AccountHandlers accountHandlers)
+    internal RouteDispatcher(AccountHandlers accountHandlers, InventoryHandlers inventoryHandlers)
     {
         handlers = CatalogBindings;
         accounts = accountHandlers.Routes;
+        inventory = inventoryHandlers.Routes;
     }
 
     internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>
         InvokeAsync(request, null);
 
     // Direct handler calls use the supplied path parameters, including a missing ID.
-    internal Task<APIGatewayProxyResponse> DispatchAccountReadAsync(string key, APIGatewayProxyRequest request) =>
+    internal Task<APIGatewayProxyResponse> DispatchDirectAsync(string key, APIGatewayProxyRequest request) =>
         InvokeAsync(request, key);
 
-    private async Task<APIGatewayProxyResponse> InvokeAsync(APIGatewayProxyRequest request, string? directRead)
+    private async Task<APIGatewayProxyResponse> InvokeAsync(APIGatewayProxyRequest request, string? directKey)
     {
         try
         {
-            if (directRead != null) return await accounts[directRead](request, null);
+            if (directKey != null)
+                return inventory.TryGetValue(directKey, out var direct)
+                    ? await direct(request)
+                    : await accounts[directKey](request, null);
 
             var operation = RouteRegistry.Match(request.HttpMethod, request.Path, out var captures);
             if (operation == null) return WireResponse.Json(404, new ErrorBody("Not Found"));
 
             var key = $"{operation.Method} {operation.Template}";
+            request.PathParameters = captures;
+            if (inventory.TryGetValue(key, out var item)) return await item(request);
             if (accounts.TryGetValue(key, out var account))
-            {
-                request.PathParameters = captures;
                 return await account(request, WireResponse.Bind(request, operation.BodyType));
-            }
 
             if (!handlers.TryGetValue(key, out var handler) && !CatalogBindings.TryGetValue(key, out handler))
                 return InternalServerError();
 
-            request.PathParameters = captures;
             var body = WireResponse.Bind(request, operation.BodyType);
             return (APIGatewayProxyResponse)handler(request, body);
         }
