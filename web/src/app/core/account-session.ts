@@ -81,6 +81,7 @@ export class AccountSession {
   readonly user = this.profile.asReadonly();
   readonly notice = signal('');
   private tokens: Tokens | null = null;
+  private signInNotice = '';
 
   constructor() {
     const auth = readStorage('auth');
@@ -97,6 +98,10 @@ export class AccountSession {
     return this.tokens?.idToken;
   }
 
+  get accessToken(): string | undefined {
+    return this.tokens?.accessToken;
+  }
+
   // The token pair authorizes the profile lookup. Only its response establishes the role.
   begin(auth: Tokens) {
     this.clear();
@@ -105,10 +110,14 @@ export class AccountSession {
     localStorage.setItem('auth', JSON.stringify(this.tokens));
   }
 
-  complete(user: User) {
+  refresh(user: User) {
     if (!this.tokens || !validProfile(user)) throw new Error('Incomplete account profile');
     localStorage.setItem('user', JSON.stringify(user));
     this.profile.set(user);
+  }
+
+  complete(user: User) {
+    this.refresh(user);
     const landing = { Customer: '/main', Waiter: '/waiter-reservations', Admin: '/reports' };
     void this.router.navigateByUrl(landing[user.role]);
   }
@@ -118,6 +127,7 @@ export class AccountSession {
     this.profile.set(null);
     this.tokens = null;
     this.notice.set('');
+    this.signInNotice = '';
     localStorage.removeItem('auth');
     localStorage.removeItem('user');
   }
@@ -127,9 +137,16 @@ export class AccountSession {
     void this.router.navigateByUrl('/main');
   }
 
-  expire() {
+  expire(message = '') {
     this.clear();
+    this.signInNotice = message;
     void this.router.navigateByUrl('/login');
+  }
+
+  takeSignInNotice() {
+    const message = this.signInNotice;
+    this.signInNotice = '';
+    return message;
   }
 }
 

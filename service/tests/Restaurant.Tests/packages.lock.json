@@ -106,6 +106,14 @@
           "AWSSDK.Core": "[4.0.0.9, 5.0.0)"
         }
       },
+      "AWSSDK.S3": {
+        "type": "Transitive",
+        "resolved": "4.0.1.7",
+        "contentHash": "wZvlAVLgTPNQlFvHhacE3EOgoATx+hPKYijbubxoY5zdKm2EjKd8ucMZTvGJIzsbV7lr4aRfuu8dALCI52CH1Q==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.0.11, 5.0.0)"
+        }
+      },
       "Castle.Core": {
         "type": "Transitive",
         "resolved": "5.1.1",
@@ -236,6 +244,7 @@
           "AWSSDK.CognitoIdentityProvider": "[4.0.1.4, )",
           "AWSSDK.Core": "[4.0.101, )",
           "AWSSDK.DynamoDBv2": "[4.0.1.5, )",
+          "AWSSDK.S3": "[4.0.1.7, )",
           "Amazon.Lambda.APIGatewayEvents": "[2.4.0, )",
           "Amazon.Lambda.Core": "[2.2.0, )",
           "Amazon.Lambda.Serialization.SystemTextJson": "[2.2.0, )",

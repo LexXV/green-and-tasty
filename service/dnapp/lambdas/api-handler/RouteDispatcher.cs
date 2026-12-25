@@ -58,11 +58,19 @@ internal sealed class RouteDispatcher
         accounts = accountHandlers.Routes;
     }
 
-    internal async Task<APIGatewayProxyResponse> DispatchAsync(
-        APIGatewayProxyRequest request, ILambdaContext context)
+    internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>
+        InvokeAsync(request, null);
+
+    // Direct handler calls use the supplied path parameters, including a missing ID.
+    internal Task<APIGatewayProxyResponse> DispatchAccountReadAsync(string key, APIGatewayProxyRequest request) =>
+        InvokeAsync(request, key);
+
+    private async Task<APIGatewayProxyResponse> InvokeAsync(APIGatewayProxyRequest request, string? directRead)
     {
         try
         {
+            if (directRead != null) return await accounts[directRead](request, null);
+
             var operation = RouteRegistry.Match(request.HttpMethod, request.Path, out var captures);
             if (operation == null) return WireResponse.Json(404, new ErrorBody("Not Found"));
 

@@ -257,6 +257,12 @@
 
 - [M3b.PLAN r3](#m3bplan-r3) passed its documentation checks. The corrected assertion permits writing identical bytes at the existing key. Before test authoring, request a separate `M3b.PLAN-REVIEW r2` proposal from `restaurant_reviewer` for the finding and any regressions introduced by the correction.
 - [M3b.PLAN-REVIEW r2](#m3bplan-review-r2) passed. The sole r1 blocker is resolved. On developer request, ask `restaurant_tests` to propose `M3b.TEST r1` for separate approval.
+- [M3b.TEST r1](#m3btest-r1) added the 39 service cases and stopped on build warning `CS8604` before xUnit. [M3b.PLAN-REVIEW r2](#m3bplan-review-r2) remains the last passing step. On developer request, ask `restaurant_tests` to propose `M3b.TEST r2` for the warning and remaining checks.
+- [M3b.TEST r2](#m3btest-r2) cleared `CS8604` and reproduced the expected HTTP 500 where `API-M3B-IMAGE-EMPTY` requires 200. On developer request, ask `restaurant_reviewer` to propose `M3b.TEST-REVIEW r1` for the 39 service cases before implementation.
+- [M3b.TEST-REVIEW r1](#m3btest-review-r1) stopped on one blocker. The DynamoDB test recorder accepts a string with an explicit `BOOL = false` for `userId` or `imageKey`. On developer request, ask `restaurant_tests` to propose `M3b.TEST r3` for that check. A separate independent recheck is required before implementation.
+- [M3b.TEST r3](#m3btest-r3) stopped during the owner-access SDK version request. Both recorder regression rows are present. The original predicate remains. On developer request, ask `restaurant_tests` to propose `M3b.TEST r4` from the saved first patch, starting with SDK verification. The [r1 review finding](#m3btest-review-r1) remains open.
+
+- [M3b local continuation](#m3b-local-continuation) completed the service and profile UI implementation. Independent reviews passed. Local acceptance stands at 98 of 100. Keep the two screen-reader observations pending for M7e, 75 stage observations for M9 and visual comparison for M9e. The [r3 interruption](#m3btest-r3) and [recorder finding](#m3btest-review-r1) are resolved. No M3c work started.
 
 ## Inputs and decisions
 | ID | Affected slice | Baseline or exact question | Owner | Answer or private input reference | Status |
@@ -507,6 +513,260 @@
 | M3b / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-25T10:44:08.7517629Z / APPROVE M3b.PLAN-REVIEW r1 | blocked | [M3b.PLAN r2](#m3bplan-r2) and verified baseline | [Independent profile plan review](#approved-m3bplan-review-r1) | [One blocking assertion](#m3bplan-review-r1) in `API-M3B-IMAGE-IDENTICAL`. Reviewer diff empty. Only the coordinator edited this log. |
 | M3b / PLAN / r3 | restaurant_planner / 2026-12-25T10:50:54.8331133Z / APPROVE M3b.PLAN r3 | passed | [Review finding](#m3bplan-review-r1) and verified baseline | [One ledger correction](#approved-m3bplan-r3) | [One clause removed, all observations preserved](#m3bplan-r3). The coordinator updated this log. |
 | M3b / M3b.PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-25T10:55:28.8272496Z / APPROVE M3b.PLAN-REVIEW r2 | passed | [M3b.PLAN r3](#m3bplan-r3) and [REVIEW-01](#review-01) | [Independent recheck](#approved-m3bplan-review-r2) | [The r1 blocker is resolved](#m3bplan-review-r2). Reviewer diff empty. Only the coordinator edited this log. |
+| M3b / TEST / r1 | restaurant_tests / 2026-12-25T12:03:56.0536173Z / APPROVE M3b.TEST r1 | stopped | [M3b.PLAN-REVIEW r2](#m3bplan-review-r2) | [39 service cases and one focused failure](#approved-m3btest-r1) | [ProfileTests.cs added, build warning before xUnit](#m3btest-r1). The coordinator updated this log. |
+| M3b / TEST / r2 | restaurant_tests / 2026-12-25T12:11:43.9216892Z / APPROVE M3b.TEST r2 | passed | [Plan review passed](#m3bplan-review-r2), [r1 stopped at CS8604](#m3btest-r1) | [Guard the sign-in body and complete the focused check](#approved-m3btest-r2) | [ProfileTests.cs corrected, clean build and expected status failure](#m3btest-r2). The coordinator updated this log. |
+| M3b / TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-25T12:17:58.6440190Z / APPROVE M3b.TEST-REVIEW r1 | stopped | [M3b.TEST r2](#m3btest-r2) | [Independent static review of 39 service cases](#approved-m3btest-review-r1) | [One blocker in the DynamoDB string check](#m3btest-review-r1). Reviewer diff empty. The coordinator updated this log. |
+| M3b / TEST / r3 | restaurant_tests / 2026-12-25T12:28:50.2896836Z / APPROVE M3b.TEST r3 | stopped | [M3b.TEST-REVIEW r1](#m3btest-review-r1) | [Recorder correction](#approved-m3btest-r3) | [First patch in ProfileTests.cs, SDK request interrupted before build](#m3btest-r3). The coordinator updated this log. |
+
+### M3b local continuation
+
+The developer sent **`APPROVE M3b.TEST r4`** and authorized local M3b development, verification and retries under the [approved plan](plans/M3b.md) for this session. Keep authors and independent reviewers separate. Consolidate findings under [REVIEW-01](#review-01) and limit rechecks to findings and new regressions, with up to three correction rounds per artifact. Preserve the separate approval boundary for scope, contract, dependencies, destructive operations, AWS, deployment, commits and pushes.
+
+| Step | Owner | Scope and evidence |
+|---|---|---|
+| M3b.TEST r4 | restaurant_tests | Passed 2026-12-25 13:39–13:41 UTC. [r3](#m3btest-r3) checkpoint matched, SDK 10.0.404. Both four-project builds without restore were clean. Both recorder rows failed as expected (exit 1). Only [ProfileTests.cs:648](../service/tests/Restaurant.Tests/ProfileTests.cs#L648) changed to `attribute.BOOL is null`. Both passed (exit 0), 39 distinct traits still matched. `API-M3B-IMAGE-EMPTY` reproduced HTTP 500 instead of 200 (exit 1) before body or effect checks. Other cases unrun, acceptance pending. Coordinator updated this log. |
+| Dependency approval | Developer | Approved `AWSSDK.S3` 4.0.1.7 for the API, NuGet restore and updates to the API and test lockfiles only. No AWS access. |
+| M3b.TEST-REVIEW r2 | restaurant_reviewer | Passed the independent recheck of [r1](#m3btest-review-r1). Both keys reject an explicit false Boolean before recording. Plain strings, the 39 IDs and the Lambda failure evidence remain intact. No regressions or edits. |
+| M3b.BUILD r1 | restaurant_builder | Implemented the five operations. In `service/dnapp/lambdas/api-handler/` added `Storage/ProfileImageRepository.cs` and `Storage/ProfileImageStore.cs`, edited `Accounts/{AccountHandlers,AccountService,CognitoIdentityRepository}.cs`, `Function.cs`, `RouteDispatcher.cs`, `APIHandler.csproj` and `packages.lock.json`. Also updated `service/tests/Restaurant.Tests/packages.lock.json` for the approved S3 package. Scoped refresh and locked restore passed. Nonincremental build clean, 41/41 profile tests passed. First full run had 699 passes and 137 failures because gateway fixtures could not launch Python. With `service/obj/M2c.BUILD-r3/python/tools` on process PATH, 836/836 passed, none skipped. VSTest used a private temporary directory. |
+| M3b.REVIEW r1 | restaurant_reviewer | Passed all five operations and the S3 dependency diff. Independent focused rerun passed 41/41, exit 0. No source edits. Coordinator recorded 39 local passes in `docs/acceptance-ledger.md` for 37 Lambda cases and two direct missing-ID checks. Browser and deployment results remain separate. |
+| M3b.U1.TEST r1 | restaurant_tests | Added `web/src/app/features/account/profile/profile.spec.ts` and adjusted `web/src/app/core/account-guards.spec.ts` for authenticated profile and public image reads. All 55 fixture IDs matched and spec TypeScript passed. Angular failed to read a parent directory in the sandbox. The owner-access request was interrupted after 119 s with no result. Focused replay moved to review. |
+| M3b.U1.TEST-REVIEW r1 | restaurant_reviewer | Passed the two test files and all 55 IDs (61 examples). Coordinator replayed the reviewer’s focused command with owner access, Chrome Headless 159 and Karma 6.4.4. `ACCT-M3B-U1-TABS` failed on both missing tabs at `profile.spec.ts:222` as expected, exit 1, 60 filtered. No source changes. |
+| M3b.U1.BUILD r1 | restaurant_builder | In `web/src/app/`, added `features/account/profile/profile.{ts,html,scss}`. Updated `app.routes.ts`, `core/api-client.ts`, `core/account-session.ts` and `features/account/login/login.{ts,html}`. Guarded tabs, session refresh, independent saves, reconciliation and password sign-in feedback. App and spec TypeScript passed. Coordinator ran the full suite with pinned Node and Chrome Headless 159. All 140 passed with zero skips, including 61 new examples. |
+| M3b.U1 build checks | Coordinator for restaurant_builder | On 2026-12-25 at 13:58 UTC, 55 inputs matched the isolated `M3b-web-971d80c7891c4eb4a213d6b285c9917b` copy before and after the checks. Node 24.16.0 and npm 11.19.1. Clean `npm ci` installed 497 locked packages with three deprecations (rimraf, inflight, glob) and four install-script notices (@parcel/watcher, esbuild, lmdb, msgpackr-extract). Both TypeScript checks and the production build passed. 383.85 kB initial, 102.49 kB estimated transfer, no budget warnings. Postbuild passed, 913-byte index and stage in JS. Missing URL failed prebuild (exit 1) before build or postbuild. Generated environment unchanged. |
+| M3b.U1.REVIEW r1 | restaurant_reviewer | Passed the complete UI diff, gate evidence and 55-source comparison. No blockers. Coordinator recorded 55 local browser fixture passes in `docs/acceptance-ledger.md`. |
+| M3b.U1.VERIFY r1 | restaurant_reviewer and coordinator | Isolated Chrome 159 with synthetic intercepted responses on the production build. The first run failed to serialize a DOM node. After a Boolean check in the ignored `web/.angular/m3b-review.mjs` harness, exit 0. Evidence in temporary `M3b-proof-UQvAf9` (fixture and four screenshots). No source changes. |
+
+At **1440 × 900 and 390 × 844**, the reviewer confirmed `ACCT-M3B-U1-NAME-RELOAD`, `KEYBOARD`, `DESKTOP` and `MOBILE` locally. For P at each size, profile and image reads each recovered from a 503. Keyboard navigation reached retry, file selection, editing and saving. One name write and one PNG upload succeeded. After reopening and a full document reload, a fresh authenticated read agreed with both names and unchanged email in the form, menu and storage. Each run saw two documents, five profile reads and five anonymous image lookups. Tab switching and invalid password focus worked. Errors fit both panels and scrolling reached both final actions. Mobile page heights were 1045 and 923 px.
+
+Chrome exposed one selected tab, three labelled fields per panel, the read-only email, linked errors and two status regions on submission and confirmation. `ACCT-M3B-U1-LABELS` and `ACCT-M3B-U1-STATUS` still need screen-reader observations. No deployed or visual parity result was inferred.
+
+### Approved M3b.TEST r3
+
+The developer sent **`APPROVE M3b.TEST r3`** for `restaurant_tests` only. Reproduce and correct the [r1 review finding](#m3btest-review-r1) for `userId` and `imageKey`. Preserve the [r2 sign-in correction and evidence](#m3btest-r2), all earlier attempts and the 39 existing service cases.
+
+#### Opening inputs
+
+At `2026-12-25T12:28:50.2896836Z` the coordinator matched HEAD `83ddaf2c05abc21d46aeb330d16a3b0413309e6b` on `main...origin/main`. Git listed only the unstaged progress log and the untracked test. Nothing was staged.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 65 tracked files in [r1 inventory order](#approved-m3btest-r1) | `CD326FF6EEAA4203C1A19E6C0A1BC7A1D8C4E950C26930DC1C44349EA6CBE859` |
+| Four existing restore assets in r1 order | `874B12DD97A71794DC637FABED4D0F841177B3707980B80237C8DE27B6F8A60B` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `76744CBA85CE2E591F0F270720A6740D84B2927CCBF93D408C84070B19E8CF26` |
+| `service/tests/Restaurant.Tests/ProfileTests.cs` | `C2A1482AF199848D84C301E1CF9C69FE581D7A289906155C9C000672C5A59464` |
+| `service/dnapp/lambdas/api-handler/Storage/StorageMappings.cs` | `539A8774A5DE959C1209DAA364516F188E9A0AE59B78EEAF327AF6662E1DE1E4` |
+
+#### Manual patches
+
+- `restaurant_tests` edits only `service/tests/Restaurant.Tests/ProfileTests.cs` with `apply_patch`. Add the two untagged `RecorderRejectsExplicitFalse` theory rows before `AnonymousImageWithoutMapping`. Make `Text` public inside the private `ProfileFixture`. For `P.Subject` and `P.Key`, require a plain string to round-trip and a string paired with `BOOL = false` to throw `InvalidOperationException`.
+- After reproducing both failures, replace only `attribute.BOOL != true` with `attribute.BOOL is null`. Keep the other type checks unchanged.
+- The coordinator edits only `docs/build-progress.md` with `apply_patch` for this approval and active attempt, then for actual changes, times, hashes, exits, warnings, results, discrepancies, handoff and open work. No paths are added or deleted.
+
+#### Commands and expected results
+
+Repeat the [r1 PowerShell inventory](#approved-m3btest-r1) at opening, handoff, close and after the result entry. Require the existing test throughout. Compare both manifests and individual rows. Only the approval entry may change at handoff. Check each native exit before continuing.
+
+After each test patch compare the untracked file in memory with its opening text plus the approved hunks. Repeat the r1 progress diff, whitespace and ID checks through `Compare-Object $expected $actual`, then check the traits below. Require 39 matching distinct IDs, 39 traits and zero duplicates.
+
+```powershell
+$traits = (Select-String -LiteralPath $test -Pattern 'Trait\("CaseId", "(API-M3B-[A-Z0-9-]+)"\)' -AllMatches).Matches
+$traits.Count
+$traits | Group-Object Value | Where-Object Count -ne 1
+```
+
+Use the existing owner-access SDK and caches. Run these commands after the first patch.
+
+```powershell
+dotnet --version
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName=Restaurant.Tests.ProfileTests.RecorderRejectsExplicitFalse" --logger "console;verbosity=normal"
+```
+
+Expect SDK `10.0.404`, four projects, zero warnings and zero errors. Expect exit 1 and two failures because both plain strings pass and neither explicit false value triggers the required exception. After the second patch repeat the source checks, build and recorder test. Expect two passes, zero failures or skips and exit 0. Then run the existing Lambda check once.
+
+```powershell
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName=Restaurant.Tests.ProfileTests.AnonymousImageWithoutMapping" --logger "console;verbosity=normal"
+```
+
+Expect exit 1 and one failure at the `API-M3B-IMAGE-EMPTY` status assertion. The unbound route returns 500 for P without a mapping where the contract requires 200 and a JSON string. Body, signing and write checks remain unreached. Leave the other 38 service cases unrun and all 100 local and 75 deployed observations pending.
+
+Allow ordinary ignored `bin/`, `obj/`, DLLs, PDBs, runtime configuration, build metadata, SDK caches, test-host temporary files and Git LF-to-CRLF notices. Exclude restore, downloads, lockfile changes, TRX export, production or ledger edits, browser work, AWS calls, commits, pushes and deployment. Stop on changed inputs, extra paths, warnings, unexpected results or interruption. A separate independent recheck under [REVIEW-01](#review-01) requires its own approval.
+
+### Approved M3b.TEST-REVIEW r1
+
+The developer sent **`APPROVE M3b.TEST-REVIEW r1`** for the independent static review of 39 service cases by `restaurant_reviewer`. Preserve the [r1 tests](#m3btest-r1), [r2 correction and evidence](#m3btest-r2) and all earlier attempts.
+
+#### Opening inputs
+
+At `2026-12-25T12:17:58.6440190Z` the coordinator matched HEAD `83ddaf2c05abc21d46aeb330d16a3b0413309e6b` on `main...origin/main`. Git listed only the unstaged progress log and untracked test. Nothing was staged.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 65 tracked inputs in [M3b.TEST r1](#approved-m3btest-r1) Git order | `CD326FF6EEAA4203C1A19E6C0A1BC7A1D8C4E950C26930DC1C44349EA6CBE859` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `E9280681C1E39BFE8C1FCC1261D022C0930996B4AA4A73E1E5D31A72E70820CA` |
+| `service/tests/Restaurant.Tests/ProfileTests.cs` | `C2A1482AF199848D84C301E1CF9C69FE581D7A289906155C9C000672C5A59464` |
+
+#### Scope and commands
+
+Trace 13 NAME, 8 PASSWORD, 14 IMAGE and 4 LOOKUP cases to assertions, helpers, the approved test scope, plan, ledger and contracts. Check Lambda dispatch and direct missing-ID calls, paths, claims, tokens, responses, diagnostics, fixture isolation, readback, fault handling and attempted and committed effects. Check private bytes, string mapping, one-hour GET signing, identical-content handling and fixture fallback. Trace the recorded `API-M3B-IMAGE-EMPTY` status failure. Its body and effects were unreached and 38 cases were unrun. Keep all 100 local and 75 deployed observations pending.
+
+Reuse the [M3b.TEST r1](#approved-m3btest-r1) first PowerShell block at opening, handoff, close and after the result entry. Omit the `$assets` assignment and `Get-ProfileInputDigest $assets`. Include the reviewer hash below. Compare individual hash rows and check each native exit. Allow only the coordinator's progress edits and Git LF-to-CRLF notices. Use the second block through `Compare-Object $expected $actual`. Exclude all `dotnet` commands. Expect clean whitespace and 39 matching distinct IDs with no duplicate traits. Read bounded line ranges as needed.
+
+```powershell
+Get-FileHash -LiteralPath .codex/agents/restaurant-reviewer.toml -Algorithm SHA256
+$traits = (Select-String -LiteralPath $test -Pattern 'Trait\("CaseId", "(API-M3B-[A-Z0-9-]+)"\)' -AllMatches).Matches
+$traits.Count
+$traits | Group-Object Value | Where-Object Count -ne 1
+Select-String -LiteralPath docs/acceptance-ledger.md -Pattern 'API-M3B-'
+Select-String -LiteralPath docs/build-progress.md -Pattern '^### (Approved )?M3b\.TEST r[12]$' -Context 0,85
+$api = 'service/dnapp/lambdas/api-handler/'
+$read = @($test,'docs/plans/M3b.md','service/tests/Restaurant.Tests/AccountSessionTests.cs',
+          'service/tests/Restaurant.Tests/Restaurant.Tests.csproj')
+$read += $files | Where-Object { $_ -like 'docs/build-plan/*.md' -or
+                               ($_ -like "$api*" -and $_ -like '*.cs') }
+foreach ($p in $read) {
+  $p
+  $n = 0
+  Get-Content -LiteralPath $p -Encoding UTF8 | ForEach-Object { '{0,5} {1}' -f (++$n), $_ }
+}
+```
+
+The reviewer returns findings in chat with severity, ID, file, line, concrete gaps and coverage. Expect an empty reviewer source diff. Only the coordinator edits `docs/build-progress.md` with `apply_patch` for approval, attempt, results, actual paths, hashes, exits, handoff and open work. Exclude builds, test reruns, downloads, generated files, caches, implementation, ledger changes, browser work, AWS calls, commits, pushes and deployment. Stop on a blocker, changed input, extra path, unexpected result or interruption. Fixes, retries and rechecks need separate approval.
+
+### Approved M3b.TEST r2
+
+The developer sent **`APPROVE M3b.TEST r2`** for `restaurant_tests` only. Preserve the [r1 tests and evidence](#m3btest-r1), earlier attempts and all pending observations.
+
+#### Opening inputs
+
+At `2026-12-25T12:11:43.9216892Z` the coordinator matched HEAD `83ddaf2c05abc21d46aeb330d16a3b0413309e6b` on `main...origin/main`. Git showed only the unstaged progress log and untracked test below. Nothing was staged.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 65 tracked inputs in r1 Git order | `CD326FF6EEAA4203C1A19E6C0A1BC7A1D8C4E950C26930DC1C44349EA6CBE859` |
+| Four restore assets in r1 command order | `874B12DD97A71794DC637FABED4D0F841177B3707980B80237C8DE27B6F8A60B` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `4A953DB06908588525CD37AF7BBFA0132EC8B1068AD15DEC0D2C702C170875E3` |
+| `service/tests/Restaurant.Tests/ProfileTests.cs` | `61B1B0CE0D1CDC35CC49A49ACBEDAE30188CF8C2436D4CE5D8C47FD5444B6A48` |
+
+#### Manual patches
+
+Use `apply_patch` for two existing files. The coordinator edits `docs/build-progress.md` for this approval and active attempt, then for actual paths, hashes, exits, warnings, test totals, evidence by ID, discrepancies, pending work, status, handoff and open work. The test author edits only `service/tests/Restaurant.Tests/ProfileTests.cs` at line 467. Preserve the other null-body cases and every assertion.
+
+```diff
+             if (request.Path == "/signin")
+             {
+-                using var input = JsonDocument.Parse(request.Body);
++                using var input = JsonDocument.Parse(request.Body
++                    ?? throw new InvalidOperationException("The sign-in fixture requires a request body."));
+                 expectedLogin = input.RootElement.GetProperty("password").GetString();
+             }
+```
+
+#### Commands and expected results
+
+Reuse both PowerShell blocks under [Approved M3b.TEST r1](#approved-m3btest-r1) unchanged. Run the first at opening, handoff, close and after the result entry. Compare individual hash rows. Expect the test file to exist throughout and only this approval entry to change at handoff. Compare the untracked file in memory against the opening text plus the single hunk above. Check each native exit before continuing.
+
+After the patch use the second block for the progress diff, Git whitespace check, test whitespace scan and ledger comparison. Expect only approved progress changes, no whitespace defects and 39 distinct matching IDs. LF-to-CRLF notices are acceptable. Run the block's three .NET commands once with the existing owner-access caches.
+
+```powershell
+dotnet --version
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName=Restaurant.Tests.ProfileTests.AnonymousImageWithoutMapping" --logger "console;verbosity=normal"
+```
+
+Expect SDK `10.0.404` and four projects built with zero warnings and errors. Expect exactly one xUnit failure and exit 1 for `API-M3B-IMAGE-EMPTY`. Anonymous `GET /users/{id}/profile-image` for P without a mapping should return 500 through the unbound Lambda route where the contract requires 200 and JSON string `"Profile image is not uploaded so far."` without signing or writes. A setup failure leaves this observation pending. Preserve the isolated P and Q fixtures, recording clients, fixed UTC clock and first-assertion Cognito-only dispatch when S3 is unavailable. Leave 38 service cases unrun and all 100 local and 75 deployed observations pending.
+
+Allow ordinary ignored `bin/`, `obj/`, DLLs, PDBs, runtime configuration, build metadata, SDK caches and test-host temporary files. Exclude downloads, restore, lock changes, TRX export, production or ledger edits, browser work, AWS calls, commits, pushes and deployment. Stop on changed inputs, extra paths, warning, unexpected result, interruption or changed scope. A fix, retry, independent test review and implementation each require separate approval.
+
+### Approved M3b.TEST r1
+
+The developer sent **`APPROVE M3b.TEST r1`** for `restaurant_tests` only. [Independent plan review](#m3bplan-review-r2) passed on [M3b.PLAN r3](#m3bplan-r3). The service and U1 browser tests have separate approvals under the [mixed-slice rule](build-plan/README.md#delivery-sequence). Preserve the earlier attempts and M3a evidence limits.
+
+#### Opening inputs
+
+At `2026-12-25T12:03:10.4933421Z` the coordinator matched the opening baseline. HEAD was `83ddaf2c05abc21d46aeb330d16a3b0413309e6b` on `main...origin/main`. The worktree and index were clean and `ProfileTests.cs` was absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| 65 tracked files in Git order below | `CD326FF6EEAA4203C1A19E6C0A1BC7A1D8C4E950C26930DC1C44349EA6CBE859` |
+| Four existing restore assets in command order | `874B12DD97A71794DC637FABED4D0F841177B3707980B80237C8DE27B6F8A60B` |
+| `docs/plans/M3b.md` | `DB22896CC372A5F86A01CB37A1116384875EAA23329AD9612AC0BA08D696E62D` |
+| `docs/acceptance-ledger.md` | `353F8791E601BF583A7D15F1F6E7A1ABCD81600A35392EB532C871A3BBC418DA` |
+| `docs/build-progress.md` | `3257850DDA92EFA540982F93FACB8BA4F32CB76E84B6493837224C1DE792C9C1` |
+
+#### Manual patches
+
+- `restaurant_tests` adds `service/tests/Restaurant.Tests/ProfileTests.cs` with `apply_patch`. Use xUnit facts with `CaseId` traits for the [39 service rows](acceptance-ledger.md#profile-operations-and-stored-effects).
+- The coordinator edits `docs/build-progress.md` with `apply_patch` for this approval and active attempt. At close record actual changes, hashes, exits, warnings, xUnit totals, evidence by ID, pending checks, discrepancies, attempt status, current handoff and open work.
+
+| API-M3B group | Cases | Checks |
+|---|---:|---|
+| NAME | 13 | Update both Cognito attributes by email, lengths 2 and 50, punctuation, readback, both invalid fields at 1 and 51, forbidden characters, absent claims and update fault. |
+| PASSWORD | 8 | Distinguish the ID bearer from the body access token. Check success, null body, empty old password, missing new password or token, rejection with old password retained, fresh sign-in and profile readback. |
+| IMAGE | 14 | Check empty and mapped reads, missing ID, empty segment, lookup and signing faults, raw and data URL uploads, replacement, identical bytes, null payload, missing subject, decoding and object write faults. Verify private bytes and the string mapping. Allow retention or an identical same-key rewrite at `profile-img/user_{sub}` with unchanged bytes and mapping and a one-hour signed GET. |
+| LOOKUP | 4 | P requests Q's name, unavailable name falls back to Anonymous User, direct missing ID gives 400 and an empty path segment gives 404. |
+
+Invoke `APIHandler.Function.FunctionHandler` with synthetic REST events except for two direct missing-ID GET checks. Verify encoded segments, claims, wire keys, status, JSON types, Lambda CORS and safe generic errors. Reset P, Q, stores and histories between alternatives. Keep state within journeys. Check attempts separately from accepted writes and before/after state. Detect unexpected calls outside Lambda exception handling. Exclude credentials, personal values and signed URLs from diagnostics.
+
+Use recording Cognito and DynamoDB clients, a runtime `DispatchProxy` for `IAmazonS3` and a fixed `TimeProvider` at `2030-01-07T10:00:00Z`. Verify private bucket, key, GET and `11:00:00Z` expiry. A later BUILD proposal would supply a public Function overload taking Cognito, pool and client IDs, DynamoDB, S3, table, bucket and clock, plus direct GET methods using the production handlers. Resolve missing interfaces at runtime and explicitly fail incomplete fixture setup. Only the first assertion may use current Cognito injection with real Lambda dispatch before S3 is available. Once available require the full fixture, empty mapping and zero signing or writes. Unobservable queue and mail effects stay pending.
+
+#### Commands and expected results
+
+Run the PowerShell inventory at opening, handoff, close and after the coordinator's result entry. Compare individual hash rows. Check each native exit before continuing. Only this approval entry may change at handoff.
+
+```powershell
+$ErrorActionPreference='Stop'
+[DateTime]::UtcNow.ToString('o')
+$g='--no-optional-locks','-c','safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty'
+$test='service/tests/Restaurant.Tests/ProfileTests.cs'
+git @g rev-parse --show-toplevel
+git @g rev-parse HEAD
+git @g status --short --branch --untracked-files=all
+git @g diff --name-status
+git @g diff --cached --name-status
+git @g diff --check
+$files=@(git @g ls-files -- AGENTS.md .codex/agents/restaurant-tests.toml .agents/skills/propose-diff .agents/skills/restaurant-contract 'docs/build-plan/*.md' docs/plans/M3b.md docs/acceptance-ledger.md global.json service)
+$assets=@('service/dnapp/lambdas/api-handler','service/dnapp/lambdas/report-sender','service/dnapp/lambdas/reports-handler','service/tests/Restaurant.Tests') | ForEach-Object {"$_/obj/project.assets.json"}
+function Get-ProfileInputDigest($paths) {
+  $rows=foreach($p in $paths) { "$((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)  $p" }
+  $paths.Count
+  [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($rows -join "`n"))).Replace('-','')
+  $rows
+}
+Get-ProfileInputDigest $files
+Get-ProfileInputDigest $assets
+Get-FileHash -LiteralPath docs/plans/M3b.md,docs/acceptance-ledger.md,docs/build-progress.md -Algorithm SHA256 | Format-List Path,Hash
+Test-Path -LiteralPath $test
+if (Test-Path -LiteralPath $test) { Get-FileHash -LiteralPath $test -Algorithm SHA256 | Format-List Path,Hash }
+```
+
+After the test patch check the progress diff, whitespace and ID inventory. Expect 39 distinct IDs on each side with no differences. Git may issue LF-to-CRLF notices.
+
+```powershell
+git @g diff -- docs/build-progress.md
+git @g diff --check
+Select-String -LiteralPath $test -Pattern '[ \t]+$'
+$pattern='API-M3B-[A-Z0-9-]+'
+$expected=(Select-String -LiteralPath docs/acceptance-ledger.md -Pattern $pattern -AllMatches).Matches.Value | Sort-Object -Unique
+$actual=(Select-String -LiteralPath $test -Pattern 'Trait\("CaseId", "(API-M3B-[A-Z0-9-]+)"\)' -AllMatches).Matches | ForEach-Object {$_.Groups[1].Value} | Sort-Object -Unique
+$expected.Count
+$actual.Count
+Compare-Object $expected $actual
+dotnet --version
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter "FullyQualifiedName=Restaurant.Tests.ProfileTests.AnonymousImageWithoutMapping" --logger "console;verbosity=normal"
+```
+
+Expect SDK `10.0.404` and four projects built with zero warnings and errors. The sole expected failure is `API-M3B-IMAGE-EMPTY` on anonymous GET for P with no mapping. Expect one xUnit failure and exit 1 when the unbound route returns 500 instead of the required 200 with JSON string `"Profile image is not uploaded so far."`. Leave 38 service cases unrun and all 100 local and 75 deployed acceptance observations pending. The 61 U1 cases including `ACCT-M3B-U1-TABS` need a separate proposal.
+
+Use existing restore outputs and NuGet cache with owner access if needed. Allow ordinary ignored `bin/`, `obj/`, test-host temporary files and SDK caches including DLLs, PDBs, runtime configuration and build metadata. Exclude restore, downloads, lockfile changes, TRX export, production or ledger edits, browser work, AWS calls, commits, pushes and deployment. Stop on changed inputs, extra paths, setup failure, any unexpected result or interruption. Corrections, retries and independent TEST-REVIEW before implementation need separate approvals.
 
 ### Approved M3b.PLAN-REVIEW r2
 
@@ -14995,6 +15255,75 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M3b.TEST r3
+
+**Stopped during SDK verification.** The coordinator interrupted the agent after more than an hour without a response. The owner-access `dotnet --version` request had been pending. The tool reported an abort after 3,615.7 seconds with no SDK output or exit code. Whether the command started is unknown. The agent issued no build or test command and made no retry.
+
+| Local check on 2026-12-25 (UTC) | Observed result |
+|---|---|
+| Coordinator opening at 12:28:50 and handoff at 12:29:19 | Exit 0. The [approved inputs](#approved-m3btest-r3) matched. Only the approval and active attempt changed at handoff. The progress SHA-256 through the closing inventory was `D565148C5FE8717309BC565A5CCB39A74CF5EEAEFABB4C0D44BA29238399F2C7`. |
+| Agent handoff at 12:29:36 | The handoff inventory passed. |
+| First patch and source checks at 12:29:54 | Reversing the approved hunks in memory recovered the opening test hash. The 39 distinct ledger IDs matched 39 distinct traits with no duplicates. The progress diff and whitespace checks passed with the allowed LF-to-CRLF notices. |
+| Coordinator closing inventory at 13:30:27 | Exit 0. HEAD, all 65 tracked input rows, four restore asset rows, both manifests, plan, ledger and handoff log hashes matched. Git listed only the unstaged log and untracked test. Nothing was staged. The whitespace check passed with LF-to-CRLF notices. The test SHA-256 was `515B735088012971CE430BEA371D7E4650F83622E7D99F9951805BA9B5AE3D8C`. |
+
+`restaurant_tests` edited only [ProfileTests.cs](../service/tests/Restaurant.Tests/ProfileTests.cs#L281). The two untagged `RecorderRejectsExplicitFalse` rows cover `userId` and `imageKey`. [Text](../service/tests/Restaurant.Tests/ProfileTests.cs#L645) is public inside the private fixture. The original `attribute.BOOL != true` check remains at line 648. The coordinator edited only `docs/build-progress.md` for approval and results.
+
+Both regression runs, the predicate correction and the `API-M3B-IMAGE-EMPTY` replay remain pending. The [r2 HTTP status failure](#m3btest-r2) is the last Lambda evidence. All 100 local and 75 deployed observations remain pending. The [review finding](#m3btest-review-r1) still blocks implementation. A retry and an independent recheck each need a separate proposal and approval.
+
+### M3b.TEST-REVIEW r1
+
+**Blocked under [REVIEW-01](#review-01).** The [approved independent review](#approved-m3btest-review-r1) stopped on a missing assertion for the [profile string mapping](plans/M3b.md#L31) required by the [storage contract](build-plan/platform.md#L180). The reviewer inspected all 39 case bodies and shared fixture paths. No other blocker was reported before the stop. The review did not pass.
+
+For `API-M3B-IMAGE-RAW` and `API-M3B-IMAGE-DATA`, the recorder must check the mapping write. [Text at lines 634–641](../service/tests/Restaurant.Tests/ProfileTests.cs#L634) uses `attribute.BOOL != true`. Both an absent Boolean and an explicitly populated `false` satisfy that predicate. The project [distinguishes these values](../service/dnapp/lambdas/api-handler/Storage/StorageMappings.cs#L268). A test double can therefore accept `imageKey = new AttributeValue { S = P.Key, BOOL = false }`. The [write recorder](../service/tests/Restaurant.Tests/ProfileTests.cs#L669) retains only the string, so subsequent checks cannot see the extra type. This is a static counterexample. No mutation or live DynamoDB operation ran.
+
+The same predicate checks [userId](../service/tests/Restaurant.Tests/ProfileTests.cs#L653) on recorded reads and writes. This affects `API-M3B-IMAGE-EMPTY`, `API-M3B-IMAGE-READ`, `API-M3B-IMAGE-LOOKUP-FAULT`, `API-M3B-IMAGE-SIGN-FAULT` and uploads that call the table. `API-M3B-IMAGE-REPLACE` and `API-M3B-IMAGE-IDENTICAL` share the mapping check when they write.
+
+| Local check on 2026-12-25 (UTC) | Result |
+|---|---|
+| Coordinator opening at 12:17:58 and handoff at 12:18:29 | Exit 0. The opening inputs matched. Only the approval and active attempt changed at handoff. Progress SHA-256 through review was `1C04C4E498281F0088FBB40D196DEC60EB7FF69A7D6DC6ED5F7E546F8EE3D29D`. |
+| Reviewer handoff at 12:18:46 | Exit 0. HEAD, paths, 65-input manifest, reviewer definition, plan, ledger, test and progress matched. |
+| Diff, whitespace and IDs at 12:18:53 | Exit 0. The ledger and test each contained 39 distinct IDs. All 39 traits matched with no duplicates. Git issued the allowed LF-to-CRLF notices. |
+| Scoped reads at 12:18:57, 12:19:06 and 12:19:12 | Exit 0. The reviewer inspected 13 NAME, 8 PASSWORD, 14 IMAGE and 4 LOOKUP case bodies and the shared helpers. The blocker ended further inspection. |
+| Coordinator closing inventory at 12:20:04 | Exit 0. HEAD and all 65 individual hash rows matched opening, as did the manifest, reviewer definition, plan, ledger and test hashes. The handoff log hash matched. Only the unstaged log and existing untracked test appeared. Nothing was staged. The whitespace check passed with LF-to-CRLF notices. |
+
+The [r2 failure for API-M3B-IMAGE-EMPTY](#m3btest-r2) is consistent with the [first-assertion fallback](../service/tests/Restaurant.Tests/ProfileTests.cs#L400), [Lambda dispatch](../service/tests/Restaurant.Tests/ProfileTests.cs#L472) and [status assertion](../service/tests/Restaurant.Tests/ProfileTests.cs#L102). The unbound route returned 500 where 200 was expected. That run did not reach the body, signing or write checks. The other 38 cases were unrun. All 100 local and 75 deployed observations remain pending.
+
+The reviewer changed no files. The coordinator edited only `docs/build-progress.md` for approval and results. The untracked test retained SHA-256 `C2A1482AF199848D84C301E1CF9C69FE581D7A289906155C9C000672C5A59464`. No build, test rerun, download, generation or remote action occurred.
+
+### M3b.TEST r2
+
+**The test-authoring step passed.** The focused test failed at the expected HTTP status assertion. `restaurant_tests` changed only [ProfileTests.cs lines 467–468](../service/tests/Restaurant.Tests/ProfileTests.cs#L467) to reject a missing synthetic sign-in body before parsing. The coordinator edited only `docs/build-progress.md` for the [approval](#approved-m3btest-r2) and results. The r1 attempt remains recorded below.
+
+| Local check on 2026-12-25 (UTC) | Observed result |
+|---|---|
+| Coordinator opening at 12:11:43 and handoff at 12:12:12 | Exit 0. The baseline matched. Only the approval entry changed at handoff. The progress SHA-256 through the test run was `ED70547EB9D30DB9B216B70007D81E11C0BE09481F4EBF58C77BB0EE38885DE8`. |
+| Agent handoff at 12:12:29 | Exit 0. HEAD, both manifests, plan, ledger, test and progress hashes matched. |
+| Source checks at 12:12:42 | Exit 0. Reversing the single hunk in memory recovered the r1 hash. The progress diff and whitespace checks passed with LF-to-CRLF notices. All 39 distinct ledger IDs matched 39 distinct test traits. This checks labels only. |
+| SDK and build at 12:12:48–12:12:53 | Both exited 0. SDK `10.0.404` built four assemblies in 3.84 seconds with zero warnings and zero errors. The nonincremental build used owner access without restore. This resolves `CS8604`. |
+| Focused xUnit run at 12:12:56–12:13:00 | Owner access, exit 1 as expected. One test ran, one failed, zero passed and zero skipped. Test duration was 236 ms and total time was 2.0341 seconds. |
+| Coordinator closing inventory at 12:13:11 | Exit 0. HEAD, all 65 tracked inputs, four restore assets, plan, ledger and handoff log hashes matched. Git listed the unstaged log and untracked test with nothing staged. The whitespace check passed with LF-to-CRLF notices. The test SHA-256 was `C2A1482AF199848D84C301E1CF9C69FE581D7A289906155C9C000672C5A59464`. |
+
+For `API-M3B-IMAGE-EMPTY`, [AnonymousImageWithoutMapping](../service/tests/Restaurant.Tests/ProfileTests.cs#L282) sent an anonymous `GET /users/{id}/profile-image` for P without a mapping through Lambda dispatch. [Invoke](../service/tests/Restaurant.Tests/ProfileTests.cs#L477) reached the [status assertion](../service/tests/Restaurant.Tests/ProfileTests.cs#L102), which expected 200 and received 500. The failure preceded the JSON string, signing and write checks. Those effects remain unverified.
+
+There were no discrepancies or retries. The other 38 service cases were unrun. All 100 local and 75 deployed acceptance observations remain pending. No production, ledger, dependency or browser files changed. No remote actions occurred.
+
+### M3b.TEST r1
+
+**Stopped at the build.** `restaurant_tests` added `service/tests/Restaurant.Tests/ProfileTests.cs` with SHA-256 `61B1B0CE0D1CDC35CC49A49ACBEDAE30188CF8C2436D4CE5D8C47FD5444B6A48`. The coordinator edited only `docs/build-progress.md` for the [approval](#approved-m3btest-r1) and this result.
+
+| Check on 2026-12-25 (UTC) | Result |
+|---|---|
+| Coordinator opening at 12:03:10 and handoff at 12:04:03 | Exit 0. The clean baseline matched. Only the approval entry changed at handoff. The progress SHA-256 through the build was `E1D13CFF8378917E917E773539D5E774A973BCC2D1E4382F19E7B56BC7F4373B`. |
+| Agent handoff at 12:04:20 | Exit 0. HEAD, both manifests, progress hash and absent test matched. |
+| Source checks starting at 12:07:35 | Exit 0. Progress diff and whitespace checks passed. The 39 distinct `API-M3B-` ledger IDs matched the 39 distinct test traits without differences. This comparison checks labels only. |
+| SDK and nonincremental build without restore | Both exited 0. SDK `10.0.404` built four projects in 13.65 seconds with zero errors and **one warning**. The build used owner access. |
+| Focused xUnit run | Unreached. No test totals or HTTP response were observed. |
+| Coordinator closing inventory at 12:08:02 | Exit 0. HEAD, all 65 tracked inputs, four restore assets, plan, ledger and handoff log hashes matched. Git listed the unstaged log and untracked test file with an empty index. The whitespace check passed with LF-to-CRLF notices for the log. |
+
+The approved build expected zero warnings. At [ProfileTests.cs line 467, column 54](../service/tests/Restaurant.Tests/ProfileTests.cs#L467), `CS8604` flagged a potentially null `request.Body` passed to `JsonDocument.Parse` in the synthetic sign-in branch. The agent stopped without a correction or retry. The build produced the four project assemblies. No restore, dependency changes, production edits, browser work or remote actions were performed.
+
+`API-M3B-IMAGE-EMPTY` still needs the expected 200 versus actual 500 assertion through the unbound Lambda route. All 39 service cases remain unrun. All 100 local and 75 deployed acceptance observations remain pending. A correction and the remaining checks require a fresh proposal and approval before independent test review.
+
 ### M3b.PLAN-REVIEW r2
 
 **Passed.** `restaurant_reviewer` confirmed that [M3b.PLAN r3](#m3bplan-r3) resolved the [r1 blocker](#m3bplan-review-r1) and found no regression introduced by the correction.
@@ -21773,6 +22102,11 @@ GATE-05 passed for SERVICE-BOOT. Discovery downloaded and generated zero files a
 ## Open work
 | Slice | Failed check or exact missing input | Effect | Concrete next action and owner |
 |---|---|---|---|
+| M3b / [local handoff](#m3b-local-continuation) | Screen-reader output for `ACCT-M3B-U1-LABELS` and `ACCT-M3B-U1-STATUS` is unobserved. | Local acceptance remains 98/100. Earlier M3b implementation blockers below are closed. | At M7e, have a tester use a screen reader on both tabs. Check selected tab, labels, read-only email and inline descriptions, then submit, correct and retry to verify pending, error and success announcements and focus. Reconcile stage checks at M9a and visual evidence at M9e. |
+| M3b / M3b.TEST r3 | [The SDK version request was interrupted](#m3btest-r3). The first patch is present. | Neither regression row has run. The recorder still accepts an explicit false Boolean alongside a string. | On developer request, ask `restaurant_tests` to propose `M3b.TEST r4`. Verify the saved first patch and SDK, reproduce both failures, correct the predicate, rerun the recorder tests and check the Lambda status. Obtain separate approval for the retry and independent recheck. |
+| M3b / M3b.TEST-REVIEW r1 | [The DynamoDB recorder accepts an explicit false Boolean alongside a string](#m3btest-review-r1). | The shared assertion can miss an invalid key or mapping. Service implementation is blocked. | On developer request, ask `restaurant_tests` to propose `M3b.TEST r3` to distinguish an absent Boolean from an explicit false value. Obtain separate approval for the correction and an independent recheck of this finding and directly introduced regressions. |
+| M3b / M3b.TEST r2 | [The warning is resolved and the expected status failure is verified](#m3btest-r2). | The 39 service cases await independent review. The M3b acceptance observations remain pending. | On developer request, ask `restaurant_reviewer` to propose `M3b.TEST-REVIEW r1`. Obtain separate approval before review. Keep implementation and U1 browser tests separate. |
+| M3b / M3b.TEST r1 | [Build warning CS8604](#m3btest-r1) in the sign-in fixture at `ProfileTests.cs:467`. | The focused Lambda failure remains unverified. Independent test review and implementation await the correction and evidence. | On developer request, ask `restaurant_tests` for a separately approved `M3b.TEST r2` proposal to address the nullable request body, recheck the build and run the focused test. Preserve the r1 addition and all pending observations. |
 | M3b / M3b.PLAN-REVIEW r2 | [Independent recheck passed](#m3bplan-review-r2). The r1 finding is closed. | The plan and definitions are ready for test authoring. All observations remain pending. | On developer request, ask `restaurant_tests` to propose `M3b.TEST r1`. Obtain separate approval before authoring tests. |
 | M3b / M3b.PLAN r3 | [The assertion was corrected](#m3bplan-r3). Independent recheck is pending. | Test authoring remains blocked. | On developer request, ask `restaurant_reviewer` to propose `M3b.PLAN-REVIEW r2` for the r1 finding and any regressions introduced by the correction. Obtain separate approval. |
 | M3b / M3b.PLAN-REVIEW r1 | [One blocker](#m3bplan-review-r1) in `API-M3B-IMAGE-IDENTICAL` rejects an identical same-key write. | Review complete. Test authoring is blocked. | On developer request, ask `restaurant_planner` to propose `M3b.PLAN r3` to remove only the no-replacement clause. Seek independent recheck under separate approval. |

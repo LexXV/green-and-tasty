@@ -62,14 +62,42 @@ internal sealed class CognitoIdentityRepository(IAmazonCognitoIdentityProvider c
         }
     }
 
-    internal async Task<IReadOnlyDictionary<string, string>?> FindAttributesAsync(string username)
+    internal Task UpdateNamesAsync(string email, ProfileUpdate names) =>
+        client.AdminUpdateUserAttributesAsync(new AdminUpdateUserAttributesRequest
+        {
+            UserPoolId = poolId,
+            Username = email,
+            UserAttributes =
+            [
+                new() { Name = "given_name", Value = names.FirstName },
+                new() { Name = "family_name", Value = names.LastName }
+            ]
+        });
+
+    internal Task ChangePasswordAsync(PasswordChange change) =>
+        client.ChangePasswordAsync(new ChangePasswordRequest
+        {
+            AccessToken = change.AccessToken,
+            PreviousPassword = change.OldPassword,
+            ProposedPassword = change.NewPassword
+        });
+
+    internal Task<IReadOnlyDictionary<string, string>?> FindAttributesAsync(string username) =>
+        FindAsync("username", username);
+
+    internal Task<IReadOnlyDictionary<string, string>?> FindBySubjectAsync(string subject) =>
+        FindAsync("sub", subject);
+
+    private async Task<IReadOnlyDictionary<string, string>?> FindAsync(string field, string value)
     {
-        var escaped = username.Replace("\\", "\\\\").Replace("\"", "\\\"");
-        var request = new ListUsersRequest { UserPoolId = poolId, Filter = $"username = \"{escaped}\"" };
+        var escaped = value.Replace("\\", "\\\\").Replace("\"", "\\\"");
+        var request = new ListUsersRequest { UserPoolId = poolId, Filter = $"{field} = \"{escaped}\"" };
         do
         {
             var page = await client.ListUsersAsync(request);
-            var match = page.Users?.SingleOrDefault(user => user.Username == username);
+            var match = page.Users?.SingleOrDefault(user => field == "username"
+                ? user.Username == value
+                : user.Attributes.Any(attribute => attribute.Name == field && attribute.Value == value));
             if (match != null)
                 return match.Attributes.ToDictionary(attribute => attribute.Name, attribute => attribute.Value);
             request.PaginationToken = page.PaginationToken;

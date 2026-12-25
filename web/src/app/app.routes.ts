@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterOutlet, Routes } from '@angular/router';
 import { adminOnly, customerReservations, signedIn, visitorOnly } from './core/account-guards';
 import { Login } from './features/account/login/login';
+import { Profile } from './features/account/profile/profile';
 import { Signup } from './features/account/signup/signup';
 
 @Component({
@@ -82,7 +83,7 @@ export const routes: Routes = [
   { path: 'signup', component: Signup, canActivate: [visitorOnly] },
   { path: 'tables', component: Destination, title: 'Book a Table' },
   { path: 'menu', component: Destination, title: 'Menu' },
-  { path: 'profile', component: Destination, title: 'My Profile', canActivate: [signedIn] },
+  { path: 'profile', component: Profile, title: 'My Profile', canActivate: [signedIn] },
   {
     path: 'reservations',
     component: Destination,

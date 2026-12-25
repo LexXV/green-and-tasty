@@ -1,8 +1,9 @@
 using System.Text.RegularExpressions;
+using APIHandler.Storage;
 
 namespace APIHandler.Accounts;
 
-internal sealed class AccountService(Lazy<CognitoIdentityRepository> identity)
+internal sealed class AccountService(Lazy<CognitoIdentityRepository> identity, Lazy<ProfileImageStore> images)
 {
     private static bool ValidName(string? name) =>
         name is { Length: >= 2 and <= 50 } && Regex.IsMatch(name, @"\A[A-Za-z'-]+\z");
@@ -53,5 +54,51 @@ internal sealed class AccountService(Lazy<CognitoIdentityRepository> identity)
             throw new DomainException(401, "Invalid account identity.");
 
         return new User(id, attributes["given_name"], attributes["family_name"], attributes["email"], role);
+    }
+
+    internal Task UpdateNamesAsync(string? subject, string? email, ProfileUpdate? names)
+    {
+        if (string.IsNullOrWhiteSpace(subject) || string.IsNullOrWhiteSpace(email))
+            throw new DomainException(401, "Missing account identity.");
+        if (names == null || !ValidName(names.FirstName) || !ValidName(names.LastName))
+            throw new DomainException(400, "Provide valid first and last names.");
+
+        return identity.Value.UpdateNamesAsync(email, names);
+    }
+
+    internal Task ChangePasswordAsync(PasswordChange? change)
+    {
+        if (change == null || string.IsNullOrWhiteSpace(change.OldPassword) ||
+            string.IsNullOrWhiteSpace(change.NewPassword) || string.IsNullOrWhiteSpace(change.AccessToken))
+            throw new DomainException(400, "Provide both passwords and an access token.");
+
+        return identity.Value.ChangePasswordAsync(change);
+    }
+
+    internal async Task<UserName> GetNameAsync(string subject)
+    {
+        var attributes = await identity.Value.FindBySubjectAsync(subject);
+        if (attributes == null || !attributes.TryGetValue("given_name", out var first) ||
+            !attributes.TryGetValue("family_name", out var last) ||
+            string.IsNullOrWhiteSpace(first) || string.IsNullOrWhiteSpace(last))
+            return new UserName("Anonymous User");
+
+        return new UserName($"{first} {last}");
+    }
+
+    internal Task<string?> GetImageAsync(string subject) => images.Value.GetUrlAsync(subject);
+
+    internal Task<string?> UploadImageAsync(string? subject, ProfileImageWrite? image)
+    {
+        if (string.IsNullOrWhiteSpace(subject))
+            throw new DomainException(401, "Missing account identity.");
+        if (image?.Base64Image == null)
+            throw new DomainException(400, "Provide a profile image.");
+
+        var encoded = image.Base64Image;
+        if (encoded.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+            encoded = encoded[(encoded.IndexOf(',') + 1)..];
+        var bytes = Convert.FromBase64String(encoded);
+        return images.Value.SaveAsync(subject, bytes);
     }
 }

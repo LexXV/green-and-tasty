@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import {
   action, actors, expectContext, expectSignedOut, expectStored, guestBearer, openAccountApp,
-  reloadAccountApp, saveContext, visibleDialog,
+  profiles, reloadAccountApp, saveContext, tokens, visibleDialog,
 } from './account-fixture.spec';
 
 describe('Direct browser entry', () => {
@@ -38,6 +38,15 @@ describe('Direct browser entry', () => {
       it(id + ' permits ' + actor, async () => {
         const page = await openAccountApp(url, actor);
         expect(page.router.url).toBe(url);
+        if (url === '/profile') {
+          const user = profiles[actor];
+          page.request('GET', '/me', null, 'Bearer ' + tokens(actor).idToken).flush(user);
+          await page.render();
+          page.request('GET', '/users/' + user.id + '/profile-image')
+            .flush('Profile image is not uploaded so far.');
+          await page.render();
+          expect(page.router.url).toBe(url);
+        }
         expectStored(actor);
         page.expectNoRequests();
       });
