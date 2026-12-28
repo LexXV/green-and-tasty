@@ -10,6 +10,9 @@
   <Folder Name="/dnapp/lambdas/reports-handler/">
     <Project Path="dnapp/lambdas/reports-handler/ReportsHandler.csproj" />
   </Folder>
+  <Folder Name="/scripts/">
+    <Project Path="scripts/Fixtures/Fixtures.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Restaurant.Tests/Restaurant.Tests.csproj" />
   </Folder>

@@ -257,6 +257,12 @@
           "SixLabors.ImageSharp": "[3.1.12, )"
         }
       },
+      "fixtures": {
+        "type": "Project",
+        "dependencies": {
+          "APIHandler": "[1.0.0, )"
+        }
+      },
       "reportsender": {
         "type": "Project",
         "dependencies": {
