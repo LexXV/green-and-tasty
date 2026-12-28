@@ -3,6 +3,7 @@ using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using APIHandler.Accounts;
 using APIHandler.Inventory;
+using APIHandler.Waiters;
 
 namespace APIHandler;
 
@@ -55,11 +56,12 @@ internal sealed class RouteDispatcher
         inventory = FrozenDictionary<string, InventoryHandler>.Empty;
     }
 
-    internal RouteDispatcher(AccountHandlers accountHandlers, InventoryHandlers inventoryHandlers)
+    internal RouteDispatcher(AccountHandlers accountHandlers, InventoryHandlers inventoryHandlers,
+        WaiterHandlers waiterHandlers)
     {
         handlers = CatalogBindings;
         accounts = accountHandlers.Routes;
-        inventory = inventoryHandlers.Routes;
+        inventory = inventoryHandlers.Routes.Concat(waiterHandlers.Routes).ToFrozenDictionary(StringComparer.Ordinal);
     }
 
     internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>

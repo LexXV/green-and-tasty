@@ -29,12 +29,24 @@ internal sealed class CognitoIdentityRepository(IAmazonCognitoIdentityProvider c
             Username = username
         });
 
-    internal Task AddCustomerAsync(string username) =>
+    internal Task AddCustomerAsync(string username) => AddToGroupAsync(username, "Customer");
+
+    internal Task AddWaiterAsync(string username) => AddToGroupAsync(username, "Waiter");
+
+    private Task AddToGroupAsync(string username, string group) =>
         client.AdminAddUserToGroupAsync(new AdminAddUserToGroupRequest
         {
             UserPoolId = poolId,
             Username = username,
-            GroupName = "Customer"
+            GroupName = group
+        });
+
+    internal Task RemoveWaiterAsync(string username) =>
+        client.AdminRemoveUserFromGroupAsync(new AdminRemoveUserFromGroupRequest
+        {
+            UserPoolId = poolId,
+            Username = username,
+            GroupName = "Waiter"
         });
 
     internal async Task<(string IdToken, string AccessToken)> AuthenticateAsync(string email, string password)
@@ -85,24 +97,42 @@ internal sealed class CognitoIdentityRepository(IAmazonCognitoIdentityProvider c
     internal Task<IReadOnlyDictionary<string, string>?> FindAttributesAsync(string username) =>
         FindAsync("username", username);
 
+    internal Task<IReadOnlyDictionary<string, string>?> FindByEmailAsync(string email) =>
+        FindAsync("email", email);
+
     internal Task<IReadOnlyDictionary<string, string>?> FindBySubjectAsync(string subject) =>
         FindAsync("sub", subject);
 
+    internal async IAsyncEnumerable<IReadOnlyDictionary<string, string>> ByFirstNameAsync(string prefix)
+    {
+        await foreach (var users in PagesAsync($"given_name ^= \"{Escape(prefix)}\""))
+            foreach (var user in users)
+                yield return user.Attributes.ToDictionary(attribute => attribute.Name, attribute => attribute.Value);
+    }
+
+    private static string Escape(string value) => value.Replace("\\", "\\\\").Replace("\"", "\\\"");
+
     private async Task<IReadOnlyDictionary<string, string>?> FindAsync(string field, string value)
     {
-        var escaped = value.Replace("\\", "\\\\").Replace("\"", "\\\"");
-        var request = new ListUsersRequest { UserPoolId = poolId, Filter = $"{field} = \"{escaped}\"" };
-        do
+        await foreach (var users in PagesAsync($"{field} = \"{Escape(value)}\""))
         {
-            var page = await client.ListUsersAsync(request);
-            var match = page.Users?.SingleOrDefault(user => field == "username"
+            var match = users.SingleOrDefault(user => field == "username"
                 ? user.Username == value
                 : user.Attributes.Any(attribute => attribute.Name == field && attribute.Value == value));
             if (match != null)
                 return match.Attributes.ToDictionary(attribute => attribute.Name, attribute => attribute.Value);
+        }
+        return null;
+    }
+
+    private async IAsyncEnumerable<List<UserType>> PagesAsync(string filter)
+    {
+        var request = new ListUsersRequest { UserPoolId = poolId, Filter = filter };
+        do
+        {
+            var page = await client.ListUsersAsync(request);
+            if (page.Users is { Count: > 0 }) yield return page.Users;
             request.PaginationToken = page.PaginationToken;
         } while (!string.IsNullOrEmpty(request.PaginationToken));
-
-        return null;
     }
 }

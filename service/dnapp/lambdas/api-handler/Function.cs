@@ -9,6 +9,7 @@ using Amazon.S3;
 using APIHandler.Accounts;
 using APIHandler.Inventory;
 using APIHandler.Storage;
+using APIHandler.Waiters;
 using Microsoft.Extensions.DependencyInjection;
 
 [assembly: LambdaSerializer(typeof(DefaultLambdaJsonSerializer))]
@@ -34,6 +35,12 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
     public Function(IAmazonCognitoIdentityProvider client, string poolId, string clientId,
         IAmazonDynamoDB database, IAmazonS3 objects, string table, string bucket, TimeProvider clock)
         : this(Compose(client, poolId, clientId, database, objects, table, bucket, clock))
+    {
+    }
+
+    public Function(IAmazonCognitoIdentityProvider client, IAmazonDynamoDB database,
+        IReadOnlyDictionary<string, string> variables, TimeProvider clock)
+        : this(Compose(client, database: database, clock: clock, variables: variables))
     {
     }
 
@@ -106,8 +113,12 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
         services.AddSingleton<InventoryService>();
         services.AddSingleton(provider => new InventoryHandlers(
             new Lazy<InventoryService>(() => provider.GetRequiredService<InventoryService>()), writeLocations));
+        services.AddSingleton<WaiterRepository>();
+        services.AddSingleton(provider => new Lazy<WaiterRepository>(() => provider.GetRequiredService<WaiterRepository>()));
+        services.AddSingleton<WaiterService>();
+        services.AddSingleton<WaiterHandlers>();
         services.AddSingleton(provider => new RouteDispatcher(provider.GetRequiredService<AccountHandlers>(),
-            provider.GetRequiredService<InventoryHandlers>()));
+            provider.GetRequiredService<InventoryHandlers>(), provider.GetRequiredService<WaiterHandlers>()));
         return services.BuildServiceProvider().GetRequiredService<RouteDispatcher>();
     }
 
@@ -128,6 +139,9 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
 
     public Task<APIGatewayProxyResponse> HandleTableUpdateAsync(APIGatewayProxyRequest request) =>
         ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.UpdateTable, request);
+
+    public Task<APIGatewayProxyResponse> HandleWaiterLocationReadAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(WaiterHandlers.ReadLocation, request);
 
     public async Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
     {
