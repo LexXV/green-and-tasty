@@ -1,47 +1,13 @@
 import { Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterOutlet, Routes } from '@angular/router';
+import { ActivatedRoute, Routes } from '@angular/router';
 import { adminOnly, customerReservations, signedIn, visitorOnly } from './core/account-guards';
 import { Login } from './features/account/login/login';
 import { Profile } from './features/account/profile/profile';
 import { Signup } from './features/account/signup/signup';
-
-@Component({
-  imports: [RouterLink, RouterOutlet],
-  template: `
-    <main class="hero">
-      <p>Seasonal bowls • Vegan friendly • Tbilisi</p>
-      <h2>Green by nature,<br />Georgian by heart.</h2>
-      <div>
-        <a class="primary" routerLink="/tables">Book a Table</a>
-        <a class="secondary" routerLink="/menu">View Menu</a>
-      </div>
-    </main>
-    <router-outlet />
-  `,
-  styles: `
-    .hero {
-      padding: clamp(3rem, 12vw, 11rem) clamp(1rem, 6vw, 6rem);
-      background: #d6e5d5;
-    }
-    p {
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--green);
-    }
-    h2 {
-      font-size: clamp(32px, 6vw, 48px);
-      line-height: 1.09;
-      margin: 16px 0 32px;
-    }
-    div {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-  `,
-})
-class Home {}
+import { Home } from './features/discovery/home';
+import { LocationPage } from './features/discovery/location';
+import { Menu } from './features/discovery/menu';
 
 // Keep later feature destinations navigable without fetching their data.
 @Component({
@@ -82,7 +48,8 @@ export const routes: Routes = [
   },
   { path: 'signup', component: Signup, canActivate: [visitorOnly] },
   { path: 'tables', component: Destination, title: 'Book a Table' },
-  { path: 'menu', component: Destination, title: 'Menu' },
+  { path: 'menu', component: Menu, title: 'Menu' },
+  { path: 'locations/:id', component: LocationPage, title: 'Location' },
   { path: 'profile', component: Profile, title: 'My Profile', canActivate: [signedIn] },
   {
     path: 'reservations',

@@ -1,0 +1,47 @@
+<div class="dishes">
+  @for (item of dishes(); track item.id) {
+    <button type="button" class="dish" aria-haspopup="dialog" (click)="open(item)">
+      <app-catalog-photo [src]="item.imageUrl" fallback="/assets/img/dish.png" />
+      <span class="name">{{ item.name }}</span>
+      <span class="facts">
+        <strong>{{ item.price | currency: 'USD' }}</strong>
+        <span>{{ item.weight }}</span>
+      </span>
+      @if (states[item.state]; as label) {
+        <span class="unavailable">{{ label }}</span>
+      }
+    </button>
+  } @empty {
+    <p role="status">No dishes found.</p>
+  }
+</div>
+
+@if (selected(); as item) {
+  <app-dialog [title]="detail.value()?.name || item.name" (dismiss)="close()">
+    @if (detail.value(); as dish) {
+      <app-catalog-photo [src]="dish.imageUrl" fallback="/assets/img/dish.png" />
+      <p>{{ dish.description }}</p>
+      <p class="facts">
+        <strong>{{ dish.price | currency: 'USD' }}</strong>
+        <span>{{ dish.weight }}</span>
+      </p>
+      @if (states[dish.state]; as label) {
+        <p class="unavailable">{{ label }}</p>
+      }
+      <dl>
+        <dt>Calories</dt>
+        <dd>{{ dish.calories }}</dd>
+        <dt>Protein</dt>
+        <dd>{{ dish.proteins }}</dd>
+        <dt>Fat</dt>
+        <dd>{{ dish.fats }}</dd>
+        <dt>Carbohydrates</dt>
+        <dd>{{ dish.carbohydrates }}</dd>
+        <dt>Vitamins</dt>
+        <dd>{{ dish.vitamins }}</dd>
+      </dl>
+    } @else {
+      <app-read-status [read]="detail" label="dish details" missing="Dish not found." />
+    }
+  </app-dialog>
+}

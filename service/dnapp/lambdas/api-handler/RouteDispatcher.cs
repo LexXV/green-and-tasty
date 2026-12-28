@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using APIHandler.Accounts;
+using APIHandler.Dishes;
 using APIHandler.Inventory;
 using APIHandler.Waiters;
 
@@ -9,18 +10,6 @@ namespace APIHandler;
 
 internal sealed class RouteDispatcher
 {
-    // M2a reserves these two catalog bindings until the catalog feature supplies its data.
-    private static readonly FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>> CatalogBindings =
-        new Dictionary<string, Func<APIGatewayProxyRequest, object?, object>>(StringComparer.Ordinal)
-        {
-            ["GET /dishes"] = (_, _) => WireResponse.Json(200, Array.Empty<DishListItem>()),
-            ["GET /dishes/popular"] = (_, _) => WireResponse.Json(200, new DishListItem[]
-            {
-                new("popular-route-probe", "Garden salad", "Seasonal greens", "Appetizer", 7.50m,
-                    "180g", "100", "2g", "4g", "10g", "C", null, "Available")
-            })
-        }.ToFrozenDictionary(StringComparer.Ordinal);
-
     private static readonly string[] ProductMethods = RouteRegistry.Operations
         .Select(operation => operation.Method).Distinct().ToArray();
 
@@ -57,11 +46,12 @@ internal sealed class RouteDispatcher
     }
 
     internal RouteDispatcher(AccountHandlers accountHandlers, InventoryHandlers inventoryHandlers,
-        WaiterHandlers waiterHandlers)
+        WaiterHandlers waiterHandlers, DishHandlers dishHandlers)
     {
-        handlers = CatalogBindings;
+        handlers = FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>>.Empty;
         accounts = accountHandlers.Routes;
-        inventory = inventoryHandlers.Routes.Concat(waiterHandlers.Routes).ToFrozenDictionary(StringComparer.Ordinal);
+        inventory = inventoryHandlers.Routes.Concat(waiterHandlers.Routes).Concat(dishHandlers.Routes)
+            .ToFrozenDictionary(StringComparer.Ordinal);
     }
 
     internal Task<APIGatewayProxyResponse> DispatchAsync(APIGatewayProxyRequest request, ILambdaContext context) =>
@@ -89,7 +79,7 @@ internal sealed class RouteDispatcher
             if (accounts.TryGetValue(key, out var account))
                 return await account(request, WireResponse.Bind(request, operation.BodyType));
 
-            if (!handlers.TryGetValue(key, out var handler) && !CatalogBindings.TryGetValue(key, out handler))
+            if (!handlers.TryGetValue(key, out var handler))
                 return InternalServerError();
 
             var body = WireResponse.Bind(request, operation.BodyType);

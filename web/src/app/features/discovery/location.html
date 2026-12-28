@@ -1,0 +1,37 @@
+<main>
+  @if (location.value(); as place) {
+    <div class="venue">
+      <app-catalog-photo [src]="place.imageUrl" fallback="/assets/img/restaurant.png" />
+      <div class="description">
+        <h2>{{ place.address }}</h2>
+        <p class="rating"><span aria-hidden="true">★</span> {{ place.rating }} / 5</p>
+        <p>{{ place.description }}</p>
+        <div class="actions">
+          <a class="primary" routerLink="/tables" [queryParams]="{ locationId: place.id }">Book a Table</a>
+          <a class="secondary" routerLink="/menu">View Menu</a>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="specialties">
+      <h3 id="specialties">Our specialties</h3>
+      @if (specialties.value(); as dishes) {
+        <app-dish-list [dishes]="dishes" />
+      } @else {
+        <app-read-status [read]="specialties" label="specialties" layout="dishes" />
+      }
+    </section>
+
+    <section aria-labelledby="reviews">
+      <h3 id="reviews">Reviews</h3>
+      <app-reviews [locationId]="place.id" />
+    </section>
+  } @else {
+    <section>
+      <app-read-status [read]="location" label="location details" missing="Location not found." />
+      @if (location.error()) {
+        <a routerLink="/main">Back to locations</a>
+      }
+    </section>
+  }
+</main>

@@ -1,0 +1,30 @@
+<main>
+  <div class="cover">
+    <app-catalog-photo src="/assets/img/main-page-cover.jpg" />
+    <h2>Menu</h2>
+  </div>
+  <section aria-label="Browse dishes">
+    <div class="filters">
+      <div class="choices" role="group" aria-label="Category">
+        @for (item of categories; track item.value) {
+          <button type="button" [attr.aria-pressed]="category === item.value"
+                  (click)="filter(item.value, sort)">{{ item.label }}
+          </button>
+        }
+      </div>
+      <label>
+        Sort by
+        <select #order (change)="filter(category, order.value)">
+          @for (item of sorts; track item.value) {
+            <option [value]="item.value" [selected]="sort === item.value">{{ item.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (dishes.value(); as rows) {
+      <app-dish-list [dishes]="rows" />
+    } @else {
+      <app-read-status [read]="dishes" label="dishes" layout="dishes" />
+    }
+  </section>
+</main>

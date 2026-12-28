@@ -7,6 +7,7 @@ using Amazon.Lambda.Core;
 using Amazon.Lambda.Serialization.SystemTextJson;
 using Amazon.S3;
 using APIHandler.Accounts;
+using APIHandler.Dishes;
 using APIHandler.Inventory;
 using APIHandler.Storage;
 using APIHandler.Waiters;
@@ -101,7 +102,8 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
             .WithDynamoDBClient(() => provider.GetRequiredService<IAmazonDynamoDB>()).Build());
         services.AddSingleton(_ => new StorageBindings(variables ?? new[]
         {
-            "locationsTable", "tablesTable", "WaiterListTableName", "reservationsTable", "FEEDBACK_TABLE_NAME",
+            "locationsTable", "dishesTable", "ordersTable", "tablesTable", "WaiterListTableName",
+            "reservationsTable", "FEEDBACK_TABLE_NAME",
             "tableLocationIdIndex", "waitersGlobalIndex", "reservationsTableGlobalIndex", "feedbackGlobalIndex"
         }.ToDictionary(name => name, Setting, StringComparer.Ordinal)));
         services.AddSingleton<ILocationRepository, LocationRepository>();
@@ -117,8 +119,14 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
         services.AddSingleton(provider => new Lazy<WaiterRepository>(() => provider.GetRequiredService<WaiterRepository>()));
         services.AddSingleton<WaiterService>();
         services.AddSingleton<WaiterHandlers>();
+        services.AddSingleton<IDishRepository, DishRepository>();
+        services.AddSingleton<OrderDishLines>();
+        services.AddSingleton<DishService>();
+        services.AddSingleton(provider => new DishHandlers(
+            new Lazy<DishService>(() => provider.GetRequiredService<DishService>())));
         services.AddSingleton(provider => new RouteDispatcher(provider.GetRequiredService<AccountHandlers>(),
-            provider.GetRequiredService<InventoryHandlers>(), provider.GetRequiredService<WaiterHandlers>()));
+            provider.GetRequiredService<InventoryHandlers>(), provider.GetRequiredService<WaiterHandlers>(),
+            provider.GetRequiredService<DishHandlers>()));
         return services.BuildServiceProvider().GetRequiredService<RouteDispatcher>();
     }
 
@@ -142,6 +150,15 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
 
     public Task<APIGatewayProxyResponse> HandleWaiterLocationReadAsync(APIGatewayProxyRequest request) =>
         ConfiguredRoutes.DispatchDirectAsync(WaiterHandlers.ReadLocation, request);
+
+    public Task<APIGatewayProxyResponse> HandleDishReadAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(DishHandlers.ReadDish, request);
+
+    public Task<APIGatewayProxyResponse> HandleLocationDishesAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(DishHandlers.ReadMenu, request);
+
+    public Task<APIGatewayProxyResponse> HandleLocationDishRemovalAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(DishHandlers.RemoveLink, request);
 
     public async Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
     {

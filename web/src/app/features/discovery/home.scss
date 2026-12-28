@@ -1,0 +1,88 @@
+.hero {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  background: #d6e5d5;
+}
+
+.intro {
+  padding: clamp(56px, 8vw, 128px) var(--gutter);
+  align-self: center;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.0834;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  margin: 0 0 32px;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: 0.075em;
+}
+
+.locations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.locations a {
+  display: block;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px #2323230d;
+  overflow: hidden;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 24px;
+}
+
+.locations a:hover {
+  box-shadow: 0 6px 24px #23232324;
+  color: var(--green);
+}
+
+.locations app-catalog-photo {
+  aspect-ratio: 16 / 9;
+}
+
+strong, span {
+  display: block;
+  padding-inline: 24px;
+}
+
+strong {
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+span {
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .hero, .locations {
+    grid-template-columns: 1fr;
+  }
+  .hero app-catalog-photo {
+    aspect-ratio: 16 / 9;
+  }
+  .intro {
+    padding-block: 36px;
+  }
+  h2 {
+    margin-bottom: 16px;
+  }
+  .intro p {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+}

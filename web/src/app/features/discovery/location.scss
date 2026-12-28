@@ -1,0 +1,32 @@
+.venue {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+}
+
+.description {
+  padding: clamp(32px, 5vw, 80px) var(--gutter);
+}
+
+h2 {
+  margin-bottom: 12px;
+}
+
+.rating {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.actions {
+  margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+  .venue {
+    grid-template-columns: 1fr;
+  }
+  app-catalog-photo {
+    aspect-ratio: 16 / 9;
+  }
+}

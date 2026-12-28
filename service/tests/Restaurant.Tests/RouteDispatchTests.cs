@@ -12,19 +12,21 @@ public class RouteDispatchTests
 {
     [Fact]
     [Trait("CaseId", "API-DISPATCH-LITERAL")]
-    public async Task DefaultConstructorRoutesKnownLiteral()
+    public async Task ComposedFunctionRoutesKnownLiteral()
     {
-        var response = await new APIHandler.Function().FunctionHandler(
-            RecordingRoutes.Request("GET", "/dishes/popular"), Mock.Of<ILambdaContext>());
+        _ = new APIHandler.Function(); // Production composition stays lazy without AWS settings.
+        var fixture = new DishFixture();
+        var response = await fixture.Invoke(RecordingRoutes.Request("GET", "/dishes/popular"));
 
         Assert.Equal(200, response.StatusCode);
         Assert.Equal("application/json", response.Headers["Content-Type"]);
         Assert.False(response.IsBase64Encoded);
         using var document = JsonDocument.Parse(response.Body);
         Assert.Equal(JsonValueKind.Array, document.RootElement.ValueKind);
-        var dish = Assert.Single(document.RootElement.EnumerateArray());
-        AssertDishListItem(dish);
-        Assert.Equal("popular-route-probe", dish.GetProperty("id").GetString());
+        var dishes = document.RootElement.EnumerateArray().ToArray();
+        Assert.All(dishes, AssertDishListItem);
+        Assert.Equal(DishFixture.Catalog.Select(d => d.Id), dishes.Select(d => d.GetProperty("id").GetString()));
+        fixture.Effects();
     }
 
     private static void AssertDishListItem(JsonElement dish)

@@ -264,6 +264,8 @@ export function expectPending(scope: HTMLElement, button: HTMLElement, before: s
 }
 
 export class AccountPage {
+  // Discovery tests own each response. Account tests use an empty home behind sign-in.
+  controlDiscovery = false;
   readonly router = TestBed.inject(Router);
   readonly http = TestBed.inject(HttpTestingController);
   readonly client = TestBed.inject(HttpClient);
@@ -288,6 +290,18 @@ export class AccountPage {
     this.fixture.detectChanges();
     await this.fixture.whenStable();
     this.fixture.detectChanges();
+    if (!this.controlDiscovery && /^\/(main|login)(?:$|[?#])/.test(this.router.url)) {
+      for (const resource of ['/locations', '/dishes/popular']) {
+        const reads = this.http.match(req => req.method === 'GET' && req.urlWithParams === stage + resource);
+        expect(reads.length).toBeLessThanOrEqual(1);
+        for (const read of reads) {
+          expect(read.request.headers.has('Authorization')).toBeFalse();
+          expect(read.request.body).toBeNull();
+          if (!read.cancelled) read.flush([]);
+        }
+      }
+      this.fixture.detectChanges();
+    }
   }
 
   async navigate(url: string, state?: Record<string, unknown>) {

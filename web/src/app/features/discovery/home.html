@@ -1,0 +1,45 @@
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h2>Green by nature, Georgian by heart.</h2>
+      <p>Seasonal bowls • Vegan friendly • Tbilisi</p>
+      <div class="actions">
+        <a class="primary" routerLink="/tables">Book a Table</a>
+        <a class="secondary" routerLink="/menu">View Menu</a>
+      </div>
+    </div>
+    <app-catalog-photo src="/assets/img/main-page-cover.webp" />
+  </div>
+
+  <section aria-labelledby="popular">
+    <h3 id="popular">Popular dishes</h3>
+    @if (popular.value(); as dishes) {
+      <app-dish-list [dishes]="dishes.slice(0, 4)" />
+    } @else {
+      <app-read-status [read]="popular" label="popular dishes" layout="dishes" />
+    }
+  </section>
+
+  <section aria-labelledby="locations">
+    <h3 id="locations">Our locations</h3>
+    @if (locations.value(); as places) {
+      <div class="locations">
+        @for (place of places.slice(0, 3); track place.id) {
+          <a [routerLink]="['/locations', place.id]">
+            <app-catalog-photo [src]="place.imageUrl" fallback="/assets/img/restaurant.png" />
+            <strong>{{ place.address }}</strong>
+            <span>
+              {{ place.totalCapacity }} {{ place.totalCapacity === 1 ? 'table' : 'tables' }}
+              · {{ place.averageOccupancy }} average occupancy
+            </span>
+          </a>
+        } @empty {
+          <p role="status">No locations available yet.</p>
+        }
+      </div>
+    } @else {
+      <app-read-status [read]="locations" label="locations" layout="locations" />
+    }
+  </section>
+</main>
+<router-outlet />

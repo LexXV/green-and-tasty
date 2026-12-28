@@ -1,0 +1,52 @@
+<div class="filters">
+  <div class="choices" role="group" aria-label="Review type">
+    <button type="button" [attr.aria-pressed]="type === 'Service'"
+            (click)="load(1, 'Service')">Service
+    </button>
+    <button type="button" [attr.aria-pressed]="type === 'CuisineExperience'"
+            (click)="load(1, 'CuisineExperience')">Cuisine experience
+    </button>
+  </div>
+  <label>
+    Sort reviews by
+    <select #order [value]="sort" (change)="load(1, type, order.value)">
+      <option value="NewestFirst">Newest first</option>
+      <option value="OldestFirst">Oldest first</option>
+      <option value="TopRatedFirst">Highest rated</option>
+      <option value="LowRatedFirst">Lowest rated</option>
+    </select>
+  </label>
+</div>
+
+@if (reviews.value(); as page) {
+  <div class="entries">
+    @for (review of page.items; track $index) {
+      <article>
+        <div class="author">
+          <strong>{{ review.username || 'Anonymous User' }}</strong>
+          <time [attr.datetime]="review.createdAt">{{ review.createdAt | date: 'mediumDate' }}</time>
+        </div>
+        <span class="rating"><span aria-hidden="true">★</span> {{ review.rating }} / 5</span>
+        @if (review.comment) {
+          <p>{{ review.comment }}</p>
+        }
+      </article>
+    } @empty {
+      <p role="status">No reviews found.</p>
+    }
+  </div>
+
+  @if (page.totalPages > 1) {
+    <div class="pages" role="group" aria-label="Review pages">
+      <button type="button" class="link" [disabled]="page.currentPage <= 1"
+              (click)="load(page.currentPage - 1)">Previous
+      </button>
+      <span role="status">Page {{ page.currentPage }} of {{ page.totalPages }}</span>
+      <button type="button" class="link" [disabled]="page.currentPage >= page.totalPages"
+              (click)="load(page.currentPage + 1)">Next
+      </button>
+    </div>
+  }
+} @else {
+  <app-read-status [read]="reviews" label="reviews" />
+}
