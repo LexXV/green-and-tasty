@@ -29,6 +29,8 @@ Search defaults to L, capacity 3, 10:00. Slot lookup defaults to T4 at 10:00. Ch
 | `BOOK-M4A-START-INVALID` | Send `startTime=abc` | 400 with `{message}`. |
 | `BOOK-M4A-GAP90` | Start at 20:30 | 200 with T4 and T5. Exactly 90 minutes remain. |
 | `BOOK-M4A-GAP89` | Start at 20:31 | 200 with `[]`. Only 89 minutes remain. |
+| `BOOK-M4A-GAP-BEFORE` | Start at 19:00. Reserve T4 20:30–22:00 and T5 20:29–21:59. | 200 with T4 only. Its only gap is 19:00–20:30. T5 has gaps of 89 and one minute. |
+| `BOOK-M4A-GAP-BETWEEN` | Start at 17:30. Reserve both T4 and T5 17:30–19:00. Also reserve T4 20:30–22:00 and T5 20:29–21:59. | 200 with T4 only. Its only gap is 19:00–20:30 between bookings. T5 has gaps of 89 and one minute. |
 | `BOOK-M4A-LATER` | Start at 18:30. Reserve T4 18:30–20:00 and T5 19:45–21:15. | 200 with T4 only. Its later gap lasts 120 minutes. Neither T5 gap reaches 90. |
 | `BOOK-M4A-NONRESERVED` | All locations, capacity 2, start 20:30. Occupy 20:30–22:00 with T1 Reserved (0), T4 Cancelled (1), T5 InProgress (2), TM Completed (3). | 200 with T4, T5 and TM only. |
 | `BOOK-M4A-FAILURE` | Fail the tables query | Generic 500 with no provider detail. Verify the attempted read. |
@@ -79,4 +81,4 @@ The [customer journey](../build-plan/experience.md#2-customer-journeys) sends th
 
 At M7e reconcile both successful GETs through the real Lambda and all applicable local cases by ID. At M9b after M9a, use the seeded isolated stage from an allowed network. Resolve private aliases, record the run's UTC date and set D to that date plus three days. Use a safely past UTC instant for PAST. Use separate disposable copies for alternatives. Before dependent actions poll indexes for up to 60 seconds. Leave timeouts pending.
 
-Replay the 22 applicable reads without credentials, recording request inputs, status, response and before/after rows by primary key. Direct missing ID cannot reach the gateway route. The two injected faults require local recording clients. For [Book a free table](../build-plan/acceptance.md#booking-and-the-solo-cart), verify both reads as C on the empty fixture and carry 17:00–18:30 on T4 into M4b. Keep browser and stage results separate from local service evidence.
+Replay the 24 applicable reads without credentials, recording request inputs, status, response and before/after rows by primary key. Direct missing ID cannot reach the gateway route. The two injected faults require local recording clients. For [Book a free table](../build-plan/acceptance.md#booking-and-the-solo-cart), verify both reads as C on the empty fixture and carry 17:00–18:30 on T4 into M4b. Keep browser and stage results separate from local service evidence.

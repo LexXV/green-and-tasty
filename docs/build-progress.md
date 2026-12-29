@@ -4,7 +4,7 @@
 
 - **Latest local pass — [M3g artwork](#m3g-local-development), 2026-12-28.** All [15 local cases](acceptance-ledger.md#m3g-artwork) passed, including three U0 cases. ChromeHeadless passed 189/189. Independent checks covered 68 assets, three Poppins weights, the license and 30 local production browser scenarios. Seven deployed observations remain pending at M9e.
 - **Prerequisites.** [M1](#m1d2-r3) and [M2](#m2dreview-r3) established the scaffold, dispatch, storage, gateway and foundation. [U0](#u0review-r1) catalogued design references. [M3a accounts](#m3ahandoff-r1) and [M3b profiles](#m3b-local-continuation) have reviewed service and browser implementations. [M3c inventory](#m3c-local-development), [M3d waiter assignments and directory](#m3d-local-development) and [M3e menu and discovery](#m3e-local-development) passed their local cases.
-- **Next — [M4a availability](build-plan/README.md#m4-booking-and-personal-orders).** [M4a.PLAN-REVIEW r3](#m4aplan-review-r3) passed. Ask `restaurant_tests` to propose `M4a.TEST r1` for the two anonymous GETs and the expected pre-implementation failure. Use the reviewed [service plan](plans/M4a.md) and [25 ledger definitions](acceptance-ledger.md#m4a-availability). U3 browser planning remains separate.
+- **Next — [M4a availability](build-plan/README.md#m4-booking-and-personal-orders).** [M4a.TEST-REVIEW r2](#m4atest-review-r2) passed. Both earlier findings are resolved and all 27 failures matched [TEST r3](#m4atest-r3). Ask `restaurant_builder` to propose `M4a.BUILD r1` for the two [availability reads](plans/M4a.md). Implementation needs separate approval. Keep [27 local and 24 applicable M9b results](acceptance-ledger.md#m4a-availability) pending. U3 browser planning remains separate.
 - **[Open work](#open-work).** M7e owns local evidence gaps, including M3a browser observations and two M3b screen-reader checks. The developer still needs to identify the live lockout signal, review [ImageSharp advisories](#m3c-dependency-warnings) before deployment and supply D8/D9 inputs with the operator. M8–M9 own live verification, including M9e visual comparisons.
 
 ## Inputs and decisions
@@ -265,6 +265,298 @@
 | M4a / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-29T08:56:55.0328686Z / APPROVE M4a.PLAN-REVIEW r1 | stopped | [M4a.PLAN r2](#m4aplan-r2) and verified baseline | [Independent service plan review](#approved-m4aplan-review-r1) | [Incomplete global ID check](#m4aplan-review-r1). Reviewer diff empty. Only the coordinator edited this log. |
 | M4a / PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-29T11:52:39.2548076Z / APPROVE M4a.PLAN-REVIEW r2 | pending | [M4a.PLAN r2](#m4aplan-r2) and [r1 stop](#m4aplan-review-r1) | [Independent service plan review](#approved-m4aplan-review-r2) | [Interrupted before a report](#m4aplan-review-r2). The coordinator updated this log. |
 | M4a / PLAN-REVIEW / r3 | restaurant_reviewer / 2026-12-29T13:29:42.7657997Z / APPROVE M4a.PLAN-REVIEW r3 | passed | [M4a.PLAN r2](#m4aplan-r2) and [r2 interruption](#m4aplan-review-r2) | [Independent service plan review](#approved-m4aplan-review-r3) | [890 distinct IDs, 25 matching cases and no blockers](#m4aplan-review-r3). Reviewer diff empty. Only the coordinator edited this log. |
+| M4a / TEST / r1 | restaurant_tests / 2026-12-29T13:48:15.8312273Z / APPROVE M4a.TEST r1 | pending | [M4a.PLAN-REVIEW r3](#m4aplan-review-r3) passed | [Service tests](#approved-m4atest-r1) | [Interrupted at the developer's request](#m4atest-r1). Two test files added. The coordinator edited this log. No command results received. |
+| M4a / TEST / r2 | restaurant_tests / 2026-12-29T14:28:46.9384562Z / APPROVE M4a.TEST r2 | passed (expected red) | [M4a.PLAN-REVIEW r3](#m4aplan-review-r3) passed, [r1 interrupted](#m4atest-r1) | [Local retry](#approved-m4atest-r2) | [Build passed and all 25 expected failures confirmed](#m4atest-r2). Both tests unchanged. The coordinator edited only this log. |
+| M4a / TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-29T14:36:06.5778161Z / APPROVE M4a.TEST-REVIEW r1 | blocked | [Plan review r3](#m4aplan-review-r3) passed and [TEST r2](#m4atest-r2) confirmed 25 expected failures | [Independent review](#approved-m4atest-review-r1) | [Two blockers, replay skipped](#m4atest-review-r1). Reviewer diff empty. Only the coordinator edited this log. |
+| M4a / PLAN / r3 | restaurant_planner / 2026-12-29T14:44:42.7694289Z / APPROVE M4a.PLAN r3 | pending | [Test review r1](#m4atest-review-r1) | [Two search cases](#approved-m4aplan-r3) | [Interrupted before the planner reported](#m4aplan-r3). Both documentation edits retained. The coordinator updated this log. |
+| M4a / PLAN / r4 | restaurant_planner / 2026-12-29T15:26:25.9431758Z / APPROVE M4a.PLAN r4 | passed | [Interrupted r3 with retained edits](#m4aplan-r3) | [Read-only reconciliation](#approved-m4aplan-r4) | [Confirmed both retained cases and 24 M9b reads](#m4aplan-r4). The planner made no edits. Only the coordinator edited this log. Closed at `2026-12-29T15:28:02.8855048Z`. |
+| M4a / PLAN-REVIEW / r4 | restaurant_reviewer / 2026-12-29T15:33:37.7567758Z / APPROVE M4a.PLAN-REVIEW r4 | passed | [M4a.PLAN r4](#m4aplan-r4) | [Two searches and M9b count](#approved-m4aplan-review-r4) | [Both searches and 24 M9b reads confirmed](#m4aplan-review-r4). The reviewer made no edits. Only the coordinator edited this log. |
+| M4a / TEST / r3 | restaurant_tests / 2026-12-29T15:40:47.2036557Z / APPROVE M4a.TEST r3 | passed (expected red) | [M4a.PLAN-REVIEW r4](#m4aplan-review-r4) passed | [Corrections](#approved-m4atest-r3) | [Build passed and all 27 expected failures confirmed](#m4atest-r3). Edited both availability test files. The coordinator updated this log. |
+| M4a / TEST-REVIEW / r2 | restaurant_reviewer / 2026-12-29T15:48:44.1358732Z / APPROVE M4a.TEST-REVIEW r2 | passed | [PLAN-REVIEW r4](#m4aplan-review-r4) and [TEST r3](#m4atest-r3) | [Correction review](#approved-m4atest-review-r2) | [Both findings resolved and 27 expected failures reproduced](#m4atest-review-r2). The reviewer made no source edits. Only the coordinator edited this log. |
+
+### Approved M4a.TEST-REVIEW r2
+
+The developer approved `APPROVE M4a.TEST-REVIEW r2` for `restaurant_reviewer`. Apply [REVIEW-01](#review-01) to the [two r1 findings](#m4atest-review-r1) and regressions directly introduced by the [r3 corrections](#m4atest-r3). The [revised plan review](#m4aplan-review-r4) passed. Keep all [27 local and 24 applicable M9b results](acceptance-ledger.md#m4a-availability) pending.
+
+**Opening baseline.** From `2026-12-29T15:48:09.1966319Z` to `15:48:10.3458697Z` all five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Nothing was staged. Git issued LF-to-CRLF notices for the three unstaged documents. The SDK, Python, package cache and temp directories existed. The review results directory was absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `729D32E7B2BB31542A61E2453AB8F4842B0E1712DF348F2A02BBB5F255CAE6D2` |
+| Unstaged `docs/plans/M4a.md` | `99D168F694EA9E4E224159F1E20010F96AB3C4A811AD13C53C3DD80AE0DDABD6` |
+| Unstaged `docs/acceptance-ledger.md` | `C6AC4E9BA5973C7A8487A2E9E480C715E7F9AEEB7946E81EDB4AB28B9C6CE9D4` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `D86D5F7DCEA524E0536130315052FE7DF61B320E79DD9022B0656C79024C5ADC` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `86B945431E7E11C9B1A33F620A3E1C6DC7C5041E8A732207ADC09DD00AB0D4F0` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| [82 ordered inputs including five locks](#approved-m4atest-r1) | `F3E5D0C39ADCCFEBD954B952EBE2858AE12F3D3D868B01F5ED39BA296A172AFB` |
+| `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2/focused.trx` | `91442381F30BBBB605D0CAAF31BC9E3328711EA4CC7A1B8ADE73DE3B11C1AD51` |
+| `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r3/focused.trx` | `697FE42E98A9756AE857C4C6782670B1C53093C86F3240A601543051AA349673` |
+
+**Independent inspection**
+
+- Check that GAP89 and SLOT-LATE permit an early return without reads. If reads occur, GAP89 must require the Tables location index for L and restrict reservation queries to tables at L, allowing reads before capacity filtering. SLOT-LATE must query only the Reservations table index for T4. Retain the NONE source check.
+- Check GAP-BEFORE at 19:00 UTC and GAP-BETWEEN at 17:30 UTC on 2030-01-10. Both anonymous searches at L for three seats must inspect both tables and expect 200 with T4 alone. Verify the 90 and 89 minute gaps, distinct booking IDs, numeric Reserved states and matching waiter references.
+- Check directly affected fixture isolation on fresh M3f rows, frozen clock `2030-01-07T10:00:00Z`, pagination through empty pages, unchanged snapshots and zero writes, sends or mail. Compare the 27 ordered plan, ledger and xUnit IDs with the r3 TRX by ID. Report blockers with requirement, ID, source line, evidence and correction. Defer speculative checks. Skip replay if blocked.
+
+**Checks and conditional replay.** At opening, handoff and close repeat the [r1 manifest procedure and five Git checks](#approved-m4atest-r1) with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Use `Test-Path`, `Get-Item`, `Get-ChildItem`, `Get-Content -Encoding UTF8`, `Select-String`, `Get-FileHash -Algorithm SHA256` and in-memory PowerShell comparisons for hashes, times, whitespace, IDs and TRX evidence. Removing only the approval row and section in memory must reproduce the opening progress hash. Hold the handoff hash through close.
+
+If inspection clears both findings without a blocker, run these commands separately from the root with the [TEST r3 process-local environment](#approved-m4atest-r3).
+
+```powershell
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source $env:NUGET_PACKAGES
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter FullyQualifiedName~AvailabilityTests --results-directory service/tests/Restaurant.Tests/TestResults/M4a.TEST-REVIEW-r2 --logger 'trx;LogFileName=focused.trx'
+```
+
+Expect SDK `10.0.404`, successful restore and build and exit 1 with 27 distinct failures across 15 searches and 12 slot lookups, zero passes or skips. Compare with r3 by ID. Expect generic 500 for 19 successes and five routed 400s, the missing public handler for SLOT-ID and absent reads and injections for both fault cases. Record timings, exits, warnings and offline advisory limits.
+
+**Paths and limits.** The reviewer expects an empty source diff. Replay permits ignored `bin/` and `obj/` outputs for five projects, local CLI, cache and temporary activity and a fresh `service/tests/Restaurant.Tests/TestResults/M4a.TEST-REVIEW-r2/focused.trx`. Preserve retained results and all source and lock hashes. Only the coordinator edits `docs/build-progress.md` for approval after baseline verification and then for results, actual paths, handoff and open work. Preserve prior attempts.
+
+Stop on changed inputs, extra paths, changed commands, interruption or unexpected results including setup, compilation and discovery failures. No downloads, cloud calls, external sends, cleanup, Git writes, full suite, ledger changes or U3 work. Fixes, retries and BUILD require separate approval.
+
+### Approved M4a.TEST r3
+
+The developer approved `APPROVE M4a.TEST r3` for `restaurant_tests` to correct both [TEST-REVIEW r1 findings](#m4atest-review-r1) after [PLAN-REVIEW r4](#m4aplan-review-r4). Keep earlier attempts and the [r2 evidence](#m4atest-r2). All [27 local and 24 applicable M9b results](acceptance-ledger.md#m4a-availability) stay pending.
+
+**Opening baseline.** From `2026-12-29T15:40:40.3895327Z` to `15:40:41.5743855Z` all five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Nothing was staged. Git issued LF-to-CRLF notices for the three unstaged documents. The local package cache and M3f temp directory existed. The r3 results directory was absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `CEA4C33EE8DC546DE23E6F0017D24C1B95A83DAE16C23AAEB6560C273DAD3765` |
+| Unstaged `docs/plans/M4a.md` | `99D168F694EA9E4E224159F1E20010F96AB3C4A811AD13C53C3DD80AE0DDABD6` |
+| Unstaged `docs/acceptance-ledger.md` | `C6AC4E9BA5973C7A8487A2E9E480C715E7F9AEEB7946E81EDB4AB28B9C6CE9D4` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2/focused.trx` | `91442381F30BBBB605D0CAAF31BC9E3328711EA4CC7A1B8ADE73DE3B11C1AD51` |
+| [Ordered 82-file manifest including five locks](#approved-m4atest-r1) | `F3E5D0C39ADCCFEBD954B952EBE2858AE12F3D3D868B01F5ED39BA296A172AFB` |
+
+**Approved edits**
+
+- In `AvailabilityFixture.cs`, use a fixture-local counter for distinct booking IDs and keep each matching waiter reference and numeric status check. Expose `HasReads`. On empty location searches, validate any reservation partitions against all tables at L, allowing reads before capacity filtering.
+- In `AvailabilityTests.cs`, permit zero reads on GAP89 and SLOT-LATE. If any reads occur require the L index query for GAP89 and only reservation queries for T4 for SLOT-LATE. Retain the NONE source check. After GAP89 add [GAP-BEFORE and GAP-BETWEEN](plans/M4a.md#case-map). At 19:00 UTC reserve T4 from 20:30 and T5 from 20:29 for 90 minutes. For the 17:30 search also reserve both from 17:30 to 19:00. Both anonymous searches at L for three seats expect 200 with T4 only and reads for both tables. Use fresh M3f rows, clock `2030-01-07T10:00:00Z` and date `2030-01-10`. Retain entry points, recording clients, pagination through the empty page, snapshots and zero writes, sends or mail.
+- Only the coordinator edits `docs/build-progress.md`. Record approval after verifying the baseline. At handoff remove only this section and the attempt row in memory to reproduce the opening hash. Hold the handoff hash through execution. Record actual paths, times, hashes, commands, exits, warnings, results by ID, effects, discrepancies, handoff and open work afterward.
+
+**Checks.** At opening, handoff and close use the [r1 manifest order, encoding, Git inventory and whitespace checks](#approved-m4atest-r1) with `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty --no-optional-locks`. Use `Test-Path`, `Get-Item`, `Get-ChildItem`, `Get-Content -Encoding UTF8`, `Select-String`, `Get-FileHash -Algorithm SHA256` and in-memory PowerShell comparisons for input and output checks, approval verification, test whitespace, IDs and TRX evidence. Require the original 25 IDs before editing and all 27 in plan and ledger order afterward. Run each command separately from the root with this process-local setup. Report starts, elapsed times, exits and warnings before advancing.
+
+```powershell
+$env:DOTNET_ROOT = (Resolve-Path service/obj/M3d.SDK-r1).Path
+$env:PATH = $env:DOTNET_ROOT + ';' + (Resolve-Path service/obj/M2c.BUILD-r3/python/tools).Path + ';' + $env:PATH
+$env:TEMP = $env:TMP = (Resolve-Path service/obj/M3f.local/temp).Path
+$env:NUGET_PACKAGES = (Resolve-Path 'C:\Users\Admin\.nuget\packages').Path
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = '1'
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source $env:NUGET_PACKAGES
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter FullyQualifiedName~AvailabilityTests --results-directory service/tests/Restaurant.Tests/TestResults/M4a.TEST-r3 --logger 'trx;LogFileName=focused.trx'
+```
+
+Expect SDK `10.0.404`, successful restore and build and focused exit 1 with 27 distinct failures across 15 searches and 12 slot lookups, zero passes or skips. Expect generic 500 for 19 successes and five routed 400s, the missing public handler for SLOT-ID and absent attempted reads and injections for both fault cases. Allow ignored `bin/` and `obj/` outputs for five projects, local CLI, cache and temporary activity and fresh `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r3/focused.trx`. Offline restore cannot establish current advisory status.
+
+Stop on changed inputs, extra paths, interruption, unexpected results or setup, compilation or discovery failures. Preserve available evidence. No downloads, cloud calls, external sends, cleanup, Git writes, full suite, production, project, dependency, lock, plan, ledger or U3 changes. Fixes, retries and independent TEST-REVIEW r2 require separate approval. BUILD remains blocked pending independent review.
+
+### Approved M4a.PLAN-REVIEW r4
+
+The developer approved `APPROVE M4a.PLAN-REVIEW r4` for `restaurant_reviewer` to check the two retained search cases and the revised M9b replay count independently after [PLAN r4](#m4aplan-r4). Preserve the [original 25 cases](#m4aplan-review-r3), their [expected failures](#m4atest-r2) and the [interrupted PLAN r3](#m4aplan-r3) with its unknown command outcomes.
+
+**Opening baseline.** From `2026-12-29T15:33:11.5289923Z` to `15:33:12.5276228Z` all five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Nothing was staged. Git issued LF-to-CRLF notices for the three unstaged documents. All 15 inputs matched the proposed manifest in [PLAN r3 order and encoding](#approved-m4aplan-r3) with `.codex/agents/restaurant-reviewer.toml` in place of the planner definition.
+
+| Input | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `2E2AD384D3D4BD80F88630B401574F03AEB0A53F82A8014E8F856ED541C2077C` |
+| Unstaged `docs/acceptance-ledger.md` | `C6AC4E9BA5973C7A8487A2E9E480C715E7F9AEEB7946E81EDB4AB28B9C6CE9D4` |
+| Unstaged `docs/plans/M4a.md` | `99D168F694EA9E4E224159F1E20010F96AB3C4A811AD13C53C3DD80AE0DDABD6` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| Untracked `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| Ordered manifest | `75F4D63F2A5632FDBBD198FE513E5BE4DEDA98272F124A4FAC7E01831BDEA5CE` |
+
+**Approved checks and progress edits**
+
+1. At opening, handoff and close run `Get-FileHash -LiteralPath <path> -Algorithm SHA256` and Git with process-only `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` for `rev-parse HEAD`, `status --short --branch --untracked-files=all`, `diff --name-status`, `diff --cached --name-status` and `diff --check`. Remove only this approval section and the r4 review attempt row in memory to reproduce the opening log hash and manifest. Require unchanged handoff bytes through close.
+2. With the same Git option inspect `diff -- docs/plans/M4a.md docs/acceptance-ledger.md` and `diff -- docs/build-progress.md`. Use `Get-Content -LiteralPath <path> -Encoding UTF8`, `Select-String`, `Compare-Object -SyncWindow 0 -CaseSensitive`, `Group-Object -CaseSensitive`, `Test-Path -LiteralPath` and in-memory parsing, UTC arithmetic and SHA-256. Check links and expect only two additions after `BOOK-M4A-GAP89` and the plan's M9b count change from 22 to 24.
+3. Check `BOOK-M4A-GAP-BEFORE` from 19:00 and `BOOK-M4A-GAP-BETWEEN` from 17:30 UTC against the contract and fresh [M3f fixtures](plans/M3f.md). Both anonymous searches for three seats at L on 2030-01-10 must return 200 with T4 only. Verify the frozen clock, 90- and 89-minute gaps, trailing intervals, distinct booking IDs, matching waiter references, paginated index reads and absence of writes and events.
+4. Expect 892 distinct ledger IDs and 27 matching eight-column M4a rows in order. Check 15 searches, 12 slot lookups, 19 successes, six 400s and two 500s. Keep 27 local and 24 applicable M9b results pending. Only `BOOK-M4A-FAILURE`, `BOOK-M4A-SLOT-ID` and `BOOK-M4A-SLOT-FAILURE` apply locally alone.
+5. Stop on changed inputs, extra paths, interruption or unexpected results. Report [REVIEW-01](#review-01) blockers by case, requirement, mismatch and correction. Expect an empty reviewer diff and no downloads, generation, caches, tests, builds, cloud calls or Git writes. Only the coordinator edits this log for approval and then for actual paths, results, discrepancies, handoff and open work. Both [test findings](#m4atest-review-r1) stay open. Test corrections and independent test review need separate approvals. BUILD stays blocked and U3 remains separate.
+
+### Approved M4a.PLAN r4
+
+The developer approved `APPROVE M4a.PLAN r4` for `restaurant_planner` to reconcile the retained [r3 edits](#m4aplan-r3) against the [r3 proposal](#approved-m4aplan-r3), the [M3f fixture](plans/M3f.md) and [test review r1](#m4atest-review-r1). Preserve prior attempts, the unknown r3 command outcomes and the [25 earlier expected failures](#m4atest-r2).
+
+**Opening baseline.** From `2026-12-29T15:26:18.6942295Z` to `15:26:19.7746777Z`, all five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. The three documents had unstaged changes and LF-to-CRLF notices. Both tests were untracked. Nothing was staged. The 15 inputs in [r3 order and encoding](#approved-m4aplan-r3) matched the proposal.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `AD093B2B327039CC3629F3EBB28F2716731EBB24552022C004E1F5BDAD082ACE` |
+| `docs/acceptance-ledger.md` | `C6AC4E9BA5973C7A8487A2E9E480C715E7F9AEEB7946E81EDB4AB28B9C6CE9D4` |
+| `docs/plans/M4a.md` | `99D168F694EA9E4E224159F1E20010F96AB3C4A811AD13C53C3DD80AE0DDABD6` |
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| Ordered manifest | `12A879292471AA88F5F31F6A6216E007BD15BC55B93C9E606CCBBCE80D33CA3F` |
+
+**Approved checks and progress edits**
+
+1. At opening, handoff and close use `Get-FileHash -Algorithm SHA256` and Git with process-only `-c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` for `rev-parse HEAD`, `status --short --branch --untracked-files=all`, `diff --name-status`, `diff --cached --name-status` and `diff --check`. The coordinator adds only the r4 attempt row and this section before handoff. Remove both in memory to reproduce the opening log hash and manifest. Require unchanged handoff files through the planner's report.
+2. Inspect `git diff -- docs/plans/M4a.md docs/acceptance-ledger.md` and `git diff -- docs/build-progress.md` with the same Git option. Check rows and links in memory with `Get-Content -Encoding UTF8`, `Select-String`, `Compare-Object -SyncWindow 0 -CaseSensitive`, `Group-Object -CaseSensitive` and `Test-Path -LiteralPath`.
+3. Expect only `BOOK-M4A-GAP-BEFORE` and `BOOK-M4A-GAP-BETWEEN` after `BOOK-M4A-GAP89` and the M9b replay count change from 22 to 24. Check the two anonymous searches at L for three seats, the frozen clock, fresh fixtures, 90- and 89-minute gaps, booking IDs, waiter references, index reads, 200 with T4 only and no writes or events.
+4. Expect 892 distinct ledger IDs and 27 matching M4a cases in order with eight ledger columns. Check 15 searches, 12 slot lookups, 19 successes, six 400s and two 500s. Keep 27 local and 24 applicable M9b observations pending.
+5. Stop on changed inputs, extra paths, interruption or unexpected results. The planner makes no edits. No tests, builds, downloads, generated files, cloud calls or Git writes. The coordinator uses a second patch to this log for actual paths, results, hashes, discrepancies, handoff and open work. Independent review and test corrections remain separate.
+
+### Approved M4a.PLAN r3
+
+The developer approved `APPROVE M4a.PLAN r3` for `restaurant_planner` to address the missing search examples in [M4a.TEST-REVIEW r1](#m4atest-review-r1). Preserve the earlier attempts and the [25 expected failures](#m4atest-r2).
+
+**Opening baseline.** The five Git checks passed with repository owner access on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Only this log had unstaged changes. Both test files below were untracked. Nothing was staged. Git issued LF-to-CRLF notices for the log. At `2026-12-29T14:44:37Z` the 15 input hashes matched.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `03BFF749BE724F973BFA1632BE4493F543C25D7014A3989D68A992CA091AF0AB` |
+| `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+| `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| Ordered manifest | `F77F59B3644212705B4B3A4E9D44650C24D787B59B39321B48FEEB95CF712B76` |
+
+Hash each input with `Get-FileHash -Algorithm SHA256`. Join the uppercase hashes, each followed by two spaces and its relative path, with LF and no final newline. Hash the UTF-8 bytes with SHA-256. Use this order.
+
+1. `AGENTS.md`, `.codex/agents/restaurant-planner.toml`, then `propose-diff` and `restaurant-contract` under `.agents/skills/<name>/SKILL.md`.
+2. This log, the ledger, then `README.md`, `api-contract.md`, `acceptance.md`, `platform.md` and `experience.md` under `docs/build-plan/`.
+3. `docs/plans/M3f.md`, `docs/plans/M4a.md`, then the fixture and test files above.
+
+**Approved edits and checks**
+
+1. The coordinator records this approval and attempt. At handoff reproduce the opening manifest in memory by removing only this approval section and attempt row. At opening, handoff and close check `git rev-parse HEAD`, `git status --short --branch --untracked-files=all`, `git diff --name-status`, `git diff --cached --name-status` and `git diff --check`.
+2. After `BOOK-M4A-GAP89` in the [case map](plans/M4a.md#case-map) and [ledger](acceptance-ledger.md#m4a-availability), insert `BOOK-M4A-GAP-BEFORE` from 19:00 and `BOOK-M4A-GAP-BETWEEN` from 17:30 UTC. Reserve T4 from 20:30 to 22:00 and T5 from 20:29 to 21:59. For the second case also reserve both from 17:30 to 19:00. Use distinct IDs and matching waiter references. Both searches return 200 with T4 only and no writes or events. Change the M9b replay count from 22 to 24.
+3. Inspect `git diff -- docs/plans/M4a.md docs/acceptance-ledger.md` and `git diff -- docs/build-progress.md`. Use `Get-Content -Encoding UTF8`, `Select-String`, `Compare-Object -SyncWindow 0 -CaseSensitive`, `Group-Object -CaseSensitive`, `Test-Path` and in-memory parsing to check links, exact rows, eight ledger columns, ordered IDs and outcomes. Expect 892 distinct ledger IDs, 15 searches, 12 slot lookups, 19 successes, six 400s and two 500s. Keep 27 local and 24 applicable M9b results pending.
+4. The coordinator records paths, results, hashes and discrepancies, updates the handoff and open work, and replaces the shifted storage line reference in the earlier finding with its heading link. Expect three unstaged documentation edits, both unchanged untracked tests and nothing staged.
+
+Stop on drift, extra paths, interruption or unexpected results. No additions, deletions, generated outputs, downloads, tests, builds, cloud calls or Git writes. Plan review, fixture and read-check corrections and independent test review need separate approvals.
+
+### Approved M4a.TEST-REVIEW r1
+
+The developer approved `APPROVE M4a.TEST-REVIEW r1` for `restaurant_reviewer`. Independently inspect both tests retained from [TEST r1](#m4atest-r1). Its interrupted command outcomes remain unknown. Preserve earlier attempts and keep all 25 local and 22 applicable M9b [ledger results](acceptance-ledger.md#m4a-availability) pending.
+
+**Opening baseline.** From `2026-12-29T14:35:32.8401740Z` to `14:35:33.8919464Z`, the five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Only this log was modified. The two test files below were untracked. Nothing was staged. Git issued LF-to-CRLF notices for the log. The review results directory was absent.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `D9C3491C9E256672751CD8502F0414C928D8A4793E49768421E2DC447D272D24` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+| [82 ordered inputs including five locks](#approved-m4atest-r1) | `2FD21A7748CA0268D2F2146A3C86F0A743C9ED1A4B7B107B77C11F6B7BA95B97` |
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2/focused.trx` | `91442381F30BBBB605D0CAAF31BC9E3328711EA4CC7A1B8ADE73DE3B11C1AD51` |
+
+**Inspection.** Trace 13 searches and 12 slot lookups against the [case map](plans/M4a.md#case-map), ledger, wire and storage contracts, M3f fixtures, production dispatch and retained r2 TRX. Check anonymous REST binding, the direct missing-ID call, status, CORS, JSON, complete unordered table sets and chronological UTC slots. Inspect defaults, 89/90-minute gaps, numeric states, rounding, overlap, cancellations, unknown IDs and the 22:00 cutoff. Check isolated rows, frozen time, paged index queries and scans, full cursors through empty pages, no Tables lookup for slots, unchanged snapshots and detection of writes, sends and mail on every path.
+
+Require the bound Tables location-index query for `locationId=L` in `BOOK-M4A-FAILURE` and the Reservations table-index query for `tableId=T4` in `BOOK-M4A-SLOT-FAILURE`. Each must validate and record the read, mark and throw the designated exception, reject recorder errors and require a generic 500 without provider details. A generic 500 alone cannot pass. Apply [REVIEW-01](#review-01). Consolidate demonstrated rejection of compliant behavior or missing enforcement by case, requirement, source line, evidence and correction. Defer speculative checks. Skip replay if blocked.
+
+**Commands and effects.** At opening, handoff and close repeat the [r1 manifest procedure and five Git checks](#approved-m4atest-r1) with `git --no-optional-locks -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty`. Use `Get-Content -Encoding UTF8`, `Select-String`, `Test-Path`, `Get-Item`, `Get-ChildItem`, `Get-FileHash -Algorithm SHA256` and in-memory PowerShell comparisons for IDs, whitespace, XML, hashes and UTC evidence. Removing only this approval row and section in memory must reproduce the opening progress hash. Hold the handoff hash through close.
+
+If clear, use the [r2 process-local environment](#approved-m4atest-r2) and run separately from the root.
+
+```powershell
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source $env:NUGET_PACKAGES
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter FullyQualifiedName~AvailabilityTests --results-directory service/tests/Restaurant.Tests/TestResults/M4a.TEST-REVIEW-r1 --logger 'trx;LogFileName=focused.trx'
+```
+
+Expect SDK `10.0.404`, successful restore and build, then exit 1 with 25 distinct failures and no passes or skips. Compare both TRXs by ID. Expect 500 for 17 successes and five routed 400s, the absent `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` for `SLOT-ID` and both `AssertFault` failures with empty reads and no injection. Record timings, exits, warnings and offline advisory limits.
+
+Expect an empty reviewer source diff. Replay permits ignored `bin/` and `obj/` outputs for five projects, local CLI, cache and temp activity and the fresh `focused.trx` above. No downloads, cloud calls, external sends, cleanup, full suite, Git writes, product, lock, ledger or U3 changes.
+
+Only the coordinator edits `docs/build-progress.md`. Add this attempt and approval, then record status, actual paths, UTC checks, hashes, evidence by ID, findings, replay or reason skipped, discrepancies, handoff and open work. Stop on baseline drift, extra paths, changed commands, interruption or unexpected results. Fixes, retries, rechecks and BUILD need separate proposals and approval.
+
+### Approved M4a.TEST r2
+
+The developer approved `APPROVE M4a.TEST r2` for `restaurant_tests` to reconcile the [interrupted r1 attempt](#m4atest-r1) and retry its local checks. [Plan review r3](#m4aplan-review-r3) passed. Keep both test files unchanged. Only the coordinator edits `docs/build-progress.md` for approval, actual paths, times, hashes, checks, warnings, results by ID, effects, discrepancies, handoff and open work. Preserve r1 and leave all 25 local and 22 applicable M9b ledger results pending.
+
+**Opening baseline.** At `2026-12-29T14:28:13.6039311Z` the five Git checks passed on `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Only this log was modified and the two tests below were untracked. Nothing was staged. Git issued LF-to-CRLF notices for the log. All 25 display names matched the ledger in order. Neither file had trailing whitespace.
+
+| Input | SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `3834013B08293F7D03E8E97A685DF81A9E795A4B0A5B276D0D4C0F07EDE92CA7` |
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+| `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| [Ordered 82-file manifest](#approved-m4atest-r1) including five locks | `2FD21A7748CA0268D2F2146A3C86F0A743C9ED1A4B7B107B77C11F6B7BA95B97` |
+
+All five projects' assets files and Debug DLLs dated to December 28 UTC. In the test project, `obj/project.assets.json` had SHA-256 `C03F26E0C66D4F7456FB87787B7FA19466BE1D38D47E738BAC9D3BAF6281875F` and `bin/Debug/net10.0/Restaurant.Tests.dll` had `1A19FF5B024357CBBBD086915254C5C8409A3F6D9F6693085C07DDC558D6B69D`. Neither `TestResults/M4a.TEST-r1` nor `TestResults/M4a.TEST-r2` existed. The package cache and M3f temp directory were present. The r1 command outcomes remain unknown.
+
+At opening, handoff and close, use the [r1 manifest and Git commands](#approved-m4atest-r1), `Test-Path`, `Get-Item`, `Get-ChildItem`, `Get-FileHash -Algorithm SHA256`, `Get-Content -Encoding UTF8`, `Select-String` and in-memory PowerShell comparisons for input and output checks, IDs, whitespace and TRX evidence. Before retry, verify the retained state and reproduce the opening hash by removing only the r2 row and approval section in memory. Hold the handoff hash through execution.
+
+**Local checks.** Run each command separately from the repository root with the same process-local setup. Report each start, exit code, warnings and elapsed time before advancing. Poll running calls every ten seconds and relay progress at least once a minute, including pending tool approvals.
+
+```powershell
+$env:DOTNET_ROOT = (Resolve-Path service/obj/M3d.SDK-r1).Path
+$env:PATH = $env:DOTNET_ROOT + ';' + (Resolve-Path service/obj/M2c.BUILD-r3/python/tools).Path + ';' + $env:PATH
+$env:TEMP = $env:TMP = (Resolve-Path service/obj/M3f.local/temp).Path
+$env:NUGET_PACKAGES = (Resolve-Path 'C:\Users\Admin\.nuget\packages').Path
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = '1'
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source $env:NUGET_PACKAGES
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter FullyQualifiedName~AvailabilityTests --results-directory service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2 --logger 'trx;LogFileName=focused.trx'
+```
+
+Reuse the isolated M3f rows per case, clock `2030-01-07T10:00:00Z`, D `2030-01-10`, anonymous requests, DynamoDB and S3 recorders, snapshots and outbound HTTP checks. Expect SDK `10.0.404`, successful restore and build and focused exit 1 with 25 distinct failures, zero passes or skips across 13 searches and 12 slot lookups. Inspect the TRX by ledger ID.
+
+- Expect generic 500s for 17 expected successes and five routed 400s.
+- Expect the missing public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` entry point for `BOOK-M4A-SLOT-ID`.
+- For `BOOK-M4A-FAILURE` and `BOOK-M4A-SLOT-FAILURE`, expect generic 500s and failed `AssertFault` checks with empty reads and no injected exception. Inspect the missing Tables location-index query for L and Reservations table-index query for T4 respectively. A generic 500 alone cannot establish either fault.
+
+Allow ignored `bin/` and `obj/` assets, MSBuild metadata, DLLs, PDBs and runtime files for five projects, local CLI, cache and temporary activity and a fresh `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2/focused.trx`. Offline restore cannot establish current advisory status. No downloads, cloud calls, external sends, full suite, cleanup, Git writes, production, project, dependency, lock, ledger or U3 changes. Stop on changed inputs, extra paths, interruption, unexpected outcomes or setup, compilation or discovery failures. Preserve available evidence. Any fix, further retry or independent test review needs a separate proposal and approval.
+
+### Approved M4a.TEST r1
+
+The developer approved `APPROVE M4a.TEST r1` for `restaurant_tests` to author and run the [25 availability cases](plans/M4a.md#case-map). The [independent plan review](#m4aplan-review-r3) passed. Keep the [ledger](acceptance-ledger.md#m4a-availability) unchanged with 25 local and 22 applicable M9b results pending.
+
+**Opening baseline.** At `2026-12-29T13:48:03.2131424Z` the five Git checks passed on clean `main...origin/main` at `58aa14e3ec9fa42b7c5e0e2f9c657ed7a2102e37`. Both test files and the focused results directory were absent.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `F6AF58B5BAF2BBD2162FFE5FA74901A8881DDF1E48EF18F62AFB8D5BD7F81CC6` |
+| `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+| `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| 82 fixed inputs including five locks | `2FD21A7748CA0268D2F2146A3C86F0A743C9ED1A4B7B107B77C11F6B7BA95B97` |
+
+Hash the UTF-8 concatenation of uppercase SHA-256 values, two spaces, forward-slash relative paths and LF after every entry. Use this order.
+
+1. `AGENTS.md`, `.agents/skills/{propose-diff,restaurant-contract}/SKILL.md`, `.codex/agents/restaurant-tests.toml`.
+2. `docs/build-plan/{README,api-contract,platform,acceptance,experience}.md`, `docs/plans/{M3f,M4a}.md`, `docs/acceptance-ledger.md`.
+3. `service/obj/M3d.SDK-r1/dotnet.exe` and `service/obj/M2c.BUILD-r3/python/tools/python.exe`.
+4. Git output order from `git ls-files -- 'service/*.cs' 'service/*.csproj' 'service/*packages.lock.json' 'service/Directory.Build.props' 'service/Restaurant.slnx'`.
+
+At opening, handoff and close, check the manifest, `git rev-parse HEAD`, `git status --short --branch --untracked-files=all`, `git diff --name-status`, `git diff --cached --name-status` and `git diff --check`. Use `git -c safe.directory=C:/Users/Admin/IdeaProjects/green-and-tasty` in the sandbox. Use `Test-Path`, `Get-Content -Encoding UTF8`, `Select-String`, `Get-FileHash -Algorithm SHA256` and in-memory PowerShell comparisons for destination state, this approval-only change, handoff hash through execution, case IDs, whitespace, TRX outcomes and final hashes.
+
+**Approved changes**
+
+- Add `service/tests/Restaurant.Tests/AvailabilityTests.cs` with one xUnit case per full ledger ID. Exercise 13 searches and 12 slot lookups. Send anonymous REST requests with UTC instants and URL-encoded IDs through `FunctionHandler` for 24 cases. For `BOOK-M4A-SLOT-ID` alone, call the proposed public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` by late binding without an ID. Check statuses, JSON types and fields, applicable CORS, complete tables by ID, chronological slot intervals, input defaults, boundaries, gaps, occupancy, cancellations and errors.
+- Add `service/tests/Restaurant.Tests/AvailabilityFixture.cs` with fresh M3f rows per case, UTC clock `2030-01-07T10:00:00Z`, D `2030-01-10`, synthetic bindings and production composition. Include waiter references, mapped numeric states and unrelated rows. Record DynamoDB and S3 calls, full continuation keys, empty intermediate pages and later qualifying or blocking rows. Check location queries or scans, eventual reservation queries and no Tables reads for slots. Compare full keyed snapshots and require zero writes, sends and mail even on errors. Inspect the API composition and package boundary for send paths and observe outbound HTTP during each invocation with a test-scoped `System.Net.Http` listener.
+- For `BOOK-M4A-FAILURE` and `BOOK-M4A-SLOT-FAILURE`, validate and record the bound Tables location-index query for L or Reservations table-index query for T4 respectively. Mark the designated exception immediately before throwing. Require the matching trace, fault marker, no recorder errors and a generic 500 without provider details.
+- The coordinator adds this attempt and approval to `docs/build-progress.md`, then records actual status, paths, UTC times, hashes, checks, warnings, results by ID, discrepancies, handoff and open work. Preserve prior attempts.
+
+**Local commands**
+
+```powershell
+$env:DOTNET_ROOT = (Resolve-Path service/obj/M3d.SDK-r1).Path
+$env:PATH = $env:DOTNET_ROOT + ';' + (Resolve-Path service/obj/M2c.BUILD-r3/python/tools).Path + ';' + $env:PATH
+$env:TEMP = $env:TMP = (Resolve-Path service/obj/M3f.local/temp).Path
+$env:NUGET_PACKAGES = (Resolve-Path 'C:\Users\Admin\.nuget\packages').Path
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = '1'
+dotnet --version
+dotnet restore service/Restaurant.slnx --locked-mode --source $env:NUGET_PACKAGES
+dotnet build service/Restaurant.slnx --no-restore --no-incremental
+dotnet test service/tests/Restaurant.Tests/Restaurant.Tests.csproj --no-build --filter FullyQualifiedName~AvailabilityTests --results-directory service/tests/Restaurant.Tests/TestResults/M4a.TEST-r1 --logger 'trx;LogFileName=focused.trx'
+```
+
+Expect SDK `10.0.404`, restore and build exit 0 and focused test exit 1 with 25 failures and zero skips. Expect a generic 500 for 17 successes and five routed rejections, no matching read for either injected fault and an absent direct entry point for the missing ID. Setup, compilation and discovery errors provide no behavioral evidence.
+
+Allow ignored `bin/` and `obj/` outputs for five projects, including assets, MSBuild files, DLLs, PDBs and runtime metadata, local CLI, cache and temporary activity and `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r1/focused.trx`. Record the offline advisory limitation. No downloads, external sends, cloud calls, Git writes, full suite, product, dependency, lock, project or U3 changes. Stop on changed inputs, extra paths, interruption or unexpected results. A retry or independent test review needs a separate proposal and approval.
 
 ### Approved M4a.PLAN-REVIEW r3
 
@@ -15221,6 +15513,205 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M4a.TEST-REVIEW r2
+
+**Passed.** On 2026-12-29, `restaurant_reviewer` completed the [approved independent correction review](#approved-m4atest-review-r2). Both [r1 findings](#m4atest-review-r1) are resolved. The reviewer found no directly introduced regression, [REVIEW-01](#review-01) blocker or discrepancy.
+
+1. **Empty responses.** [GAP89 and SLOT-LATE](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L79-L104) allow an early return without reads. When reads occur, [the fixture](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L89-L107) requires the location index for L and restricts reservation queries to tables at L, including reads before capacity filtering. SLOT-LATE permits only reservation queries for T4. NONE retains its source check.
+2. **Search gaps.** [GAP-BEFORE and GAP-BETWEEN](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L174-L190) check reads for T4 and T5 and expect only T4. From 19:00 UTC, T4 has 90 minutes before its reservation. T5 has 89 minutes before and one minute after. The 17:30 search adds a 17:30–19:00 booking to each table, placing the qualifying gap between reservations. [The fixture](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L34-L76) creates fresh rows, gives bookings distinct IDs, checks Reserved state 0 and adds each ID to W's references. Frozen time, complete pagination, unchanged snapshots and zero writes or external calls remain enforced.
+
+**Handoff.** At `15:48:50.9360108–15:48:52.1226838Z` the coordinator verified the approval entry. The reviewer repeated the checks at `15:49:13.4518126–15:49:14.5972237Z`. The progress SHA-256 was `492CC398B1335CEC83C9045E5C28D3EA6CE5893A9FD1B8DB95EB7F66B02A17C6`. Removing only the approval row and section in memory reproduced the opening hash. At `15:49:36.4357708Z` all 27 plan, ledger and xUnit IDs matched in order with one retained r3 failure each. Neither test file had trailing whitespace.
+
+| Local command | UTC interval | Wall time | Exit | Observation |
+|---|---|---:|---:|---|
+| SDK version | 15:49:47.2968680–15:49:47.4932026 | 0.20 s | 0 | SDK `10.0.404`, no warnings. |
+| Locked restore from the local cache | 15:49:54.8919537–15:49:55.8833580 | 0.99 s | 0 | All projects up to date, no warnings. Current advisory status remains unverified offline. |
+| Nonincremental build without restore | 15:50:03.7400452–15:50:11.1513567 | 7.41 s | 0 | All five projects compiled with zero warnings and zero errors. MSBuild reported 7.08 s. |
+| Focused `AvailabilityTests` | 15:50:19.7132882–15:50:22.7958938 | 3.08 s | 1 | VSTest reported 27 expected failures in 391 ms. Zero passes, skips, errors or aborts. |
+
+**Replay by case.** Every failure message across the 15 searches and 12 slot lookups matched [TEST r3 by ID](#m4atest-r3). VSTest used a private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was absent and suggested a possibly outdated `Microsoft.NET.Test.Sdk`. The requested TRX was present.
+
+| ID suffix after `BOOK-M4A-` | Observed failure |
+|---|---|
+| `SEARCH`, `ALL`, `CAP-OMITTED`, `CAP-INVALID`, `NONE`, `GAP90`, `GAP89`, `GAP-BEFORE`, `GAP-BETWEEN`, `LATER`, `NONRESERVED` | Eleven searches expected 200 and received generic 500. |
+| `SLOT-EMPTY`, `SLOT-EXACT`, `SLOT-ROUND`, `SLOT-EARLY`, `SLOT-LATE`, `SLOT-OVERLAP`, `SLOT-CANCELLED`, `SLOT-UNKNOWN` | Eight slot lookups expected 200 and received generic 500. |
+| `PAST`, `START-OMITTED`, `START-INVALID`, `SLOT-REQUIRED`, `SLOT-INVALID` | Five routed rejections expected 400 and received generic 500. |
+| `SLOT-ID` | The public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` handler was absent. |
+| `FAILURE`, `SLOT-FAILURE` | Both returned generic 500 without the intended L or T4 query or exception injection. Provider failure handling remains unverified. |
+
+**Outputs.** The only new review result was `service/tests/Restaurant.Tests/TestResults/M4a.TEST-REVIEW-r2/focused.trx`, 79,739 bytes, SHA-256 `645218A1FC3E4E66065E9B19A8D5EF6A35628CAFDC831BC0FF4BE1AF50D00D81`. The rebuilt `service/tests/Restaurant.Tests/bin/Debug/net10.0/Restaurant.Tests.dll` retained its 818,176 bytes and SHA-256 `19A6508BF308F63A58A17704A9A7927F02BDC94B754EB5EE23402EF61950EACD`. Files dated after handoff under ignored `bin/` and `obj/` numbered 4 and 12 per Lambda, 7 and 14 for Fixtures and 16 and 13 for Restaurant.Tests. All five assets files retained December 28 dates.
+
+**Close.** The reviewer checked the inventory at `15:50:40.7812538–15:50:41.8069913Z`. The coordinator confirmed the inventory and all 27 failure messages at `15:51:08.9389951–15:51:10.2541279Z`. All five Git checks passed with LF-to-CRLF notices for the three documents. HEAD, the three unstaged documents, two untracked tests, empty staged inventory, handoff log hash, 82-input manifest including five locks and retained TRX hashes matched. The reviewer made no source edits. Only the coordinator edited `docs/build-progress.md` for approval, results, handoff and open work. All 27 local and 24 applicable M9b results remain pending. The next proposal is `M4a.BUILD r1` from `restaurant_builder`. U3 remains separate.
+
+### M4a.TEST r3
+
+**Expected failures confirmed.** On 2026-12-29, `restaurant_tests` completed the [approved corrections](#approved-m4atest-r3) for both [review findings](#m4atest-review-r1). The independent correction review remains pending. Earlier attempts and the [r2 results](#m4atest-r2) are preserved.
+
+**Handoff and changes.** From `15:41:50.2605261Z` to `15:41:51.6715314Z` the agent confirmed the opening inventory and the 25 original tests against 27 plan and ledger IDs. Removing only the approval row and section in memory reproduced the opening log SHA-256. The handoff log hash was `0C7D26E71344896AB9E13BE6E40F6A121E853D435D768EC94D2019892901D684`.
+
+At `15:42:05Z` the agent edited the following two untracked files. All 27 test IDs matched the [plan](plans/M4a.md#case-map) and [ledger](acceptance-ledger.md#m4a-availability) in order. Neither file had trailing whitespace.
+
+| Edited path | Changes | Closing SHA-256 |
+|---|---|---|
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | Give each booking a distinct ID with a matching waiter reference. Expose read activity and check reservation partitions against tables at L on empty location searches. | `D86D5F7DCEA524E0536130315052FE7DF61B320E79DD9022B0656C79024C5ADC` |
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | Permit no reads for GAP89 and SLOT-LATE. Check the requested source and partition when reads occur. Add GAP-BEFORE and GAP-BETWEEN, each expecting T4 alone. | `86B945431E7E11C9B1A33F620A3E1C6DC7C5041E8A732207ADC09DD00AB0D4F0` |
+
+| Local command | UTC interval | Wall time | Exit | Observation |
+|---|---|---:|---:|---|
+| SDK version | 15:42:21.2283655–15:42:21.4840145 | 0.26 s | 0 | SDK `10.0.404`, no warnings. |
+| Locked restore from the local cache | 15:42:28.2231803–15:42:30.0843672 | 1.86 s | 0 | All projects up to date, no warnings. The offline source leaves current advisory status unverified. |
+| Nonincremental build without restore | 15:42:36.1955416–15:42:57.5411286 | 21.35 s | 0 | ReportSender, ReportsHandler, APIHandler, Fixtures and Restaurant.Tests compiled with zero warnings and zero errors. MSBuild reported 21.04 s. |
+| Focused `AvailabilityTests` | 15:43:06.8080555–15:43:10.3944959 | 3.59 s | 1 | VSTest reported 27 failures, zero passes or skips in 522 ms. It used a private temporary directory because `VSTEST_ARTIFACTS_DIRECTORY` was absent and suggested a possibly outdated `Microsoft.NET.Test.Sdk`. The requested TRX was present. |
+
+**Case evidence.** Each of the 15 searches and 12 slot lookups appeared once in the TRX. All 27 ran and failed. Zero cases errored or aborted. The 26 routed requests returned 500 with `{"error":"Internal server error"}`. The direct call stopped before reaching a production handler.
+
+| ID suffix after `BOOK-M4A-` | Observed failure |
+|---|---|
+| `SEARCH`, `ALL`, `CAP-OMITTED`, `CAP-INVALID`, `NONE`, `GAP90`, `GAP89`, `GAP-BEFORE`, `GAP-BETWEEN`, `LATER`, `NONRESERVED` | Eleven searches expected 200 and received 500 at `AvailabilityTests.cs:37`. |
+| `SLOT-EMPTY`, `SLOT-EXACT`, `SLOT-ROUND`, `SLOT-EARLY`, `SLOT-LATE`, `SLOT-OVERLAP`, `SLOT-CANCELLED`, `SLOT-UNKNOWN` | Eight slot lookups expected 200 and received 500 at the same line. |
+| `PAST`, `START-OMITTED`, `START-INVALID`, `SLOT-REQUIRED`, `SLOT-INVALID` | Five routed rejections expected 400 and received 500 at the same line. |
+| `SLOT-ID` | Missing public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` at `AvailabilityFixture.cs:208`. |
+| `FAILURE` | Generic 500 matched. No query reached `test-tables-by-location` for `locationId=L`. No exception was injected. |
+| `SLOT-FAILURE` | Generic 500 matched. No query reached `test-reservations-by-table` for `tableId=T4`. No exception was injected. |
+
+Both fault cases failed at `AssertFault` in `AvailabilityFixture.cs:85`. Actual provider failure handling remains unverified.
+
+**Outputs.** The only new result file was `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r3/focused.trx`, 79,739 bytes, SHA-256 `697FE42E98A9756AE857C4C6782670B1C53093C86F3240A601543051AA349673`. The rebuilt `service/tests/Restaurant.Tests/bin/Debug/net10.0/Restaurant.Tests.dll` measured 818,176 bytes with SHA-256 `19A6508BF308F63A58A17704A9A7927F02BDC94B754EB5EE23402EF61950EACD`. Files dated after handoff under ignored `bin/` and `obj/` numbered 4 and 12 per Lambda, 7 and 14 for Fixtures and 16 and 13 for Restaurant.Tests. All five assets files retained December 28 dates.
+
+**Close.** The agent checked the inventory from `15:43:28.4347455Z` to `15:43:30.1588275Z`. The coordinator confirmed the inventory and case results at `15:43:55Z`. All Git checks passed with LF-to-CRLF notices for the three documents. HEAD, the three unstaged documents and two untracked tests, empty staged inventory, 82-input manifest, handoff log hash, plan, ledger and r2 TRX matched. No discrepancies were found. Only the coordinator edited `docs/build-progress.md` for approval, results, handoff and open work. All 27 local and 24 applicable M9b results remain pending. Ask `restaurant_reviewer` to propose `M4a.TEST-REVIEW r2` separately. BUILD remains blocked.
+
+### M4a.PLAN-REVIEW r4
+
+**Passed.** On 2026-12-29, `restaurant_reviewer` completed the [approved independent review](#approved-m4aplan-review-r4) with no [REVIEW-01](#review-01) blockers or discrepancies. The [plan](plans/M4a.md#case-map) and [ledger](acceptance-ledger.md#m4a-availability) preserve the earlier 25 definitions. Both add the two cases after `BOOK-M4A-GAP89`. The plan increases the M9b replay count from 22 to 24.
+
+| Anonymous search at L for three seats on 2030-01-10 | Independent check of the expected result |
+|---|---|
+| `BOOK-M4A-GAP-BEFORE` from 19:00 UTC | T4 has 90 minutes before its 20:30–22:00 reservation and none afterward. T5 has 89 minutes before its 20:29–21:59 reservation and one afterward. Only T4 qualifies for the 200 response. |
+| `BOOK-M4A-GAP-BETWEEN` from 17:30 UTC | Both tables also have a reservation from 17:30 to 19:00. The 90 and 89 minutes now fall between bookings. Neither trailing interval qualifies. The expected 200 response contains only T4. |
+
+Both definitions match the contract for the frozen UTC clock, fresh [M3f fixtures](plans/M3f.md), Reserved status, distinct booking IDs, matching waiter references, paginated location and reservation index reads and zero writes or events.
+
+All 892 ledger IDs were distinct and all 66 checked links resolved. The 27 eight-column M4a rows matched the plan in order and status. The 15 searches and 12 slot lookups specify 19 successes, six 400s and two 500s. All 27 local and 24 applicable M9b observations remain pending. Only `BOOK-M4A-FAILURE`, `BOOK-M4A-SLOT-ID` and `BOOK-M4A-SLOT-FAILURE` apply exclusively to local checks. The [25 expected failures](#m4atest-r2) predate both additions.
+
+**Inventory.** Handoff ran from `15:33:59.4673593Z` to `15:34:00.5764309Z`. Removing only the approval row and section in memory reproduced the opening log hash and manifest. Inspection ended at `15:34:36.8272833Z`. Closing checks ran from `15:34:40.2915516Z` to `15:34:41.2745817Z`. Both scoped diffs and all five Git checks at handoff and close exited 0 with LF-to-CRLF notices. HEAD, the three unstaged documents, two untracked tests and empty staged inventory matched the opening baseline.
+
+All 15 handoff hashes held through close. Before this result entry the log SHA-256 was `064C010F2635E9202BE520EC3AE2A98CD5EB6C846671F2B7E3E29F257D17B6A5` and the manifest was `D900C140E4D6DBCD9235270C48D4DC74940C4FC57CAAE4AFF3B8C2E4E3031F46`. The reviewer made no edits. Only the coordinator edited `docs/build-progress.md` for approval, results, handoff and open work. No tests, builds, downloads, generation, cloud calls or Git writes ran. The [interrupted PLAN r3](#m4aplan-r3) command outcomes remain unknown.
+
+Both [test findings](#m4atest-review-r1) remain open. Next, obtain a proposal from `restaurant_tests` for `M4a.TEST r3`. Corrections and independent test review each need separate approval. BUILD remains blocked and U3 stays separate.
+
+### M4a.PLAN r4
+
+**Passed.** On 2026-12-29, `restaurant_planner` completed the [approved reconciliation](#approved-m4aplan-r4) without discrepancies. The planner made no edits. Only the coordinator edited `docs/build-progress.md` for the approval, result, handoff and open work. The [r3 interruption](#m4aplan-r3) and its unknown command outcomes remain on record.
+
+The [plan](plans/M4a.md#case-map) and [ledger](acceptance-ledger.md#m4a-availability) retained exactly two additions after `BOOK-M4A-GAP89`. The plan also increased the M9b replay count from 22 to 24.
+
+| Anonymous search at L for three seats on 2030-01-10 | Expected gap and response |
+|---|---|
+| `BOOK-M4A-GAP-BEFORE` from 19:00 UTC | Before the first reservation, T4 has 90 minutes from 19:00 to 20:30. T5 has 89 minutes before its reservation and one minute after it. Expect 200 with T4 only. |
+| `BOOK-M4A-GAP-BETWEEN` from 17:30 UTC | Both tables also have reservations from 17:30 to 19:00. Only T4 has 90 minutes between reservations. Expect 200 with T4 only. |
+
+Both definitions specify no writes or events. The frozen clock, fixture reset, distinct booking IDs, matching waiter references, location and reservation index reads and relevant links matched the approved scope.
+
+All 892 ledger IDs were distinct. All 27 eight-column M4a rows matched the plan in order, with 15 searches and 12 slot lookups. Expected responses comprised 19 successes, six 400s and two 500s. All 27 local and 24 applicable M9b observations remain pending. Only `BOOK-M4A-FAILURE`, `BOOK-M4A-SLOT-ID` and `BOOK-M4A-SLOT-FAILURE` are inapplicable at M9b. No tests ran. The [25 expected failures](#m4atest-r2) predate both additions.
+
+**Inventory.** Handoff ran from `15:27:07.7817819Z` to `15:27:08.8926890Z`. Removing only the approval row and section in memory reproduced the opening log hash and manifest. Inspection finished at `15:27:40.4857848Z`. Closing checks ran from `15:27:43.9576349Z` to `15:27:45.0530121Z`. All five Git checks passed at both inventories and both scoped diffs exited 0. HEAD, the three unstaged documents, two untracked tests and empty staged inventory matched the opening baseline. Git issued LF-to-CRLF notices for the documents.
+
+The handoff and closing log SHA-256 was `CEF3024C6E2655080B1201AE414ADCA1A7EC17D20236DA5A4003D5D64FBF992C` before this result entry. Both 15-input manifests were `FAD1A2E7AF986B25321C81D4248320F8288304CA53CD24A9F896433BB9A70C95`. All other input hashes matched the opening values.
+
+Next, obtain a separate proposal and approval for `M4a.PLAN-REVIEW r4`. Both [test findings](#m4atest-review-r1) remain open. Test corrections and independent test review each need separate approval. BUILD remains blocked.
+
+### M4a.PLAN r3
+
+**Interrupted.** On 2026-12-29 the developer stopped the run after waiting more than 30 minutes for a result. The coordinator confirmed that `restaurant_planner` was interrupted. The planner did not return its handoff or closing report. Its command outcomes remain unknown. The coordinator did not restart the work.
+
+The [approved changes](#approved-m4aplan-r3) were present in the working tree. The planner added `BOOK-M4A-GAP-BEFORE` and `BOOK-M4A-GAP-BETWEEN` after `BOOK-M4A-GAP89` in the [plan](plans/M4a.md#case-map) and [ledger](acceptance-ledger.md#m4a-availability). The plan now calls for 24 M9b reads. The coordinator edited only `docs/build-progress.md`, including the storage heading link in [the earlier finding](#m4atest-review-r1).
+
+**Coordinator observations.** The diff matched both proposed cases and the replay count. All 892 ledger IDs were distinct. The 27 M4a IDs matched the plan in order. All 27 rows had eight columns, with 15 searches and 12 slot lookups. The expected responses comprised 19 successes, six 400s and two 500s. All 27 local and 24 applicable M9b observations remain pending. The [25 expected failures](#m4atest-r2) predate the two additions. No tests ran during this planning step.
+
+The five Git checks passed before interruption at the opening HEAD. Git listed only the three unstaged documentation edits, both unchanged untracked test files and nothing staged. Git emitted LF-to-CRLF notices. The 15-input manifest with the approval entry and both edits was `4E835A5AB0496C00E39BB88B2BB317140E42F149BFD9388F3FB9D1F01F5C38FE`. At `15:23:09Z` the three documentation hashes still matched the observations before interruption.
+
+| Retained file before this result entry | SHA-256 |
+|---|---|
+| `docs/plans/M4a.md` | `99D168F694EA9E4E224159F1E20010F96AB3C4A811AD13C53C3DD80AE0DDABD6` |
+| `docs/acceptance-ledger.md` | `C6AC4E9BA5973C7A8487A2E9E480C715E7F9AEEB7946E81EDB4AB28B9C6CE9D4` |
+| `docs/build-progress.md` | `FC0044270441977FA5D9917A469E5AF1DB7B590924FB522826CCC0ACCA29A135` |
+
+Next, obtain a separate proposal and approval for read-only reconciliation by `restaurant_planner`. Preserve the two additions and prior attempts. Independent plan review, test corrections and independent test review each need their own approval. BUILD remains blocked.
+
+### M4a.TEST-REVIEW r1
+
+**Blocked.** On 2026-12-29, `restaurant_reviewer` completed the [approved independent inspection](#approved-m4atest-review-r1) and reported two [REVIEW-01](#review-01) blockers. The reviewer skipped the .NET replay as required. The counts below come from [TEST r2](#m4atest-r2).
+
+1. **Empty responses can hide an incorrect read.** [The storage contract](plans/M4a.md#storage-observations) specifies a location-index query for L and a reservation query for the requested table. For `BOOK-M4A-GAP89`, [the 20:31 branch](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L79-L81) bypasses `AssertSearch`. For `BOOK-M4A-SLOT-LATE`, [the empty array](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L104) bypasses `AssertSlots`. The [recorder](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L121-L124) takes the reservation partition from the query itself. Its [final checks](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L209-L211) require completed pagination and restrict slot reads to Reservations. A fully paged Tables scan for L or a fully paged reservation query for T5 instead of T4 can still pass with `[]`. Preserve early returns without reads. When a read occurs, check the source and requested partition even for an empty response.
+2. **Search can miss a gap before or between reservations.** [The search rule](plans/M4a.md#L10) requires both. An implementation that checks only the time after the last Reserved end, starting at the request time on empty tables, satisfies the [current examples](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L168-L190). `GAP90` and `GAP89` have no reservations. In `LATER`, T4 has 120 minutes after its booking and T5 has 45. In `NONRESERVED`, only T1 has a blocking booking at closing. The [booking helper](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L64-L73) also reuses `booking-<table>`, preventing a second booking on the same table. Add separate plan and ledger cases where the only qualifying gap is before the first reservation or between two reservations. For example, from 17:30 UTC, bookings at 17:30-19:00 and 20:30-22:00 leave exactly 90 minutes between them. The fixture needs distinct booking IDs and matching waiter references.
+
+**Evidence.** At `14:37:10.0940197Z`, the 25 plan, ledger and xUnit IDs matched in order across 13 searches and 12 slot lookups. Neither file had trailing whitespace. The retained r2 TRX contained one failure per ID, zero passes and zero skips. The isolated M3f cases used the UTC clock `2030-01-07T10:00:00Z` and D `2030-01-10`.
+
+| ID suffix after `BOOK-M4A-` | Retained r2 observation |
+|---|---|
+| `SEARCH`, `ALL`, `CAP-OMITTED`, `CAP-INVALID`, `NONE`, `GAP90`, `GAP89`, `LATER`, `NONRESERVED`, `SLOT-EMPTY`, `SLOT-EXACT`, `SLOT-ROUND`, `SLOT-EARLY`, `SLOT-LATE`, `SLOT-OVERLAP`, `SLOT-CANCELLED`, `SLOT-UNKNOWN` | 17 expected 200 and received generic 500 at `AvailabilityTests.cs:37`. |
+| `PAST`, `START-OMITTED`, `START-INVALID`, `SLOT-REQUIRED`, `SLOT-INVALID` | Five expected 400 and received generic 500 at the same line. |
+| `SLOT-ID` | Missing public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)` at `AvailabilityFixture.cs:199`. |
+| `FAILURE` | Generic 500 matched. No Tables query on `test-tables-by-location` for `locationId=L` or injected exception. |
+| `SLOT-FAILURE` | Generic 500 matched. No Reservations query on `test-reservations-by-table` for `tableId=T4` or injected exception. |
+
+Both [fault tests](../service/tests/Restaurant.Tests/AvailabilityTests.cs#L133-L139) require a generic error, a [validated query and marker set immediately before throwing](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L101-L130) and no recorder errors. [AssertFault](../service/tests/Restaurant.Tests/AvailabilityFixture.cs#L76-L84) rejected the empty reads and absent injection at line 82. The dispatcher returned 500 before either query. Provider failure handling remains unverified.
+
+The reviewer inspected anonymous REST binding, direct invocation, response fields and types, chronological UTC intervals, fixture isolation, full continuation keys through empty pages, row snapshots, DynamoDB and S3 calls and invocation-scoped HTTP observation. No queue or mail send path surfaced in the API source, project or lock. Broader SDK expression variants and alternate send mechanisms remain deferred because no concrete failure was demonstrated for the planned access paths.
+
+**Inventory.** Handoff ran from `14:36:27.4829150Z` to `14:36:28.6183718Z`. Removing only the approval insertion in memory reproduced the opening log hash. Inspection ended at `14:37:59.2341821Z`. Closing checks ran from `14:38:06.9404757Z` to `14:38:08.0944452Z`. All five Git checks passed at both inventories with LF-to-CRLF notices for the log. HEAD, three dirty paths, empty staged inventory, [82 inputs including locks, reviewer definition, both untracked tests and r2 TRX](#approved-m4atest-review-r1) and the [retained DLL](#m4atest-r2) matched. The handoff log SHA-256 remained `549A5CA7693CDE9C229D554A3D69C658DE9D99DCA053259667AE2554398BEBE6` through close.
+
+Only the coordinator edited `docs/build-progress.md` for approval, results and handoff. The reviewer made no source changes or generated outputs. The review directory remained absent. No other discrepancies were reported. All 25 local and 22 applicable M9b results remain pending. Next, `restaurant_planner` should propose `M4a.PLAN r3` for the two missing cases. After independent plan review, `restaurant_tests` should address both findings while preserving existing coverage. Each step needs separate approval. BUILD remains blocked until independent test review passes.
+
+### M4a.TEST r2
+
+`restaurant_tests` completed the [approved retry](#approved-m4atest-r2) on 2026-12-29. The local test step passed its expected-failure check. All 25 cases failed for the expected reasons. The [r1 command outcomes](#m4atest-r1) remain unknown.
+
+**Handoff.** At `14:29:15.2047456Z` the agent confirmed the opening inputs, retained outputs, absent result directories, package cache, temp directory and 25 ordered IDs. Removing only the r2 attempt row and approval section in memory reproduced the opening log hash. The handoff SHA-256 was `5309947B506236E8D1436C3BE73A35BFC4E350839C6B75021802A38BBED003FB`.
+
+| Local command | UTC interval | Wall time | Exit | Observation |
+|---|---|---:|---:|---|
+| SDK version | 14:29:25.6419938–14:29:25.8414622 | 0.20 s | 0 | SDK `10.0.404`, no warnings. |
+| Locked restore from the local cache | 14:29:32.1738039–14:29:34.1429693 | 1.97 s | 0 | All five projects up to date, no warnings. The offline source leaves current advisory status unverified. |
+| Nonincremental build without restore | 14:29:40.5858465–14:29:55.2746886 | 14.69 s | 0 | ReportSender, ReportsHandler, APIHandler, Fixtures and Restaurant.Tests compiled with zero warnings and zero errors. MSBuild reported 14.40 s. |
+| Focused `AvailabilityTests` | 14:30:03.0584075–14:30:05.2726488 | 2.21 s | 1 | VSTest reported 25 failed, zero passed and zero skipped in 266 ms. It reported an absent `VSTEST_ARTIFACTS_DIRECTORY` and used a private temporary directory. The requested TRX was present. |
+
+**Case evidence.** At `14:30:20.6977437Z` the agent verified one failed TRX result per [ledger ID](acceptance-ledger.md#m4a-availability), covering 13 searches and 12 slot lookups. Each used a fresh synthetic M3f fixture with the clock at `2030-01-07T10:00:00Z` and D set to `2030-01-10`. The 24 routed requests returned 500 with `{"error":"Internal server error"}`. The direct call stopped before reaching a production handler.
+
+| ID suffix after `BOOK-M4A-` | Observed failure |
+|---|---|
+| `SEARCH`, `ALL`, `CAP-OMITTED`, `CAP-INVALID`, `NONE`, `GAP90`, `GAP89`, `LATER`, `NONRESERVED` | Nine searches expected 200 and received 500. |
+| `SLOT-EMPTY`, `SLOT-EXACT`, `SLOT-ROUND`, `SLOT-EARLY`, `SLOT-LATE`, `SLOT-OVERLAP`, `SLOT-CANCELLED`, `SLOT-UNKNOWN` | Eight slot lookups expected 200 and received 500. |
+| `PAST`, `START-OMITTED`, `START-INVALID`, `SLOT-REQUIRED`, `SLOT-INVALID` | Five routed rejections expected 400 and received 500. |
+| `SLOT-ID` | Missing public `Function.HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest)`. |
+| `FAILURE` | The generic 500 matched. No query reached `test-tables` on `test-tables-by-location` for `locationId=L`. No exception was injected. |
+| `SLOT-FAILURE` | The generic 500 matched. No query reached `test-reservations` on `test-reservations-by-table` for `tableId=T4`. No exception was injected. |
+
+Both fault cases reached `AssertFault` at `AvailabilityFixture.cs:82` and reported `Recorded [], injected .`. The invocation checks detected no recorder errors, unmatched DynamoDB calls, S3 calls, outbound HTTP requests, changed row snapshots or outstanding pagination keys. The missing reads leave actual provider failure handling unverified.
+
+**Outputs.** The only new result file was `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r2/focused.trx`, 73,921 bytes, SHA-256 `91442381F30BBBB605D0CAAF31BC9E3328711EA4CC7A1B8ADE73DE3B11C1AD51`. The r1 directory remained absent. Files dated after handoff under ignored `bin/` and `obj/` numbered 4 and 12 per Lambda project, 7 and 14 for Fixtures and 16 and 13 for Restaurant.Tests. The rebuilt `service/tests/Restaurant.Tests/bin/Debug/net10.0/Restaurant.Tests.dll` measured 816,640 bytes with SHA-256 `9FB3D8C528E45836EA57FE63DD69F28E439CEE3426FF74ECAD089BE037F6F25A`. All five assets files retained their opening dates and hashes.
+
+**Close.** At `14:30:35.3040338Z` the five Git checks passed with LF-to-CRLF notices for the log. HEAD, the three dirty paths, empty staged inventory, handoff log hash, 82-file manifest, plan, ledger and both untracked tests matched the handoff. No discrepancies were found. Only the coordinator edited `docs/build-progress.md` for approval, results and handoff. All 25 local and 22 applicable M9b results remain pending. The next step is a separate `M4a.TEST-REVIEW r1` proposal by `restaurant_reviewer`.
+
+### M4a.TEST r1
+
+The developer requested interruption after more than 20 minutes without a command result from `restaurant_tests`. The coordinator interrupted the agent, confirmed its status and completed the stop inventory at `2026-12-29T14:13:05.1958433Z`. The cause of the delay and the last command reached are unknown. No retry ran.
+
+- **Handoff.** At `13:49:14.6262688Z` the agent confirmed the [approved baseline](#approved-m4atest-r1), three absent destinations and the coordinator's sole approval edit. The handoff SHA-256 of `docs/build-progress.md` was `AB8D43FA49D4ADEDEF44902E52A66670EC6FA18F8F2600E702AA61FCE52D77FA`. The agent reported finding no queue or mail send paths in the API source, project and lock. Runtime effects remain unverified.
+- **Authored files.** At `13:51:41Z` the agent reported 25 display names matching the ledger in order and clean whitespace. At the stop the coordinator confirmed 25 IDs in ledger order and zero lines with trailing whitespace in either file.
+
+| Actual path | State at interruption | SHA-256 |
+|---|---|---|
+| `service/tests/Restaurant.Tests/AvailabilityTests.cs` | Added, untracked | `923851BFB08B475FA4EBB23D95BB2EB973E4FC5586E0B2808F7908C220EDCF0F` |
+| `service/tests/Restaurant.Tests/AvailabilityFixture.cs` | Added, untracked | `6FBF16E179F508AC2F5361167F51667BA3A5C8ED307BD4171FEE4863EE5F76DD` |
+| `docs/build-progress.md` | Coordinator's unstaged approval, followed by this result and handoff | Handoff hash above through interruption |
+
+**Command evidence.** The agent reported no SDK version, restore, build or focused test outcome, exit code or warning. The test project's `obj/project.assets.json` and `bin/Debug/net10.0/Restaurant.Tests.dll` predated handoff. The `service/tests/Restaurant.Tests/TestResults/M4a.TEST-r1/` directory and `focused.trx` were absent. These observations cannot establish which commands ran. Other ignored output and cache effects remain unknown. The planned offline restore cannot establish current advisory status.
+
+**Case evidence.** Every ID in the [case map](plans/M4a.md#case-map) remains pending. No observed responses establish the 17 expected successes or five routed rejections failing with 500. There is no direct-call result for `BOOK-M4A-SLOT-ID` or read and exception trace for `BOOK-M4A-FAILURE` or `BOOK-M4A-SLOT-FAILURE`. The expected 25 failures and zero skips remain unverified. All 22 applicable M9b results remain pending.
+
+**Stop inventory.** All five Git checks passed at the opening HEAD with only the three paths above and nothing staged. Git issued LF-to-CRLF notices for the log. The 82-input manifest, service plan, ledger and handoff hash matched. Removing only the approval row and section in memory reproduced the opening log hash. A separate `M4a.TEST r2` proposal and approval are required before resuming the checks. Independent test review and implementation remain pending.
+
 ### M4a.PLAN-REVIEW r3
 
 `restaurant_reviewer` completed the [approved review](#approved-m4aplan-review-r3) at `2026-12-29T13:32:07.9533340Z` with no [REVIEW-01](#review-01) blockers or discrepancies.
@@ -22136,11 +22627,11 @@ The developer authorized one documentation cleanup, independent review and neces
 
 ## Open work
 
-The [M4a service plan review](#m4aplan-review-r3) passed. Service tests and the following observations and decisions remain open.
+[M4a.PLAN-REVIEW r4](#m4aplan-review-r4) passed for the two new search cases and revised M9b count. The following observations and decisions remain open.
 
 | Slice | Missing evidence or decision | Effect | Next action and owner |
 |---|---|---|---|
-| M4a | [25 availability cases](acceptance-ledger.md#m4a-availability) await service tests and implementation. | All 25 local and 22 applicable M9b observations remain pending. | `restaurant_tests` to propose `M4a.TEST r1` for separate approval. Include evidence of the intended reads for the two injected faults. |
+| M4a | [TEST-REVIEW r2](#m4atest-review-r2) cleared both findings and reproduced all 27 expected failures. The two availability reads still need implementation. | All [27 local and 24 applicable M9b observations](acceptance-ledger.md#m4a-availability) remain pending. | `restaurant_builder` to propose `M4a.BUILD r1` for the [service plan](plans/M4a.md). Obtain separate approval before implementation. Keep U3 separate. |
 | M3a · M9a | [Live lockout](acceptance-ledger.md#L811) | Live recognition is blocked. The fixture shows a five-minute wait. | Developer to identify the response that distinguishes lockout from bad credentials. Tester to verify it on stage. |
 | M3c · before deployment | [Six ImageSharp advisories](#m3c-dependency-warnings) | The approved 3.1.12 pin remains in use. | Developer to assess all six advisories before deployment and authorize any pin change separately. |
 | M8a–e · D8 | [Private deployment inputs](plans/M2d.md#output-and-private-input-handoff) | Required for the isolated AWS environment. | Developer and operator to confirm account, region, profile, state bucket/key, artifact and application buckets, tester CIDRs and public catalog/Swagger permissions. Keep values private. |
