@@ -7,6 +7,7 @@ using Amazon.Lambda.Core;
 using Amazon.Lambda.Serialization.SystemTextJson;
 using Amazon.S3;
 using APIHandler.Accounts;
+using APIHandler.Availability;
 using APIHandler.Dishes;
 using APIHandler.Inventory;
 using APIHandler.Storage;
@@ -124,9 +125,14 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
         services.AddSingleton<DishService>();
         services.AddSingleton(provider => new DishHandlers(
             new Lazy<DishService>(() => provider.GetRequiredService<DishService>())));
+        services.AddSingleton<AvailabilityRepository>();
+        services.AddSingleton<AvailabilityService>();
+        services.AddSingleton(provider => new AvailabilityHandlers(
+            new Lazy<AvailabilityService>(() => provider.GetRequiredService<AvailabilityService>()),
+            provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton(provider => new RouteDispatcher(provider.GetRequiredService<AccountHandlers>(),
             provider.GetRequiredService<InventoryHandlers>(), provider.GetRequiredService<WaiterHandlers>(),
-            provider.GetRequiredService<DishHandlers>()));
+            provider.GetRequiredService<DishHandlers>(), provider.GetRequiredService<AvailabilityHandlers>()));
         return services.BuildServiceProvider().GetRequiredService<RouteDispatcher>();
     }
 
@@ -144,6 +150,9 @@ public class Function(Func<APIGatewayProxyRequest, ILambdaContext, Task<APIGatew
 
     public Task<APIGatewayProxyResponse> HandleTableListAsync(APIGatewayProxyRequest request) =>
         ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.ListTables, request);
+
+    public Task<APIGatewayProxyResponse> HandleAvailableTimeSlotsAsync(APIGatewayProxyRequest request) =>
+        ConfiguredRoutes.DispatchDirectAsync(AvailabilityHandlers.ReadSlots, request);
 
     public Task<APIGatewayProxyResponse> HandleTableUpdateAsync(APIGatewayProxyRequest request) =>
         ConfiguredRoutes.DispatchDirectAsync(InventoryHandlers.UpdateTable, request);

@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using APIHandler.Accounts;
+using APIHandler.Availability;
 using APIHandler.Dishes;
 using APIHandler.Inventory;
 using APIHandler.Waiters;
@@ -46,11 +47,12 @@ internal sealed class RouteDispatcher
     }
 
     internal RouteDispatcher(AccountHandlers accountHandlers, InventoryHandlers inventoryHandlers,
-        WaiterHandlers waiterHandlers, DishHandlers dishHandlers)
+        WaiterHandlers waiterHandlers, DishHandlers dishHandlers, AvailabilityHandlers availabilityHandlers)
     {
         handlers = FrozenDictionary<string, Func<APIGatewayProxyRequest, object?, object>>.Empty;
         accounts = accountHandlers.Routes;
         inventory = inventoryHandlers.Routes.Concat(waiterHandlers.Routes).Concat(dishHandlers.Routes)
+            .Concat(availabilityHandlers.Routes)
             .ToFrozenDictionary(StringComparer.Ordinal);
     }
 
