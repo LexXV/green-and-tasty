@@ -4,7 +4,7 @@
 
 - **Latest local pass — [M3g artwork](#m3g-local-development), 2026-12-28.** All [15 local cases](acceptance-ledger.md#m3g-artwork) passed, including three U0 cases. ChromeHeadless passed 189/189. Independent checks covered 68 assets, three Poppins weights, the license and 30 local production browser scenarios. Seven deployed observations remain pending at M9e.
 - **Prerequisites.** [M1](#m1d2-r3) and [M2](#m2dreview-r3) established the scaffold, dispatch, storage, gateway and foundation. [U0](#u0review-r1) catalogued design references. [M3a accounts](#m3ahandoff-r1) and [M3b profiles](#m3b-local-continuation) have reviewed service and browser implementations. [M3c inventory](#m3c-local-development), [M3d waiter assignments and directory](#m3d-local-development) and [M3e menu and discovery](#m3e-local-development) passed their local cases.
-- **Next — [M4a availability](build-plan/README.md#m4-booking-and-personal-orders).** Start with `restaurant_planner` for availability and time-slot queries using [M3f fixtures](#m3f-local-development), then `experience_planner` for U3 table search and draft editing. M4a has not started.
+- **Next — [M4a availability](build-plan/README.md#m4-booking-and-personal-orders).** [M4a.PLAN-REVIEW r3](#m4aplan-review-r3) passed. Ask `restaurant_tests` to propose `M4a.TEST r1` for the two anonymous GETs and the expected pre-implementation failure. Use the reviewed [service plan](plans/M4a.md) and [25 ledger definitions](acceptance-ledger.md#m4a-availability). U3 browser planning remains separate.
 - **[Open work](#open-work).** M7e owns local evidence gaps, including M3a browser observations and two M3b screen-reader checks. The developer still needs to identify the live lockout signal, review [ImageSharp advisories](#m3c-dependency-warnings) before deployment and supply D8/D9 inputs with the operator. M8–M9 own live verification, including M9e visual comparisons.
 
 ## Inputs and decisions
@@ -260,6 +260,126 @@
 | M3b / TEST / r2 | restaurant_tests / 2026-12-25T12:11:43.9216892Z / APPROVE M3b.TEST r2 | passed | [Plan review passed](#m3bplan-review-r2), [r1 stopped at CS8604](#m3btest-r1) | [Guard the sign-in body and complete the focused check](#approved-m3btest-r2) | [ProfileTests.cs corrected, clean build and expected status failure](#m3btest-r2). The coordinator updated this log. |
 | M3b / TEST-REVIEW / r1 | restaurant_reviewer / 2026-12-25T12:17:58.6440190Z / APPROVE M3b.TEST-REVIEW r1 | stopped | [M3b.TEST r2](#m3btest-r2) | [Independent static review of 39 service cases](#approved-m3btest-review-r1) | [One blocker in the DynamoDB string check](#m3btest-review-r1). Reviewer diff empty. The coordinator updated this log. |
 | M3b / TEST / r3 | restaurant_tests / 2026-12-25T12:28:50.2896836Z / APPROVE M3b.TEST r3 | stopped | [M3b.TEST-REVIEW r1](#m3btest-review-r1) | [Recorder correction](#approved-m3btest-r3) | [First patch in ProfileTests.cs, SDK request interrupted before build](#m3btest-r3). The coordinator updated this log. |
+| M4a / PLAN / r1 | restaurant_planner / 2026-12-29T08:00:07.1432464Z / APPROVE M4a.PLAN r1 | stopped | [M3f verified](#m3f-local-development), clean `52f2c2a6` | [M4a.PLAN r1](#approved-m4aplan-r1) | [Plan added, ledger patch failed](#m4aplan-r1). The coordinator updated this log. |
+| M4a / PLAN / r2 | restaurant_planner / 2026-12-29T08:06:42.9458838Z / APPROVE M4a.PLAN r2 | passed | [M3f verified](#m3f-local-development), [r1 plan retained](#m4aplan-r1) | [M4a.PLAN r2](#approved-m4aplan-r2) | [Added 25 ledger definitions and passed documentation checks](#m4aplan-r2). The coordinator updated this log. |
+| M4a / PLAN-REVIEW / r1 | restaurant_reviewer / 2026-12-29T08:56:55.0328686Z / APPROVE M4a.PLAN-REVIEW r1 | stopped | [M4a.PLAN r2](#m4aplan-r2) and verified baseline | [Independent service plan review](#approved-m4aplan-review-r1) | [Incomplete global ID check](#m4aplan-review-r1). Reviewer diff empty. Only the coordinator edited this log. |
+| M4a / PLAN-REVIEW / r2 | restaurant_reviewer / 2026-12-29T11:52:39.2548076Z / APPROVE M4a.PLAN-REVIEW r2 | pending | [M4a.PLAN r2](#m4aplan-r2) and [r1 stop](#m4aplan-review-r1) | [Independent service plan review](#approved-m4aplan-review-r2) | [Interrupted before a report](#m4aplan-review-r2). The coordinator updated this log. |
+| M4a / PLAN-REVIEW / r3 | restaurant_reviewer / 2026-12-29T13:29:42.7657997Z / APPROVE M4a.PLAN-REVIEW r3 | passed | [M4a.PLAN r2](#m4aplan-r2) and [r2 interruption](#m4aplan-review-r2) | [Independent service plan review](#approved-m4aplan-review-r3) | [890 distinct IDs, 25 matching cases and no blockers](#m4aplan-review-r3). Reviewer diff empty. Only the coordinator edited this log. |
+
+### Approved M4a.PLAN-REVIEW r3
+
+The developer approved `APPROVE M4a.PLAN-REVIEW r3` for `restaurant_reviewer` to review the [availability service plan](plans/M4a.md) and [ledger definitions](acceptance-ledger.md#m4a-availability) independently. [M3f](#m3f-local-development) passed locally. This attempt covers the full review after the [r1 ID count](#m4aplan-review-r1) and [r2 interruption](#m4aplan-review-r2). U3 browser planning remains separate.
+
+**Opening baseline.** Git refused the sandbox account on ownership grounds. With repository owner access, all five Git checks passed on `main...origin/main` at `52f2c2a6e7dff3cfa791ee67954fa4d8ba86f16d`. Nothing was staged. Git issued LF-to-CRLF notices for the two tracked edits.
+
+| Input | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `E5F88BE06591C7CB8810231E995CD4F34D62898609FF923D7150ECA318DC163A` |
+| Unstaged `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| Untracked `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+| [22 inputs in planning order](#approved-m4aplan-r2) | `DE946D5F890A20F163B050C6FB92834F8B2E37737A7E2A489540906A86A57A8A` |
+| `.codex/agents/restaurant-reviewer.toml` | `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D` |
+
+1. At opening, handoff and close, use `git rev-parse HEAD`, `git status --short --branch --untracked-files=all`, `git diff --name-status`, `git diff --cached --name-status`, `git diff --check` and `Get-FileHash -Algorithm SHA256`. Use owner access as needed. Verify the handoff hash and reproduce the opening manifest in memory by excluding only this approval section and attempt row. Retain the original blank line. Report the baseline in chat.
+2. Use `git diff -- docs/acceptance-ledger.md`, `Get-Content -Encoding UTF8`, `Select-String`, `Test-Path` and in-memory PowerShell parsing and hashing. Inspect the untracked plan directly. Verify the first 363,794 ledger bytes against SHA-256 `A8881ED82BE3438F4BF68A7C53AF140E4B36287FEEBE2FE76A48D36ADE85CE0C`. Count data rows independently. Extract the leading backtick-delimited ID with or without a trailing annotation, preserving case including `VISUAL-M03b`. Expect 890 rows, 890 IDs and 890 ordinal-distinct IDs. Identify unmatched and duplicate rows by line.
+3. Check links, anchors, eight columns, case order, inputs and outcomes. Expect 13 searches, 12 slot lookups, 17 successes, six 400s and two 500s. Keep 25 local and 22 applicable M9b results pending. The direct missing-ID call and two injected faults apply only locally. Report ledger evidence in chat.
+4. Compare both anonymous availability GETs with the packet, decisions, M3f fixtures, route and wire declarations and repository mappings. Check casing, responses, UTC boundaries, capacity, occupancy, paging, errors, reads, absence of writes and events, resets, stubs, initial test failures, paths, commands, M7e and M9b procedures and the U3 handoff. Verify T4 and T5 for three seats at L and seven T4 starts on the empty day, with the last slot ending at 22:00.
+5. Report blockers promptly under [REVIEW-01](#review-01) with case, requirement, mismatch and correction. Explain deferred concerns and report the closing inventory. Stop on changed inputs, extra paths, changed commands, interruption or unexpected execution results.
+
+Expect an empty reviewer source diff. Only the coordinator edits `docs/build-progress.md` for approval, actual paths, results, discrepancies, handoff and open work. Preserve prior attempts. No ledger edits, downloads, generation, caches, builds, tests, cloud calls or Git writes.
+
+### Approved M4a.PLAN-REVIEW r2
+
+The developer approved `APPROVE M4a.PLAN-REVIEW r2` for `restaurant_reviewer` to complete the independent review of the [r1 service plan](plans/M4a.md) and [r2 ledger definitions](acceptance-ledger.md#m4a-availability). [M3f](#m3f-local-development) passed locally. U3 browser planning remains separate.
+
+**Opening baseline.** The sandbox account could not read HEAD because Git requires repository owner access. With owner access all five checks passed on `main...origin/main` at `52f2c2a6e7dff3cfa791ee67954fa4d8ba86f16d`. Nothing was staged. Git issued LF-to-CRLF notices for the two tracked edits.
+
+| State and path | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `51822A08A9D6E938605A9F07F0E60F200229F353009C476205D135CC1BD0A855` |
+| Unstaged `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| Untracked `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+
+The [22 inputs in planning order](#approved-m4aplan-r2) matched manifest `12B910805057FB0FBE9381B729C890131E06DE75B1267F95338B3BCAEB958C2A`. The SHA-256 of `.codex/agents/restaurant-reviewer.toml` was `654ABFA5FB35D83510BAC8325F863DC3BCD5F801296FC2C5A435927D54AAED7D`.
+
+1. At opening, handoff and close use `git rev-parse HEAD`, `git status --short --branch --untracked-files=all`, `git diff --name-status`, `git diff --cached --name-status`, `git diff --check` and `Get-FileHash -Algorithm SHA256`. Use owner access where required. Verify the handoff progress hash and reproduce the opening manifest in memory by excluding only this approval section and attempt row.
+2. Use `git diff -- docs/acceptance-ledger.md`, `Get-Content -Encoding UTF8`, `Select-String`, `Test-Path` and in-memory PowerShell parsing and hashing. Inspect the untracked plan directly. Verify the [original 363,794 ledger bytes](#approved-m4aplan-r2). Count case rows independently of ID extraction. Read each leading backtick-delimited ID with or without a trailing annotation, preserving case including `VISUAL-M03b`. Expect 890 rows, 890 IDs and 890 ordinal-distinct IDs. Identify unmatched or duplicate rows by line.
+3. Check links, anchors, eight columns, ordered cases, inputs and outcomes. Expect 13 searches, 12 slot lookups, 17 successes, six 400s and two 500s. Keep 25 local and 22 applicable M9b results pending. The direct missing-ID call and two injected faults apply only locally.
+4. Compare both anonymous GETs with the packet, decisions, M3f fixtures, route and wire declarations and repository mappings. Check casing, responses, UTC boundaries, capacity, occupancy, paging, errors, absence of writes and events, resets, stubs, initial test failure, paths, commands, M7e and M9b procedures and the U3 handoff. Check T4 and T5 for three seats and seven T4 starts with the last slot ending at 22:00.
+5. Report evidence in chat under [REVIEW-01](#review-01). Cite the case, requirement, mismatch and correction for each blocker. Explain deferred concerns. Stop on changed inputs, extra paths, changed commands, interruption or unexpected execution results.
+
+Expect an empty reviewer source diff. No ledger edits, downloads, generation, caches, builds, tests, cloud calls or Git writes. Only the coordinator edits `docs/build-progress.md` for approval, actual paths, results, discrepancies, handoff and open work. Preserve r1 and earlier attempts. Fixes and retries require separate approval.
+
+### Approved M4a.PLAN-REVIEW r1
+
+The developer approved `APPROVE M4a.PLAN-REVIEW r1` for `restaurant_reviewer` to review the [r1 service plan](plans/M4a.md) and [r2 ledger definitions](acceptance-ledger.md#m4a-availability) independently. M3f passed locally. U3 browser planning remains separate.
+
+**Opening baseline.** Git refused the sandbox account on ownership grounds. With repository owner access, the five Git checks passed on `main...origin/main` at `52f2c2a6e7dff3cfa791ee67954fa4d8ba86f16d`. Nothing was staged. The only dirty paths matched the proposal.
+
+| State and path | Opening SHA-256 |
+|---|---|
+| Unstaged `docs/build-progress.md` | `1FF10B8853CD4C101BDED2CED2882378CC59782FB342E988599CC9482D096214` |
+| Unstaged `docs/acceptance-ledger.md` | `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941` |
+| Untracked `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+
+The coordinator checked the three current hashes and reproduced the [r2 manifest](#approved-m4aplan-r2) `9AA7BACD223D115B179B21FA2894D6DE7D9133EC8C1CB34037A9E0678D6D4847` using the recorded r2 opening hashes for progress and ledger in memory.
+
+1. At handoff and close, repeat `git rev-parse HEAD`, `git status --short --branch --untracked-files=all`, `git diff --name-status`, `git diff --cached --name-status`, `git diff --check` and `Get-FileHash -Algorithm SHA256`. Use owner access where required. Exclude only this approval section and attempt row in memory to verify the opening progress hash.
+2. Use `git diff -- docs/acceptance-ledger.md`, `Get-Content -Encoding UTF8`, `Select-String`, `Test-Path` and in-memory PowerShell parsing and hashing. Inspect the untracked plan directly. Check the original ledger prefix, distinct IDs, eight columns, links, ordered cases and pending statuses. Expect 13 searches and 12 slot lookups, 17 successes, six 400s and two 500s. Keep 25 local and 22 applicable M9b results pending.
+3. Compare both anonymous GETs with the approved scope, packet, decisions, M3f fixtures, route and wire declarations and repository mappings. Check casing, responses, UTC boundaries, capacity, occupancy, paging, errors, absence of writes, resets, tests and expected initial failure, proposed paths and commands, M7e and M9b procedures and the U3 handoff.
+4. Report consolidated findings in chat under [REVIEW-01](#review-01). Cite case, requirement, mismatch and correction for each blocker. Explain deferred concerns. Stop on changed inputs, extra paths, changed commands, interruption or unexpected execution results.
+
+Expect an empty reviewer diff. No ledger changes, downloads, generation, builds, tests, caches, cloud calls or Git writes. Only the coordinator edits `docs/build-progress.md` for this approval and the result under `M4a.PLAN-REVIEW r1`, including actual paths, evidence, discrepancies, handoff and open work. Preserve prior attempts. Fixes and rechecks need separate approval.
+
+### Approved M4a.PLAN r2
+
+The developer approved `APPROVE M4a.PLAN r2` to complete the service ledger and documentation checks. M3f passed 41 local cases, 44/44 focused tests and 1,001/1,001 full tests.
+
+**Opening checks.** With repository owner access, `git rev-parse HEAD` returned `52f2c2a6e7dff3cfa791ee67954fa4d8ba86f16d`. On `main...origin/main`, `git status --short --branch --untracked-files=all` listed only the unstaged progress edit and the untracked r1 plan. The coordinator verified the [r1 ordered inputs and hashing method](#approved-m4aplan-r1) with the plan appended as input 22.
+
+| Input | Opening SHA-256 |
+|---|---|
+| `docs/build-progress.md` | `79174239BC7794250071C49F6B7BFED718F28D40603785E27B63A771FBD45266` |
+| `docs/acceptance-ledger.md` | `A8881ED82BE3438F4BF68A7C53AF140E4B36287FEEBE2FE76A48D36ADE85CE0C` |
+| `docs/plans/M4a.md` | `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7` |
+| Ordered manifest | `9AA7BACD223D115B179B21FA2894D6DE7D9133EC8C1CB34037A9E0678D6D4847` |
+
+**Approved edits and checks**
+
+1. The coordinator records this approval and active attempt. At handoff the planner rechecks the baseline allowing only this progress entry. Preserve the r1 plan, its untracked state and all prior attempts.
+2. The planner verifies the ledger's hash, length and final `VISUAL-M3G-AVATAR-STOP` row with `ReadAllBytes`. Use `AppendAllText` once for a hand-authored UTF-8 block without a BOM, with one leading blank line and a final LF. Preserve the first 363,794 bytes and verify their SHA-256 afterward.
+3. Append the 13 anonymous table searches and 12 slot lookups in [case map order](plans/M4a.md#case-map). Include the fixed UTC clock, M3f reset, exact wire inputs, responses, mapped reads and absence of writes or events. Expect 17 successes, six 400s and two injected 500s. All 25 local results and 22 M9b results stay pending. Only the two injected faults and the direct missing-ID case are inapplicable on stage.
+4. Use `Get-FileHash -Algorithm SHA256`, `Get-Content -Encoding UTF8`, `Select-String`, `Compare-Object -SyncWindow 0 -CaseSensitive`, `Group-Object -CaseSensitive`, `Test-Path` and heading inspection. Check unchanged inputs, global ID uniqueness, eight columns, ordered IDs, observations, status counts and links in the plan, new ledger section and progress entries.
+5. The coordinator records actual paths, results, hashes, discrepancies and the next step in this log, updating the handoff and open work. Check `git diff --check`, `git diff --name-status`, `git diff --cached --name-status`, status and HEAD. Expect only the unstaged ledger and progress edits, the existing untracked plan and no staged paths. Line-ending notices are allowed.
+
+Stop on drift, extra paths, interruption or unexpected results. No retry, tests, builds, downloads, generated files, AWS calls or Git writes. Independent review and U3 planning require separate proposals.
+
+### Approved M4a.PLAN r1
+
+The developer approved `APPROVE M4a.PLAN r1` for service planning only. M3f verified 41 local cases, 44/44 focused tests and 1,001/1,001 full tests. Its 18 deployed results remain pending.
+
+**Opening checks.** Git refused the sandbox account on ownership grounds. With repository owner access, `git rev-parse HEAD` returned `52f2c2a6e7dff3cfa791ee67954fa4d8ba86f16d` and `git status --short --branch` showed clean `main...origin/main`. `Test-Path -LiteralPath docs/plans/M4a.md` returned false. The progress and ledger SHA-256 values were `F520C3EB4942A1E6FBAC599378744C1E525FC3212AE28E633C163515C9BC7123` and `A8881ED82BE3438F4BF68A7C53AF140E4B36287FEEBE2FE76A48D36ADE85CE0C`.
+
+The 21-input SHA-256 matched `6BF58A2A8F8FBD52014DCA761AE4756DBFC1D9148EE63A2392555CDE8415EAE6`. Use `Get-FileHash -Algorithm SHA256` for each path below in order. Hash the UTF-8 bytes of the uppercase hashes, each followed by two spaces and its relative path, joined with LF without a trailing newline.
+
+1. `AGENTS.md`, `.codex/agents/restaurant-planner.toml`, `.agents/skills/{propose-diff,restaurant-contract}/SKILL.md`.
+2. `docs/{build-progress,acceptance-ledger}.md`, `docs/build-plan/{README,api-contract,acceptance,platform,experience}.md`, `docs/plans/{M3e,M3f}.md`.
+3. `service/scripts/Fixtures/FixtureData.cs`, then `service/dnapp/lambdas/api-handler/{Function,RouteDispatcher,RouteRegistry,WireContracts,Storage/Entities,Storage/RepositoryContracts,Storage/InventoryRepositories}.cs`.
+
+**Approved manual edits**
+
+- `restaurant_planner` adds `docs/plans/M4a.md` for the two anonymous GETs. Include the M3f resets, fixed clock, request and response contracts, storage reads and absence of effects, case map, later implementation targets and service commands, M7e reconciliation, M9b procedure and U3 handoff.
+- The planner appends 13 search and 12 slot definitions to `docs/acceptance-ledger.md`. Expect 25 local and 22 deployed results pending. Direct missing ID and two injected storage faults are local only.
+- The coordinator adds the approval row and proposal to `docs/build-progress.md`, then records actual paths, results, hashes, discrepancies and the next step. Preserve earlier attempts.
+
+```diff
++## M4a availability
++| `BOOK-M4A-SEARCH` · Availability | M4a.TEST | API Lambda, anonymous, L, 3 seats, D 10:00Z | 200 Table[] with T4 and T5 only. No writes or events. | [Case map](plans/M4a.md#case-map) | Pending | Pending · M9b | [Plan](plans/M4a.md) |
++| `BOOK-M4A-SLOT-ID` · Slot lookup | M4a.TEST | Direct handler, anonymous, missing id | 400. No writes or events. | [Case map](plans/M4a.md#case-map) | Pending | Inapplicable · unroutable ID | [Plan](plans/M4a.md) |
++| M4a / PLAN / r1 | restaurant_planner / <UTC> / <exact approval> | active | M3f verified, clean 52f2c2a6 | M4a.PLAN r1 | Awaiting result |
+```
+
+**Checks.** Use `Get-Content -Encoding UTF8`, `Select-String`, `Group-Object` and `Get-FileHash -Algorithm SHA256` for ID uniqueness, eight columns, plan agreement, links, status counts and unchanged prior ledger content. Run `git diff --check`, `git diff --name-status`, `git diff --cached --name-status` and `git status --short --branch`. Expect two unstaged edits, one new plan and no staged paths. No builds, tests, generated files, downloads, AWS calls or Git writes. Stop on drift, interruption or unexpected results.
 
 ### M3g local development
 
@@ -15101,6 +15221,57 @@ The next step belongs to the fresh trusted session’s coordinator. BOOT.DISCOVE
 
 ## Check results
 
+### M4a.PLAN-REVIEW r3
+
+`restaurant_reviewer` completed the [approved review](#approved-m4aplan-review-r3) at `2026-12-29T13:32:07.9533340Z` with no [REVIEW-01](#review-01) blockers or discrepancies.
+
+- **Handoff.** At `13:30:34.9488364Z` the reviewer verified the coordinator's approval entry. The progress SHA-256 was `02C474BFDA43F51A9E5CFA6E2B1FA0F62BD540B8999572C4B50EE4078DFFE50D` and the 22-input manifest was `87F5299C59DC6C513DC98F57C4DEABF000A7B55297FCFCC88BE4FB7D77A92399`. Excluding the new row and section in memory and retaining the original blank line reproduced both opening hashes.
+- **Ledger.** At `13:31:20.3906516Z` the reviewer reported 890 data rows, 890 parsed IDs and 890 ordinal-distinct IDs. The count included all 40 ID-only cells and preserved `VISUAL-M03b`. No unmatched or duplicate rows remained. The first 363,794 bytes retained their [original hash](#approved-m4aplan-review-r3). The ledger diff exited 0. All 78 checked links resolved.
+- **Case definitions.** All 25 eight-column cases matched the [case map](plans/M4a.md#case-map) in order, inputs and outcomes. The 13 searches and 12 slot lookups specify 17 successes, six 400s and two 500s. All 25 local and 22 applicable M9b results remain pending. Only `BOOK-M4A-SLOT-ID`, `BOOK-M4A-FAILURE` and `BOOK-M4A-SLOT-FAILURE` apply exclusively to local checks.
+- **Availability.** The fixture and contract agree with `BOOK-M4A-SEARCH` and `BOOK-M4A-SLOT-EMPTY`. Three seats at L yield T4 and T5. Empty T4 has seven starts from 10:00 through 20:30, with the last slot ending at 22:00 UTC. Gap searches consider only Reserved rows. Slot overlap checks include cancelled rows.
+- **Service scope.** Both anonymous GETs match the routing, wire, error, storage, pagination and no-effect requirements. The reviewer checked the fixed clock, isolated fixtures, stubs, initial failure, proposed paths and commands, M7e and M9b procedures and U3 handoff. Each injected fault requires evidence of the intended read to distinguish it from the unwired dispatcher's generic 500. M4b and D11 retain booking creation and concurrency. U3 owns the browser evidence.
+- **Closing inventory.** All five Git checks passed at handoff and close at the opening HEAD. Git listed the two unstaged edits and untracked plan only, with nothing staged and the expected LF-to-CRLF notices. The plan, ledger, reviewer definition, handoff progress hash and manifest remained unchanged through review.
+
+The reviewer edited no files. The coordinator edited only `docs/build-progress.md` for approval, results and handoff. No tests, builds, downloads, generation, cloud calls or Git writes ran. The next step is a separate `M4a.TEST r1` proposal from `restaurant_tests`.
+
+### M4a.PLAN-REVIEW r2
+
+The developer interrupted the session after about 90 minutes without a review result. At `2026-12-29T13:26:00.2550338Z` the coordinator confirmed that `restaurant_reviewer` was interrupted. The reviewer returned no interim evidence, findings or closing inventory. The cause of the delay is unknown.
+
+The coordinator verified the [opening baseline](#approved-m4aplan-review-r2), recorded approval in `docs/build-progress.md` and relayed it to the reviewer. Excluding the new entry and retaining the original blank line reproduced the opening hash and manifest. Before this result entry, the progress file still matched the handoff SHA-256 `D52064097AA5D19A2F171777056BECF027B1C63047656BFAA1C392E5844055E5`. The plan and ledger retained their opening hashes.
+
+The coordinator edited only this log. The independent ID count, contract review and closing checks remain unverified. No retry ran. A new review requires a separate proposal and approval.
+
+### M4a.PLAN-REVIEW r1
+
+The independent review stopped at `2026-12-29T08:59:05.1589739Z`. The reviewer's pattern required source text after the ID in the first cell. It counted 850 distinct IDs and skipped cells containing only an ID. [M4a.PLAN r2](#m4aplan-r2) recorded 890 distinct IDs. The 40-ID difference leaves global uniqueness unverified. It gives no evidence of duplicate or missing ledger entries.
+
+- By `08:57:59.1430547Z`, the five Git checks passed at the [approved HEAD](#approved-m4aplan-review-r1). The three handoff hashes and reconstructed 22-input manifest matched. The approval entry brought the progress SHA-256 to `2687C49958E9BDD04A17D8400846D2D3E5E107DB7973E24F7984831935C3F1CC`. Excluding the entry and retaining the original blank line reproduced the opening hash.
+- The ledger diff exited 0 with a line-ending notice. Its original 363,794 bytes retained SHA-256 `A8881ED82BE3438F4BF68A7C53AF140E4B36287FEEBE2FE76A48D36ADE85CE0C`. All 25 eight-column cases matched the plan in order. The reviewer counted 13 searches, 12 slot lookups, 17 successes, six 400s and two 500s. All 25 local and 22 applicable M9b results remain pending. The 67 prior links and six new progress links resolved.
+- The completed inspection identified no [REVIEW-01](#review-01) blocker in either GET. The remaining review and closing inventory did not run. There was no independent pass or retry.
+- The reviewer edited no files. Only the coordinator changed `docs/build-progress.md` for approval and results. The unstaged ledger edit and untracked plan were present at handoff. No tests, builds, downloads, generation, Git writes or remote calls occurred.
+
+The next step is a separate `M4a.PLAN-REVIEW r2` proposal covering first cells with or without source text, the remaining review and closing checks.
+
+### M4a.PLAN r2
+
+The planner verified the [approved baseline](#approved-m4aplan-r2) at `2026-12-29T08:07:35.8227000Z`. The coordinator edited only `docs/build-progress.md`. Its SHA-256 at handoff was `6BF4738D1359568106649F828242199B4E8BA4D4ADE91B5906D1102077499115`. Excluding the approval entry restored the opening manifest.
+
+- At `08:08:21.7117690Z`, `restaurant_planner` appended 8,803 bytes to `docs/acceptance-ledger.md` in one write. The original 363,794 bytes retained their opening SHA-256. The 372,597-byte ledger has SHA-256 `2D4C13BE7036C61C23247BC384DBCFB7CB5A75A8D9BBEA6DC42B2FACE8CFD941`. The untracked `docs/plans/M4a.md` retained its opening SHA-256.
+- At `08:08:44.9173975Z`, all 25 eight-column [definitions](acceptance-ledger.md#m4a-availability) matched the [plan](plans/M4a.md#case-map) in order, input and expected outcome. The 13 searches and 12 slot lookups specify 17 successes, six 400s and two 500s. All 890 ledger IDs were distinct, including `VISUAL-M03b`. All 67 checked links resolved.
+- All 25 local results and 22 M9b results remain pending. The direct missing-ID call and two injected storage faults apply only locally.
+- By `08:08:57.4565803Z`, all five closing Git checks exited 0 at the opening HEAD. Only the ledger and progress edits were unstaged. The plan remained untracked and nothing was staged. Git issued LF-to-CRLF notices for both tracked edits.
+
+No discrepancies or retries occurred. No tests, builds, downloads, generated files, AWS calls or Git writes occurred. The next step is a separate `M4a.PLAN-REVIEW r1` proposal from `restaurant_reviewer`.
+
+### M4a.PLAN r1
+
+At `2026-12-29T08:02:49.4819260Z` the coordinator recorded a partial result. The planner confirmed the opening baseline and the coordinator's approval entry in `docs/build-progress.md` (SHA-256 `953238B3D2C315BAC8B2D6DA1077D4ED221AC745EF0F6C4ED63B20E6EC11D144` before this result).
+
+- `restaurant_planner` added `docs/plans/M4a.md` (SHA-256 `CEC47C8FC560FFEB8201496D386E38A0FFBBF9C69D91CAF51B401FB8145F54F7`). The ledger patch failed because its context did not match the final `VISUAL-M3G-AVATAR-STOP` row. The planner stopped without retrying.
+- `docs/acceptance-ledger.md` retained its opening SHA-256 `A8881ED82BE3438F4BF68A7C53AF140E4B36287FEEBE2FE76A48D36ADE85CE0C`. Zero of 25 proposed cases were added. The coordinator edited only `docs/build-progress.md`.
+- Plan and ledger agreement, links, row widths, ID uniqueness, status counts and closing Git checks remain pending. No tests, builds or deployment ran.
+
 ### M3b.TEST r3
 
 **Stopped during SDK verification.** The coordinator interrupted the agent after more than an hour without a response. The owner-access `dotnet --version` request had been pending. The tool reported an abort after 3,615.7 seconds with no SDK output or exit code. Whether the command started is unknown. The agent issued no build or test command and made no retry.
@@ -21965,10 +22136,11 @@ The developer authorized one documentation cleanup, independent review and neces
 
 ## Open work
 
-No active blocker is recorded for M4a planning. The decisions below affect the named checks or later milestones.
+The [M4a service plan review](#m4aplan-review-r3) passed. Service tests and the following observations and decisions remain open.
 
 | Slice | Missing evidence or decision | Effect | Next action and owner |
 |---|---|---|---|
+| M4a | [25 availability cases](acceptance-ledger.md#m4a-availability) await service tests and implementation. | All 25 local and 22 applicable M9b observations remain pending. | `restaurant_tests` to propose `M4a.TEST r1` for separate approval. Include evidence of the intended reads for the two injected faults. |
 | M3a · M9a | [Live lockout](acceptance-ledger.md#L811) | Live recognition is blocked. The fixture shows a five-minute wait. | Developer to identify the response that distinguishes lockout from bad credentials. Tester to verify it on stage. |
 | M3c · before deployment | [Six ImageSharp advisories](#m3c-dependency-warnings) | The approved 3.1.12 pin remains in use. | Developer to assess all six advisories before deployment and authorize any pin change separately. |
 | M8a–e · D8 | [Private deployment inputs](plans/M2d.md#output-and-private-input-handoff) | Required for the isolated AWS environment. | Developer and operator to confirm account, region, profile, state bucket/key, artifact and application buckets, tester CIDRs and public catalog/Swagger permissions. Keep values private. |
