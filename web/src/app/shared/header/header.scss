@@ -10,12 +10,7 @@ header {
 
 .brand {
   display: flex;
-  align-items: center;
-  width: 112px;
-  height: 38px;
-  color: var(--green);
-  font: bold italic 18px/1 Georgia, serif;
-  text-decoration: none;
+  justify-self: start;
 }
 
 nav, .actions {
@@ -64,15 +59,6 @@ nav a:hover, nav a.active {
   place-items: center;
   width: 36px;
   min-height: 40px;
-  color: var(--green);
-}
-
-svg {
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
 }
 
 .popover {
@@ -133,7 +119,12 @@ svg {
 }
 
 @media (max-width: 360px) {
-  .brand {
-    width: 72px;
+  header {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .actions {
+    gap: 0;
   }
 }

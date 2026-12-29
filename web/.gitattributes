@@ -1,0 +1,2 @@
+# Preserve the supplied artwork's byte-for-byte manifest digests.
+public/assets/svg/**/*.svg -text

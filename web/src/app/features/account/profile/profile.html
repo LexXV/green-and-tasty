@@ -17,9 +17,11 @@
         @if (user(); as account) {
           <div class="portraits">
             <figure>
-              @if (avatar()) {
-                <img [src]="avatar()" alt="Current profile photo" referrerpolicy="no-referrer"
+              @if (avatar(); as url) {
+                <img [src]="url" alt="Current profile photo" referrerpolicy="no-referrer"
                      (load)="imageLoaded.set(true)" (error)="imageFailed()" />
+              } @else if (avatar() === '') {
+                <img src="/assets/img/avatar.png" alt="Default avatar" (error)="avatar.set(null)" />
               } @else {
                 <span class="avatar" role="img" aria-label="Default avatar">
                   {{ account.firstName[0] }}{{ account.lastName[0] }}

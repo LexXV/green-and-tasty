@@ -34,6 +34,13 @@ aside {
   color: var(--green);
 }
 
+aside img {
+  width: clamp(96px, 13vw, 160px);
+  height: auto;
+  margin-bottom: 32px;
+  mix-blend-mode: multiply;
+}
+
 aside p {
   margin: 0;
   font-weight: 600;

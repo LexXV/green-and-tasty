@@ -37,6 +37,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/poppins",
+                "output": "assets/fonts/poppins"
+              },
+              {
+                "glob": "poppins-latin-[456]00-normal.woff2",
+                "input": "node_modules/@fontsource/poppins/files",
+                "output": "assets/fonts/poppins"
               }
             ],
             "styles": ["src/styles.scss"]

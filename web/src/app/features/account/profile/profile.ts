@@ -54,7 +54,8 @@ export class Profile {
   protected readonly profile = new Feedback();
   protected readonly photo = new Feedback();
   protected readonly password = new Feedback();
-  protected readonly avatar = signal('');
+  // Use initials while loading or if the default image fails. An empty URL selects the default.
+  protected readonly avatar = signal<string | null>(null);
   protected readonly preview = signal('');
   protected readonly compare = signal(false);
   protected readonly imageLoaded = signal(false);
